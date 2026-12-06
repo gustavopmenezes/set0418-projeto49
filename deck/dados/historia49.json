@@ -5986,54 +5986,63 @@
   }
  ],
  "resumo_final": {
+  "legenda": "Destaque âmbar = aproveitamento justo (Sd/Rd ≥ 0,90).",
   "itens": [
    {
     "elemento": "Pilares principais (18×)",
     "perfil": "VS 500 × 97 (A36)",
-    "critico": "ELS trilho (1,60/1,72 cm) · ELU 0,78",
-    "uso": "0,93"
+    "critico": "ELS trilho (1,57/1,72 cm) · ELU C4 (0,62)",
+    "uso": "0,91",
+    "justo": true
    },
    {
     "elemento": "Banzos sup. e inf. (9×)",
     "perfil": "2L 76 × 7,94 (A36)",
-    "critico": "Compressão C4 (Ly = 440 cm)",
-    "uso": "0,93"
+    "critico": "Compressão C4 (Ly = 440,1 cm; N+M 0,998)",
+    "uso": "0,93",
+    "justo": true
    },
    {
     "elemento": "Diagonais e montantes",
     "perfil": "2L 64×6,35 / 2L 51×4,76",
-    "critico": "Compressão e esbeltez limite",
-    "uso": "0,41"
+    "critico": "Compressão axial e esbeltez limite",
+    "uso": "0,40",
+    "justo": false
    },
    {
     "elemento": "Vigas de rolamento (16×)",
     "perfil": "PSA 600 × 109 (A36)",
     "critico": "Flexão biaxial s/ contenção + TR-37",
-    "uso": "0,994"
+    "uso": "0,994",
+    "justo": true
    },
    {
     "elemento": "Terças e longarinas",
     "perfil": "U 152×12,2 / U 152×15,6",
-    "critico": "ELS flecha e flexão oblíqua",
-    "uso": "0,94"
+    "critico": "ELS flecha L/250 e flexão oblíqua",
+    "uso": "0,94",
+    "justo": true
    },
    {
     "elemento": "Contraventamentos (cobert./filas)",
     "perfil": "Ø19 · 2L 102×6,35 · 2L 76×6,35",
-    "critico": "Tração C6 (0,73) e escoras (0,71)",
-    "uso": "0,73"
+    "critico": "Tração (0,73) e escoras em cruz (0,84)",
+    "uso": "0,84",
+    "justo": false
    },
    {
     "elemento": "Oitões (pilares / portão)",
     "perfil": "W 250×32,7 / W 150×13,0 (A572)",
-    "critico": "ELS H/240 (0,82) · verga W 250×22,3",
-    "uso": "0,82"
+    "critico": "Flexão vento 0°/90° e verga W 250×22,3",
+    "uso": "0,96",
+    "justo": true
    },
    {
     "elemento": "Bases engastadas B1 (18×)",
     "perfil": "CH 57,15×760×390 + 6 Ø32",
     "critico": "Flexão da placa · bloco 1100×650×1100",
-    "uso": "0,92"
+    "uso": "0,94",
+    "justo": true
    }
   ]
  }
