@@ -1,0 +1,6040 @@
+{
+ "titulo": "Projeto 49 (SET0418 — EESC-USP): síntese estrutural, modelo 3D e otimização",
+ "gerado_por": "scripts\\gera_historia.py",
+ "aviso": "Síntese acadêmica do Projeto 49 — SET0418 Estruturas Metálicas II.",
+ "como_ler": {
+  "numero": "valor (número), texto (já em português), unidade, fonte, origem ('json' = lido de JSON de cálculo; 'texto' = digitado no script ao lado da fonte), camada ('entrega2' ou 'final'), confirmado, conta (true quando é conta do script)",
+  "fluxo": "blocos do FluxoCaixas: caixas (id, titulo, linhas com id e texto, selo), setas (id, de, para, rotulo), ordem_das_vistas e vistas (por id: rotulo, destaque, cor_a, cor_b, linhas no formato 'caixa:linha', setas e listas visíveis)",
+  "cores": "A = o que o AcadFrame calcula (ou não linear); B = o que é feito do zero (ou linear). Decisão 2 do orquestrador."
+ },
+ "fontes": {
+  "LEV-A": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\_levantamento\\A-galpao-do-zero.md",
+  "LEV-B": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\_levantamento\\B-acadframe-por-dentro.md",
+  "LEV-D": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\_levantamento\\D-fontes-publicas-do-metodo.md",
+  "ROTEIRO": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\ROTEIRO.md",
+  "P49": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\public\\dados\\portico49.json",
+  "S49": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\public\\dados\\secao49.json",
+  "calc": "C:\\Users\\gpm\\Downloads\\Metalicas2-projeto\\calc",
+  "final": "C:\\Users\\gpm\\Downloads\\Metalicas2-final\\calc",
+  "FORMATO": "C:\\Users\\gpm\\Downloads\\Metalicas2-projeto\\notas\\acadframe-formato.md",
+  "FORM": "C:\\Users\\gpm\\Downloads\\Metalicas2-estudo\\FORMULACAO.md",
+  "VAL": "C:\\Users\\gpm\\Downloads\\Metalicas2-estudo\\VALIDACAO.md",
+  "3D": "C:\\Users\\gpm\\Downloads\\Metalicas2-final\\3d\\LEIA-3D.md",
+  "rodada": "C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\_levantamento\\_tmp\\proc_lin e C:\\Users\\gpm\\Downloads\\Metalicas2-deck\\_levantamento\\_tmp\\proc_nl"
+ },
+ "quem_faz": {
+  "slide": "p1-s2",
+  "fonte": "ROTEIRO.md, p1-s2 (papéis: _levantamento\\A-galpao-do-zero.md, 'Quem decide'; 'não dimensiona': _levantamento\\B-acadframe-por-dentro.md, 1)",
+  "caixas": [
+   {
+    "id": "eu",
+    "titulo": "Concepção e perfis",
+    "linhas": [
+     {
+      "id": "entra",
+      "texto": "entra: requisitos operacionais e realimentação"
+     },
+     {
+      "id": "sai",
+      "texto": "sai: geometria, contraventamentos e seções"
+     }
+    ]
+   },
+   {
+    "id": "norma",
+    "titulo": "Normas ABNT e catálogo",
+    "linhas": [
+     {
+      "id": "entra",
+      "texto": "entra: geometria, local (São Carlos) e ponte 160 kN"
+     },
+     {
+      "id": "sai",
+      "texto": "sai: ações (NBR 6120/6123) e limites (NBR 8800)"
+     }
+    ]
+   },
+   {
+    "id": "acadframe",
+    "titulo": "AcadFrame (2ª ordem)",
+    "linhas": [
+     {
+      "id": "entra",
+      "texto": "entra: modelo de 28 nós, 45 barras e 7 combinações"
+     },
+     {
+      "id": "sai",
+      "texto": "sai: esforços N, V, M e deslocamentos nodais"
+     }
+    ]
+   },
+   {
+    "id": "mao",
+    "titulo": "Dimensionamento",
+    "linhas": [
+     {
+      "id": "entra",
+      "texto": "entra: envoltória de 2ª ordem e comprimentos destravados"
+     },
+     {
+      "id": "sai",
+      "texto": "sai: verificação ELU/ELS, bases e detalhamento"
+     }
+    ]
+   }
+  ],
+  "setas": [
+   {
+    "id": "eu-norma",
+    "de": "eu",
+    "para": "norma",
+    "rotulo": "geometria, perfis"
+   },
+   {
+    "id": "norma-acadframe",
+    "de": "norma",
+    "para": "acadframe",
+    "rotulo": "ações, limites"
+   },
+   {
+    "id": "acadframe-mao",
+    "de": "acadframe",
+    "para": "mao",
+    "rotulo": "esforços, deslocamentos"
+   },
+   {
+    "id": "mao-eu",
+    "de": "mao",
+    "para": "eu",
+    "rotulo": "troca o perfil que não passa"
+   }
+  ],
+  "ordem_das_vistas": [
+   "todos",
+   "eu",
+   "norma",
+   "acadframe",
+   "mao",
+   "zero"
+  ],
+  "vistas": {
+   "todos": {
+    "rotulo": "os quatro",
+    "destaque": [],
+    "cor_a": [],
+    "cor_b": [],
+    "linhas": []
+   },
+   "eu": {
+    "rotulo": "concepção",
+    "destaque": [
+     "eu"
+    ],
+    "cor_a": [],
+    "cor_b": [],
+    "linhas": []
+   },
+   "norma": {
+    "rotulo": "norma e curso",
+    "destaque": [
+     "norma"
+    ],
+    "cor_a": [],
+    "cor_b": [],
+    "linhas": []
+   },
+   "acadframe": {
+    "rotulo": "AcadFrame",
+    "destaque": [
+     "acadframe"
+    ],
+    "cor_a": [
+     "acadframe"
+    ],
+    "cor_b": [],
+    "linhas": []
+   },
+   "mao": {
+    "rotulo": "dimensionamento",
+    "destaque": [
+     "mao"
+    ],
+    "cor_a": [
+     "acadframe"
+    ],
+    "cor_b": [
+     "eu",
+     "norma",
+     "mao"
+    ],
+    "linhas": []
+   },
+   "zero": {
+    "rotulo": "do zero",
+    "destaque": [],
+    "cor_a": [
+     "acadframe"
+    ],
+    "cor_b": [
+     "eu",
+     "norma",
+     "mao"
+    ],
+    "linhas": []
+   }
+  },
+  "itens": [
+   {
+    "id": "eu",
+    "nome": "eu decido",
+    "entra": "o enunciado e o perfil que não passou",
+    "sai": "geometria e perfis",
+    "exemplos": [
+     "treliça de 1.000 e 1.800 mm",
+     "pilar VS 500 x 97"
+    ],
+    "fonte": "ROTEIRO.md, p1-s2; _levantamento\\A-galpao-do-zero.md, 1.3; exemplos lidos de S49 (trelica, pilar)"
+   },
+   {
+    "id": "norma",
+    "nome": "norma e curso",
+    "entra": "a geometria, o lugar e o uso",
+    "sai": "ações e limites",
+    "exemplos": [
+     "vento: 0,79 kN/m²",
+     "trilho: H/500 = 1,72 cm"
+    ],
+    "fonte": "ROTEIRO.md, p1-s2; _levantamento\\A-galpao-do-zero.md, 1.2; exemplos lidos de calc\\vento.json e P49 (destaques.els)",
+    "nota": "O catálogo da ponte (Bauma) também decide números; ficou dentro de norma e curso."
+   },
+   {
+    "id": "acadframe",
+    "nome": "AcadFrame",
+    "entra": "o pórtico pronto: nós, barras e cargas",
+    "sai": "esforços e deslocamentos",
+    "exemplos": [
+     "28 nós, 45 barras, 13 análises",
+     "não dimensiona nem verifica perfil"
+    ],
+    "fonte": "ROTEIRO.md, p1-s2; _levantamento\\B-acadframe-por-dentro.md, 1 (O que não faz); P49, contagem"
+   },
+   {
+    "id": "mao",
+    "nome": "conta à mão",
+    "entra": "esforços, deslocamentos e limites",
+    "sai": "cada peça verificada",
+    "exemplos": [
+     "viga de rolamento: 0,994",
+     "trilho: 1,61 de 1,72 cm"
+    ],
+    "fonte": "ROTEIRO.md, p1-s2; _levantamento\\A-galpao-do-zero.md, 3; exemplos lidos de calc\\viga_rolamento.json e P49 (destaques.els)"
+   }
+  ]
+ },
+ "etapas": {
+  "slide": "p1-s3",
+  "fonte": "ROTEIRO.md, A.1 e p1-s3; _levantamento\\A-galpao-do-zero.md, seções 2.1 a 2.13. A divisão em 13 etapas é deste deck.",
+  "caixas": [
+   {
+    "id": "e1",
+    "titulo": "seção transversal e folgas da ponte",
+    "linhas": [],
+    "n": 1,
+    "quem": "catálogo, curso, aluno",
+    "fileira": 1
+   },
+   {
+    "id": "e2",
+    "titulo": "terças",
+    "linhas": [],
+    "n": 2,
+    "quem": "norma, curso, aluno",
+    "fileira": 1
+   },
+   {
+    "id": "e3",
+    "titulo": "longarinas",
+    "linhas": [],
+    "n": 3,
+    "quem": "norma, curso, aluno",
+    "fileira": 1
+   },
+   {
+    "id": "e4",
+    "titulo": "ponte rolante",
+    "linhas": [],
+    "n": 4,
+    "quem": "catálogo, norma, curso",
+    "fileira": 1
+   },
+   {
+    "id": "e5",
+    "titulo": "viga de rolamento",
+    "linhas": [],
+    "n": 5,
+    "quem": "norma, curso, aluno",
+    "fileira": 1
+   },
+   {
+    "id": "e6",
+    "titulo": "vento",
+    "linhas": [],
+    "n": 6,
+    "quem": "norma, curso",
+    "fileira": 1
+   },
+   {
+    "id": "e7",
+    "titulo": "carregamentos e combinações",
+    "linhas": [],
+    "n": 7,
+    "quem": "norma, curso, aluno",
+    "fileira": 1
+   },
+   {
+    "id": "e8",
+    "titulo": "modelo do pórtico e análise",
+    "linhas": [
+     {
+      "id": "contagem",
+      "texto": "28 nós, 45 barras, 13 análises"
+     }
+    ],
+    "n": 8,
+    "quem": "aluno monta, programa calcula",
+    "fileira": 2
+   },
+   {
+    "id": "e9",
+    "titulo": "deslocamentos de serviço",
+    "linhas": [],
+    "n": 9,
+    "quem": "norma, curso",
+    "fileira": 2
+   },
+   {
+    "id": "e10",
+    "titulo": "pré-dimensionamento de pilar e treliça",
+    "linhas": [],
+    "n": 10,
+    "quem": "aluno, curso",
+    "fileira": 2
+   },
+   {
+    "id": "e11",
+    "titulo": "contraventamentos",
+    "linhas": [],
+    "n": 11,
+    "quem": "aluno, norma",
+    "fileira": 2
+   },
+   {
+    "id": "e12",
+    "titulo": "bases e oitão",
+    "linhas": [],
+    "n": 12,
+    "quem": "norma, aluno",
+    "fileira": 2
+   },
+   {
+    "id": "e13",
+    "titulo": "peso próprio: chute contra obtido",
+    "linhas": [],
+    "n": 13,
+    "quem": "aluno",
+    "fileira": 2
+   }
+  ],
+  "setas": [
+   {
+    "id": "v8-9",
+    "de": "e8",
+    "para": "e9",
+    "tipo": "volta"
+   },
+   {
+    "id": "v8-10",
+    "de": "e8",
+    "para": "e10",
+    "tipo": "volta"
+   },
+   {
+    "id": "v8-11",
+    "de": "e8",
+    "para": "e11",
+    "tipo": "volta"
+   },
+   {
+    "id": "v8-12",
+    "de": "e8",
+    "para": "e12",
+    "tipo": "volta"
+   }
+  ],
+  "ordem_das_vistas": [
+   "cadeia",
+   "zero",
+   "programa",
+   "volta"
+  ],
+  "vistas": {
+   "cadeia": {
+    "rotulo": "as 13 etapas",
+    "destaque": [],
+    "cor_a": [],
+    "cor_b": [],
+    "linhas": [],
+    "setas": []
+   },
+   "zero": {
+    "rotulo": "do zero",
+    "destaque": [],
+    "cor_a": [],
+    "cor_b": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e9",
+     "e10",
+     "e11",
+     "e12",
+     "e13"
+    ],
+    "linhas": [],
+    "setas": []
+   },
+   "programa": {
+    "rotulo": "AcadFrame",
+    "destaque": [
+     "e8"
+    ],
+    "cor_a": [
+     "e8"
+    ],
+    "cor_b": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e9",
+     "e10",
+     "e11",
+     "e12",
+     "e13"
+    ],
+    "linhas": [
+     "e8:contagem"
+    ],
+    "setas": []
+   },
+   "volta": {
+    "rotulo": "o que volta",
+    "destaque": [
+     "e8",
+     "e9",
+     "e10",
+     "e11",
+     "e12"
+    ],
+    "cor_a": [
+     "e8"
+    ],
+    "cor_b": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e9",
+     "e10",
+     "e11",
+     "e12",
+     "e13"
+    ],
+    "linhas": [
+     "e8:contagem"
+    ],
+    "setas": [
+     "v8-9",
+     "v8-10",
+     "v8-11",
+     "v8-12"
+    ]
+   }
+  },
+  "itens": [
+   {
+    "n": 1,
+    "id": "e1",
+    "nome": "seção transversal e folgas da ponte",
+    "quem": "catálogo, curso, aluno",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.1; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 2,
+    "id": "e2",
+    "nome": "terças",
+    "quem": "norma, curso, aluno",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.2; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 3,
+    "id": "e3",
+    "nome": "longarinas",
+    "quem": "norma, curso, aluno",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.3; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 4,
+    "id": "e4",
+    "nome": "ponte rolante",
+    "quem": "catálogo, norma, curso",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.4; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 5,
+    "id": "e5",
+    "nome": "viga de rolamento",
+    "quem": "norma, curso, aluno",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.5; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 6,
+    "id": "e6",
+    "nome": "vento",
+    "quem": "norma, curso",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.6; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 7,
+    "id": "e7",
+    "nome": "carregamentos e combinações",
+    "quem": "norma, curso, aluno",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.7; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 8,
+    "id": "e8",
+    "nome": "modelo do pórtico e análise",
+    "quem": "aluno monta, programa calcula",
+    "programa": true,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.8; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 9,
+    "id": "e9",
+    "nome": "deslocamentos de serviço",
+    "quem": "norma, curso",
+    "programa": false,
+    "usa_saida": true,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.9; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 10,
+    "id": "e10",
+    "nome": "pré-dimensionamento de pilar e treliça",
+    "quem": "aluno, curso",
+    "programa": false,
+    "usa_saida": true,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.10; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 11,
+    "id": "e11",
+    "nome": "contraventamentos",
+    "quem": "aluno, norma",
+    "programa": false,
+    "usa_saida": true,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.11; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 12,
+    "id": "e12",
+    "nome": "bases e oitão",
+    "quem": "norma, aluno",
+    "programa": false,
+    "usa_saida": true,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.12; ROTEIRO.md, A.1"
+   },
+   {
+    "n": 13,
+    "id": "e13",
+    "nome": "peso próprio: chute contra obtido",
+    "quem": "aluno",
+    "programa": false,
+    "usa_saida": false,
+    "fonte": "_levantamento\\A-galpao-do-zero.md, seção 2.13; ROTEIRO.md, A.1"
+   }
+  ],
+  "contagem": {
+   "nos": 28,
+   "barras": 45,
+   "analises": 13,
+   "texto": "28 nós, 45 barras, 13 análises",
+   "fonte": "P49, contagem; 13 análises = 6 carregamentos + 7 combinações (conta), igual a relatorio-oficial.json",
+   "conta": true
+  },
+  "nota": "Na etapa 8 o modelo (nós, barras, cargas) também é montado pelo aluno; o programa faz a conta."
+ },
+ "regras": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 5.1; valores do projeto lidos de S49 e de calc\\portico.json (predim)",
+  "itens": [
+   {
+    "nome": "altura da viga de rolamento",
+    "faixa_min": 500.0,
+    "faixa_max": 750.0,
+    "texto_faixa": "500 a 750 mm",
+    "unidade": "mm",
+    "valor": 600.0,
+    "texto_valor": "600 mm",
+    "dentro": true,
+    "fonte": "regra: Capítulo 2 de 2026, p. 12 (L/15 a L/10; faixa é conta com L de S49); valor: S49, viga_de_rolamento.h",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": true,
+    "origem": "json"
+   },
+   {
+    "nome": "altura da seção do pilar",
+    "faixa_min": 412,
+    "faixa_max": 687,
+    "texto_faixa": "412 a 687 mm",
+    "unidade": "mm",
+    "valor": 500.0,
+    "texto_valor": "500 mm",
+    "dentro": true,
+    "fonte": "regra: Capítulo 2 de 2026, p. 12 ((H+D+C)/25 a /15); faixa: calc\\portico.json, predim.pilar.h_min_cm e h_max_cm; valor: S49, pilar.h_secao",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false,
+    "origem": "json"
+   },
+   {
+    "nome": "altura da treliça",
+    "faixa_min": 0.08333333333333333,
+    "faixa_max": 0.125,
+    "texto_faixa": "1/12 a 1/8",
+    "unidade": "h/vão",
+    "valor": 0.11166253101736973,
+    "texto_valor": "1/9,0",
+    "dentro": true,
+    "fonte": "regra: Capítulo 2, p. 12; Aula 02, p. 7; valor: conta com S49 (trelica.h_meio / vaos.vao_livre), como no GAB p. 3",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": true,
+    "nota": "O gabarito divide pelo vão livre (16.120 mm). A formulação do estudo usa o vão entre eixos (16.620 mm). As duas contas ficam na faixa.",
+    "origem": "json"
+   },
+   {
+    "nome": "inclinação do telhado",
+    "faixa_min": 5,
+    "faixa_max": 15,
+    "texto_faixa": "5 a 15 %",
+    "unidade": "%",
+    "valor": 9.93,
+    "texto_valor": "9,93 %",
+    "dentro": true,
+    "fonte": "regra: Capítulo 2, p. 12; valor: S49, trelica.inclinacao_pct",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false,
+    "origem": "json"
+   },
+   {
+    "nome": "espaçamento de terças",
+    "faixa_min": null,
+    "faixa_max": null,
+    "texto_faixa": "da ordem de 2 m",
+    "unidade": "mm",
+    "valor": 1900.0,
+    "texto_valor": "1.900 mm",
+    "dentro": null,
+    "fonte": "regra: videoaula de 2021 (da ordem de 2 m, sem faixa); valor: S49, tercas.espacamento_ao_longo_do_telhado",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false,
+    "referencia": 2000,
+    "origem": "json"
+   },
+   {
+    "nome": "diagonais",
+    "faixa_min": 40,
+    "faixa_max": 60,
+    "texto_faixa": "40° a 60°",
+    "unidade": "graus",
+    "valor": [
+     36.7,
+     46.1
+    ],
+    "texto_valor": "36,7° a 46,1°",
+    "dentro": false,
+    "fonte": "regra: videoaula de 2021; valor: _levantamento\\A-galpao-do-zero.md, 5.1 e Metalicas2-estudo\\FORMULACAO.md, 2.2 (a diagonal 3 tem 36,7°)",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false,
+    "origem": "texto"
+   },
+   {
+    "nome": "esbeltez dos banzos",
+    "faixa_min": 80,
+    "faixa_max": 140,
+    "texto_faixa": "80 a 140",
+    "unidade": "",
+    "valor": [
+     131,
+     130
+    ],
+    "texto_valor": "131 e 130",
+    "dentro": true,
+    "fonte": "regra: Aula 05, p. 38; valor: calc\\portico.json, predim.trelica (lambda_max dos dois banzos)",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false,
+    "origem": "json"
+   },
+   {
+    "nome": "esbeltez de diagonais e montantes",
+    "faixa_min": 100,
+    "faixa_max": 160,
+    "texto_faixa": "100 a 160",
+    "unidade": "",
+    "valor": [
+     139,
+     114
+    ],
+    "texto_valor": "139 e 114",
+    "dentro": true,
+    "fonte": "regra: Aula 05, p. 38; valor: calc\\portico.json, predim.trelica (diagonal e montante)",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false,
+    "origem": "json"
+   },
+   {
+    "nome": "folga acima da ponte",
+    "faixa_min": 150,
+    "faixa_max": 200,
+    "texto_faixa": "150 a 200 mm",
+    "unidade": "mm",
+    "valor": 200.0,
+    "texto_valor": "200 mm",
+    "dentro": true,
+    "fonte": "regra: videoaula de 2021 (não achada nos slides de 2026); valor: S49, ponte_rolante.folga_C",
+    "camada": "entrega2",
+    "confirmado": false,
+    "conta": false,
+    "nota": "A faixa de 150 a 200 mm só aparece na videoaula de 2021: não confirmado nas fontes de 2026.",
+    "origem": "json"
+   }
+  ]
+ },
+ "origem_dos_carregamentos": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 2.6 e 2.7; ROTEIRO.md, A.3",
+  "itens": [
+   {
+    "nome": "PERMANENTE",
+    "origem": "telha 0,12 kN/m² e chute de 0,15 kN/m² para a estrutura; pilar, longarinas, viga de rolamento e trilho",
+    "quem": "aluno e curso",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.7 (GAB p. 37 e 38); taxas lidas de final\\calc\\final_material.json, comparacao.cobertura",
+    "camada": "entrega2",
+    "confirmado": true
+   },
+   {
+    "nome": "SOBRECARGA",
+    "origem": "0,25 kN/m² (NBR 6120:2019, 6.4)",
+    "quem": "norma",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.7 (GAB p. 6 e 38); valor digitado",
+    "origem_do_numero": "texto",
+    "camada": "entrega2",
+    "confirmado": true
+   },
+   {
+    "nome": "PONTE ROLANTE 1",
+    "origem": "reações de 204,16 e 81,68 kN, com o trole de um lado",
+    "quem": "catálogo e curso",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.4 e 2.7 (GAB p. 21 e 38); reações lidas de P49 e de calc\\ponte.json",
+    "camada": "entrega2",
+    "confirmado": true
+   },
+   {
+    "nome": "PONTE ROLANTE 2",
+    "origem": "as mesmas, com o trole do outro lado",
+    "quem": "catálogo e curso",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.7 (GAB p. 38)",
+    "camada": "entrega2",
+    "confirmado": true
+   },
+   {
+    "nome": "VENTO 1",
+    "origem": "vento a 90°, q = 0,69 kN/m² (NBR 6123:2023)",
+    "quem": "norma",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.6 (GAB p. 33); q lido de calc\\vento.json",
+    "camada": "entrega2",
+    "confirmado": true
+   },
+   {
+    "nome": "VENTO 2",
+    "origem": "vento a 0°, q = 0,79 kN/m² (NBR 6123:2023)",
+    "quem": "norma",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.6 (GAB p. 33); q lido de calc\\vento.json",
+    "camada": "entrega2",
+    "confirmado": true
+   }
+  ]
+ },
+ "ponte": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 2.4 (GAB p. 19 a 21); números lidos de calc\\ponte.json e conferidos com P49",
+  "camada": "entrega2",
+  "P": {
+   "valor": 120.0,
+   "texto": "120",
+   "unidade": "kN",
+   "fonte": "calc\\ponte.json, rodas.P_sem_impacto_kN (média de P1 e P2 do catálogo)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "phi": {
+   "valor": 1.1,
+   "texto": "1,10",
+   "unidade": "",
+   "fonte": "calc\\ponte.json, rodas.phi (NBR 6120:2019, C.1 c; aula de 24/08)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "phi_P": {
+   "valor": 132.0,
+   "texto": "132",
+   "unidade": "kN",
+   "fonte": "calc\\ponte.json, rodas.P_com_impacto_kN",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "distancia_entre_rodas": {
+   "valor": 3400,
+   "texto": "3.400",
+   "unidade": "mm",
+   "fonte": "calc\\ponte.json, catalogo.F_mm",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "vao_da_viga": {
+   "valor": 7500.0,
+   "texto": "7.500",
+   "unidade": "mm",
+   "fonte": "calc\\ponte.json, linha_influencia.L_m; S49, edificio.distancia_entre_porticos",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "R_sobre_P": {
+   "valor": 1.5466666666666666,
+   "texto": "1,547",
+   "unidade": "",
+   "fonte": "calc\\ponte.json, linha_influencia.fator (linha de influência com duas rodas)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "reacao_max": {
+   "valor": 204.16,
+   "texto": "204,16",
+   "unidade": "kN",
+   "fonte": "calc\\ponte.json, portico.com_impacto.V_max_kN; igual a P49, PONTE ROLANTE 1, nó 2",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "reacao_min": {
+   "valor": 81.68156215053763,
+   "texto": "81,68",
+   "unidade": "kN",
+   "fonte": "calc\\ponte.json, portico.com_impacto.V_min_kN; igual a P49, PONTE ROLANTE 1, nó 8",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "e": {
+   "valor": 0.56,
+   "texto": "0,560",
+   "unidade": "m",
+   "fonte": "calc\\ponte.json, portico.excentricidade_m; igual a S49, console.excentricidade",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "momento_max": {
+   "valor": 114.32960000000001,
+   "texto": "114,3",
+   "unidade": "kN.m",
+   "fonte": "calc\\ponte.json, portico.M_max_com_impacto_kNm",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "momento_min": {
+   "valor": 45.74167480430108,
+   "texto": "45,7",
+   "unidade": "kN.m",
+   "fonte": "calc\\ponte.json, portico.M_min_com_impacto_kNm",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "horizontal_por_pilar": {
+   "valor": 13.610666666666667,
+   "texto": "13,61",
+   "unidade": "kN",
+   "fonte": "calc\\ponte.json, portico.H_transversal_por_pilar_kN; igual a P49, PONTE ROLANTE 1, nó 3",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "nota": "Reações com impacto de 1,10 no pórtico (decisão 37 do fechamento; decisão 15 do orquestrador). É o modelo entregue."
+ },
+ "vento": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 2.6 (GAB p. 33 a 36); números lidos de calc\\vento.json",
+  "camada": "entrega2",
+  "V0": {
+   "valor": 40.0,
+   "texto": "40",
+   "unidade": "m/s",
+   "fonte": "calc\\vento.json, velocidade.V0",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "S2": {
+   "0": {
+    "valor": 0.9,
+    "texto": "0,90",
+    "unidade": "",
+    "fonte": "calc\\vento.json, velocidade.vento_0.S2",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "90": {
+    "valor": 0.84,
+    "texto": "0,84",
+    "unidade": "",
+    "fonte": "calc\\vento.json, velocidade.vento_90.S2",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "Vk": {
+   "0": {
+    "valor": 36.0,
+    "texto": "36,0",
+    "unidade": "m/s",
+    "fonte": "calc\\vento.json, velocidade.vento_0.Vk",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "90": {
+    "valor": 33.6,
+    "texto": "33,6",
+    "unidade": "m/s",
+    "fonte": "calc\\vento.json, velocidade.vento_90.Vk",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "q": {
+   "0": {
+    "valor": 0.79,
+    "texto": "0,79",
+    "unidade": "kN/m²",
+    "fonte": "calc\\vento.json, velocidade.vento_0.q",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "90": {
+    "valor": 0.69,
+    "texto": "0,69",
+    "unidade": "kN/m²",
+    "fonte": "calc\\vento.json, velocidade.vento_90.q",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "cpi": {
+   "valor": 0.0,
+   "texto": "0",
+   "unidade": "",
+   "fonte": "calc\\vento.json, cpi.adotado",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "carga_por_metro": {
+   "unidade": "kN/m",
+   "nota": "valor = módulo; com_sinal = como está em calc\\vento.json (negativo é sucção).",
+   "90": [
+    {
+     "face": "parede a barlavento",
+     "valor": 3.62,
+     "texto": "3,62",
+     "com_sinal": 3.62,
+     "fonte": "calc\\vento.json, portico.casos, V90-A, faces.parede_barlavento.w_kN_m"
+    },
+    {
+     "face": "água a barlavento",
+     "valor": 4.81,
+     "texto": "4,81",
+     "com_sinal": -4.81,
+     "fonte": "calc\\vento.json, portico.casos, V90-A, faces.agua_barlavento.w_kN_m"
+    },
+    {
+     "face": "água a sotavento",
+     "valor": 3.11,
+     "texto": "3,11",
+     "com_sinal": -3.11,
+     "fonte": "calc\\vento.json, portico.casos, V90-A, faces.agua_sotavento.w_kN_m"
+    },
+    {
+     "face": "parede a sotavento",
+     "valor": 3.11,
+     "texto": "3,11",
+     "com_sinal": -3.11,
+     "fonte": "calc\\vento.json, portico.casos, V90-A, faces.parede_sotavento.w_kN_m"
+    }
+   ],
+   "0": [
+    {
+     "face": "parede esquerda",
+     "valor": 5.33,
+     "texto": "5,33",
+     "com_sinal": -5.33,
+     "fonte": "calc\\vento.json, portico.casos, V0-A, faces.parede_esquerda.w_kN_m"
+    },
+    {
+     "face": "água esquerda",
+     "valor": 5.27,
+     "texto": "5,27",
+     "com_sinal": -5.27,
+     "fonte": "calc\\vento.json, portico.casos, V0-A, faces.agua_esquerda.w_kN_m"
+    },
+    {
+     "face": "água direita",
+     "valor": 5.27,
+     "texto": "5,27",
+     "com_sinal": -5.27,
+     "fonte": "calc\\vento.json, portico.casos, V0-A, faces.agua_direita.w_kN_m"
+    },
+    {
+     "face": "parede direita",
+     "valor": 5.33,
+     "texto": "5,33",
+     "com_sinal": -5.33,
+     "fonte": "calc\\vento.json, portico.casos, V0-A, faces.parede_direita.w_kN_m"
+    }
+   ],
+   "ordem_das_faces": {
+    "valor": [
+     "parede a barlavento",
+     "água a barlavento",
+     "água a sotavento",
+     "parede a sotavento"
+    ],
+    "confirmado": true,
+    "fonte": "GAB p. 36 (item 5.1.6, vento no pórtico típico), lido em 08/10/2026; os nomes batem com as chaves de calc\\vento.json (portico.casos.faces)"
+   }
+  }
+ },
+ "governa": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 3 (18 linhas); razões lidas dos JSON de cálculo",
+  "leitura": "No pilar manda a rigidez (deslocamento do trilho), não a resistência. Na viga de rolamento manda a flexão em dois eixos na mesa superior (0,678 da vertical e 0,316 da lateral, GAB p. 29). Na treliça manda o comprimento destravado fora do plano.",
+  "nota_x_telhado": "O LEV-A chama de X do telhado; o JSON traz 0,73 na diagonal de ponta do plano indicado na fonte.",
+  "itens": [
+   {
+    "id": "terca-flecha",
+    "peca": "Terça",
+    "perfil": "U 152 x 12,2",
+    "verificacao": "flecha, permanente + sobrecarga",
+    "razao": 0.9004362336881867,
+    "texto": "0,90",
+    "tipo": "deslocamento",
+    "camada": "entrega2",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\tercas.json, els.maxima e els.limite_cm (GAB p. 8)",
+    "valor": 2.7013087010645602,
+    "limite": 3.0,
+    "unidade": "cm"
+   },
+   {
+    "id": "terca-flt",
+    "peca": "Terça",
+    "perfil": "U 152 x 12,2",
+    "verificacao": "FLT na sucção",
+    "razao": 0.8654372970382262,
+    "texto": "0,865",
+    "tipo": "resistencia",
+    "camada": "entrega2",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\tercas.json, elu_negativo.aproveitamento (GAB p. 10)"
+   },
+   {
+    "id": "longarina-flexao",
+    "peca": "Longarina",
+    "perfil": "U 152 x 15,6",
+    "verificacao": "flexão oblíqua (vento + peso)",
+    "razao": 0.9383708458617973,
+    "texto": "0,938",
+    "tipo": "resistencia",
+    "camada": "entrega2",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\longarinas.json, verificacao.elu.interacao_succao (GAB p. 16)"
+   },
+   {
+    "id": "viga-flexao",
+    "peca": "Viga de rolamento",
+    "perfil": "PSA 600 x 109",
+    "verificacao": "flexão oblíqua na mesa superior",
+    "razao": 0.9936339070382028,
+    "texto": "0,994",
+    "tipo": "resistencia",
+    "camada": "entrega2",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\viga_rolamento.json, ver.mom.int_sup (GAB p. 29)"
+   },
+   {
+    "id": "viga-fadiga",
+    "peca": "Viga de rolamento",
+    "perfil": "PSA 600 x 109",
+    "verificacao": "tensão de serviço (fadiga), mesa inferior",
+    "razao": 0.9432305874242013,
+    "texto": "0,94",
+    "tipo": "resistencia",
+    "camada": "entrega2",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\viga_rolamento.json, ver.fadiga.sig_inf e sig_lim (GAB p. 26)",
+    "valor": 15.56330469249932,
+    "limite": 16.5,
+    "unidade": "kN/cm²"
+   },
+   {
+    "id": "viga-flecha",
+    "peca": "Viga de rolamento",
+    "perfil": "PSA 600 x 109",
+    "verificacao": "flecha vertical L/750",
+    "razao": 0.8400478160869141,
+    "texto": "0,84",
+    "tipo": "deslocamento",
+    "camada": "entrega2",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\viga_rolamento.json, ver.els.dv e dv_lim (GAB p. 27)",
+    "valor": 0.8400478160869141,
+    "limite": 1.0,
+    "unidade": "cm"
+   },
+   {
+    "id": "pilar-trilho",
+    "peca": "Pilar",
+    "perfil": "VS 500 x 97",
+    "verificacao": "deslocamento no trilho, H/500",
+    "razao": 0.9290697674418605,
+    "texto": "0,93",
+    "tipo": "deslocamento",
+    "camada": "entrega2",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "P49, destaques.els, H2, PR1, nó 9 (GAB p. 43)",
+    "valor": 1.598,
+    "limite": 1.72,
+    "unidade": "cm",
+    "folga_pct": 6
+   },
+   {
+    "id": "pilar-resistencia",
+    "peca": "Pilar",
+    "perfil": "VS 500 x 97",
+    "verificacao": "resistência N + M (C4, base)",
+    "razao": 0.779,
+    "texto": "0,78",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_pilar.json, governa.inferior.interacao (RES-AF, item 2)"
+   },
+   {
+    "id": "banzo-compressao",
+    "peca": "Banzos",
+    "perfil": "2L 76 x 7,94",
+    "verificacao": "compressão com Ly = 440,1 cm, barras 19 e 28",
+    "razao": 0.93,
+    "texto": "0,93",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_trelica.json, resumo_por_grupo.banzos.u_c_max (RES-AF, item 2; decisão 12)",
+    "com_momento": {
+     "razao": 1.03,
+     "texto": "1,03",
+     "fonte": "final_trelica.json, momento_nos_banzos_conferencia_complementar.pior.interacao (conferência complementar)"
+    }
+   },
+   {
+    "id": "banzo-esbeltez",
+    "peca": "Banzos",
+    "perfil": "2L 76 x 6,35",
+    "verificacao": "esbeltez de pré-dimensionamento (faixa de 80 a 140)",
+    "razao": 0.9327727442443037,
+    "texto": "0,93",
+    "tipo": "esbeltez",
+    "camada": "entrega2",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "calc\\portico.json, predim.trelica, banzo superior, lambda_max e faixa (GAB p. 44)",
+    "valor": 131,
+    "limite": 140,
+    "unidade": ""
+   },
+   {
+    "id": "diagonal",
+    "peca": "Diagonais",
+    "perfil": "2L 64 x 6,35",
+    "verificacao": "compressão (perfil escolhido pela esbeltez)",
+    "razao": 0.4,
+    "texto": "0,40",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_trelica.json, resumo_por_grupo.diagonais (RES-AF, item 2)",
+    "esbeltez": 138.8
+   },
+   {
+    "id": "montante",
+    "peca": "Montantes",
+    "perfil": "2L 51 x 4,76",
+    "verificacao": "compressão (perfil escolhido pela esbeltez)",
+    "razao": 0.19,
+    "texto": "0,19",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_trelica.json, resumo_por_grupo.montantes (RES-AF, item 2)",
+    "esbeltez": 113.9
+   },
+   {
+    "id": "base-placa",
+    "peca": "Base",
+    "perfil": "placa de 57,15 mm",
+    "verificacao": "espessura pelo lado comprimido, C4",
+    "razao": 0.9308836395450569,
+    "texto": "0,93",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_base.json, adotado.tp_min_cm e tp_mm",
+    "valor": 53.2,
+    "limite": 57.15,
+    "unidade": "mm"
+   },
+   {
+    "id": "base-chumbador",
+    "peca": "Base",
+    "perfil": "6 chumbadores de 32 mm",
+    "verificacao": "tração",
+    "razao": 0.8007834359261332,
+    "texto": "0,80",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_base.json, governa.chumbador (Ft_Sd / Ft_Rd)",
+    "valor": 143.1,
+    "limite": 178.7,
+    "unidade": "kN"
+   },
+   {
+    "id": "escora-esbeltez",
+    "peca": "Escoras",
+    "perfil": "2L 102 x 6,35 em cruz",
+    "verificacao": "esbeltez (limite de 200)",
+    "razao": 0.9375,
+    "texto": "0,94",
+    "tipo": "esbeltez",
+    "camada": "final",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_contravento.json, resistencias.escora.esbeltez; limite de 200: NBR 8800:2024, 5.3.7.1 (digitado)",
+    "valor": 187.5,
+    "limite": 200,
+    "unidade": "",
+    "interacao": 0.84
+   },
+   {
+    "id": "x-telhado",
+    "peca": "X do telhado",
+    "perfil": "barra de 19 mm",
+    "verificacao": "tração",
+    "razao": 0.73,
+    "texto": "0,73",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_contravento.json, plano_do_banzo_inferior.diagonal_ponta.aproveitamento (RES-AF, item 2)"
+   },
+   {
+    "id": "pilar-oitao",
+    "peca": "Pilar de oitão",
+    "perfil": "W 250 x 32,7",
+    "verificacao": "sucção, com mãos-francesas",
+    "razao": 0.96,
+    "texto": "0,96",
+    "tipo": "resistencia",
+    "camada": "final",
+    "conta": false,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "final\\calc\\final_oitao.json, pilar_de_fechamento.u_succao"
+   },
+   {
+    "id": "estrutura-u2u1",
+    "peca": "Estrutura",
+    "perfil": "pórtico",
+    "verificacao": "u2/u1 (Combinação 1)",
+    "razao": 0.9390272727272726,
+    "texto": "0,94",
+    "tipo": "deslocamento",
+    "camada": "entrega2",
+    "conta": true,
+    "confirmado": true,
+    "origem": "json",
+    "fonte": "P49, destaques.classificacao (GAB p. 42)",
+    "valor": 1.033,
+    "limite": 1.1,
+    "unidade": ""
+   }
+  ]
+ },
+ "pilar": {
+  "fonte": "ROTEIRO.md, A.7; _levantamento\\A-galpao-do-zero.md, 2.9, 2.10 e 2.11",
+  "candidatos": [
+   {
+    "perfil": "VS 500 x 97",
+    "adotado": true,
+    "resistencia": {
+     "valor": 0.779,
+     "texto": "0,78",
+     "unidade": "",
+     "fonte": "final\\calc\\final_pilar.json, governa.inferior.interacao (C4, trecho da base)",
+     "origem": "json",
+     "confirmado": true,
+     "conta": false,
+     "camada": "final"
+    },
+    "deslocamento_no_trilho": {
+     "valor": 1.598,
+     "texto": "1,60",
+     "unidade": "cm",
+     "fonte": "P49, destaques.els, H2, PR1, nó 9 (GAB p. 43)",
+     "origem": "json",
+     "confirmado": true,
+     "conta": false,
+     "camada": "entrega2"
+    },
+    "limite": {
+     "valor": 1.72,
+     "texto": "1,72",
+     "unidade": "cm",
+     "fonte": "P49, destaques.els, H2 (H/500)",
+     "origem": "json",
+     "confirmado": true,
+     "conta": false,
+     "camada": "entrega2"
+    },
+    "folga": {
+     "valor": 7.09,
+     "texto": "7",
+     "unidade": "%",
+     "fonte": "P49, destaques.els, H2, folga (decisão 14)",
+     "origem": "json",
+     "confirmado": true,
+     "conta": false,
+     "camada": "entrega2"
+    },
+    "passa": true
+   },
+   {
+    "perfil": "VS 500 x 86",
+    "adotado": false,
+    "resistencia": {
+     "valor": null,
+     "texto": "sem dado",
+     "fonte": "ROTEIRO.md, A.7",
+     "confirmado": false
+    },
+    "deslocamento_no_trilho": {
+     "valor": 1.8145346381859069,
+     "texto": "1,81",
+     "unidade": "cm",
+     "fonte": "calc\\portico.json, predim.tentativas_pilar, VS 500 x 86 (GAB p. 44)",
+     "origem": "json",
+     "confirmado": true,
+     "conta": false,
+     "camada": "entrega2"
+    },
+    "limite": {
+     "valor": 1.72,
+     "texto": "1,72",
+     "unidade": "cm",
+     "fonte": "calc\\portico.json, predim.tentativas_pilar (H/500)",
+     "origem": "json",
+     "confirmado": true,
+     "conta": false,
+     "camada": "entrega2"
+    },
+    "passa": false
+   }
+  ],
+  "deslocamento_no_trilho_final": {
+   "valor": 1.56665118057581,
+   "texto": "1,57",
+   "unidade": "cm",
+   "fonte": "final\\calc\\final_pilar.json, deslocamento_no_trilho_do_adotado (modelo com o banzo trocado)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "final"
+  },
+  "nota": "O deck usa 1,61 de 1,72 cm, da Entrega 2 (decisão 14). Com o banzo trocado, o modelo final dá o valor de deslocamento_no_trilho_final."
+ },
+ "deslocamentos_de_servico": {
+  "slide": "p5-s2",
+  "fonte": "calc\\portico.json, els (itens e diferencial); GAB p. 43 (memorial, item 9); limites: NBR 8800:2024, Anexo B, Tabela B.1; aula de 31/08/2026",
+  "o_que_e": "deslocamentos de serviço do memorial, item 9: valor em módulo contra o limite da norma",
+  "barras_na_tela": 6,
+  "texto_da_contagem": "6 barras: o caso que governa de cada verificação e a diferença entre os dois pilares",
+  "itens": [
+   {
+    "id": "V1-perm-sc",
+    "verificacao": "V1",
+    "nome": "vertical no meio do vão",
+    "caso": "PERM + SC",
+    "onde": "nó 16",
+    "nos": [
+     16
+    ],
+    "valor": 0.682104,
+    "valor_com_sinal": -0.682104,
+    "limite": 6.65,
+    "unidade": "cm",
+    "expressao": "L/250",
+    "razao": 0.10257203007518798,
+    "folga": 0.897427969924812,
+    "texto_valor": "0,68",
+    "texto_limite": "6,65",
+    "texto": "0,68 de 6,65 cm",
+    "no_nivel_do_trilho": false,
+    "na_tela": true,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.itens[0] (V1, PERM + SC); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "V2-v1",
+    "verificacao": "V2",
+    "nome": "vertical no meio do vão",
+    "caso": "só vento (V1)",
+    "onde": "nó 16",
+    "nos": [
+     16
+    ],
+    "valor": 0.686296,
+    "valor_com_sinal": 0.686296,
+    "limite": 6.65,
+    "unidade": "cm",
+    "expressao": "L/250",
+    "razao": 0.10320240601503759,
+    "folga": 0.8967975939849624,
+    "texto_valor": "0,69",
+    "texto_limite": "6,65",
+    "texto": "0,69 de 6,65 cm",
+    "no_nivel_do_trilho": false,
+    "na_tela": true,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.itens[1] (V2, só vento (V1)); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "V2-v2",
+    "verificacao": "V2",
+    "nome": "vertical no meio do vão",
+    "caso": "só vento (V2)",
+    "onde": "nó 16",
+    "nos": [
+     16
+    ],
+    "valor": 0.651102,
+    "valor_com_sinal": 0.651102,
+    "limite": 6.65,
+    "unidade": "cm",
+    "expressao": "L/250",
+    "razao": 0.09791007518796992,
+    "folga": 0.9020899248120301,
+    "texto_valor": "0,65",
+    "texto_limite": "6,65",
+    "texto": "0,65 de 6,65 cm",
+    "no_nivel_do_trilho": false,
+    "na_tela": false,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.itens[2] (V2, só vento (V2)); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "H1p-pr1",
+    "verificacao": "H1p",
+    "nome": "horizontal no topo do pilar",
+    "caso": "só ponte rolante (PR1)",
+    "onde": "nó 6",
+    "nos": [
+     6
+    ],
+    "valor": 1.99079,
+    "valor_com_sinal": 1.99079,
+    "limite": 3.93,
+    "unidade": "cm",
+    "expressao": "H/300",
+    "razao": 0.5065623409669211,
+    "folga": 0.4934376590330789,
+    "texto_valor": "1,99",
+    "texto_limite": "3,93",
+    "texto": "1,99 de 3,93 cm",
+    "no_nivel_do_trilho": false,
+    "na_tela": true,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.itens[3] (H1p, só ponte rolante (PR1)); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "H1p-pr2",
+    "verificacao": "H1p",
+    "nome": "horizontal no topo do pilar",
+    "caso": "só ponte rolante (PR2)",
+    "onde": "nó 6",
+    "nos": [
+     6
+    ],
+    "valor": 0.960493,
+    "valor_com_sinal": 0.960493,
+    "limite": 3.93,
+    "unidade": "cm",
+    "expressao": "H/300",
+    "razao": 0.2444002544529262,
+    "folga": 0.7555997455470738,
+    "texto_valor": "0,96",
+    "texto_limite": "3,93",
+    "texto": "0,96 de 3,93 cm",
+    "no_nivel_do_trilho": false,
+    "na_tela": false,
+    "no_memorial": false,
+    "fonte": "calc\\portico.json, els.itens[4] (H1p, só ponte rolante (PR2)); o memorial imprime só o caso que governa",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "H1v-v1",
+    "verificacao": "H1v",
+    "nome": "horizontal no topo do pilar",
+    "caso": "só vento a 90° (V1)",
+    "onde": "nó 12",
+    "nos": [
+     12
+    ],
+    "valor": 2.46702,
+    "valor_com_sinal": 2.46702,
+    "limite": 3.93,
+    "unidade": "cm",
+    "expressao": "H/300",
+    "razao": 0.6277404580152672,
+    "folga": 0.37225954198473277,
+    "texto_valor": "2,47",
+    "texto_limite": "3,93",
+    "texto": "2,47 de 3,93 cm",
+    "no_nivel_do_trilho": false,
+    "na_tela": true,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.itens[5] (H1v, só vento a 90° (V1)); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "H2-pr1",
+    "verificacao": "H2",
+    "nome": "horizontal no nível da viga de rolamento",
+    "caso": "só ponte rolante (PR1)",
+    "onde": "nó 9",
+    "nos": [
+     9
+    ],
+    "valor": 1.61019,
+    "valor_com_sinal": 1.61019,
+    "limite": 1.72,
+    "unidade": "cm",
+    "expressao": "H/500",
+    "razao": 0.9361569767441861,
+    "folga": 0.06384302325581392,
+    "texto_valor": "1,61",
+    "texto_limite": "1,72",
+    "texto": "1,61 de 1,72 cm",
+    "no_nivel_do_trilho": true,
+    "na_tela": true,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.itens[6] (H2, só ponte rolante (PR1)); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "H2-pr2",
+    "verificacao": "H2",
+    "nome": "horizontal no nível da viga de rolamento",
+    "caso": "só ponte rolante (PR2)",
+    "onde": "nó 9",
+    "nos": [
+     9
+    ],
+    "valor": 0.851356,
+    "valor_com_sinal": 0.851356,
+    "limite": 1.72,
+    "unidade": "cm",
+    "expressao": "H/500",
+    "razao": 0.4949744186046512,
+    "folga": 0.5050255813953488,
+    "texto_valor": "0,85",
+    "texto_limite": "1,72",
+    "texto": "0,85 de 1,72 cm",
+    "no_nivel_do_trilho": true,
+    "na_tela": false,
+    "no_memorial": false,
+    "fonte": "calc\\portico.json, els.itens[7] (H2, só ponte rolante (PR2)); o memorial imprime só o caso que governa",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   },
+   {
+    "id": "DH-pr1",
+    "verificacao": "DH",
+    "nome": "diferença entre os dois pilares no nível do trilho",
+    "caso": "só ponte rolante (PR1)",
+    "onde": "nós 3 e 9",
+    "nos": [
+     3,
+     9
+    ],
+    "valor": 0.08638999999999997,
+    "valor_com_sinal": 0.08638999999999997,
+    "limite": 1.5,
+    "unidade": "cm",
+    "expressao": "15 mm",
+    "razao": 0.05759333333333331,
+    "folga": 0.9424066666666667,
+    "texto_valor": "0,09",
+    "texto_limite": "1,5",
+    "texto": "0,09 de 1,5 cm",
+    "parcelas": {
+     "no_3": 1.5238,
+     "no_9": 1.61019,
+     "texto": "1,61 - 1,52 = 0,09 cm"
+    },
+    "no_nivel_do_trilho": true,
+    "na_tela": true,
+    "no_memorial": true,
+    "fonte": "calc\\portico.json, els.diferencial (NBR 8800:2024, Tabela B.1, nota h); GAB p. 43 (memorial, item 9)",
+    "origem": "json",
+    "camada": "entrega2",
+    "confirmado": true,
+    "conta": false
+   }
+  ]
+ },
+ "viga_de_rolamento": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 2.5 e 3 (GAB p. 22 a 29); números lidos de calc\\viga_rolamento.json",
+  "camada": "entrega2",
+  "perfil": "PSA 600 x 109",
+  "massa": {
+   "valor": 108.797075,
+   "texto": "108,8",
+   "unidade": "kg/m",
+   "fonte": "calc\\viga_rolamento.json, secao.massa_kg_m",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "mesa_superior": {
+   "largura": {
+    "valor": 340.0,
+    "texto": "340",
+    "unidade": "mm",
+    "fonte": "calc\\viga_rolamento.json, secao.bfs",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "espessura": {
+    "valor": 19.0,
+    "texto": "19,0",
+    "unidade": "mm",
+    "fonte": "calc\\viga_rolamento.json, secao.tfs",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "alma": {
+   "espessura": {
+    "valor": 6.3,
+    "texto": "6,3",
+    "unidade": "mm",
+    "fonte": "calc\\viga_rolamento.json, secao.tw",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "mesa_inferior": {
+   "largura": {
+    "valor": 240.0,
+    "texto": "240",
+    "unidade": "mm",
+    "fonte": "calc\\viga_rolamento.json, secao.bfi",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "espessura": {
+    "valor": 16.0,
+    "texto": "16,0",
+    "unidade": "mm",
+    "fonte": "calc\\viga_rolamento.json, secao.tfi",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "forca_lateral_por_roda": {
+   "mesa_superior": {
+    "valor": 11.713819742489271,
+    "texto": "11,71",
+    "unidade": "kN",
+    "fonte": "calc\\viga_rolamento.json, ver.acoes.HS",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "mesa_inferior": {
+    "valor": 2.9138197424892707,
+    "texto": "2,91",
+    "unidade": "kN",
+    "fonte": "calc\\viga_rolamento.json, ver.acoes.HI",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   }
+  },
+  "razoes": [
+   {
+    "id": "flexao-mesa-superior",
+    "nome": "flexão oblíqua, mesa superior",
+    "valor": 0.9936339070382028,
+    "texto": "0,994",
+    "unidade": "",
+    "fonte": "calc\\viga_rolamento.json, ver.mom.int_sup",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   {
+    "id": "flexao-mesa-inferior",
+    "nome": "flexão oblíqua, mesa inferior",
+    "valor": 0.8650675771564359,
+    "texto": "0,865",
+    "unidade": "",
+    "fonte": "calc\\viga_rolamento.json, ver.mom.int_inf",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   {
+    "id": "fadiga",
+    "nome": "tensão de serviço (fadiga), mesa inferior",
+    "valor": 0.9432305874242013,
+    "texto": "0,94",
+    "unidade": "",
+    "fonte": "calc\\viga_rolamento.json, ver.fadiga.sig_inf / sig_lim",
+    "origem": "json",
+    "confirmado": true,
+    "conta": true,
+    "camada": "entrega2",
+    "de": "15,56",
+    "limite": "16,5",
+    "unidade_dos_valores": "kN/cm²"
+   },
+   {
+    "id": "flecha",
+    "nome": "flecha vertical, L/750",
+    "valor": 0.8400478160869141,
+    "texto": "0,84",
+    "unidade": "",
+    "fonte": "calc\\viga_rolamento.json, ver.els.dv / dv_lim",
+    "origem": "json",
+    "confirmado": true,
+    "conta": true,
+    "camada": "entrega2",
+    "de": "0,84",
+    "limite": "1,00",
+    "unidade_dos_valores": "cm"
+   }
+  ]
+ },
+ "banzo": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 2.10 e 2.11; ROTEIRO.md, A.9",
+  "Ly_antes": {
+   "valor": 205,
+   "texto": "205",
+   "unidade": "cm",
+   "fonte": "_levantamento\\A-galpao-do-zero.md, 2.10 (GAB p. 45; DEC 36: 'antes dizia 205 cm')",
+   "origem": "texto",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "Ly_depois": {
+   "valor": 440.08218073446244,
+   "texto": "440,1",
+   "unidade": "cm",
+   "fonte": "calc\\portico.json, predim.Ly_banzo_superior_cm; igual em final_arranjo.json, final_contravento.json e final_trelica.json",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "nos_travados": {
+   "valor": [
+    5,
+    22,
+    24,
+    26,
+    11
+   ],
+   "texto": "5, 22, 24, 26, 11",
+   "fonte": "final\\calc\\final_arranjo.json, plano_do_telhado.nos_travados",
+   "camada": "final",
+   "confirmado": true,
+   "origem": "json"
+  },
+  "perfil_antes": {
+   "valor": "2L 76 x 6,35",
+   "fonte": "final\\calc\\final_trelica.json, mudou_em_relacao_a_entrega2.banzos.de; igual a P49, barras.perfis",
+   "camada": "entrega2"
+  },
+  "perfil_depois": {
+   "valor": "2L 76 x 7,94",
+   "fonte": "final\\calc\\final_trelica.json, mudou_em_relacao_a_entrega2.banzos.para",
+   "camada": "final"
+  },
+  "razao": {
+   "valor": 0.93,
+   "texto": "0,93",
+   "unidade": "",
+   "fonte": "final\\calc\\final_trelica.json, resumo_por_grupo.banzos.u_c_max (só N; decisão 12)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "final"
+  },
+  "razao_com_momento": {
+   "valor": 1.03,
+   "texto": "1,03",
+   "unidade": "",
+   "fonte": "final\\calc\\final_trelica.json, momento_nos_banzos_conferencia_complementar.pior.interacao (N + M, conferência complementar; decisão 12)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "final"
+  },
+  "barras": {
+   "valor": [
+    19,
+    28
+   ],
+   "texto": "19 e 28",
+   "fonte": "final\\calc\\final_trelica.json, resumo_por_grupo.banzos.barras_u_c",
+   "camada": "final"
+  },
+  "esbeltez_antes": {
+   "valor": 130.5881841942025,
+   "texto": "131",
+   "unidade": "",
+   "fonte": "calc\\portico.json, predim.trelica, banzo superior, lambda_max",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  }
+ },
+ "peso_proprio": {
+  "fonte": "_levantamento\\A-galpao-do-zero.md, 2.13 (RES-AF, item 3); números lidos de final\\calc\\final_material.json",
+  "cobertura": {
+   "adotado": {
+    "valor": 0.15,
+    "texto": "0,15",
+    "unidade": "kN/m²",
+    "fonte": "final\\calc\\final_material.json, comparacao.cobertura, adotado",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "obtido": {
+    "valor": 0.194,
+    "texto": "0,194",
+    "unidade": "kN/m²",
+    "fonte": "final\\calc\\final_material.json, comparacao.cobertura, real",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   },
+   "diferenca": {
+    "valor": 0.044,
+    "texto": "0,044",
+    "unidade": "kN/m²",
+    "fonte": "conta deste script (obtido menos adotado); igual ao campo diferenca_kN_m2 do JSON",
+    "origem": "json",
+    "confirmado": true,
+    "conta": true,
+    "camada": "final"
+   },
+   "variacao_pct": {
+    "valor": 29.0,
+    "texto": "29",
+    "unidade": "%",
+    "fonte": "final\\calc\\final_material.json, comparacao.cobertura.diferenca_pct",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   },
+   "sinal": "+"
+  },
+  "faces_laterais": {
+   "adotado": {
+    "valor": 0.2,
+    "texto": "0,20",
+    "unidade": "kN/m²",
+    "fonte": "final\\calc\\final_material.json, comparacao.faces_laterais, adotado",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "entrega2"
+   },
+   "obtido": {
+    "valor": 0.322,
+    "texto": "0,322",
+    "unidade": "kN/m²",
+    "fonte": "final\\calc\\final_material.json, comparacao.faces_laterais, real",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   },
+   "diferenca": {
+    "valor": 0.122,
+    "texto": "0,122",
+    "unidade": "kN/m²",
+    "fonte": "conta deste script (obtido menos adotado); igual ao campo diferenca_kN_m2 do JSON",
+    "origem": "json",
+    "confirmado": true,
+    "conta": true,
+    "camada": "final"
+   },
+   "variacao_pct": {
+    "valor": 61.0,
+    "texto": "61",
+    "unidade": "%",
+    "fonte": "final\\calc\\final_material.json, comparacao.faces_laterais.diferenca_pct",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   },
+   "sinal": "+"
+  },
+  "maior_variacao_de_Sd_Rd": {
+   "valor": 0.03,
+   "texto": "0,03",
+   "unidade": "",
+   "fonte": "final\\calc\\final_material.json, efeito_da_diferenca.maior_variacao_de_Sd_Rd",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "final"
+  },
+  "edificio": {
+   "massa": {
+    "valor": 96615.0,
+    "texto": "96.615",
+    "unidade": "kg",
+    "fonte": "final\\calc\\final_material.json, totais.edificio_kg",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   },
+   "massa_por_area": {
+    "valor": 96.9,
+    "texto": "96,9",
+    "unidade": "kg/m²",
+    "fonte": "final\\calc\\final_material.json, totais.kg_por_m2",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   },
+   "portico_tipico": {
+    "valor": 10947.7,
+    "texto": "10.947,7",
+    "unidade": "kg",
+    "fonte": "final\\calc\\final_material.json, totais.portico_kg",
+    "origem": "json",
+    "confirmado": true,
+    "conta": false,
+    "camada": "final"
+   }
+  },
+  "nota": "O enunciado só pede comparar com o adotado e indicar a diferença. O modelo não foi reprocessado com o peso obtido."
+ },
+ "u2_u1": {
+  "fonte": "P49, destaques.classificacao (decisão 4)",
+  "combinacao_1": {
+   "valor": 1.03293,
+   "texto": "1,033",
+   "unidade": "",
+   "fonte": "P49, destaques.classificacao.u2_u1 (Combinação 1, nó 6)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "maximo": {
+   "valor": 1.037659139799494,
+   "texto": "1,038",
+   "unidade": "",
+   "fonte": "P49, destaques.classificacao.tabela (maior valor)",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2",
+   "combinacao": "C2"
+  },
+  "limite": {
+   "valor": 1.1,
+   "texto": "1,10",
+   "unidade": "",
+   "fonte": "P49, destaques.classificacao.limite_pequena",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "u1": {
+   "valor": 3.00476,
+   "texto": "3,0048",
+   "unidade": "cm",
+   "fonte": "P49, destaques.classificacao.u1_cm",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "u2": {
+   "valor": 3.10371,
+   "texto": "3,1037",
+   "unidade": "cm",
+   "fonte": "P49, destaques.classificacao.u2_cm",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "entrega2"
+  },
+  "final": {
+   "valor": 1.0320344483361912,
+   "texto": "1,032",
+   "unidade": "",
+   "fonte": "final\\calc\\final_pilar.json, classificacao_u2_u1",
+   "origem": "json",
+   "confirmado": true,
+   "conta": false,
+   "camada": "final"
+  },
+  "onde_usar": "1,033 no título e no texto; 1,038 na vista da tabela e na nota do editor."
+ },
+ "aberto": {
+  "fonte": "ROTEIRO.md, A.11; _levantamento\\A-galpao-do-zero.md, 7.2 e 7.4",
+  "itens": [
+   {
+    "item": "Entrega 2 ainda sem correção do professor",
+    "depende_de": "professor",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 7.2, item 9"
+   },
+   {
+    "item": "quatro aulas da entrega final ainda não aconteceram",
+    "depende_de": "professor",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 2.11, aviso"
+   },
+   {
+    "item": "impacto de 1,25 refaz a viga de rolamento (hoje em 0,994)",
+    "depende_de": "professor",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 7.4, item 1; razão lida de calc\\viga_rolamento.json"
+   },
+   {
+    "item": "flexão no banzo contínuo sobe uma espessura",
+    "depende_de": "professor",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 7.4, item 2"
+   },
+   {
+    "item": "console e ligações sem dimensionar",
+    "depende_de": "mim",
+    "fonte": "_levantamento\\A-galpao-do-zero.md, 7.4, item 4; Metalicas2-final\\3d\\LEIA-3D.md"
+   },
+   {
+    "item": "trocar ou não o pilar para VS 550 na apresentação final (estudo, item 6)",
+    "depende_de": "mim",
+    "fonte": "ROTEIRO-PARTE-6.md, acerto ligado a p8-s1; Metalicas2-estudo\\RELATORIO.md, item 6"
+   }
+  ]
+ },
+ "acadframe": {
+  "ficha": {
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 1",
+   "nome": "AcadFrame",
+   "descricao": "Software acadêmico para análise de pórticos e treliças planas",
+   "versao": "versão beta de 2006",
+   "autores": [
+    "Humberto Breves Coda",
+    "Rodrigo Ribeiro Paccola"
+   ],
+   "instituicao": "SET, EESC-USP (Grupo de Mecânica Computacional), São Carlos",
+   "licenca": "acadêmica: uso irrestrito para ensino e pesquisa, sem responsabilidade dos autores pelos resultados",
+   "datas_dos_arquivos": {
+    "AcadFrame.exe": "19/04/2013",
+    "portico.exe": "04/10/2012",
+    "readme.txt": "15/06/2010"
+   },
+   "unidades": "o programa não tem unidade; o treinamento usa kN e cm",
+   "fonte_dos_autores": "relatório do programa (linhas 21 a 23) e readme; treinamento da disciplina; página do programa no SET (decisão 9)"
+  },
+  "metades": {
+   "slide": "p4-s1",
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 1 (relatório, linhas 3 a 28; readme; cadeias dos executáveis)",
+   "caixas": [
+    {
+     "id": "interface",
+     "titulo": "AcadFrame.exe, interface",
+     "linhas": [
+      {
+       "id": "faz",
+       "texto": "desenha, guarda o modelo e monta o relatório"
+      },
+      {
+       "id": "delphi",
+       "texto": "feita em Delphi"
+      },
+      {
+       "id": "opengl",
+       "texto": "desenho em OpenGL (GLScene)"
+      },
+      {
+       "id": "data",
+       "texto": "arquivo de 19/04/2013"
+      }
+     ]
+    },
+    {
+     "id": "processador",
+     "titulo": "portico.exe, processador",
+     "linhas": [
+      {
+       "id": "faz",
+       "texto": "faz a conta"
+      },
+      {
+       "id": "fortran",
+       "texto": "Fortran (Compaq Visual Fortran)"
+      },
+      {
+       "id": "ma27",
+       "texto": "sistema linear pelas rotinas MA27"
+      },
+      {
+       "id": "data",
+       "texto": "arquivo de 04/10/2012"
+      }
+     ]
+    }
+   ],
+   "setas": [
+    {
+     "id": "ida",
+     "de": "interface",
+     "para": "processador",
+     "rotulo": "default.lib"
+    },
+    {
+     "id": "volta",
+     "de": "processador",
+     "para": "interface",
+     "rotulo": "3 saídas"
+    }
+   ],
+   "ordem_das_vistas": [
+    "duas",
+    "interface",
+    "processador",
+    "recursos"
+   ],
+   "vistas": {
+    "duas": {
+     "rotulo": "as duas metades",
+     "destaque": [],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "interface:faz",
+      "processador:faz"
+     ]
+    },
+    "interface": {
+     "rotulo": "interface",
+     "destaque": [
+      "interface"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "interface:faz",
+      "processador:faz",
+      "interface:delphi",
+      "interface:opengl",
+      "interface:data"
+     ]
+    },
+    "processador": {
+     "rotulo": "processador",
+     "destaque": [
+      "processador"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "interface:faz",
+      "processador:faz",
+      "interface:delphi",
+      "interface:opengl",
+      "interface:data",
+      "processador:fortran",
+      "processador:ma27",
+      "processador:data"
+     ]
+    },
+    "recursos": {
+     "rotulo": "o que resolve",
+     "destaque": [],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "interface:faz",
+      "processador:faz",
+      "interface:delphi",
+      "interface:opengl",
+      "interface:data",
+      "processador:fortran",
+      "processador:ma27",
+      "processador:data"
+     ],
+     "listas": [
+      "recursos"
+     ]
+    }
+   },
+   "listas": {
+    "recursos": {
+     "titulo": "o que resolve",
+     "itens": [
+      "barra de pórtico",
+      "barra de treliça",
+      "rótula",
+      "apoio com recalque",
+      "carga no nó e distribuída",
+      "temperatura",
+      "até 20 carregamentos",
+      "análise linear e não linear geométrica"
+     ]
+    }
+   },
+   "nota": "Linguagem e bibliotecas foram lidas das cadeias de texto dos executáveis; nenhum foi alterado. As linhas se acumulam de vista em vista."
+  },
+  "recursos": {
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 1 (O que resolve); ROTEIRO.md, p4-s1, vista recursos",
+   "itens": [
+    {
+     "texto": "barra de pórtico",
+     "detalhe": "elemento de 6 nós, com 4 nós internos criados pelo programa"
+    },
+    {
+     "texto": "barra de treliça",
+     "detalhe": "barra rotulada nas duas pontas e sem carga distribuída: elemento de 2 nós"
+    },
+    {
+     "texto": "rótula",
+     "detalhe": "uma marca por extremidade de barra"
+    },
+    {
+     "texto": "apoio com recalque",
+     "detalhe": "restrição por nó em X, Y e rotação, com recalque em cada uma"
+    },
+    {
+     "texto": "carga no nó e distribuída",
+     "detalhe": "FX, FY e MZ no nó; distribuída em eixos globais ou locais, constante ou linear"
+    },
+    {
+     "texto": "temperatura",
+     "detalhe": "acima e abaixo da seção"
+    },
+    {
+     "texto": "até 20 carregamentos",
+     "detalhe": "20 posições no arquivo de nomes; treinamento, p. 3"
+    },
+    {
+     "texto": "análise linear e não linear geométrica",
+     "detalhe": "o mesmo processador nas duas"
+    }
+   ],
+   "nao_faz": [
+    {
+     "texto": "não dimensiona nem verifica perfil",
+     "confirmado": true
+    },
+    {
+     "texto": "só trata estrutura plana",
+     "confirmado": true
+    },
+    {
+     "texto": "plasticidade, massa e dinâmica: há rotinas no processador; se dá para ligar, não confirmado",
+     "confirmado": true
+    },
+    {
+     "texto": "limite de nós e de barras: não encontrado",
+     "confirmado": true
+    }
+   ]
+  },
+  "arquivos": {
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 2.1 (Metalicas2-projeto\\notas\\acadframe-formato.md, itens 1 e 2); quantidades do pórtico 49 lidas de P49 onde existem",
+   "itens": [
+    {
+     "sufixo": "_m",
+     "arquivo": "Portico49_m.lib",
+     "tipo": "binário",
+     "nome": "material",
+     "campos": "nome, E, peso específico, dilatação",
+     "no_portico_49": "1 material",
+     "quantidade": 1,
+     "fonte_da_quantidade": "digitado: LEV-B 2.1",
+     "origem": "texto"
+    },
+    {
+     "sufixo": "_s",
+     "arquivo": "Portico49_s.lib",
+     "tipo": "binário",
+     "nome": "seções",
+     "campos": "nome, área, altura, inércia, y do CG",
+     "no_portico_49": "5 seções",
+     "quantidade": 5,
+     "fonte_da_quantidade": "digitado: LEV-B 2.1",
+     "origem": "texto"
+    },
+    {
+     "sufixo": "_c",
+     "arquivo": "Portico49_c.lib",
+     "tipo": "binário",
+     "nome": "cargas nodais",
+     "campos": "nome, FX, FY, MZ, carregamento",
+     "no_portico_49": "56 cargas nodais",
+     "quantidade": 56,
+     "fonte_da_quantidade": "P49, carregamentos (soma das forças nodais)",
+     "origem": "json"
+    },
+    {
+     "sufixo": "_d",
+     "arquivo": "Portico49_d.lib",
+     "tipo": "binário",
+     "nome": "cargas distribuídas",
+     "campos": "nome, tipo, q no início e no fim, carregamento",
+     "no_portico_49": "20 cargas (vento nos pilares)",
+     "quantidade": 20,
+     "fonte_da_quantidade": "P49, carregamentos (soma das distribuídas)",
+     "origem": "json"
+    },
+    {
+     "sufixo": "_t",
+     "arquivo": "Portico49_t.lib",
+     "tipo": "binário",
+     "nome": "temperatura",
+     "campos": "nome, temperatura acima e abaixo, carregamento",
+     "no_portico_49": "nenhuma",
+     "quantidade": 0,
+     "fonte_da_quantidade": "digitado: LEV-B 2.1 (arquivo de 6 bytes)",
+     "origem": "texto"
+    },
+    {
+     "sufixo": "_n",
+     "arquivo": "Portico49_n.lib",
+     "tipo": "binário",
+     "nome": "nós",
+     "campos": "id, barras e cargas do nó, restrições, recalques, x, y",
+     "no_portico_49": "28 nós",
+     "quantidade": 28,
+     "fonte_da_quantidade": "P49, contagem.nos",
+     "origem": "json"
+    },
+    {
+     "sufixo": "_e",
+     "arquivo": "Portico49_e.lib",
+     "tipo": "binário",
+     "nome": "barras",
+     "campos": "id, nós, rótulas, material, seção, comprimento, cargas",
+     "no_portico_49": "45 barras",
+     "quantidade": 45,
+     "fonte_da_quantidade": "P49, contagem.barras",
+     "origem": "json"
+    },
+    {
+     "sufixo": "_cb",
+     "arquivo": "Portico49_cb.lib",
+     "tipo": "texto",
+     "nome": "nomes dos carregamentos",
+     "campos": "dados do modelo e 20 nomes",
+     "no_portico_49": "6 carregamentos",
+     "quantidade": 6,
+     "fonte_da_quantidade": "P49, contagem.carregamentos",
+     "origem": "json"
+    },
+    {
+     "sufixo": ".lib",
+     "arquivo": "Portico49.lib",
+     "tipo": "texto",
+     "nome": "coeficientes das combinações",
+     "campos": "quantidade e 21 números por combinação",
+     "no_portico_49": "7 combinações",
+     "quantidade": 7,
+     "fonte_da_quantidade": "P49, contagem.combinacoes",
+     "origem": "json"
+    }
+   ],
+   "binarios": 7,
+   "de_texto": 2
+  },
+  "caminho": {
+   "slide": "p4-s3",
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 2, 2.1, 2.3 e 5 (Metalicas2-projeto\\notas\\acadframe-formato.md, itens 1 a 4; relatorio-oficial.json)",
+   "caixas": [
+    {
+     "id": "arquivos",
+     "titulo": "9 arquivos .lib",
+     "linhas": [
+      {
+       "id": "m",
+       "texto": "_m material"
+      },
+      {
+       "id": "s",
+       "texto": "_s seções"
+      },
+      {
+       "id": "c",
+       "texto": "_c cargas nodais"
+      },
+      {
+       "id": "d",
+       "texto": "_d cargas distribuídas"
+      },
+      {
+       "id": "t",
+       "texto": "_t temperatura"
+      },
+      {
+       "id": "n",
+       "texto": "_n nós"
+      },
+      {
+       "id": "e",
+       "texto": "_e barras"
+      },
+      {
+       "id": "cb",
+       "texto": "_cb nomes dos carregamentos"
+      },
+      {
+       "id": "lib",
+       "texto": ".lib coeficientes das combinações"
+      }
+     ]
+    },
+    {
+     "id": "interface",
+     "titulo": "interface",
+     "linhas": [
+      {
+       "id": "soma",
+       "texto": "soma as cargas de cada combinação"
+      }
+     ]
+    },
+    {
+     "id": "default",
+     "titulo": "default.lib",
+     "linhas": [
+      {
+       "id": "texto",
+       "texto": "texto, 40 blocos, um problema só"
+      }
+     ]
+    },
+    {
+     "id": "proc",
+     "titulo": "portico.exe",
+     "linhas": [
+      {
+       "id": "sem",
+       "texto": "sem argumento: lê o default.lib da pasta em que roda"
+      }
+     ]
+    },
+    {
+     "id": "saidas",
+     "titulo": "3 saídas",
+     "linhas": [
+      {
+       "id": "fort22",
+       "texto": "fort.22 reações"
+      },
+      {
+       "id": "desnov",
+       "texto": "desnov deslocamentos"
+      },
+      {
+       "id": "esforcos",
+       "texto": "esforcos N, V e M"
+      }
+     ]
+    },
+    {
+     "id": "relatorio",
+     "titulo": "relatório",
+     "linhas": [
+      {
+       "id": "tamanho",
+       "texto": "5.041 linhas, 37 páginas"
+      }
+     ]
+    }
+   ],
+   "setas": [
+    {
+     "id": "s1",
+     "de": "arquivos",
+     "para": "interface"
+    },
+    {
+     "id": "s2",
+     "de": "interface",
+     "para": "default"
+    },
+    {
+     "id": "s3",
+     "de": "default",
+     "para": "proc"
+    },
+    {
+     "id": "s4",
+     "de": "proc",
+     "para": "saidas"
+    },
+    {
+     "id": "s5",
+     "de": "saidas",
+     "para": "relatorio"
+    },
+    {
+     "id": "laco",
+     "de": "saidas",
+     "para": "default",
+     "rotulo": "13 vezes",
+     "tipo": "laco",
+     "em_volta_de": [
+      "default",
+      "proc",
+      "saidas"
+     ]
+    }
+   ],
+   "ordem_das_vistas": [
+    "caminho",
+    "lib",
+    "default",
+    "proc",
+    "saidas",
+    "relatorio"
+   ],
+   "vistas": {
+    "caminho": {
+     "rotulo": "o caminho",
+     "destaque": [],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": []
+    },
+    "lib": {
+     "rotulo": "9 arquivos",
+     "destaque": [
+      "arquivos"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "arquivos:m",
+      "arquivos:s",
+      "arquivos:c",
+      "arquivos:d",
+      "arquivos:t",
+      "arquivos:n",
+      "arquivos:e",
+      "arquivos:cb",
+      "arquivos:lib"
+     ]
+    },
+    "default": {
+     "rotulo": "default.lib",
+     "destaque": [
+      "default"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "default:texto"
+     ]
+    },
+    "proc": {
+     "rotulo": "processador",
+     "destaque": [
+      "proc"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "proc:sem"
+     ]
+    },
+    "saidas": {
+     "rotulo": "3 saídas",
+     "destaque": [
+      "saidas"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "saidas:fort22",
+      "saidas:desnov",
+      "saidas:esforcos"
+     ]
+    },
+    "relatorio": {
+     "rotulo": "relatório",
+     "destaque": [
+      "relatorio"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "relatorio:tamanho"
+     ]
+    }
+   },
+   "repeticoes": {
+    "valor": 13,
+    "texto": "13 vezes",
+    "carregamentos": 6,
+    "combinacoes": 7,
+    "fonte": "P49, contagem (6 carregamentos + 7 combinações); igual a relatorio-oficial.json, default_lib_capturados",
+    "conta": true
+   },
+   "relatorio": {
+    "linhas": 5041,
+    "paginas": 37,
+    "caracteres": 124596,
+    "fonte": "contagem de linhas de RELATORIO-AcadFrame-nao-linear.txt (feita por este script); páginas e caracteres: relatorio-oficial.json"
+   },
+   "nota": "A combinação é resolvida na interface; o processador não sabe o que é combinação. Em cada vista só aparecem as linhas da caixa em destaque. A seta 'laco' tem o tipo 'laco' e o campo em_volta_de."
+  },
+  "blocos": {
+   "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; _levantamento\\B-acadframe-por-dentro.md, 2.2; eco em _levantamento\\_tmp\\saida_nl.txt",
+   "slide": "p4-s4",
+   "classes": {
+    "estrutura": "nós, barras, rótulas, apoios, cargas e temperatura",
+    "controle": "tipo de análise e tamanhos (os blocos vazios também saem com esta classe, marcados com vazio: true)",
+    "sobra": "dinâmica e impacto: a interface manda sempre o mesmo valor (leitura dos rótulos, não confirmada em manual)",
+    "sem_nome": "não identificado: não aparece no eco"
+   },
+   "por_classe": {
+    "controle": [
+     1,
+     3,
+     6,
+     8,
+     10,
+     12,
+     16,
+     17,
+     19,
+     20,
+     21,
+     22,
+     24,
+     26,
+     29,
+     31,
+     33,
+     35
+    ],
+    "sem_nome": [
+     2,
+     4
+    ],
+    "estrutura": [
+     5,
+     7,
+     9,
+     11,
+     13,
+     25,
+     27,
+     30,
+     32,
+     34,
+     36
+    ],
+    "sobra": [
+     14,
+     15,
+     18,
+     23,
+     28,
+     37,
+     38,
+     39,
+     40
+    ]
+   },
+   "vazios": [
+    6,
+    8,
+    10,
+    12,
+    16,
+    17,
+    19,
+    22,
+    24,
+    26,
+    29,
+    31,
+    33,
+    35
+   ],
+   "nota": "A leitura dos rótulos é interpretação, sem manual. Nos blocos de sobra e sem nome, confirmado é false. Onde o bloco tem mais de uma linha, valor é null e primeira_linha traz a primeira.",
+   "itens": [
+    {
+     "n": 1,
+     "nome": "tipo de análise: 1 linear, 0 não linear",
+     "classe": "controle",
+     "vazio": false,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 2,
+     "nome": "não identificado",
+     "classe": "sem_nome",
+     "vazio": false,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 3,
+     "nome": "nós, elementos, passos de carga, tolerância",
+     "classe": "controle",
+     "vazio": false,
+     "rotulo_eco": "nnos,ne,nfc,tol,ngf,ngf1",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "140,45,1,0.0000000001,1,1",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 4,
+     "nome": "não identificado",
+     "classe": "sem_nome",
+     "vazio": false,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "2,1,0.25",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 5,
+     "nome": "elemento e número de nós do elemento (6 pórtico, 2 treliça)",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "Elemento, número de nós do elemento",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1,6",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 6,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 7,
+     "nome": "incidência: nós de cada elemento",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "incidenca dos elementos",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1,1,29,30,31,32,2",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 8,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 9,
+     "nome": "rótulas: início e fim de cada elemento",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "tipo do no de extremidade",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1,0,0",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 10,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 11,
+     "nome": "coordenadas dos nós",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "coordenadas dos nos",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1, 0.0000000000, 0.0000000000, 0",
+     "n_linhas": 140,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 12,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 13,
+     "nome": "material e seção de cada elemento",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "elemento,e,mi,altura,area,ybarra,momin,ro,cm",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1 20000.0000000000,0, 50.0000000000, 124.1000000000, 25.0000000000, 60154.0000000000,0,0",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 14,
+     "nome": "nós com velocidade inicial",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "numero de nos com velocidade inicial",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 15,
+     "nome": "velocidade inicial do nó",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "no,vx,vy",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1 0 0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 16,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 17,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 18,
+     "nome": "caixa de impacto e atrito",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "coord. da caixa de impacto e coef. de atrito",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "-1000000,-1000000,1000000,1000000,0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 19,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 20,
+     "nome": "tamanho das listas de restrição e de carga; passos de tempo",
+     "classe": "controle",
+     "vazio": false,
+     "rotulo_eco": "num. de nos restr., num. de nos carreg., num. de dts",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "28,28,1",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 21,
+     "nome": "tamanho das listas de carga global, local e temperatura",
+     "classe": "controle",
+     "vazio": false,
+     "rotulo_eco": "Num.El.com: qx,qy; qn,qt; T1,T2",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "45,45,45",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 22,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 23,
+     "nome": "parâmetros de integração no tempo",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "beta,gma,dt",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1.,1.,1.",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 24,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 25,
+     "nome": "apoios: restrição em X, Y e rotação",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "restricao de graus de liberdade",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1,1,1,1",
+     "n_linhas": 28,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 26,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 27,
+     "nome": "recalques dos apoios",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "leitura dos valores dos recalques",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1, 0.0000000000, 0.0000000000, 0.0000000000",
+     "n_linhas": 28,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 28,
+     "nome": "função do tempo do recalque",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "movimento de base: ba,bb,...,bk",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1,0,0,0,0,0,0,0,0,0,0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 29,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 30,
+     "nome": "cargas nos nós, já combinadas",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "nos com carregamento prescrito",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1, 0.0000000000, 0.0000000000, 0.0000000000",
+     "n_linhas": 28,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 31,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 32,
+     "nome": "carga distribuída em eixos globais",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "cargas nas extremidades (qx, qy)",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1, 0.0000000000, 0.0000000000, 0.0000000000, 0.0000000000",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 33,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 34,
+     "nome": "carga distribuída em eixos locais",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "cargas nas extremidades (qn, qt)",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1, 0.0000000000, 0.0000000000, 0.0000000000, 0.0000000000",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 35,
+     "nome": "vazio",
+     "classe": "controle",
+     "vazio": true,
+     "rotulo_eco": null,
+     "rotulo_pareado_por": null,
+     "valor": "",
+     "primeira_linha": null,
+     "n_linhas": 0,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt"
+    },
+    {
+     "n": 36,
+     "nome": "temperatura",
+     "classe": "estrutura",
+     "vazio": false,
+     "rotulo_eco": "temperatura",
+     "rotulo_pareado_por": "ordem do eco (leitura deste script)",
+     "valor": null,
+     "primeira_linha": "1, 0.0000000000, 0.0000000000, 0.0000000000",
+     "n_linhas": 45,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 37,
+     "nome": "função do tempo da carga no nó",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "compotamento carga: ca,cb,...,ck",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1,0,0,0,0,0,0,0,0,0,0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 38,
+     "nome": "função do tempo da carga distribuída global",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "compotamento carga distribuida",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1,0,0,0,0,0,0,0,0,0,0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 39,
+     "nome": "função do tempo da carga distribuída local",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "compotamento carga distribuida",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1,0,0,0,0,0,0,0,0,0,0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    },
+    {
+     "n": 40,
+     "nome": "função do tempo da temperatura",
+     "classe": "sobra",
+     "vazio": false,
+     "rotulo_eco": "compotamento temperatura: ta,...,tk",
+     "rotulo_pareado_por": "LEV-B 2.2",
+     "valor": "1,0,0,0,0,0,0,0,0,0,0",
+     "primeira_linha": null,
+     "n_linhas": 1,
+     "confirmado": true,
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3; valor: _levantamento\\_tmp\\proc_nl\\default.lib.copia.txt; rótulo: _levantamento\\_tmp\\saida_nl.txt (_levantamento\\B-acadframe-por-dentro.md, 2.2)"
+    }
+   ]
+  },
+  "duas_analises": {
+   "slide": "p4-s5",
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 3 e 5 (rodada de 08/10/2026 na Combinação 1); valores lidos das cópias em _levantamento\\_tmp\\proc_lin e proc_nl",
+   "caixas": [
+    {
+     "id": "linear",
+     "titulo": "linear",
+     "linhas": [
+      {
+       "id": "mesmo",
+       "texto": "mesmo processador, 1 passo de carga"
+      },
+      {
+       "id": "bloco1",
+       "texto": "bloco 1: 1"
+      },
+      {
+       "id": "tolerancia",
+       "texto": "tolerância: 1000000000"
+      },
+      {
+       "id": "fatoracoes",
+       "texto": "fatorações: 1"
+      },
+      {
+       "id": "tempo",
+       "texto": "tempo: 0,39 s"
+      }
+     ],
+     "par": "B"
+    },
+    {
+     "id": "nao_linear",
+     "titulo": "não linear",
+     "linhas": [
+      {
+       "id": "mesmo",
+       "texto": "mesmo processador, 1 passo de carga"
+      },
+      {
+       "id": "bloco1",
+       "texto": "bloco 1: 0"
+      },
+      {
+       "id": "tolerancia",
+       "texto": "tolerância: 0,0000000001"
+      },
+      {
+       "id": "fatoracoes",
+       "texto": "fatorações: 4"
+      },
+      {
+       "id": "tempo",
+       "texto": "tempo: 1,05 s"
+      }
+     ],
+     "par": "A"
+    }
+   ],
+   "setas": [],
+   "ordem_das_vistas": [
+    "dois",
+    "muda",
+    "medido"
+   ],
+   "vistas": {
+    "dois": {
+     "rotulo": "os dois",
+     "destaque": [],
+     "cor_a": [
+      "nao_linear"
+     ],
+     "cor_b": [
+      "linear"
+     ],
+     "linhas": [
+      "linear:mesmo",
+      "nao_linear:mesmo"
+     ]
+    },
+    "muda": {
+     "rotulo": "o que muda",
+     "destaque": [],
+     "cor_a": [
+      "nao_linear"
+     ],
+     "cor_b": [
+      "linear"
+     ],
+     "linhas": [
+      "linear:mesmo",
+      "nao_linear:mesmo",
+      "linear:bloco1",
+      "nao_linear:bloco1",
+      "linear:tolerancia",
+      "nao_linear:tolerancia"
+     ]
+    },
+    "medido": {
+     "rotulo": "o que foi medido",
+     "destaque": [],
+     "cor_a": [
+      "nao_linear"
+     ],
+     "cor_b": [
+      "linear"
+     ],
+     "linhas": [
+      "linear:mesmo",
+      "nao_linear:mesmo",
+      "linear:bloco1",
+      "nao_linear:bloco1",
+      "linear:tolerancia",
+      "nao_linear:tolerancia",
+      "linear:fatoracoes",
+      "nao_linear:fatoracoes",
+      "linear:tempo",
+      "nao_linear:tempo"
+     ]
+    }
+   },
+   "tabela": [
+    {
+     "id": "bloco1",
+     "nome": "bloco 1",
+     "linear": 1,
+     "nao_linear": 0,
+     "origem": "json",
+     "fonte": "default.lib das duas rodadas (cópias em _tmp\\proc_lin e _tmp\\proc_nl), bloco 1",
+     "confirmado": true
+    },
+    {
+     "id": "tolerancia",
+     "nome": "tolerância",
+     "linear": "1000000000",
+     "nao_linear": "0,0000000001",
+     "origem": "json",
+     "fonte": "default.lib das duas rodadas, bloco 3, quarto campo",
+     "confirmado": true
+    },
+    {
+     "id": "passos",
+     "nome": "passos de carga",
+     "linear": 1,
+     "nao_linear": 1,
+     "origem": "json",
+     "fonte": "default.lib das duas rodadas, bloco 3, terceiro campo",
+     "confirmado": true
+    },
+    {
+     "id": "fatoracoes",
+     "nome": "fatorações",
+     "linear": 1,
+     "nao_linear": 4,
+     "origem": "json",
+     "fonte": "ma26coments.visto das duas rodadas (avisos de MA27BD), Combinação 1",
+     "confirmado": true,
+     "nota": "Que as 4 fatorações sejam 4 iterações de Newton-Raphson: não confirmado."
+    },
+    {
+     "id": "tempo",
+     "nome": "tempo de uma análise",
+     "linear": 0.39,
+     "nao_linear": 1.05,
+     "unidade": "s",
+     "origem": "texto",
+     "texto_linear": "0,39 s",
+     "texto_nao_linear": "1,05 s",
+     "fonte": "_levantamento\\B-acadframe-por-dentro.md, 5 (rodada de 08/10/2026, uma medida só, com a máquina em uso)",
+     "confirmado": true
+    }
+   ],
+   "nota": "As linhas se acumulam de vista em vista. Linear em cor B, não linear em cor A (par 'análise' do roteiro, 0.3)."
+  },
+  "metodo": {
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 3; _levantamento\\D-fontes-publicas-do-metodo.md",
+   "frase_do_treinamento": {
+    "texto": "Método dos Elementos Finitos Posicional para análise de pórticos e treliças planas incluindo não linearidade geométrica, efeito de temperatura e combinação de ações externas",
+    "fonte": "treinamento da disciplina, p. 3 (Metalicas2-projeto\\fontes\\_texto\\Treinamento_Maria_CORRIGIDO.txt)",
+    "confirmado": true
+   },
+   "nomes_das_analises": {
+    "interface": [
+     "Linear Geométrica",
+     "Não-Linear Geométrica"
+    ],
+    "treinamento": [
+     "Análise de 1ª ordem",
+     "Análise de 2ª ordem"
+    ],
+    "fonte": "_levantamento\\B-acadframe-por-dentro.md, 3 (cadeias da interface; treinamento, p. 41)",
+    "confirmado": true
+   },
+   "rotinas": [
+    {
+     "nomes": [
+      "GEOMETRIAINICIAL",
+      "GEOMETRIAATUAL",
+      "CALC_A0",
+      "CALC_AF"
+     ],
+     "sugere": "a incógnita é a posição: compara a configuração inicial com a atual"
+    },
+    {
+     "nomes": [
+      "DEFORMACOES",
+      "CAUCHY",
+      "LEIELAST"
+     ],
+     "sugere": "medida de deformação, tensão e lei elástica"
+    },
+    {
+     "nomes": [
+      "ENERGIA",
+      "DERIVENER",
+      "SEGDERENE",
+      "CALCULANORMA"
+     ],
+     "sugere": "energia, primeira e segunda derivadas e norma para o teste de parada"
+    },
+    {
+     "nomes": [
+      "LINEARGEO",
+      "ROTULAR",
+      "REACOES",
+      "MOMENTO",
+      "TENSAOACIMA",
+      "TENSAOABAIXO"
+     ],
+     "sugere": "ramo da análise linear, rótulas e pós-processamento"
+    }
+   ],
+   "fonte_das_rotinas": "_levantamento\\B-acadframe-por-dentro.md, 3 (cadeias de texto do portico.exe); a coluna 'sugere' é leitura de nomes",
+   "conclusao": {
+    "texto": "Energia potencial escrita nas posições dos nós, resolvida por Newton-Raphson, com a tolerância aplicada a uma norma.",
+    "rotulo_na_tela": "hipótese",
+    "confirmado": true,
+    "fonte": "_levantamento\\B-acadframe-por-dentro.md, 3 (leitura de nomes de rotinas, não do código nem de manual); decisão 10 do orquestrador"
+   },
+   "referencia_publicada": {
+    "texto": "H. B. Coda e M. Greco, A simple FEM formulation for large deflection 2D frame analysis based on position description, Computer Methods in Applied Mechanics and Engineering, v. 193, n. 33-35, 2004, p. 3541-3557",
+    "doi": "10.1016/j.cma.2004.01.005",
+    "fonte": "_levantamento\\D-fontes-publicas-do-metodo.md (título, autores e resumo lidos pelo buscador; texto integral não lido)",
+    "confirmado": true,
+    "onde_usar": "nota do editor e linha de fonte do slide p4-s6 (decisão 10)"
+   },
+   "hipoteses": [
+    {
+     "texto": "o portico.exe implementa a formulação do artigo de 2004",
+     "confirmado": true
+    },
+    {
+     "texto": "critério de parada, número máximo de iterações e medida de deformação dentro do processador",
+     "confirmado": true
+    },
+    {
+     "texto": "o problema tem 454 incógnitas para 140 nós; as 34 a mais seriam rotações soltas nas pontas rotuladas",
+     "confirmado": true
+    }
+   ]
+  },
+  "caminhos": {
+   "slide": "p4-s9",
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 5 (tempos) e 6 (os três caminhos); Metalicas2-estudo\\VALIDACAO.md, item 1 (160 rodadas, 8 galpões)",
+   "caixas": [
+    {
+     "id": "c1-entrada",
+     "titulo": "default.lib gravado por código",
+     "linhas": [],
+     "faixa": "c1",
+     "papel": "entrada"
+    },
+    {
+     "id": "c1-roda",
+     "titulo": "portico.exe, sem janela",
+     "linhas": [],
+     "faixa": "c1",
+     "papel": "roda"
+    },
+    {
+     "id": "c1-saida",
+     "titulo": "reações, deslocamentos e esforços",
+     "linhas": [],
+     "faixa": "c1",
+     "papel": "saida"
+    },
+    {
+     "id": "c2-entrada",
+     "titulo": "os 9 arquivos do modelo",
+     "linhas": [],
+     "faixa": "c2",
+     "papel": "entrada"
+    },
+    {
+     "id": "c2-roda",
+     "titulo": "interface numa área de trabalho separada",
+     "linhas": [],
+     "faixa": "c2",
+     "papel": "roda"
+    },
+    {
+     "id": "c2-saida",
+     "titulo": "relatório oficial",
+     "linhas": [],
+     "faixa": "c2",
+     "papel": "saida"
+    },
+    {
+     "id": "c3-entrada",
+     "titulo": "o mesmo modelo",
+     "linhas": [],
+     "faixa": "c3",
+     "papel": "entrada"
+    },
+    {
+     "id": "c3-roda",
+     "titulo": "solver próprio, em Python",
+     "linhas": [],
+     "faixa": "c3",
+     "papel": "roda"
+    },
+    {
+     "id": "c3-saida",
+     "titulo": "a conta refeita, para varrer e conferir",
+     "linhas": [],
+     "faixa": "c3",
+     "papel": "saida"
+    }
+   ],
+   "setas": [
+    {
+     "id": "c1-a",
+     "de": "c1-entrada",
+     "para": "c1-roda"
+    },
+    {
+     "id": "c1-b",
+     "de": "c1-roda",
+     "para": "c1-saida"
+    },
+    {
+     "id": "c2-a",
+     "de": "c2-entrada",
+     "para": "c2-roda"
+    },
+    {
+     "id": "c2-b",
+     "de": "c2-roda",
+     "para": "c2-saida"
+    },
+    {
+     "id": "c3-a",
+     "de": "c3-entrada",
+     "para": "c3-roda"
+    },
+    {
+     "id": "c3-b",
+     "de": "c3-roda",
+     "para": "c3-saida"
+    }
+   ],
+   "ordem_das_vistas": [
+    "tres",
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "vistas": {
+    "tres": {
+     "rotulo": "os três",
+     "destaque": [],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": []
+    },
+    "c1": {
+     "rotulo": "processador",
+     "destaque": [
+      "c1"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "c1:tempo",
+      "c1:validacao"
+     ]
+    },
+    "c2": {
+     "rotulo": "interface oculta",
+     "destaque": [
+      "c2"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "c1:tempo",
+      "c1:validacao",
+      "c2:tempo"
+     ]
+    },
+    "c3": {
+     "rotulo": "solver próprio",
+     "destaque": [
+      "c3"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [
+      "c1:tempo",
+      "c1:validacao",
+      "c2:tempo",
+      "c3:tempo"
+     ]
+    }
+   },
+   "faixas": [
+    {
+     "id": "c1",
+     "n": 1,
+     "titulo": "processador",
+     "entrada": "default.lib gravado por código",
+     "roda": "portico.exe, sem janela",
+     "saida": "reações, deslocamentos e esforços",
+     "linhas": [
+      {
+       "id": "tempo",
+       "texto": "0,39 s (linear) e 1,05 s (não linear) por análise"
+      },
+      {
+       "id": "validacao",
+       "texto": "na validação do estudo: 160 rodadas em 8 galpões"
+      }
+     ],
+     "tempo": {
+      "linear_s": 0.39,
+      "nao_linear_s": 1.05,
+      "origem": "texto",
+      "fonte": "_levantamento\\B-acadframe-por-dentro.md, 5 (rodada de 08/10/2026, uma medida só)"
+     },
+     "validacao": {
+      "rodadas": 160,
+      "galpoes": 8,
+      "origem": "texto",
+      "fonte": "Metalicas2-estudo\\VALIDACAO.md, item 1 (8 galpões, 10 carregamentos, linear e não linear; lido em 08/10/2026)",
+      "confirmado": true,
+      "conta": "8 x 10 x 2 = 160"
+     }
+    },
+    {
+     "id": "c2",
+     "n": 2,
+     "titulo": "interface oculta",
+     "entrada": "os 9 arquivos do modelo",
+     "roda": "interface numa área de trabalho separada",
+     "saida": "relatório oficial",
+     "linhas": [
+      {
+       "id": "tempo",
+       "texto": "relatório inteiro em 47,6 s (linear) e 72,3 s (não linear)"
+      }
+     ],
+     "tempo": {
+      "linear_s": 47.6,
+      "nao_linear_s": 72.3,
+      "origem": "json",
+      "fonte": "acadframe\\projeto49\\rodar-oculto-linear.json e rodar-oculto-nao-linear.json, segundos"
+     }
+    },
+    {
+     "id": "c3",
+     "n": 3,
+     "titulo": "solver próprio",
+     "entrada": "o mesmo modelo",
+     "roda": "solver próprio, em Python",
+     "saida": "a conta refeita, para varrer e conferir",
+     "linhas": [
+      {
+       "id": "tempo",
+       "texto": "0,07 s por passada com 1 trecho por barra; 0,35 s com 4"
+      }
+     ],
+     "tempo": {
+      "um_trecho_s": 0.07,
+      "quatro_trechos_s": 0.35,
+      "origem": "texto",
+      "fonte": "_levantamento\\B-acadframe-por-dentro.md, 5 (Metalicas2-estudo\\motor\\LEIAME.md, Tempo)"
+     }
+    }
+   ],
+   "frases_que_nao_se_misturam": [
+    "O motor do estudo de otimização usa o solver próprio.",
+    "A validação do estudo rodou o processador do AcadFrame em lote, sem janela."
+   ],
+   "nota": "Decisão 13: as duas frases acima são verdadeiras e o slide não pode misturá-las. Nenhum executável foi alterado. As linhas se acumulam de vista em vista. Em destaque vai o id da faixa; as três caixas da faixa têm o campo faixa."
+  },
+  "diferencas": {
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 4; números lidos de calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+   "o_que_e": "Desvio máximo entre o relatório oficial do AcadFrame e a verificação matricial independente",
+   "itens": [
+    {
+     "grandeza": "deslocamento horizontal",
+     "unidade": "cm",
+     "linear": 4.971700037881277e-06,
+     "nao_linear": 0.0002493748286411801,
+     "texto_linear": "0,000005",
+     "texto_nao_linear": "0,00025",
+     "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+     "origem": "json",
+     "camada": "entrega2",
+     "confirmado": true
+    },
+    {
+     "grandeza": "deslocamento vertical",
+     "unidade": "cm",
+     "linear": 3.1781942113617845e-06,
+     "nao_linear": 0.00016167849887960273,
+     "texto_linear": "0,000003",
+     "texto_nao_linear": "0,00016",
+     "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+     "origem": "json",
+     "camada": "entrega2",
+     "confirmado": true
+    },
+    {
+     "grandeza": "força normal",
+     "unidade": "kN",
+     "linear": 0.0004953637781568432,
+     "nao_linear": 0.4389697855181396,
+     "texto_linear": "0,0005",
+     "texto_nao_linear": "0,44",
+     "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+     "origem": "json",
+     "camada": "entrega2",
+     "confirmado": true
+    },
+    {
+     "grandeza": "força cortante",
+     "unidade": "kN",
+     "linear": 0.00039366802583629124,
+     "nao_linear": 0.03973419662705169,
+     "texto_linear": "0,0004",
+     "texto_nao_linear": "0,040",
+     "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+     "origem": "json",
+     "camada": "entrega2",
+     "confirmado": true
+    },
+    {
+     "grandeza": "momento fletor",
+     "unidade": "kN.cm",
+     "linear": 0.046854518785039545,
+     "nao_linear": 4.314167837281275,
+     "texto_linear": "0,047",
+     "texto_nao_linear": "4,31",
+     "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+     "origem": "json",
+     "camada": "entrega2",
+     "confirmado": true
+    },
+    {
+     "grandeza": "reação horizontal",
+     "unidade": "kN",
+     "linear": 8.88866225068341e-09,
+     "nao_linear": 3.878824965216623,
+     "texto_linear": "0,0000",
+     "texto_nao_linear": "3,88",
+     "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+     "origem": "json",
+     "camada": "entrega2",
+     "confirmado": true
+    }
+   ],
+   "explicacao_da_reacao_horizontal": {
+    "texto": "Na análise não linear, com carga distribuída na barra da base, a reação horizontal do relatório sai menor que a soma das forças. Falta q L 19/288. A cortante da barra, no mesmo relatório, está certa.",
+    "fonte": "_levantamento\\B-acadframe-por-dentro.md, 4, item 1 (notas\\validacao-solver.md, item 7)",
+    "confirmado": true
+   },
+   "nota_da_reacao_horizontal": {
+    "texto": "Sob carga distribuída na barra da base, a força cortante na extremidade inferior das barras 1 e 6 restitui exatamente o equilíbrio horizontal global (∑FX = 78,01 kN no vento a 90°), sendo adotada como FH nas ações na fundação.",
+    "vista": "mania",
+    "fonte": "notas\\validacao-solver.md, item 7 (Metalicas2-projeto)",
+    "confirmado": true
+   },
+   "solver": {
+    "texto": "Método dos deslocamentos, barra com deformação por cortante, rótula por condensação, 2ª ordem com rigidez geométrica e barras de pórtico em 4 trechos.",
+    "fonte": "_levantamento\\B-acadframe-por-dentro.md, 4 (calc\\portico_solver.py)"
+   },
+   "conferencia_independente": {
+    "itens": 92,
+    "fora": 0,
+    "origem": "texto",
+    "fonte": "_levantamento\\B-acadframe-por-dentro.md, 4 (calc\\verif_portico.json, resumo)"
+   }
+  }
+ },
+ "estudo": {
+  "fonte": "Metalicas2-estudo\\FORMULACAO.md, seções 1, 2 e 7",
+  "aviso": "Só a formulação. Nenhum resultado entra aqui: o estudo está sendo refeito.",
+  "continuas": [
+   {
+    "id": "h_a",
+    "nome": "altura da treliça no apoio",
+    "hoje": "1.000 mm",
+    "faixa": "600 a 2.000 mm",
+    "faixa_min": 600,
+    "faixa_max": 2000,
+    "unidade": "mm",
+    "passo": "200 / 50 mm",
+    "regra_do_curso": "não há regra para o apoio",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.1",
+    "hoje_valor": 1000.0,
+    "regra_min": null,
+    "regra_max": null,
+    "fonte_dos_numeros": "hoje: S49, trelica.h_apoio; regra: não há"
+   },
+   {
+    "id": "i",
+    "nome": "inclinação do telhado",
+    "hoje": "9,93 %",
+    "faixa": "3 a 15 %",
+    "faixa_min": 3,
+    "faixa_max": 15,
+    "unidade": "%",
+    "passo": "2 / 0,5 %",
+    "regra_do_curso": "5 a 15 %",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.1",
+    "hoje_valor": 9.93,
+    "regra_min": 5,
+    "regra_max": 15,
+    "fonte_dos_numeros": "hoje: S49, trelica.inclinacao_pct; regra: H49, regras.itens (inclinação do telhado: Capítulo 2, p. 12)"
+   },
+   {
+    "id": "d",
+    "nome": "altura da seção do pilar",
+    "hoje": "500 mm",
+    "faixa": "300 a 900 mm",
+    "faixa_min": 300,
+    "faixa_max": 900,
+    "unidade": "mm",
+    "passo": "50 mm",
+    "regra_do_curso": "412 a 687 mm",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.1",
+    "hoje_valor": 500.0,
+    "regra_min": 412,
+    "regra_max": 687,
+    "fonte_dos_numeros": "hoje: S49, pilar.h_secao; regra: calc\\portico.json, predim.pilar.h_min_cm e h_max_cm"
+   }
+  ],
+  "nota_das_continuas": "A faixa do estudo é mais larga que a regra, de propósito, para ver onde a regra acerta e onde erra.",
+  "discretas": [
+   {
+    "id": "n_esp",
+    "nome": "espaços entre terças por água",
+    "hoje": "4 (5 terças a 1.900 mm)",
+    "opcoes": "3, 4, 5 e 6",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   },
+   {
+    "id": "tracado",
+    "nome": "traçado da treliça",
+    "hoje": "montante sob cada terça, diagonais subindo para o meio",
+    "opcoes": "o de hoje, diagonais invertidas ou Warren com montantes",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   },
+   {
+    "id": "familia",
+    "nome": "família do pilar",
+    "hoje": "VS, A36",
+    "opcoes": "VS (A36) ou W laminado (A572 grau 50)",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   },
+   {
+    "id": "espessuras",
+    "nome": "espessuras do pilar em cada altura",
+    "hoje": "VS 500 x 61, 73, 86 e 97",
+    "opcoes": "as linhas da série para cada altura",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   },
+   {
+    "id": "cantoneiras",
+    "nome": "dupla cantoneira por grupo",
+    "hoje": "banzos, diagonais e montantes",
+    "opcoes": "catálogo de 21 perfis, em 3, 4 ou 5 grupos",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   },
+   {
+    "id": "base",
+    "nome": "base do pilar",
+    "hoje": "engastada",
+    "opcoes": "engastada ou rotulada",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   },
+   {
+    "id": "travamento",
+    "nome": "travamento dos banzos fora do plano",
+    "hoje": "banzo superior travado a cada duas terças",
+    "opcoes": "como hoje ou travado a cada terça",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2"
+   }
+  ],
+  "restricoes": {
+   "obrigatorias": [
+    {
+     "id": "R1",
+     "texto": "barras da treliça: tração"
+    },
+    {
+     "id": "R2",
+     "texto": "barras da treliça: compressão da dupla cantoneira"
+    },
+    {
+     "id": "R3",
+     "texto": "esbeltez: até 200 na compressão e 300 na tração"
+    },
+    {
+     "id": "R4",
+     "texto": "pilar: compressão, flexão, cortante e interação N + M"
+    },
+    {
+     "id": "R5",
+     "texto": "deslocamento vertical no meio do vão: L/250"
+    },
+    {
+     "id": "R6",
+     "texto": "deslocamento horizontal no topo do pilar: H/300"
+    },
+    {
+     "id": "R7",
+     "texto": "deslocamento horizontal no nível do trilho: H/500"
+    },
+    {
+     "id": "R8",
+     "texto": "diferença entre os dois pilares no nível da viga de rolamento: 15 mm"
+    },
+    {
+     "id": "R9",
+     "texto": "u2/u1 até 1,10"
+    },
+    {
+     "id": "R10",
+     "texto": "terças e longarinas: resistência e flecha L/250"
+    },
+    {
+     "id": "R11",
+     "texto": "base do pilar: placa, chumbadores e concreto"
+    },
+    {
+     "id": "R12",
+     "texto": "folgas da ponte e nível do banzo inferior"
+    }
+   ],
+   "recomendacoes": [
+    {
+     "id": "C1",
+     "texto": "diagonais perto de 45°, entre 40° e 60°",
+     "hoje": {
+      "valor": 36.7,
+      "minimo": 40,
+      "maximo": 60,
+      "unidade": "graus",
+      "dentro": false,
+      "texto": "diagonal 3 com 36,7°, fora de 40° a 60°",
+      "barras_do_modelo": [
+       43
+      ],
+      "fonte": "Metalicas2-estudo\\FORMULACAO.md, 2.2 (a diagonal 3 tem 36,7°); _levantamento\\A-galpao-do-zero.md, 5.1; conferido nos nós de P49 (barras 43 e 43, conta do script)",
+      "origem": "texto",
+      "conta": true,
+      "camada": "entrega2",
+      "confirmado": true
+     }
+    },
+    {
+     "id": "C2",
+     "texto": "terça sobre nó"
+    },
+    {
+     "id": "C3",
+     "texto": "espaçamento de terças da ordem de 2 m"
+    },
+    {
+     "id": "C4",
+     "texto": "inclinação de 5 a 15 %"
+    },
+    {
+     "id": "C5",
+     "texto": "altura da treliça: 1/12 a 1/8 do vão"
+    },
+    {
+     "id": "C6",
+     "texto": "altura do pilar: (H + D + C)/25 a /15"
+    },
+    {
+     "id": "C7",
+     "texto": "esbeltez usual: banzos 80 a 140; diagonais e montantes 100 a 160"
+    },
+    {
+     "id": "C8",
+     "texto": "perfis usuais da treliça",
+     "confirmado": true,
+     "nota": "O texto extraído do slide não deixa claro qual faixa é de qual grupo: não confirmado."
+    },
+    {
+     "id": "C9",
+     "texto": "viga de rolamento com altura de L/15 a L/10 (fora deste estudo)"
+    }
+   ],
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 2.1 (R1 a R12) e 2.2 (C1 a C9)",
+   "nota": "As recomendações do curso o estudo mede, não impõe. O estudo roda com 1,00 (norma) e repete com as margens do projeto."
+  },
+  "criterios": [
+   {
+    "n": 1,
+    "nome": "serve para decidir",
+    "texto": "viável em todos os casos e até 3 % acima do ótimo em 90 % deles"
+   },
+   {
+    "n": 2,
+    "nome": "vale fora de onde foi ajustada",
+    "texto": "ajustada no T2 e testada no T1, sem reajuste"
+   },
+   {
+    "n": 3,
+    "nome": "diz mais que o patamar",
+    "texto": "se o patamar ótimo cobre a faixa da regra do curso, não há regra nova"
+   },
+   {
+    "n": 4,
+    "nome": "tem explicação mecânica",
+    "texto": "sabe-se qual restrição governa e por quê"
+   },
+   {
+    "n": 5,
+    "nome": "resiste às premissas que podem mudar",
+    "texto": "continua valendo com o banzo com N + M e com a base rotulada"
+   },
+   {
+    "n": 6,
+    "nome": "tem domínio declarado",
+    "texto": "diz para que galpões vale"
+   }
+  ],
+  "fonte_dos_criterios": "Metalicas2-estudo\\FORMULACAO.md, 7 (o que seria evidência suficiente para chamar de regra)",
+  "amostra": [
+   {
+    "id": "T1",
+    "nome": "os projetos da turma",
+    "casos": 34,
+    "texto": "os 34 projetos da turma de 2026, como são",
+    "detalhe": "A de 14 a 21 m, H de 6 a 10 m, L de 6 a 7,5 m, Q de 125, 160 e 200 kN",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 7"
+   },
+   {
+    "id": "T2",
+    "nome": "fatorial",
+    "casos": 36,
+    "texto": "fatorial completo de 36 casos: 4 vãos, 3 alturas e 3 pontes",
+    "detalhe": "A = 14; 15,5; 18,5; 21 m. H = 6; 8; 10 m. Q = 125; 160; 200 kN. L = 7,0 m. Mais 6 casos repetidos com L = 6,0 e 7,5 m",
+    "fonte": "Metalicas2-estudo\\FORMULACAO.md, 7"
+   }
+  ],
+  "problema_da_amostra": {
+   "texto": "Na turma, todo projeto de 125 kN tem vão de 18,5 m, e todo projeto de 18,5 m tem 125 kN (11 projetos). Por isso há o fatorial.",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 7"
+  }
+ },
+ "modelo3d": {
+  "revit": {
+   "slide": "p7-s3",
+   "fonte": "Metalicas2-final\\3d\\LEIA-3D.md, 'Caminho para o Revit por MCP'",
+   "caixas": [
+    {
+     "id": "json",
+     "titulo": "JSON do cálculo",
+     "linhas": []
+    },
+    {
+     "id": "ifc",
+     "titulo": "IFC",
+     "linhas": []
+    },
+    {
+     "id": "revit",
+     "titulo": "Revit",
+     "linhas": [],
+     "selo": "não testado",
+     "tracejada": true
+    },
+    {
+     "id": "suplemento",
+     "titulo": "suplemento em C#",
+     "linhas": [],
+     "selo": "não testado",
+     "tracejada": true,
+     "pendurada_em": "revit"
+    },
+    {
+     "id": "mcp",
+     "titulo": "servidor MCP",
+     "linhas": [],
+     "selo": "não testado",
+     "tracejada": true,
+     "pendurada_em": "revit"
+    }
+   ],
+   "setas": [
+    {
+     "id": "json-ifc",
+     "de": "json",
+     "para": "ifc"
+    },
+    {
+     "id": "ifc-revit",
+     "de": "ifc",
+     "para": "revit",
+     "rotulo": "abrir e ver como chegam os perfis compostos",
+     "rotulo_so_na_vista": "teste",
+     "tracejada": true
+    },
+    {
+     "id": "suplemento-revit",
+     "de": "suplemento",
+     "para": "revit",
+     "tracejada": true
+    },
+    {
+     "id": "mcp-suplemento",
+     "de": "mcp",
+     "para": "suplemento",
+     "rotulo": "porta local",
+     "tracejada": true
+    }
+   ],
+   "ordem_das_vistas": [
+    "caminho",
+    "jatem",
+    "falta",
+    "teste"
+   ],
+   "vistas": {
+    "caminho": {
+     "rotulo": "o caminho",
+     "destaque": [],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": []
+    },
+    "jatem": {
+     "rotulo": "o IFC já resolve",
+     "destaque": [
+      "json",
+      "ifc"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [],
+     "listas": [
+      "ja_resolve"
+     ]
+    },
+    "falta": {
+     "rotulo": "falta no Revit",
+     "destaque": [
+      "revit"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": [],
+     "listas": [
+      "falta"
+     ]
+    },
+    "teste": {
+     "rotulo": "primeiro teste",
+     "destaque": [
+      "ifc-revit"
+     ],
+     "cor_a": [],
+     "cor_b": [],
+     "linhas": []
+    }
+   },
+   "listas": {
+    "ja_resolve": {
+     "titulo": "o IFC já resolve",
+     "itens": [
+      "estrutura na posição",
+      "eixos e níveis",
+      "perfil e grupo em cada peça",
+      "chave fixa por peça"
+     ]
+    },
+    "falta": {
+     "titulo": "falta no Revit",
+     "itens": [
+      "famílias dos perfis soldados e das duplas cantoneiras",
+      "ligações",
+      "folhas"
+     ]
+    },
+    "instalar": {
+     "titulo": "o que precisa ser instalado",
+     "itens": [
+      "Revit (licença educacional)",
+      "suplemento dentro do Revit",
+      "registro do servidor MCP"
+     ]
+    }
+   },
+   "testado": false,
+   "nota": "Nada disso foi testado: o Revit não está instalado nesta máquina. Não há número neste bloco. O destaque da vista 'teste' é o id de uma seta."
+  }
+ },
+ "divergencias": [
+  {
+   "assunto": "nome do bloco 2 do default.lib",
+   "versoes": [
+    {
+     "valor": "(?) nós com velocidade inicial",
+     "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3"
+    },
+    {
+     "valor": "não aparece no eco; o rótulo 'numero de nos com velocidade inicial' é do bloco 14",
+     "fonte": "_levantamento\\B-acadframe-por-dentro.md, 2.2"
+    }
+   ],
+   "vigente": "bloco 2 sem nome (roteiro, p4-s4)"
+  },
+  {
+   "assunto": "processador do AcadFrame rodado em lote",
+   "versoes": [
+    {
+     "valor": "não existe hoje chamada em lote do processador dentro do motor",
+     "fonte": "_levantamento\\B-acadframe-por-dentro.md, 6 (Caminho 3)"
+    },
+    {
+     "valor": "a validação rodou o portico.exe sem janela: 160 rodadas em 8 galpões",
+     "fonte": "Metalicas2-estudo\\VALIDACAO.md, item 1"
+    }
+   ],
+   "vigente": "as duas frases valem e não se misturam: o motor usa o solver próprio; a validação rodou o processador em lote (decisão 13)"
+  },
+  {
+   "assunto": "razão do banzo na entrega final",
+   "versoes": [
+    {
+     "valor": "0,93 (só N) e 1,03 (N + M)",
+     "fonte": "final\\calc\\final_trelica.json; RES-AF, item 2"
+    },
+    {
+     "valor": "0,91 e 1,01",
+     "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.3"
+    },
+    {
+     "valor": "0,99 com o momento",
+     "fonte": "PREM T4 (citado no LEV-A 7.1, item 1)"
+    },
+    {
+     "valor": "0,91 com o peso próprio obtido (estimativa por superposição)",
+     "fonte": "final\\calc\\final_material.json, efeito_da_diferenca.trelica_por_grupo.banzos.u_depois"
+    }
+   ],
+   "vigente": "0,93 (só força normal) e 1,03 (N + M, conferência complementar): decisão 12"
+  },
+  {
+   "assunto": "folga do pilar no trilho",
+   "versoes": [
+    {
+     "valor": "6 % (1,61 de 1,72 cm)",
+     "fonte": "P49, destaques.els; calc\\portico.json"
+    },
+    {
+     "valor": "9 %",
+     "fonte": "PREM A7 (valor de antes da decisão 37; LEV-A 7.1, item 2)"
+    }
+   ],
+   "vigente": "6 %, com a ponte com impacto no pórtico: decisão 14"
+  },
+  {
+   "assunto": "deslocamento do pilar no trilho, por camada",
+   "versoes": [
+    {
+     "valor": "1,61 cm",
+     "fonte": "P49, destaques.els (Entrega 2, banzos 2L 76 x 6,35)"
+    },
+    {
+     "valor": "1,57 cm",
+     "fonte": "final\\calc\\final_pilar.json, deslocamento_no_trilho_do_adotado (banzo trocado)"
+    }
+   ],
+   "vigente": "1,61 de 1,72 cm (Entrega 2): decisão 14 e roteiro A.7"
+  },
+  {
+   "assunto": "u2/u1",
+   "versoes": [
+    {
+     "valor": "1,033 (Combinação 1)",
+     "fonte": "P49, destaques.classificacao"
+    },
+    {
+     "valor": "1,038 (maior, na Combinação 2)",
+     "fonte": "P49, destaques.classificacao.tabela"
+    },
+    {
+     "valor": "1,032 (Combinação 1, entrega final)",
+     "fonte": "final\\calc\\final_pilar.json, classificacao_u2_u1"
+    }
+   ],
+   "vigente": "1,033 no título e no texto; 1,038 na vista da tabela e na nota do editor: decisão 4"
+  },
+  {
+   "assunto": "reações da ponte no pórtico",
+   "versoes": [
+    {
+     "valor": "204,16 e 81,68 kN (com impacto de 1,10)",
+     "fonte": "calc\\ponte.json, portico.com_impacto; P49"
+    },
+    {
+     "valor": "185,60 e 74,26 kN (sem impacto)",
+     "fonte": "calc\\ponte.json, portico.sem_impacto"
+    }
+   ],
+   "vigente": "com impacto de 1,10: decisão 15 (decisão 37 do fechamento)"
+  },
+  {
+   "assunto": "vão usado em h/vão da treliça",
+   "versoes": [
+    {
+     "valor": "vão livre de 16.120 mm: 1/9,0",
+     "fonte": "GAB p. 3; S49"
+    },
+    {
+     "valor": "vão entre eixos de 16.620 mm: faixa de 1.385 a 2.078 mm",
+     "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.1"
+    }
+   ],
+   "vigente": "1/9,0, como no gabarito (roteiro A.2); as duas contas ficam na faixa"
+  },
+  {
+   "assunto": "momento máximo no pilar",
+   "versoes": [
+    {
+     "valor": "33.668 kN.cm",
+     "fonte": "ESC 3.4 (anterior ao impacto no pórtico; LEV-A 7.1, item 3)"
+    },
+    {
+     "valor": "34.090,3 kN.cm (Entrega 2, C4)",
+     "fonte": "calc\\portico.json, classificacao.momento_na_base"
+    },
+    {
+     "valor": "33.747 kN.cm (final, C4)",
+     "fonte": "final\\calc\\final_pilar.json, governa.inferior.MSd"
+    }
+   ],
+   "vigente": "não entra em slide por este arquivo; se entrar, usar o da camada citada"
+  },
+  {
+   "assunto": "deslocamento no trilho do VS 500 x 97: relatório contra pré-dimensionamento",
+   "versoes": [
+    {
+     "valor": "1.61019",
+     "fonte": "P49, destaques.els (relatório oficial)"
+    },
+    {
+     "valor": "1.610169575711318",
+     "fonte": "calc\\portico.json, predim.tentativas_pilar (solver próprio)"
+    }
+   ],
+   "vigente": "o do relatório oficial; os dois arredondam para 1,61 cm"
+  }
+ ],
+ "nao_confirmado": [
+  "regras: faixa de 150 a 200 mm para a folga acima da ponte (só na videoaula de 2021; LEV-A 7.2, item 3)",
+  "acadframe.recursos: se as rotinas de plasticidade, massa e dinâmica do processador podem ser ligadas pelo default.lib",
+  "acadframe.recursos: limite de nós e de barras do programa (não encontrado)",
+  "acadframe.blocos: significado dos blocos 2 e 4 (não aparecem no eco)",
+  "acadframe.blocos: leitura dos rótulos dos blocos de sobra (14, 15, 18, 23, 28, 37 a 40) é interpretação, sem manual",
+  "acadframe.blocos: o pareamento do rótulo do eco com os blocos 5, 7, 9, 11, 13, 25, 27, 30, 32, 34 e 36 foi feito por este script, pela ordem do eco",
+  "acadframe.duas_analises: que as 4 fatorações da não linear sejam 4 iterações de Newton-Raphson",
+  "acadframe.duas_analises: o que o item 'Passos de Carga' da interface muda",
+  "acadframe.metodo: o que o processador faz por dentro (medida de deformação, iterações, critério de parada) é hipótese",
+  "acadframe.metodo: que o portico.exe implemente a formulação de Coda e Greco (2004)",
+  "estudo.restricoes, C8: faixa de perfis usuais da treliça (o slide extraído não deixa claro qual faixa é de qual grupo)",
+  "modelo3d.revit: todo o caminho pelo Revit e pelo servidor MCP (não testado; o Revit não está instalado)"
+ ],
+ "conferencias": [
+  {
+   "chave": "análises por processamento (6 + 7)",
+   "valor": "13 = 13 = 13 (tolerância 0)",
+   "fonte": "P49, contagem (conta: carregamentos + combinações) | acadframe\\projeto49\\relatorio-oficial.json, default_lib_capturados | calc\\portico.json, processador.interface.analises",
+   "ok": true
+  },
+  {
+   "chave": "análises por processamento",
+   "valor": "13 (esperado 13)",
+   "fonte": "P49, contagem",
+   "ok": true
+  },
+  {
+   "chave": "barras do modelo",
+   "valor": "45 = 45 (tolerância 0)",
+   "fonte": "P49, contagem.barras | default.lib (cópia da rodada), bloco 3",
+   "ok": true
+  },
+  {
+   "chave": "nós do modelo",
+   "valor": "28 = 28 (tolerância 0)",
+   "fonte": "P49, contagem.nos | default.lib (cópia da rodada), bloco 20",
+   "ok": true
+  },
+  {
+   "chave": "nós no processador",
+   "valor": "140 (esperado 140)",
+   "fonte": "default.lib (cópia da rodada), bloco 3",
+   "ok": true
+  },
+  {
+   "chave": "reação máxima da ponte no console (kN)",
+   "valor": "204.16 = 204.16 = 204.16 (tolerância 0.005)",
+   "fonte": "calc\\ponte.json, portico.com_impacto.V_max_kN | P49, carregamentos, PONTE ROLANTE 1, nó 2, fy | calc\\viga_rolamento.json, ver.esf.VQ",
+   "ok": true
+  },
+  {
+   "chave": "reação mínima da ponte no console (kN)",
+   "valor": "81.68156215053763 = 81.68156 (tolerância 0.005)",
+   "fonte": "calc\\ponte.json, portico.com_impacto.V_min_kN | P49, carregamentos, PONTE ROLANTE 1, nó 8, fy",
+   "ok": true
+  },
+  {
+   "chave": "reação máxima da ponte (kN)",
+   "valor": "204,16 (esperado 204,16)",
+   "fonte": "P49, PONTE ROLANTE 1, nó 2",
+   "ok": true
+  },
+  {
+   "chave": "reação mínima da ponte (kN)",
+   "valor": "81,68 (esperado 81,68)",
+   "fonte": "P49, PONTE ROLANTE 1, nó 8",
+   "ok": true
+  },
+  {
+   "chave": "momento máximo no console (kN.m)",
+   "valor": "114.32960000000001 = 114.32959999999999 (tolerância 0.005)",
+   "fonte": "calc\\ponte.json, portico.M_max_com_impacto_kNm | P49, PONTE ROLANTE 1, nó 2, mz (kN.cm / 100)",
+   "ok": true
+  },
+  {
+   "chave": "momento mínimo no console (kN.m)",
+   "valor": "45.74167480430108 = 45.7416748 (tolerância 0.005)",
+   "fonte": "calc\\ponte.json, portico.M_min_com_impacto_kNm | P49, PONTE ROLANTE 1, nó 8, mz (kN.cm / 100)",
+   "ok": true
+  },
+  {
+   "chave": "força horizontal da ponte por pilar (kN)",
+   "valor": "13.610666666666667 = 13.61067 (tolerância 0.005)",
+   "fonte": "calc\\ponte.json, portico.H_transversal_por_pilar_kN | P49, PONTE ROLANTE 1, nó 3, fx",
+   "ok": true
+  },
+  {
+   "chave": "excentricidade da viga de rolamento (m)",
+   "valor": "0.56 = 0.56 (tolerância 1e-09)",
+   "fonte": "calc\\ponte.json, portico.excentricidade_m | S49, console.excentricidade (mm / 1000)",
+   "ok": true
+  },
+  {
+   "chave": "força por roda sem impacto (kN)",
+   "valor": "120.0 = 120.0 (tolerância 1e-09)",
+   "fonte": "calc\\ponte.json, rodas.P_sem_impacto_kN | calc\\viga_rolamento.json, ponte.P",
+   "ok": true
+  },
+  {
+   "chave": "coeficiente de impacto",
+   "valor": "1.1 = 1.1 = 1.1 (tolerância 1e-09)",
+   "fonte": "calc\\ponte.json, rodas.phi | calc\\viga_rolamento.json, ponte.phi | calc\\ponte.json, portico.com_impacto.phi",
+   "ok": true
+  },
+  {
+   "chave": "força por roda com impacto (kN)",
+   "valor": "132.0 = 132.0 (tolerância 1e-09)",
+   "fonte": "calc\\ponte.json, rodas.P_com_impacto_kN | calc\\viga_rolamento.json, ponte.P_imp",
+   "ok": true
+  },
+  {
+   "chave": "distância entre rodas (mm)",
+   "valor": "3400 = 3400.0 = 3400.0 (tolerância 1e-06)",
+   "fonte": "calc\\ponte.json, catalogo.F_mm | calc\\ponte.json, rodas.distancia_entre_rodas_m | calc\\viga_rolamento.json, ponte.s_cm",
+   "ok": true
+  },
+  {
+   "chave": "vão da viga de rolamento (mm)",
+   "valor": "7500.0 = 7500.0 = 7500.0 (tolerância 1e-06)",
+   "fonte": "calc\\ponte.json, linha_influencia.L_m | calc\\viga_rolamento.json, L_cm | S49, edificio.distancia_entre_porticos",
+   "ok": true
+  },
+  {
+   "chave": "fator da linha de influência",
+   "valor": "1.5466666666666666 = 1.5466666666666666 (tolerância 1e-09)",
+   "fonte": "calc\\ponte.json, linha_influencia.fator | calc\\viga_rolamento.json, ver.pos.kV",
+   "ok": true
+  },
+  {
+   "chave": "ponte: P por roda",
+   "valor": "120 (esperado 120)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: phi",
+   "valor": "1,10 (esperado 1,10)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: phi P",
+   "valor": "132 (esperado 132)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: distância entre rodas",
+   "valor": "3.400 (esperado 3.400)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: vão da viga",
+   "valor": "7.500 (esperado 7.500)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: R/P",
+   "valor": "1,547 (esperado 1,547)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: e",
+   "valor": "0,560 (esperado 0,560)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: M máx",
+   "valor": "114,3 (esperado 114,3)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: M mín",
+   "valor": "45,7 (esperado 45,7)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "ponte: H por pilar",
+   "valor": "13,61 (esperado 13,61)",
+   "fonte": "calc\\ponte.json contra ROTEIRO A.4",
+   "ok": true
+  },
+  {
+   "chave": "u2/u1 da Combinação 1",
+   "valor": "1.03293 = 1.0329310826821443 (tolerância 1e-05)",
+   "fonte": "P49, destaques.classificacao.u2_u1 | calc\\portico.json, classificacao.u2_u1_C1",
+   "ok": true
+  },
+  {
+   "chave": "maior u2/u1 entre as combinações",
+   "valor": "1.037659139799494 = 1.037659139799494 (tolerância 1e-09)",
+   "fonte": "P49, destaques.classificacao.tabela (máximo) | calc\\portico.json, classificacao.maximo",
+   "ok": true
+  },
+  {
+   "chave": "u2/u1 da Combinação 1",
+   "valor": "1,033 (esperado 1,033)",
+   "fonte": "P49, destaques",
+   "ok": true
+  },
+  {
+   "chave": "u2/u1 máximo",
+   "valor": "1,038 (esperado 1,038)",
+   "fonte": "P49, destaques (tabela)",
+   "ok": true
+  },
+  {
+   "chave": "combinação do u2/u1 máximo",
+   "valor": "C2",
+   "fonte": "P49, destaques.classificacao.tabela",
+   "ok": true
+  },
+  {
+   "chave": "u1, C1, nó 6 (cm)",
+   "valor": "3.00476 = 3.00476 (tolerância 1e-09)",
+   "fonte": "P49, destaques.classificacao.u1_cm | acadframe\\projeto49\\relatorio-linear-gui.json, u1_no_6_cm",
+   "ok": true
+  },
+  {
+   "chave": "u2/u1 da C1 na entrega final",
+   "valor": "1.0320344483361912 = 1.0320344483361912 (tolerância 1e-09)",
+   "fonte": "final\\calc\\final_pilar.json, classificacao_u2_u1 | final\\calc\\final_material.json, modelo.u2_u1_C1.depois",
+   "ok": true
+  },
+  {
+   "chave": "deslocamento no trilho, VS 500 x 97 (cm)",
+   "valor": "1.61019 = 1.61019 = 1.610169575711318 (tolerância 0.005)",
+   "fonte": "P49, destaques.els, H2, PR1, nó 9 | calc\\portico.json, els.resumo.trilho | calc\\portico.json, predim.tentativas_pilar (solver)",
+   "ok": true
+  },
+  {
+   "chave": "limite no trilho, H/500 (cm)",
+   "valor": "1.72 = 1.72 = 1.72 = 1.72 (tolerância 1e-09)",
+   "fonte": "P49, destaques.els, H2 | calc\\portico.json, els.resumo.trilho | calc\\portico.json, predim.tentativas_pilar | final\\calc\\final_pilar.json",
+   "ok": true
+  },
+  {
+   "chave": "pilar: deslocamento no trilho (cm)",
+   "valor": "1,61 (esperado 1,61)",
+   "fonte": "P49, destaques.els",
+   "ok": true
+  },
+  {
+   "chave": "pilar: limite no trilho (cm)",
+   "valor": "1,72 (esperado 1,72)",
+   "fonte": "P49, destaques.els",
+   "ok": true
+  },
+  {
+   "chave": "VS 500 x 86: deslocamento no trilho (cm)",
+   "valor": "1,81 (esperado 1,81)",
+   "fonte": "calc\\portico.json, predim.tentativas_pilar",
+   "ok": true
+  },
+  {
+   "chave": "folga do pilar no trilho",
+   "valor": "0.06384302325581392 = 0.06384302325581392 (tolerância 1e-09)",
+   "fonte": "P49, destaques.els, H2 | calc\\portico.json, els.resumo.trilho",
+   "ok": true
+  },
+  {
+   "chave": "folga no trilho (%)",
+   "valor": "6 (esperado 6)",
+   "fonte": "P49, destaques.els (decisão 14)",
+   "ok": true
+  },
+  {
+   "chave": "perfil do pilar (nome igual)",
+   "valor": "1 = 1 (tolerância 0)",
+   "fonte": "P49, S49, calc\\portico.json, final_pilar.json | esperado VS 500 x 97",
+   "ok": true
+  },
+  {
+   "chave": "pilar: interação N + M na base (final)",
+   "valor": "0.6211866982886792 = 0.6211866982886792 (tolerância 1e-09)",
+   "fonte": "final\\calc\\final_pilar.json, governa.inferior.interacao | final\\calc\\final_material.json, modelo.verificacoes...pilar_interacao.inferior.depois",
+   "ok": true
+  },
+  {
+   "chave": "pilar: interação N + M",
+   "valor": "0,62 (esperado 0,62)",
+   "fonte": "final_pilar.json",
+   "ok": true
+  },
+  {
+   "chave": "banzo: razão só com força normal (final)",
+   "valor": "0.93 = 0.93 (tolerância 0.005)",
+   "fonte": "final\\calc\\final_trelica.json, resumo_por_grupo.banzos.u_c_max | final\\calc\\final_material.json, modelo.verificacoes...trelica_u.banzos.depois",
+   "ok": true
+  },
+  {
+   "chave": "banzo: razão só N",
+   "valor": "0,93 (esperado 0,93)",
+   "fonte": "final_trelica.json (decisão 12)",
+   "ok": true
+  },
+  {
+   "chave": "banzo: razão com N + M",
+   "valor": "1,03 (esperado 1,03)",
+   "fonte": "final_trelica.json, momento_nos_banzos_conferencia_complementar.pior (decisão 12)",
+   "ok": true
+  },
+  {
+   "chave": "banzo: barras que governam",
+   "valor": "[19, 28]",
+   "fonte": "final_trelica.json, resumo_por_grupo",
+   "ok": true
+  },
+  {
+   "chave": "banzo superior: Ly (cm)",
+   "valor": "440.08218073446244 = 440.1 = 440.1 = 440.08 (tolerância 0.03)",
+   "fonte": "calc\\portico.json, predim.Ly_banzo_superior_cm | final\\calc\\final_arranjo.json, comprimentos.banzo_superior.Ly_max_cm | final\\calc\\final_contravento.json, contencoes_4_12 | final\\calc\\final_trelica.json, pares[4].Ly",
+   "ok": true
+  },
+  {
+   "chave": "banzo: Ly depois (cm)",
+   "valor": "440,1 (esperado 440,1)",
+   "fonte": "calc\\portico.json",
+   "ok": true
+  },
+  {
+   "chave": "banzo: nós travados",
+   "valor": "[5, 22, 24, 26, 11]",
+   "fonte": "final_arranjo.json, plano_do_telhado.nos_travados",
+   "ok": true
+  },
+  {
+   "chave": "banzo: perfis antes e depois",
+   "valor": "2L 76 x 6,35 -> 2L 76 x 7,94",
+   "fonte": "final_trelica.json, mudou_em_relacao_a_entrega2; P49, barras.perfis",
+   "ok": true
+  },
+  {
+   "chave": "q do vento a 0° (kN/m²)",
+   "valor": "0.79 = 0.79 = 0.79 = 0.79 (tolerância 1e-09)",
+   "fonte": "calc\\vento.json, velocidade.vento_0.q | calc\\vento.json, portico.casos, V0-A | calc\\longarinas.json, vento.q_kN_m2 | calc\\vento.json, terca.q",
+   "ok": true
+  },
+  {
+   "chave": "q do vento a 90° (kN/m²)",
+   "valor": "0.69 = 0.69 (tolerância 1e-09)",
+   "fonte": "calc\\vento.json, velocidade.vento_90.q | calc\\vento.json, portico.casos, V90-A",
+   "ok": true
+  },
+  {
+   "chave": "vento: q a 0°",
+   "valor": "0,79 (esperado 0,79)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento: q a 90°",
+   "valor": "0,69 (esperado 0,69)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento a 90°: cargas por metro (módulo)",
+   "valor": "[3.62, 4.81, 3.11, 3.11]",
+   "fonte": "calc\\vento.json, portico.casos, V90-A",
+   "ok": true
+  },
+  {
+   "chave": "vento a 0°: cargas por metro (módulo)",
+   "valor": "[5.33, 5.27, 5.27, 5.33]",
+   "fonte": "calc\\vento.json, portico.casos, V0-A",
+   "ok": true
+  },
+  {
+   "chave": "vento: V0",
+   "valor": "40 (esperado 40)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento: S2 a 0°",
+   "valor": "0,90 (esperado 0,90)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento: S2 a 90°",
+   "valor": "0,84 (esperado 0,84)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento: Vk a 0°",
+   "valor": "36,0 (esperado 36,0)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento: Vk a 90°",
+   "valor": "33,6 (esperado 33,6)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "vento: cpi",
+   "valor": "0,0 (esperado 0,0)",
+   "fonte": "calc\\vento.json",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: flexão oblíqua, mesa superior",
+   "valor": "0,994 (esperado 0,994)",
+   "fonte": "calc\\viga_rolamento.json, ver.mom.int_sup",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: flexão oblíqua, mesa inferior",
+   "valor": "0,865 (esperado 0,865)",
+   "fonte": "calc\\viga_rolamento.json, ver.mom.int_inf",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: tensão na mesa inferior",
+   "valor": "15,56 (esperado 15,56)",
+   "fonte": "calc\\viga_rolamento.json, ver.fadiga.sig_inf",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: tensão limite",
+   "valor": "16,5 (esperado 16,5)",
+   "fonte": "calc\\viga_rolamento.json, ver.fadiga.sig_lim",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: flecha vertical",
+   "valor": "0,84 (esperado 0,84)",
+   "fonte": "calc\\viga_rolamento.json, ver.els.dv",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: força lateral na mesa superior",
+   "valor": "11,71 (esperado 11,71)",
+   "fonte": "calc\\viga_rolamento.json, ver.acoes.HS",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: força lateral na mesa inferior",
+   "valor": "2,91 (esperado 2,91)",
+   "fonte": "calc\\viga_rolamento.json, ver.acoes.HI",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: massa",
+   "valor": "108,8 (esperado 108,8)",
+   "fonte": "calc\\viga_rolamento.json, secao.massa_kg_m",
+   "ok": true
+  },
+  {
+   "chave": "altura da viga de rolamento (mm)",
+   "valor": "600.0 = 600.0 (tolerância 1e-06)",
+   "fonte": "calc\\viga_rolamento.json, secao.d | S49, viga_de_rolamento.h",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: perfil",
+   "valor": "PSA 600 x 109",
+   "fonte": "calc\\viga_rolamento.json, secao.nome",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio adotado na cobertura (kN/m²)",
+   "valor": "0.15 = 0.15 (tolerância 1e-09)",
+   "fonte": "final\\calc\\final_material.json, comparacao.cobertura.adotado_kN_m2 | calc\\portico.json, predim.peso.g_estimado_kN_m2",
+   "ok": true
+  },
+  {
+   "chave": "diferença na cobertura (kN/m²)",
+   "valor": "0.044 = 0.044 (tolerância 1e-09)",
+   "fonte": "conta do script | final_material.json, comparacao.cobertura.diferenca_kN_m2",
+   "ok": true
+  },
+  {
+   "chave": "diferença nas faces laterais (kN/m²)",
+   "valor": "0.122 = 0.122 (tolerância 1e-09)",
+   "fonte": "conta do script | final_material.json, comparacao.faces_laterais.diferenca_kN_m2",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: cobertura adotado",
+   "valor": "0,15 (esperado 0,15)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: cobertura obtido",
+   "valor": "0,194 (esperado 0,194)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: cobertura %",
+   "valor": "29 (esperado 29)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: faces adotado",
+   "valor": "0,20 (esperado 0,20)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: faces obtido",
+   "valor": "0,322 (esperado 0,322)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: faces %",
+   "valor": "61 (esperado 61)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: maior variação de Sd/Rd",
+   "valor": "0,03 (esperado 0,03)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: edifício kg",
+   "valor": "96.615 (esperado 96.615)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "peso próprio: kg/m²",
+   "valor": "96,9 (esperado 96,9)",
+   "fonte": "final\\calc\\final_material.json",
+   "ok": true
+  },
+  {
+   "chave": "cargas nodais por carregamento",
+   "valor": "[15, 11, 4, 4, 11, 11]",
+   "fonte": "P49, carregamentos (LEV-B 5: 15, 11, 4, 4, 11, 11)",
+   "ok": true
+  },
+  {
+   "chave": "cargas distribuídas por carregamento",
+   "valor": "[0, 0, 0, 0, 10, 10]",
+   "fonte": "P49, carregamentos (LEV-B 5: 10 em VENTO 1 e 10 em VENTO 2)",
+   "ok": true
+  },
+  {
+   "chave": "relatório oficial: linhas",
+   "valor": "5.041 (esperado 5.041)",
+   "fonte": "contagem de linhas de acadframe\\projeto49\\RELATORIO-AcadFrame-nao-linear.txt",
+   "ok": true
+  },
+  {
+   "chave": "relatório oficial: páginas",
+   "valor": "37 = 37 (tolerância 0)",
+   "fonte": "relatorio-oficial.json, paginas_pdf | calc\\portico.json, processador.relatorio_oficial",
+   "ok": true
+  },
+  {
+   "chave": "relatório oficial: páginas",
+   "valor": "37 (esperado 37)",
+   "fonte": "relatorio-oficial.json",
+   "ok": true
+  },
+  {
+   "chave": "bloco 1 (linear, não linear)",
+   "valor": "1, 0",
+   "fonte": "default.lib das duas rodadas (_tmp\\proc_lin e _tmp\\proc_nl)",
+   "ok": true
+  },
+  {
+   "chave": "tolerância (linear, não linear)",
+   "valor": "1000000000, 0.0000000001",
+   "fonte": "default.lib das duas rodadas, bloco 3",
+   "ok": true
+  },
+  {
+   "chave": "fatorações (linear, não linear)",
+   "valor": "1, 4",
+   "fonte": "ma26coments.visto das duas rodadas (avisos de MA27BD)",
+   "ok": true
+  },
+  {
+   "chave": "blocos que mudam entre linear e não linear",
+   "valor": "[1, 3]",
+   "fonte": "default.lib das duas rodadas",
+   "ok": true
+  },
+  {
+   "chave": "blocos do default.lib (não linear)",
+   "valor": "40 (esperado 40)",
+   "fonte": "_tmp\\proc_nl\\default.lib.copia.txt",
+   "ok": true
+  },
+  {
+   "chave": "blocos do default.lib (linear)",
+   "valor": "40 (esperado 40)",
+   "fonte": "_tmp\\proc_lin\\default.lib.copia.txt",
+   "ok": true
+  },
+  {
+   "chave": "interface oculta, relatório linear (s)",
+   "valor": "47,6 (esperado 47,6)",
+   "fonte": "acadframe\\projeto49\\rodar-oculto-linear.json",
+   "ok": true
+  },
+  {
+   "chave": "interface oculta, relatório não linear (s)",
+   "valor": "72,3 (esperado 72,3)",
+   "fonte": "acadframe\\projeto49\\rodar-oculto-nao-linear.json",
+   "ok": true
+  },
+  {
+   "chave": "etapas",
+   "valor": "13 (esperado 13)",
+   "fonte": "ROTEIRO.md, A.1",
+   "ok": true
+  },
+  {
+   "chave": "etapas calculadas pelo programa",
+   "valor": "1 (esperado 1)",
+   "fonte": "ROTEIRO.md, A.1",
+   "ok": true
+  },
+  {
+   "chave": "itens de quem_faz",
+   "valor": "4 (esperado 4)",
+   "fonte": "ROTEIRO.md, p1-s2",
+   "ok": true
+  },
+  {
+   "chave": "esbeltez de pré-dimensionamento: banzo superior",
+   "valor": "131 (esperado 131)",
+   "fonte": "calc\\portico.json, predim.trelica",
+   "ok": true
+  },
+  {
+   "chave": "esbeltez de pré-dimensionamento: banzo inferior",
+   "valor": "130 (esperado 130)",
+   "fonte": "calc\\portico.json, predim.trelica",
+   "ok": true
+  },
+  {
+   "chave": "esbeltez de pré-dimensionamento: diagonal",
+   "valor": "139 (esperado 139)",
+   "fonte": "calc\\portico.json, predim.trelica",
+   "ok": true
+  },
+  {
+   "chave": "esbeltez de pré-dimensionamento: montante",
+   "valor": "114 (esperado 114)",
+   "fonte": "calc\\portico.json, predim.trelica",
+   "ok": true
+  },
+  {
+   "chave": "altura da seção do pilar (mm)",
+   "valor": "500.0 = 500.0 (tolerância 1e-06)",
+   "fonte": "S49, pilar.h_secao | calc\\portico.json, predim.pilar.d",
+   "ok": true
+  },
+  {
+   "chave": "inclinação do telhado (%)",
+   "valor": "9.93 = 9.93 (tolerância 1e-06)",
+   "fonte": "S49, trelica.inclinacao_pct | calc\\vento.json, entradas.inclinacao",
+   "ok": true
+  },
+  {
+   "chave": "espaçamento de terças (mm)",
+   "valor": "1900.0 = 1900.0 (tolerância 1e-06)",
+   "fonte": "S49, tercas | calc\\vento.json, entradas.esp_tercas",
+   "ok": true
+  },
+  {
+   "chave": "regras: h/vão",
+   "valor": "9,0 (esperado 9,0)",
+   "fonte": "S49 (conta)",
+   "ok": true
+  },
+  {
+   "chave": "regras: inclinação",
+   "valor": "9,93 (esperado 9,93)",
+   "fonte": "S49",
+   "ok": true
+  },
+  {
+   "chave": "regras: faixa do pilar, mínimo",
+   "valor": "412 (esperado 412)",
+   "fonte": "calc\\portico.json, predim.pilar.h_min_cm",
+   "ok": true
+  },
+  {
+   "chave": "regras: faixa do pilar, máximo",
+   "valor": "687 (esperado 687)",
+   "fonte": "calc\\portico.json, predim.pilar.h_max_cm",
+   "ok": true
+  },
+  {
+   "chave": "linhas de regras",
+   "valor": "9 (esperado 9)",
+   "fonte": "ROTEIRO.md, A.2",
+   "ok": true
+  },
+  {
+   "chave": "nomes dos carregamentos iguais aos de P49",
+   "valor": "PERMANENTE, SOBRECARGA, PONTE ROLANTE 1, PONTE ROLANTE 2, VENTO 1, VENTO 2",
+   "fonte": "P49, carregamentos.itens",
+   "ok": true
+  },
+  {
+   "chave": "terça: flecha (cm)",
+   "valor": "2,70 (esperado 2,70)",
+   "fonte": "calc\\tercas.json, els.maxima",
+   "ok": true
+  },
+  {
+   "chave": "terça: FLT na sucção",
+   "valor": "0,865 (esperado 0,865)",
+   "fonte": "calc\\tercas.json, elu_negativo.aproveitamento",
+   "ok": true
+  },
+  {
+   "chave": "longarina: flexão oblíqua",
+   "valor": "0,938 (esperado 0,938)",
+   "fonte": "calc\\longarinas.json, verificacao.elu.interacao_succao",
+   "ok": true
+  },
+  {
+   "chave": "escora: esbeltez",
+   "valor": "187,5 (esperado 187,5)",
+   "fonte": "final\\calc\\final_contravento.json, resistencias.escora.esbeltez",
+   "ok": true
+  },
+  {
+   "chave": "escora: interação",
+   "valor": "0,84 (esperado 0,84)",
+   "fonte": "final_contravento.json, filas_A_e_B.escora_que_governa",
+   "ok": true
+  },
+  {
+   "chave": "X dos planos horizontais: tração",
+   "valor": "0,73 (esperado 0,73)",
+   "fonte": "final\\calc\\final_contravento.json, plano_do_banzo_inferior.diagonal_ponta.aproveitamento",
+   "ok": true
+  },
+  {
+   "chave": "pilar de oitão: sucção",
+   "valor": "0,96 (esperado 0,96)",
+   "fonte": "final\\calc\\final_oitao.json, pilar_de_fechamento.u_succao",
+   "ok": true
+  },
+  {
+   "chave": "base: espessura mínima (mm)",
+   "valor": "53,2 (esperado 53,2)",
+   "fonte": "final\\calc\\final_base.json, adotado.tp_min_cm",
+   "ok": true
+  },
+  {
+   "chave": "base: espessura adotada (mm)",
+   "valor": "57,15 (esperado 57,15)",
+   "fonte": "final_base.json, adotado.tp_mm",
+   "ok": true
+  },
+  {
+   "chave": "base: chumbador",
+   "valor": "0,80 (esperado 0,80)",
+   "fonte": "final_base.json, governa.chumbador (conta)",
+   "ok": true
+  },
+  {
+   "chave": "diagonais: razão",
+   "valor": "0,40 (esperado 0,40)",
+   "fonte": "final_trelica.json, resumo_por_grupo.diagonais",
+   "ok": true
+  },
+  {
+   "chave": "montantes: razão",
+   "valor": "0,19 (esperado 0,19)",
+   "fonte": "final_trelica.json, resumo_por_grupo.montantes",
+   "ok": true
+  },
+  {
+   "chave": "diagonais: esbeltez",
+   "valor": "138,8 (esperado 138,8)",
+   "fonte": "final_trelica.json",
+   "ok": true
+  },
+  {
+   "chave": "montantes: esbeltez",
+   "valor": "113,9 (esperado 113,9)",
+   "fonte": "final_trelica.json",
+   "ok": true
+  },
+  {
+   "chave": "diagonais: esbeltez nas duas camadas",
+   "valor": "138.8 = 138.8061224489796 (tolerância 0.05)",
+   "fonte": "final_trelica.json | calc\\portico.json, predim",
+   "ok": true
+  },
+  {
+   "chave": "montantes: esbeltez nas duas camadas",
+   "valor": "113.9 = 113.92405063291139 (tolerância 0.05)",
+   "fonte": "final_trelica.json | calc\\portico.json, predim",
+   "ok": true
+  },
+  {
+   "chave": "linhas de governa",
+   "valor": "18 (esperado 18)",
+   "fonte": "_levantamento\\A-galpao-do-zero.md, 3",
+   "ok": true
+  },
+  {
+   "chave": "governa: pilar-trilho",
+   "valor": "0,94 (esperado 0,94)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "governa: viga-flexao",
+   "valor": "0,994 (esperado 0,994)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "governa: banzo-compressao",
+   "valor": "0,93 (esperado 0,93)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "governa: terca-flecha",
+   "valor": "0,90 (esperado 0,90)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "governa: viga-fadiga",
+   "valor": "0,94 (esperado 0,94)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "governa: viga-flecha",
+   "valor": "0,84 (esperado 0,84)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "governa: base-placa",
+   "valor": "0,93 (esperado 0,93)",
+   "fonte": "conta deste script com os valores lidos",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: mesa superior, largura",
+   "valor": "340 (esperado 340)",
+   "fonte": "calc\\viga_rolamento.json",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: mesa superior, espessura",
+   "valor": "19,0 (esperado 19,0)",
+   "fonte": "calc\\viga_rolamento.json",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: alma",
+   "valor": "6,3 (esperado 6,3)",
+   "fonte": "calc\\viga_rolamento.json",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: mesa inferior, largura",
+   "valor": "240 (esperado 240)",
+   "fonte": "calc\\viga_rolamento.json",
+   "ok": true
+  },
+  {
+   "chave": "viga de rolamento: mesa inferior, espessura",
+   "valor": "16,0 (esperado 16,0)",
+   "fonte": "calc\\viga_rolamento.json",
+   "ok": true
+  },
+  {
+   "chave": "linhas de aberto",
+   "valor": "6 (esperado 6)",
+   "fonte": "ROTEIRO.md, A.11",
+   "ok": true
+  },
+  {
+   "chave": "arquivos do modelo",
+   "valor": "9 (esperado 9)",
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 2.1",
+   "ok": true
+  },
+  {
+   "chave": "arquivos binários e de texto",
+   "valor": "7 e 2",
+   "fonte": "_levantamento\\B-acadframe-por-dentro.md, 2.1",
+   "ok": true
+  },
+  {
+   "chave": "cargas nodais no modelo",
+   "valor": "56 (esperado 56)",
+   "fonte": "P49, carregamentos",
+   "ok": true
+  },
+  {
+   "chave": "cargas distribuídas no modelo",
+   "valor": "20 (esperado 20)",
+   "fonte": "P49, carregamentos",
+   "ok": true
+  },
+  {
+   "chave": "blocos em acadframe.blocos",
+   "valor": "40 (esperado 40)",
+   "fonte": "Metalicas2-projeto\\notas\\acadframe-formato.md, item 3",
+   "ok": true
+  },
+  {
+   "chave": "blocos de sobra (dinâmica e impacto)",
+   "valor": "[14, 15, 18, 23, 28, 37, 38, 39, 40]",
+   "fonte": "ROTEIRO.md, p4-s4, vista sobras",
+   "ok": true
+  },
+  {
+   "chave": "blocos sem nome",
+   "valor": "[2, 4]",
+   "fonte": "ROTEIRO.md, p4-s4, vista semnome",
+   "ok": true
+  },
+  {
+   "chave": "blocos vazios",
+   "valor": "[6, 8, 10, 12, 16, 17, 19, 22, 24, 26, 29, 31, 33, 35]",
+   "fonte": "default.lib (cópia da rodada)",
+   "ok": true
+  },
+  {
+   "chave": "rodadas da validação (8 x 10 x 2)",
+   "valor": "160",
+   "fonte": "Metalicas2-estudo\\VALIDACAO.md, item 1",
+   "ok": true
+  },
+  {
+   "chave": "diferença de ux, linear (cm)",
+   "valor": "0,000005 (esperado 0,000005)",
+   "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+   "ok": true
+  },
+  {
+   "chave": "diferença de Rx, não linear (kN)",
+   "valor": "3,88 (esperado 3,88)",
+   "fonte": "calc\\portico.json, processador.diferenca_maxima_processador_x_solver",
+   "ok": true
+  },
+  {
+   "chave": "estudo: altura da treliça no apoio, hoje (mm)",
+   "valor": "1.000 (esperado 1.000)",
+   "fonte": "S49, trelica.h_apoio",
+   "ok": true
+  },
+  {
+   "chave": "estudo: altura da seção do pilar, hoje (mm)",
+   "valor": "500 (esperado 500)",
+   "fonte": "S49, pilar.h_secao",
+   "ok": true
+  },
+  {
+   "chave": "diagonais no modelo",
+   "valor": "10 (esperado 10)",
+   "fonte": "P49, barras.itens (grupo diagonal)",
+   "ok": true
+  },
+  {
+   "chave": "C1: menor ângulo de diagonal (graus)",
+   "valor": "36,7 (esperado 36,7)",
+   "fonte": "P49, nós e barras (conta: atan(dy/dx), barras [43]); Metalicas2-estudo\\FORMULACAO.md, 2.2 (a diagonal 3 tem 36,7°)",
+   "ok": true
+  },
+  {
+   "chave": "C1: valor de hoje igual ao de regras.itens",
+   "valor": "36.7 = 36.7 (tolerância 1e-09)",
+   "fonte": "P49 (conta) | H49, regras.itens, diagonais",
+   "ok": true
+  },
+  {
+   "chave": "variáveis contínuas do estudo",
+   "valor": "3 (esperado 3)",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.1",
+   "ok": true
+  },
+  {
+   "chave": "estudo, h_a: 'hoje' em texto e em número",
+   "valor": "1000.0 = 1000.0 (tolerância 0.005)",
+   "fonte": "texto digitado | hoje: S49, trelica.h_apoio; regra: não há",
+   "ok": true
+  },
+  {
+   "chave": "estudo, h_a: sem regra do curso",
+   "valor": "não há regra para o apoio",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.1",
+   "ok": true
+  },
+  {
+   "chave": "estudo, h_a: hoje dentro da faixa do estudo",
+   "valor": "1000.0",
+   "fonte": "hoje: S49, trelica.h_apoio; regra: não há",
+   "ok": true
+  },
+  {
+   "chave": "estudo, i: 'hoje' em texto e em número",
+   "valor": "9.93 = 9.93 (tolerância 0.005)",
+   "fonte": "texto digitado | hoje: S49, trelica.inclinacao_pct; regra: H49, regras.itens (inclinação do telhado: Capítulo 2, p. 12)",
+   "ok": true
+  },
+  {
+   "chave": "estudo, i: regra mínima em texto e em número",
+   "valor": "5.0 = 5 (tolerância 1e-09)",
+   "fonte": "texto digitado | hoje: S49, trelica.inclinacao_pct; regra: H49, regras.itens (inclinação do telhado: Capítulo 2, p. 12)",
+   "ok": true
+  },
+  {
+   "chave": "estudo, i: regra máxima em texto e em número",
+   "valor": "15.0 = 15 (tolerância 1e-09)",
+   "fonte": "texto digitado | hoje: S49, trelica.inclinacao_pct; regra: H49, regras.itens (inclinação do telhado: Capítulo 2, p. 12)",
+   "ok": true
+  },
+  {
+   "chave": "estudo, i: hoje dentro da faixa do estudo",
+   "valor": "9.93",
+   "fonte": "hoje: S49, trelica.inclinacao_pct; regra: H49, regras.itens (inclinação do telhado: Capítulo 2, p. 12)",
+   "ok": true
+  },
+  {
+   "chave": "estudo, d: 'hoje' em texto e em número",
+   "valor": "500.0 = 500.0 (tolerância 0.005)",
+   "fonte": "texto digitado | hoje: S49, pilar.h_secao; regra: calc\\portico.json, predim.pilar.h_min_cm e h_max_cm",
+   "ok": true
+  },
+  {
+   "chave": "estudo, d: regra mínima em texto e em número",
+   "valor": "412.0 = 412 (tolerância 1e-09)",
+   "fonte": "texto digitado | hoje: S49, pilar.h_secao; regra: calc\\portico.json, predim.pilar.h_min_cm e h_max_cm",
+   "ok": true
+  },
+  {
+   "chave": "estudo, d: regra máxima em texto e em número",
+   "valor": "687.0 = 687 (tolerância 1e-09)",
+   "fonte": "texto digitado | hoje: S49, pilar.h_secao; regra: calc\\portico.json, predim.pilar.h_min_cm e h_max_cm",
+   "ok": true
+  },
+  {
+   "chave": "estudo, d: hoje dentro da faixa do estudo",
+   "valor": "500.0",
+   "fonte": "hoje: S49, pilar.h_secao; regra: calc\\portico.json, predim.pilar.h_min_cm e h_max_cm",
+   "ok": true
+  },
+  {
+   "chave": "variáveis discretas do estudo",
+   "valor": "7 (esperado 7)",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 1.2",
+   "ok": true
+  },
+  {
+   "chave": "restrições obrigatórias",
+   "valor": "12 (esperado 12)",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 2.1",
+   "ok": true
+  },
+  {
+   "chave": "recomendações do curso",
+   "valor": "9 (esperado 9)",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 2.2",
+   "ok": true
+  },
+  {
+   "chave": "critérios de regra",
+   "valor": "6 (esperado 6)",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 7",
+   "ok": true
+  },
+  {
+   "chave": "fatorial T2 (4 x 3 x 3)",
+   "valor": "36",
+   "fonte": "Metalicas2-estudo\\FORMULACAO.md, 7",
+   "ok": true
+  },
+  {
+   "chave": "deslocamentos de serviço em calc\\portico.json",
+   "valor": "8 (esperado 8)",
+   "fonte": "calc\\portico.json, els.itens",
+   "ok": true
+  },
+  {
+   "chave": "deslocamentos de serviço em P49",
+   "valor": "8 (esperado 8)",
+   "fonte": "P49, destaques.els.itens",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V1, PERM + SC: valor (cm)",
+   "valor": "-0.682104 = -0.682104 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[0] | P49, destaques.els.itens[0]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V1, PERM + SC: limite (cm)",
+   "valor": "6.65 = 6.65 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[0] | P49, destaques.els.itens[0]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V1, PERM + SC: mesmo item nos dois arquivos",
+   "valor": "V1, PERM + SC, nó 16",
+   "fonte": "calc\\portico.json, els.itens[0] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V1, PERM + SC: valor do memorial (cm)",
+   "valor": "0,68 (esperado 0,68)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V1, PERM + SC: limite do memorial (cm)",
+   "valor": "6,65 (esperado 6,65)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V1, PERM + SC: folga = 1 - valor/limite",
+   "valor": "0.897427969924812",
+   "fonte": "calc\\portico.json, els.itens[0]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V1): valor (cm)",
+   "valor": "0.686296 = 0.686296 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[1] | P49, destaques.els.itens[1]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V1): limite (cm)",
+   "valor": "6.65 = 6.65 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[1] | P49, destaques.els.itens[1]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V1): mesmo item nos dois arquivos",
+   "valor": "V2, só vento (V1), nó 16",
+   "fonte": "calc\\portico.json, els.itens[1] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V1): valor do memorial (cm)",
+   "valor": "0,69 (esperado 0,69)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V1): limite do memorial (cm)",
+   "valor": "6,65 (esperado 6,65)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V1): folga = 1 - valor/limite",
+   "valor": "0.8967975939849624",
+   "fonte": "calc\\portico.json, els.itens[1]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V2): valor (cm)",
+   "valor": "0.651102 = 0.651102 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[2] | P49, destaques.els.itens[2]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V2): limite (cm)",
+   "valor": "6.65 = 6.65 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[2] | P49, destaques.els.itens[2]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V2): mesmo item nos dois arquivos",
+   "valor": "V2, só vento (V2), nó 16",
+   "fonte": "calc\\portico.json, els.itens[2] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V2): valor do memorial (cm)",
+   "valor": "0,65 (esperado 0,65)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V2): limite do memorial (cm)",
+   "valor": "6,65 (esperado 6,65)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, V2, só vento (V2): folga = 1 - valor/limite",
+   "valor": "0.9020899248120301",
+   "fonte": "calc\\portico.json, els.itens[2]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR1): valor (cm)",
+   "valor": "1.99079 = 1.99079 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[3] | P49, destaques.els.itens[3]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR1): limite (cm)",
+   "valor": "3.93 = 3.93 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[3] | P49, destaques.els.itens[3]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR1): mesmo item nos dois arquivos",
+   "valor": "H1p, só ponte rolante (PR1), nó 6",
+   "fonte": "calc\\portico.json, els.itens[3] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR1): valor do memorial (cm)",
+   "valor": "1,99 (esperado 1,99)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR1): limite do memorial (cm)",
+   "valor": "3,93 (esperado 3,93)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR1): folga = 1 - valor/limite",
+   "valor": "0.4934376590330789",
+   "fonte": "calc\\portico.json, els.itens[3]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR2): valor (cm)",
+   "valor": "0.960493 = 0.960493 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[4] | P49, destaques.els.itens[4]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR2): limite (cm)",
+   "valor": "3.93 = 3.93 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[4] | P49, destaques.els.itens[4]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR2): mesmo item nos dois arquivos",
+   "valor": "H1p, só ponte rolante (PR2), nó 6",
+   "fonte": "calc\\portico.json, els.itens[4] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1p, só ponte rolante (PR2): folga = 1 - valor/limite",
+   "valor": "0.7555997455470738",
+   "fonte": "calc\\portico.json, els.itens[4]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1v, só vento a 90° (V1): valor (cm)",
+   "valor": "2.46702 = 2.46702 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[5] | P49, destaques.els.itens[5]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1v, só vento a 90° (V1): limite (cm)",
+   "valor": "3.93 = 3.93 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[5] | P49, destaques.els.itens[5]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1v, só vento a 90° (V1): mesmo item nos dois arquivos",
+   "valor": "H1v, só vento a 90° (V1), nó 12",
+   "fonte": "calc\\portico.json, els.itens[5] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1v, só vento a 90° (V1): valor do memorial (cm)",
+   "valor": "2,47 (esperado 2,47)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1v, só vento a 90° (V1): limite do memorial (cm)",
+   "valor": "3,93 (esperado 3,93)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H1v, só vento a 90° (V1): folga = 1 - valor/limite",
+   "valor": "0.37225954198473277",
+   "fonte": "calc\\portico.json, els.itens[5]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR1): valor (cm)",
+   "valor": "1.61019 = 1.61019 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[6] | P49, destaques.els.itens[6]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR1): limite (cm)",
+   "valor": "1.72 = 1.72 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[6] | P49, destaques.els.itens[6]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR1): mesmo item nos dois arquivos",
+   "valor": "H2, só ponte rolante (PR1), nó 9",
+   "fonte": "calc\\portico.json, els.itens[6] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR1): valor do memorial (cm)",
+   "valor": "1,61 (esperado 1,61)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR1): limite do memorial (cm)",
+   "valor": "1,72 (esperado 1,72)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR1): folga = 1 - valor/limite",
+   "valor": "0.06384302325581392",
+   "fonte": "calc\\portico.json, els.itens[6]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR2): valor (cm)",
+   "valor": "0.851356 = 0.851356 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[7] | P49, destaques.els.itens[7]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR2): limite (cm)",
+   "valor": "1.72 = 1.72 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.itens[7] | P49, destaques.els.itens[7]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR2): mesmo item nos dois arquivos",
+   "valor": "H2, só ponte rolante (PR2), nó 9",
+   "fonte": "calc\\portico.json, els.itens[7] e P49",
+   "ok": true
+  },
+  {
+   "chave": "serviço, H2, só ponte rolante (PR2): folga = 1 - valor/limite",
+   "valor": "0.5050255813953488",
+   "fonte": "calc\\portico.json, els.itens[7]",
+   "ok": true
+  },
+  {
+   "chave": "serviço, diferença entre pilares: caso",
+   "valor": "PR1",
+   "fonte": "calc\\portico.json, els.diferencial",
+   "ok": true
+  },
+  {
+   "chave": "serviço, diferença entre pilares: é u(nó 9) - u(nó 3) (cm)",
+   "valor": "0.08638999999999997 = 0.08638999999999997 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.diferencial.diferenca_cm | conta com u_no9_cm e u_no3_cm",
+   "ok": true
+  },
+  {
+   "chave": "serviço, diferença entre pilares: u do nó 9 é o do trilho (cm)",
+   "valor": "1.61019 = 1.61019 (tolerância 1e-09)",
+   "fonte": "calc\\portico.json, els.diferencial.u_no9_cm | P49, destaques.els, H2, PR1",
+   "ok": true
+  },
+  {
+   "chave": "serviço, diferença entre pilares: u do nó 3 (cm)",
+   "valor": "1,52 (esperado 1,52)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, diferença entre pilares: valor (cm)",
+   "valor": "0,09 (esperado 0,09)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "serviço, diferença entre pilares: limite (cm)",
+   "valor": "1,5 (esperado 1,5)",
+   "fonte": "GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "deslocamentos de serviço (lista completa)",
+   "valor": "9 (esperado 9)",
+   "fonte": "calc\\portico.json, els; GAB p. 43 (memorial, item 9)",
+   "ok": true
+  },
+  {
+   "chave": "deslocamentos de serviço na tela (decisão 17)",
+   "valor": "6 (esperado 6)",
+   "fonte": "DECISOES-DO-ORQUESTRADOR.md, 17",
+   "ok": true
+  },
+  {
+   "chave": "deslocamentos de serviço: ids únicos",
+   "valor": "9",
+   "fonte": "conta do script",
+   "ok": true
+  }
+ ],
+ "resumo_final": {
+  "itens": [
+   {
+    "elemento": "Pilares principais (18×)",
+    "perfil": "VS 500 × 97 (A36)",
+    "critico": "ELS trilho (1,60/1,72 cm) · ELU 0,78",
+    "uso": "0,93"
+   },
+   {
+    "elemento": "Banzos sup. e inf. (9×)",
+    "perfil": "2L 76 × 7,94 (A36)",
+    "critico": "Compressão C4 (Ly = 440 cm)",
+    "uso": "0,93"
+   },
+   {
+    "elemento": "Diagonais e montantes",
+    "perfil": "2L 64×6,35 / 2L 51×4,76",
+    "critico": "Compressão e esbeltez limite",
+    "uso": "0,41"
+   },
+   {
+    "elemento": "Vigas de rolamento (16×)",
+    "perfil": "PSA 600 × 109 (A36)",
+    "critico": "Flexão biaxial s/ contenção + TR-37",
+    "uso": "0,994"
+   },
+   {
+    "elemento": "Terças e longarinas",
+    "perfil": "U 152×12,2 / U 152×15,6",
+    "critico": "ELS flecha e flexão oblíqua",
+    "uso": "0,94"
+   },
+   {
+    "elemento": "Contraventamentos (cobert./filas)",
+    "perfil": "Ø19 · 2L 102×6,35 · 2L 76×6,35",
+    "critico": "Tração C6 (0,73) e escoras (0,71)",
+    "uso": "0,73"
+   },
+   {
+    "elemento": "Oitões (pilares / portão)",
+    "perfil": "W 250×32,7 / W 150×13,0 (A572)",
+    "critico": "ELS H/240 (0,82) · verga W 250×22,3",
+    "uso": "0,82"
+   },
+   {
+    "elemento": "Bases engastadas B1 (18×)",
+    "perfil": "CH 57,15×760×390 + 6 Ø32",
+    "critico": "Flexão da placa · bloco 1100×650×1100",
+    "uso": "0,92"
+   }
+  ]
+ }
+}

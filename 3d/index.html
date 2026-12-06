@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SET0418 · Projeto 49 — Modelo BIM 3D Interativo (EESC-USP)</title>
+<style>
+  :root { --fundo:#f3f4f6; --painel:#ffffff; --tinta:#1b1f24; --fraco:#5b6470; --linha:#d7dbe0; --marca:#1f4f8f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; font:14px/1.4 "Segoe UI", system-ui, sans-serif; color:var(--tinta); background:var(--fundo); }
+  #cena { position:absolute; inset:0; }
+  canvas { display:block; }
+  .painel { position:absolute; background:var(--painel); border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  #esq { left:12px; top:12px; bottom:12px; width:292px; display:flex; flex-direction:column; }
+  #esq header { padding:12px 14px 8px; border-bottom:1px solid var(--linha); }
+  #esq h1 { font-size:16px; margin:0 0 2px; }
+  #esq .sub { color:var(--fraco); font-size:12.5px; }
+  #esq .rol { overflow:auto; padding:8px 14px 12px; flex:1; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--fraco); margin:14px 0 6px; }
+  .botoes { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; font-size:13px; padding:5px 9px; border:1px solid var(--linha); border-radius:6px; background:#fff; color:var(--tinta); cursor:pointer; }
+  button:hover { border-color:var(--marca); }
+  button.ativo { background:var(--marca); border-color:var(--marca); color:#fff; }
+  .grupo { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+  .grupo input { margin:0; width:16px; height:16px; }
+  .cor { width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); flex:none; }
+  .grupo .q { margin-left:auto; color:var(--fraco); font-size:12.5px; font-variant-numeric:tabular-nums; }
+  #dir { right:12px; top:12px; width:340px; max-height:calc(100% - 24px); overflow:auto; padding:12px 14px; }
+  #dir h3 { margin:0 0 2px; font-size:15px; }
+  #dir .sub { color:var(--fraco); font-size:12.5px; margin-bottom:8px; }
+  table { border-collapse:collapse; width:100%; }
+  td { padding:4px 0; vertical-align:top; border-top:1px solid var(--linha); font-size:13.5px; }
+  td:first-child { color:var(--fraco); width:108px; padding-right:8px; }
+  .barra { height:10px; background:#e6e9ed; border-radius:5px; overflow:hidden; margin-top:4px; }
+  .barra i { display:block; height:100%; }
+  .u { font-size:20px; font-weight:600; }
+  .nota { font-size:12.5px; color:var(--fraco); }
+  #leg { margin-top:6px; }
+  #leg div { display:flex; align-items:center; gap:8px; font-size:13px; padding:1px 0; }
+  #ajuda { left:316px; bottom:12px; padding:6px 10px; font-size:12.5px; color:var(--fraco); }
+  body.semui .painel { display:none !important; }
+</style>
+</head>
+<body>
+<div id="cena"></div>
+
+<div id="esq" class="painel">
+  <header>
+    <h1>Galpão do projeto 49</h1>
+    <div class="sub">SET0418 · EESC-USP · Gustavo Paixão Menezes (10311771). <span id="gerado"></span><br><a href="../" style="color:var(--marca);text-decoration:none;font-weight:600">← Voltar ao portal do Projeto 49</a> · <a href="galpao-projeto49.ifc" download style="color:var(--marca);text-decoration:none;font-weight:600">Baixar IFC4 (3,2 MB)</a></div>
+  </header>
+  <div class="rol">
+    <h2>Vistas</h2>
+    <div class="botoes" id="vistas"></div>
+    <h2>Cores</h2>
+    <div class="botoes">
+      <button id="m-grupo" class="ativo">por grupo</button>
+      <button id="m-u">por aproveitamento</button>
+    </div>
+    <div id="leg" hidden></div>
+    <h2>Grupos</h2>
+    <div class="botoes" style="margin-bottom:6px">
+      <button id="g-todos">todos</button>
+      <button id="g-nenhum">nenhum</button>
+      <button id="g-estrutura">só estrutura</button>
+    </div>
+    <div id="grupos"></div>
+    <h2>Referências</h2>
+    <label class="grupo"><input type="checkbox" id="ref" checked> eixos e níveis</label>
+    <label class="grupo"><input type="checkbox" id="arestas" checked> arestas das peças</label>
+  </div>
+</div>
+
+<div id="dir" class="painel" hidden></div>
+<div id="ajuda" class="painel">Arrastar: girar. Botão direito: deslocar. Roda: aproximar. Clique numa peça: perfil, esforço e aproveitamento.</div>
+
+<script src="visualizador/three.bundle.js"></script>
+<script src="visualizador/modelo.js"></script>
+<script>
+(function () {
+  "use strict";
+  var THREE = T3.THREE, M = window.MODELO;
+  var el = function (id) { return document.getElementById(id); };
+  if (!M) { document.body.innerHTML = "<p style='padding:24px'>Não achei visualizador/modelo.js ao lado deste arquivo. Rode gerar_ifc.py.</p>"; return; }
+  el("gerado").textContent = "Gerado em " + M.gerado + ".";
+
+  var par = {};
+  location.hash.replace(/^#/, "").split("&").forEach(function (p) { var k = p.split("="); if (k[0]) par[k[0]] = decodeURIComponent(k[1] || ""); });
+  if (par.ui === "0") document.body.classList.add("semui");
+
+  // ---------- cena ----------
+  var cena = el("cena");
+  var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0xf3f4f6);
+  cena.appendChild(renderer.domElement);
+  var scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f98, 1.9));
+  var sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(-0.5, -0.8, 1.2); scene.add(sol);
+  var sol2 = new THREE.DirectionalLight(0xffffff, 0.6); sol2.position.set(0.8, 0.5, 0.4); scene.add(sol2);
+
+  var X0 = M.eixos[0].x, X1 = M.eixos[M.eixos.length - 1].x, Y0 = M.filas[0].y, Y1 = M.filas[M.filas.length - 1].y;
+  var ZT = M.niveis[M.niveis.length - 1].z;
+  var centro = new THREE.Vector3((X0 + X1) / 2, (Y0 + Y1) / 2, ZT / 2);
+  var raio = Math.hypot(X1 - X0, Y1 - Y0, ZT) / 2;
+
+  var camP = new THREE.PerspectiveCamera(35, 1, 200, 600000);
+  var camO = new THREE.OrthographicCamera(-1, 1, 1, -1, -600000, 600000);
+  camP.up.set(0, 0, 1); camO.up.set(0, 0, 1);
+  var cam = camP;
+  var ctl = new T3.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = false; ctl.target.copy(centro);
+  ctl.addEventListener("change", desenhar);
+
+  // ---------- malhas por grupo ----------
+  function corU(u) {
+    if (u === null || u === undefined) return [0.78, 0.80, 0.83];
+    if (u < 0.25) return [0.19, 0.51, 0.74];
+    if (u < 0.50) return [0.42, 0.68, 0.84];
+    if (u < 0.75) return [0.99, 0.75, 0.44];
+    if (u < 0.90) return [0.94, 0.47, 0.20];
+    return [0.80, 0.13, 0.15];
+  }
+  var FAIXAS = [["sem verificação no cálculo", null], ["até 0,25", 0.1], ["0,25 a 0,50", 0.3], ["0,50 a 0,75", 0.6], ["0,75 a 0,90", 0.8], ["0,90 a 1,00", 0.95]];
+
+  var grupos = M.grupos.map(function (g, i) { return { i: i, nome: g.nome, cor: g.cor.map(function (c) { return c / 255; }), transp: g.transp, pecas: [], visivel: true }; });
+  M.pecas.forEach(function (p) { grupos[p.g].pecas.push(p); });
+  var raiz = new THREE.Group(); scene.add(raiz);
+  var modo = "grupo";
+
+  grupos.forEach(function (g) {
+    var nv = 0, nt = 0;
+    g.pecas.forEach(function (p) { nv += p.v.length; nt += p.t.length; });
+    var pos = new Float32Array(nt * 3), cg = new Float32Array(nt * 3), cu = new Float32Array(nt * 3);
+    g.inicio = []; var k = 0;
+    g.pecas.forEach(function (p) {
+      g.inicio.push(k / 9);
+      var c2 = corU(p.u);
+      for (var i = 0; i < p.t.length; i++) {
+        var a = p.t[i] * 3;
+        pos[k] = p.v[a]; pos[k + 1] = p.v[a + 1]; pos[k + 2] = p.v[a + 2];
+        cg[k] = g.cor[0]; cg[k + 1] = g.cor[1]; cg[k + 2] = g.cor[2];
+        cu[k] = c2[0]; cu[k + 1] = c2[1]; cu[k + 2] = c2[2];
+        k += 3;
+      }
+    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(cg, 3));
+    geo.computeVertexNormals();
+    g.cg = cg; g.cu = cu;
+    var mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: g.transp > 0, opacity: 1 - g.transp, depthWrite: !(g.transp > 0), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    g.malha = new THREE.Mesh(geo, mat); g.malha.userData.grupo = g;
+    if (g.transp > 0) g.malha.renderOrder = 5;
+    raiz.add(g.malha);
+    g.arestas = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: 0x20242a, transparent: true, opacity: g.transp > 0 ? 0.25 : 0.55 }));
+    raiz.add(g.arestas);
+  });
+
+  // ---------- eixos e niveis ----------
+  var refs = new THREE.Group(); scene.add(refs);
+  function rotulo(txt, x, y, z, tam, cor, ancora, marca) {
+    var c = document.createElement("canvas"), k = c.getContext("2d"), fonte = "600 56px Segoe UI, sans-serif";
+    k.font = fonte; c.width = Math.ceil(k.measureText(txt).width) + 24; c.height = 80;
+    k = c.getContext("2d"); k.font = fonte; k.textAlign = "center"; k.textBaseline = "middle";
+    k.fillStyle = cor || "#1b1f24"; k.fillText(txt, c.width / 2, 40);
+    var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
+    s.center.set(0.5, ancora === undefined ? 0.5 : ancora);
+    s.position.set(x, y, z); s.scale.set(tam * c.width / 80, tam, 1); s.renderOrder = 10; s.userData.marca = marca; refs.add(s);
+  }
+  function linhas(pts, cor) {
+    var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts), 3));
+    refs.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: cor })));
+  }
+  (function () {
+    var f = 3000, pts = [];
+    M.eixos.forEach(function (e) { pts.push(e.x, Y0 - f, 0, e.x, Y1 + f, 0); rotulo(e.nome, e.x, Y0 - f - 900, 0, 1300, null, 0.5, "eixo"); });
+    M.filas.forEach(function (a) { pts.push(X0 - f, a.y, 0, X1 + f, a.y, 0); rotulo(a.nome, X0 - f - 900, a.y, 0, 1300, null, 0.5, "fila"); });
+    linhas(pts, 0x8a94a3);
+    // regua de niveis num canto, fora do edificio
+    var xn = X0 - 5500, yn = Y0 - 5500, pn = [xn, yn, 0, xn, yn, ZT], tam = 520;
+    M.niveis.forEach(function (n, i) {
+      pn.push(xn - 600, yn - 600, n.z, xn + 600, yn + 600, n.z);
+      var prox = M.niveis[i + 1], embaixo = prox && prox.z - n.z < tam * 1.3;
+      rotulo(n.nome + "  " + (n.z / 1000).toFixed(2).replace(".", ",") + " m", xn, yn, n.z, tam, "#1f4f8f", embaixo ? 1.05 : -0.05, "nivel");
+    });
+    linhas(pn, 0x1f4f8f);
+  })();
+
+  // ---------- vistas ----------
+  var VISTAS = {
+    "persp1": { nome: "perspectiva 1", dir: [-1.0, -1.15, 0.55] },
+    "persp2": { nome: "perspectiva 2", dir: [1.0, -1.15, 0.55] },
+    "persp3": { nome: "perspectiva 3", dir: [1.0, 1.15, 0.55] },
+    "persp4": { nome: "por dentro", dir: [-1.0, -0.22, 0.10], dentro: true },
+    "planta": { nome: "planta do telhado", dir: [0, 0, 1], orto: true, up: [0, 1, 0] },
+    "elev": { nome: "elevação da fila A", dir: [0, -1, 0], orto: true },
+    "oitao": { nome: "elevação do oitão", dir: [-1, 0, 0], orto: true }
+  };
+  function tamanho() {
+    var w = cena.clientWidth, h = cena.clientHeight;
+    renderer.setSize(w, h, false); renderer.domElement.style.width = w + "px"; renderer.domElement.style.height = h + "px";
+    camP.aspect = w / h; camP.updateProjectionMatrix();
+    var m = camO.userData.meia || raio; camO.left = -m * w / h; camO.right = m * w / h; camO.top = m; camO.bottom = -m; camO.updateProjectionMatrix();
+  }
+  function vista(k) {
+    var v = VISTAS[k]; if (!v) return;
+    var d = new THREE.Vector3(v.dir[0], v.dir[1], v.dir[2]).normalize();
+    var w = cena.clientWidth, h = cena.clientHeight, semui = document.body.classList.contains("semui");
+    var faixa = semui ? 0 : Math.min(316, w * 0.4), livre = (w - faixa) / w;
+    // com o painel aberto, o centro da imagem vai para o meio da area livre
+    [camP, camO].forEach(function (c) { if (faixa) c.setViewOffset(w, h, -faixa / 2, 0, w, h); else c.clearViewOffset(); });
+    cam = v.orto ? camO : camP;
+    cam.up.set(0, 0, 1); if (v.up) cam.up.set(v.up[0], v.up[1], v.up[2]);
+    var alvo = centro.clone();
+    if (v.orto) {
+      var larg = (Math.abs(d.x) > 0.5 ? (Y1 - Y0) : (X1 - X0)) + 16000, alt = (Math.abs(d.z) > 0.5 ? (Y1 - Y0) : ZT) + 6000;
+      camO.userData.meia = Math.max(alt / 2, larg / 2 / (w / h * livre)); camO.zoom = 1;
+      cam.position.copy(alvo).addScaledVector(d, raio * 3);
+    } else if (v.dentro) {
+      alvo.set(X0 + (X1 - X0) * 0.55, (Y0 + Y1) / 2, ZT * 0.62);
+      cam.position.set(X0 + 2500, Y0 + (Y1 - Y0) * 0.30, 3200);
+    } else {
+      cam.position.copy(alvo).addScaledVector(d, raio * (semui ? 2.7 : 3.0) / livre);
+    }
+    refs.children.forEach(function (s) { if (s.isSprite) s.visible = !((k === "oitao" && s.userData.marca === "eixo") || (k === "elev" && s.userData.marca === "fila") || (k === "planta" && s.userData.marca === "nivel")); });
+    ctl.object = cam; ctl.target.copy(alvo); cam.lookAt(alvo);
+    tamanho(); ctl.update(); desenhar();
+    Array.prototype.forEach.call(el("vistas").children, function (b) { b.classList.toggle("ativo", b.dataset.k === k); });
+  }
+  Object.keys(VISTAS).forEach(function (k) {
+    var b = document.createElement("button"); b.textContent = VISTAS[k].nome; b.dataset.k = k; b.onclick = function () { vista(k); }; el("vistas").appendChild(b);
+  });
+
+  // ---------- grupos ----------
+  function aplicar() {
+    grupos.forEach(function (g) { g.malha.visible = g.visivel; g.arestas.visible = g.visivel && el("arestas").checked; g.caixa.checked = g.visivel; });
+    refs.visible = el("ref").checked;
+    desenhar();
+  }
+  grupos.forEach(function (g) {
+    var l = document.createElement("label"); l.className = "grupo";
+    var c = document.createElement("input"); c.type = "checkbox"; c.checked = true; g.caixa = c;
+    c.onchange = function () { g.visivel = c.checked; aplicar(); };
+    var s = document.createElement("span"); s.className = "cor"; s.style.background = "rgb(" + M.grupos[g.i].cor.join(",") + ")";
+    var n = document.createElement("span"); n.textContent = g.nome;
+    var q = document.createElement("span"); q.className = "q"; q.textContent = g.pecas.length;
+    l.appendChild(c); l.appendChild(s); l.appendChild(n); l.appendChild(q); el("grupos").appendChild(l);
+  });
+  el("g-todos").onclick = function () { grupos.forEach(function (g) { g.visivel = true; }); aplicar(); };
+  el("g-nenhum").onclick = function () { grupos.forEach(function (g) { g.visivel = false; }); aplicar(); };
+  el("g-estrutura").onclick = function () { grupos.forEach(function (g) { g.visivel = g.nome !== "fechamentos"; }); aplicar(); };
+  el("ref").onchange = aplicar; el("arestas").onchange = aplicar;
+
+  function definirModo(m) {
+    modo = m;
+    grupos.forEach(function (g) { g.malha.geometry.setAttribute("color", new THREE.BufferAttribute(m === "u" ? g.cu : g.cg, 3)); });
+    el("m-grupo").classList.toggle("ativo", m === "grupo"); el("m-u").classList.toggle("ativo", m === "u");
+    el("leg").hidden = m !== "u";
+    desenhar();
+  }
+  el("m-grupo").onclick = function () { definirModo("grupo"); };
+  el("m-u").onclick = function () { definirModo("u"); };
+  FAIXAS.forEach(function (f) {
+    var d = document.createElement("div"), c = corU(f[1]);
+    d.innerHTML = "<span class='cor' style='background:rgb(" + c.map(function (x) { return Math.round(x * 255); }).join(",") + ")'></span>" + f[0];
+    el("leg").appendChild(d);
+  });
+
+  // ---------- clique ----------
+  var raios = new THREE.Raycaster(), destaque = null, selecionada = null;
+  function pt(v, n) { return v === null || v === undefined ? "" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: n, maximumFractionDigits: n }); }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function mostrar(p) {
+    selecionada = p;
+    if (destaque) { scene.remove(destaque); destaque.geometry.dispose(); destaque = null; }
+    var d = el("dir");
+    if (!p) { d.hidden = true; desenhar(); return; }
+    var pos = new Float32Array(p.t.length * 3);
+    for (var i = 0; i < p.t.length; i++) { pos[i * 3] = p.v[p.t[i] * 3]; pos[i * 3 + 1] = p.v[p.t[i] * 3 + 1]; pos[i * 3 + 2] = p.v[p.t[i] * 3 + 2]; }
+    var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    destaque = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffd400, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.85 }));
+    destaque.renderOrder = 20; scene.add(destaque);
+    var L = [["Perfil", "<b>" + esc(p.p) + "</b>"], ["Material", esc(p.m)], ["Grupo", esc(M.grupos[p.g].nome) + (p.s !== M.grupos[p.g].nome ? " / " + esc(p.s) : "")]];
+    if (p.l) L.push(["Local", esc(p.l)]);
+    if (p.b) L.push(["Barra do modelo", esc(p.b)]);
+    if (p.no) L.push(["Nós do modelo", esc(p.no)]);
+    L.push(["Esforço de cálculo", p.e ? esc(p.e) + (p.cb ? " <span class='nota'>(" + esc(p.cb) + ")</span>" : "") : "<span class='nota'>sem esforço no cálculo</span>"]);
+    if (p.u !== null && p.u !== undefined) {
+      var c = corU(p.u).map(function (x) { return Math.round(x * 255); }).join(",");
+      L.push(["Aproveitamento Sd/Rd", "<span class='u'>" + pt(p.u, 2) + "</span><div class='barra'><i style='width:" + Math.min(100, p.u * 100) + "%;background:rgb(" + c + ")'></i></div>"]);
+    } else L.push(["Aproveitamento Sd/Rd", "<span class='nota'>não verificada no cálculo</span>"]);
+    if (p.L) L.push(["Comprimento", pt(p.L, 0) + " mm"]);
+    if (p.kg) L.push(["Massa", pt(p.kg, 1) + " kg <span class='nota'>(sem ligações)</span>"]);
+    if (p.f) L.push(["Fonte", esc(p.f)]);
+    if (p.o) L.push(["Observação", esc(p.o)]);
+    L.push(["IFC", esc(p.c) + "<br><span class='nota'>" + esc(p.id) + "</span>"]);
+    d.innerHTML = "<h3>" + esc(p.n) + "</h3><div class='sub'>" + esc(p.s) + "</div><table>" + L.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>";
+    d.hidden = false; d.dataset.id = p.id;
+    desenhar();
+  }
+  function pecaEm(x, y) {
+    var r = renderer.domElement.getBoundingClientRect();
+    raios.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1), cam);
+    var hs = raios.intersectObjects(grupos.filter(function (g) { return g.visivel; }).map(function (g) { return g.malha; }), false);
+    if (!hs.length) return null;
+    var h = hs[0], g = h.object.userData.grupo, a = g.inicio, lo = 0, hi = a.length - 1;
+    while (lo < hi) { var m = (lo + hi + 1) >> 1; if (a[m] <= h.faceIndex) lo = m; else hi = m - 1; }
+    return g.pecas[lo];
+  }
+  var baixo = null;
+  renderer.domElement.addEventListener("pointerdown", function (e) { baixo = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", function (e) {
+    if (!baixo || Math.hypot(e.clientX - baixo[0], e.clientY - baixo[1]) > 4 || e.button !== 0) return;
+    mostrar(pecaEm(e.clientX, e.clientY));
+  });
+
+  function desenhar() { renderer.render(scene, cam); }
+  var vistaAtual = "persp1";
+  window.addEventListener("resize", function () { tamanho(); desenhar(); });
+
+  // ---------- parametros do endereco (para as imagens e os testes) ----------
+  if (par.ocultar) par.ocultar.split(",").forEach(function (n) { grupos.forEach(function (g) { if (g.nome === n || String(g.i) === n) g.visivel = false; }); });
+  if (par.so) { var so = par.so.split(","); grupos.forEach(function (g) { g.visivel = so.indexOf(g.nome) >= 0 || so.indexOf(String(g.i)) >= 0; }); }
+  if (par.ref === "0") el("ref").checked = false;
+  tamanho(); aplicar();
+  if (par.modo === "u") definirModo("u");
+  vista(VISTAS[par.vista] ? par.vista : "persp1");
+  if (par.sel) M.pecas.forEach(function (p) { if (p.id === par.sel) mostrar(p); });
+  // camera livre pelo endereco: #cam=x,y,z&alvo=x,y,z (mm, eixos do modelo), para imagens de detalhe
+  function cameraLivre(pos, alvo) {
+    cam = camP; cam.up.set(0, 0, 1); camP.clearViewOffset();
+    cam.position.set(pos[0], pos[1], pos[2]);
+    var a = new THREE.Vector3(alvo[0], alvo[1], alvo[2]);
+    ctl.object = cam; ctl.target.copy(a); cam.lookAt(a); tamanho(); ctl.update(); desenhar();
+  }
+  if (par.cam && par.alvo) cameraLivre(par.cam.split(",").map(Number), par.alvo.split(",").map(Number));
+
+  window.__v3d = {
+    camera: cameraLivre,
+    pronto: true, grupos: grupos.map(function (g) { return g.nome; }), nPecas: M.pecas.length,
+    telaDe: function (id) {
+      var p = M.pecas.filter(function (q) { return q.id === id; })[0]; if (!p) return null;
+      var c = new THREE.Vector3(), n = p.v.length / 3;
+      for (var i = 0; i < n; i++) { c.x += p.v[i * 3] / n; c.y += p.v[i * 3 + 1] / n; c.z += p.v[i * 3 + 2] / n; }
+      c.project(cam); var r = renderer.domElement.getBoundingClientRect();
+      return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height];
+    },
+    idPorNome: function (n) { var p = M.pecas.filter(function (q) { return q.n === n; })[0]; return p ? p.id : null; },
+    selecionada: function () { return selecionada ? selecionada.id : null; },
+    visiveis: function () { return grupos.filter(function (g) { return g.visivel; }).length; }
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+
+.moldura-de-vistas[data-v-b77f1708] {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.moldura-de-vistas-barra[data-v-b77f1708] {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+.moldura-de-vistas-botoes[data-v-b77f1708] {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.moldura-de-vistas-botao[data-v-b77f1708] { font-size: 15px; padding: 7px 13px 7px 8px;
+}
+/* o número da vista: a ordem em que a seta passa. Marca a vista ativa junto com o fundo, sem depender de cor */
+.moldura-de-vistas-numero[data-v-b77f1708] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--cinza3);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.moldura-de-vistas-ativo[data-v-b77f1708],
+.moldura-de-vistas-ativo[data-v-b77f1708]:hover {
+  color: var(--papel);
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+.moldura-de-vistas-ativo .moldura-de-vistas-numero[data-v-b77f1708] { border-color: var(--papel);
+}
+/* modo compacto: 13 px é o mínimo do deck (COMO-ESCREVER-SLIDE.md, item 9) */
+.moldura-de-vistas-compacta .moldura-de-vistas-botoes[data-v-b77f1708] { gap: 4px;
+}
+.moldura-de-vistas-compacta .moldura-de-vistas-botao[data-v-b77f1708] { font-size: 13px; padding: 6px 9px 6px 6px; gap: 5px; white-space: nowrap;
+}
+.moldura-de-vistas-so-numero .moldura-de-vistas-botao[data-v-b77f1708]:not(.moldura-de-vistas-ativo) { padding: 6px;
+}
+.moldura-de-vistas-dica[data-v-b77f1708] {
+  font-size: 14px;
+  color: var(--tinta2);
+  white-space: nowrap;
+}
+.moldura-de-vistas-area[data-v-b77f1708] {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: var(--papel);
+  border: 1px solid var(--fio);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+.moldura-de-vistas-area[data-v-b77f1708] > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* a legenda: sempre embaixo do desenho, com altura reservada para o desenho não pular quando ela muda */
+.moldura-de-vistas-legenda[data-v-b77f1708] {
+  flex: none;
+  min-height: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--tinta2);
+}

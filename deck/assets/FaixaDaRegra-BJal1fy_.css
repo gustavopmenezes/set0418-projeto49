@@ -1,0 +1,21 @@
+
+.faixa-da-regra-desenho[data-v-5e816f2a] { font-variant-numeric: lining-nums tabular-nums;
+}
+.faixa-da-regra-eixo[data-v-5e816f2a] { stroke: var(--cinza2); stroke-width: 1.5;
+}
+.faixa-da-regra-estudo[data-v-5e816f2a] { fill: var(--cinza1); stroke: var(--cinza3); stroke-width: 1;
+}
+.faixa-da-regra-referencia[data-v-5e816f2a] { stroke: var(--cinza4); stroke-width: 3;
+}
+.faixa-da-regra-ligacao[data-v-5e816f2a] { stroke-width: 4;
+}
+.faixa-da-regra-marca[data-v-5e816f2a] { stroke: var(--papel); stroke-width: 1.5;
+}
+.faixa-da-regra-curso[data-v-5e816f2a] { fill: url(#faixa-da-regra-hachura); stroke: var(--cinza5); stroke-width: 2; stroke-dasharray: 7 4;
+}
+.faixa-da-regra-hachura-fundo[data-v-5e816f2a] { fill: var(--cinza2);
+}
+.faixa-da-regra-hachura-risco[data-v-5e816f2a] { stroke: var(--cinza4); stroke-width: 3;
+}
+.faixa-da-regra-losango[data-v-5e816f2a] { fill: var(--cinza5); stroke: var(--papel); stroke-width: 1.5;
+}

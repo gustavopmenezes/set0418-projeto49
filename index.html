@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SET0418 · Projeto nº 49 — Edifício Industrial com Ponte Rolante (EESC-USP)</title>
+<meta name="description" content="Modelo BIM 3D interativo (IFC4), apresentação técnica, estudo paramétrico e pranchas executivas do Projeto nº 49 de SET0418 — Estruturas Metálicas II (EESC-USP).">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #182230;
+    --muted: #526071;
+    --line: #d8dee6;
+    --brand: #184980;
+    --brand-hover: #10355e;
+    --accent-bg: #eef4fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15.5px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header {
+    background: #142234;
+    color: #f8fafc;
+    padding: 36px 20px 32px;
+    border-bottom: 4px solid #2d6cb4;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #9ec2ec;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.18;
+    font-weight: 700;
+  }
+  .meta {
+    color: #cbd5e1;
+    font-size: 14.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  main { padding: 28px 20px 48px; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 15px;
+  }
+  .kpi .v { font-size: 20px; font-weight: 700; color: var(--brand); line-height: 1.2; }
+  .kpi .l { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+  }
+  .card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--line);
+    background: #eef1f5;
+  }
+  .card-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+  .tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+    background: var(--accent-bg);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.28; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
+  .btn:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+  .btn.sec { background: #fff; color: var(--brand); border-color: var(--line); }
+  .btn.sec:hover { border-color: var(--brand); background: var(--accent-bg); }
+  section.box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  section.box h2 { margin: 0 0 12px; font-size: 17.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #f8fafc; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sheets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sheet {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    background: #fcfcfd;
+  }
+  .sheet:hover { border-color: var(--brand); background: var(--accent-bg); }
+  .sheet b { color: var(--brand); display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .sheet span { font-size: 13px; color: var(--muted); display: block; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 18px 20px 36px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Universidade de São Paulo · Escola de Engenharia de São Carlos · Departamento de Engenharia de Estruturas (SET)</div>
+    <h1>SET0418 — Estruturas Metálicas II · Projeto nº 49</h1>
+    <div class="meta">
+      <span><b>Edifício Industrial com Ponte Rolante</b></span>
+      <span>Aluno: <b>Gustavo Paixão Menezes</b> (Nº USP 10311771)</span>
+      <span>Docente: <b>Prof. Dr. Davi Fagundes Leal</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="v">15,5 m × 60,0 m</div><div class="l">Vão entre trilhos (A) · 9 pórticos a cada 7,5 m</div></div>
+    <div class="kpi"><div class="v">Q = 160 kN · H = 7,0 m</div><div class="l">Ponte rolante · trilho na cota +8,60 m</div></div>
+    <div class="kpi"><div class="v">u₂/u₁ = 1,032 ≤ 1,10</div><div class="l">Pequena deslocabilidade (2ª ordem, AcadFrame)</div></div>
+    <div class="kpi"><div class="v">96,6 t (96,9 kg/m²)</div><div class="l">Massa total de aço (1.369 elementos no IFC4)</div></div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <img src="img/03-perspectiva-aproveitamento.png" alt="Modelo BIM 3D do Projeto 49 colorido por taxa de trabalho Sd/Rd">
+      <div class="card-body">
+        <span class="tag">Modelo BIM 3D · WebGL &amp; IFC4</span>
+        <h2>Visualizador 3D Interativo (1.369 peças)</h2>
+        <p>Inspeção tridimensional no navegador com filtragem por subsistema, vistas ortogonais/internas, mapa de aproveitamento S<sub>d</sub>/R<sub>d</sub> e consulta individual de perfil, barra, esforço governante e massa.</p>
+        <div class="actions">
+          <a class="btn" href="3d/">Abrir modelo 3D interativo</a>
+          <a class="btn sec" href="3d/galpao-projeto49.ifc" download>Baixar arquivo .IFC (3,2 MB)</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/01-perspectiva-estrutura.png" alt="Estrutura metálica completa do galpão industrial do Projeto 49">
+      <div class="card-body">
+        <span class="tag">Apresentação Técnica ·Estudo Paramétrico</span>
+        <h2>Síntese Estrutural &amp; Otimização (7.975 galpões)</h2>
+        <p>Apresentação interativa detalhando a concepção geométrica, análise posicional de 2ª ordem no AcadFrame, dimensionamento ABNT NBR 8800:2024 / Errata 1:2025 e estudo paramétrico de consumo de aço.</p>
+        <div class="actions">
+          <a class="btn" href="deck/">Abrir apresentação de slides</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="box">
+    <h2>Pranchas Executivas (Anexo I — PDF vetorial em escala)</h2>
+    <div class="sheets">
+      <a class="sheet" href="pranchas/F01-secao-transversal-rev3.pdf" target="_blank" rel="noopener">
+        <b>Folha F01 (1/4 · Formato A3)</b>
+        <span>Seção transversal típica (Rev. 3), quadro de perfis, especificações e envoltória axial da treliça.</span>
+      </a>
+      <a class="sheet" href="pranchas/F02-bases.pdf" target="_blank" rel="noopener">
+        <b>Folha F02 (2/4 · Formato A2)</b>
+        <span>Plano das bases, tabela de ações na fundação e detalhes executivos das bases B1, B2 e B3.</span>
+      </a>
+      <a class="sheet" href="pranchas/F03-planos.pdf" target="_blank" rel="noopener">
+        <b>Folha F03 (3/4 · Formato A3)</b>
+        <span>Plano de contraventamento da cobertura, plano do banzo inferior e quadro de comprimentos L<sub>y</sub>.</span>
+      </a>
+      <a class="sheet" href="pranchas/F04-elevacoes.pdf" target="_blank" rel="noopener">
+        <b>Folha F04 (4/4 · Formato A2)</b>
+        <span>Elevações longitudinais das filas A e B, estrutura dos oitões (portão 4×4 m) e viga de rolamento.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Quadro-Resumo de Perfis e Estados-Limites Governantes (ABNT NBR 8800:2024)</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Subsistema</th>
+            <th>Seção adotada</th>
+            <th>Aço</th>
+            <th>Estado-limite governante</th>
+            <th class="num">Utilização</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Pilares principais (18×)</td><td><b>VS 500 × 97</b></td><td>ASTM A36</td><td>ELS deslocamento no trilho (1,57/1,72 cm) · ELU C4 (0,62)</td><td class="num"><b>0,91</b></td></tr>
+          <tr><td>Banzos superior e inferior</td><td><b>2L 76 × 7,94</b> (afast. 6,35 mm)</td><td>ASTM A36</td><td>Compressão C4 com flexo-torção (L<sub>y</sub> = 440,1 cm)</td><td class="num"><b>0,93</b></td></tr>
+          <tr><td>Diagonais e montantes</td><td><b>2L 64 × 6,35</b> / <b>2L 51 × 4,76</b></td><td>ASTM A36</td><td>Compressão axial (barras 45 e 30) e esbeltez ≤ 200</td><td class="num"><b>0,40</b></td></tr>
+          <tr><td>Vigas de rolamento (16×)</td><td><b>PSA 600 × 109</b> + trilho <b>TR-37</b></td><td>ASTM A36</td><td>Flexão composta oblíqua sem contenção lateral</td><td class="num"><b>0,994</b></td></tr>
+          <tr><td>Terças e longarinas</td><td><b>U 152 × 12,2</b> / <b>U 152 × 15,6</b></td><td>ASTM A36</td><td>Flecha ELS (L/250) e flexão oblíqua com tirantes Ø16</td><td class="num"><b>0,94</b></td></tr>
+          <tr><td>Contraventamentos (telhado/banzo/filas)</td><td><b>Ø19</b> · <b>2L 102 × 6,35</b> · <b>2L 76 × 6,35</b></td><td>ASTM A36</td><td>Tração na barra redonda (0,73) e flexo-compressão nas escoras (0,84)</td><td class="num"><b>0,84</b></td></tr>
+          <tr><td>Fechamento dos oitões (eixos 1 e 9)</td><td><b>W 250 × 32,7</b> / <b>W 250 × 22,3</b> / <b>W 150 × 13,0</b></td><td>A572 Gr. 50</td><td>Flexão sob vento a 0°/90° e bases rotuladas B2/B3</td><td class="num"><b>0,96</b></td></tr>
+          <tr><td>Bases engastadas B1 (18×)</td><td><b>CH 57,15 × 760 × 390</b> + <b>6 Ø32</b></td><td>ASTM A36</td><td>Flexão da placa C4 (t<sub>p,mín</sub> = 53,6 mm) · bloco 1100×650×1100 mm</td><td class="num"><b>0,94</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SET0418 — Estruturas Metálicas II · EESC-USP · Projeto nº 49 · Gustavo Paixão Menezes (Nº USP 10311771)
+</footer>
+</body>
+</html>

@@ -1,0 +1,810 @@
+{
+ "titulo": "Seção transversal do galpão, projeto 49 (SET0418)",
+ "unidades": {
+  "comprimento": "mm",
+  "inclinacao": "% e graus",
+  "carga": "kN",
+  "aviso": "portico49.json está em cm; este arquivo está em mm, como calc\\geometria.json"
+ },
+ "fonte": {
+  "principal": "calc\\geometria.json",
+  "texto": "DADOS.md (Dados do projeto 49 e Decisões da Entrega 1)",
+  "pasta": "C:\\Users\\gpm\\Downloads\\Metalicas2-projeto",
+  "origens_da_geometria": {
+   "desenho": "fontes/entrega1/ProjetoMetalicas2026 Proj 49 - com carimbo.dwg (cotas e linhas, lidas via DXF)",
+   "prancha": "fontes/entrega1/03-secao-transversal.pdf (prancha entregue, 28/08/2026)",
+   "texto": "fontes/entrega1/02-memorial-cursiva.pdf e 10311771_ENTREGA1.pdf (memorial da Entrega 1)",
+   "enunciado": "fontes/projeto-2026/Projeto Didático SET 418_2026.pdf (projeto 49)"
+  },
+  "gerado_por": "scripts\\gera_dados.py"
+ },
+ "origem": "eixo do pilar esquerdo, ao nível do piso acabado; x para a direita, y para cima",
+ "vaos": {
+  "fonte": "calc\\geometria.json, vaos e eixos_pilares",
+  "eixos_pilares_x": [0.0, 16620.0],
+  "vao_entre_eixos": 16620.0,
+  "vao_livre": 16120.0,
+  "meia_agua_projecao": 8060.0
+ },
+ "niveis": {
+  "fonte": "calc\\geometria.json, niveis",
+  "piso": 0.0,
+  "topo_alvenaria": 2200.0,
+  "maxima_elevacao_gancho": 7000.0,
+  "base_console_na_face_do_pilar": 7380.0,
+  "console_topo": 7880.0,
+  "topo_viga_rolamento": 8480.0,
+  "topo_trilho": 8600.0,
+  "banzo_inferior": 10300.0,
+  "banzo_superior_no_apoio": 11300.0,
+  "topo_pilar": 11800.0,
+  "cumeeira_eixo_banzo_superior": 12100.0
+ },
+ "pilar": {
+  "fonte": "calc\\geometria.json, dados.h_pilar e niveis.topo_pilar; perfil de calc\\portico.json, predim.pilar",
+  "altura_topo": 11800.0,
+  "h_secao": 500.0,
+  "perfil": "VS 500 x 97",
+  "faces_x": [
+   [-250.0, 250.0],
+   [16370.0, 16870.0]
+  ],
+  "platibanda": 500.0
+ },
+ "console": {
+  "fonte": "calc\\geometria.json, niveis.console_topo e base_console_na_face_do_pilar; conta em DADOS.md: H + D - (hvr + htrilho) = 7.000 + 1.600 - 720 = 7.880 mm",
+  "topo": 7880.0,
+  "base_na_face_do_pilar": 7380.0,
+  "altura_na_face": 500.0,
+  "excentricidade": 560.0,
+  "x_carga": [560.0, 16060.0]
+ },
+ "viga_de_rolamento": {
+  "fonte": "calc\\geometria.json, dados.h_viga_rolamento e niveis.topo_viga_rolamento",
+  "h": 600.0,
+  "base": 7880.0,
+  "topo": 8480.0,
+  "x_eixo": [560.0, 16060.0]
+ },
+ "trilho": {
+  "fonte": "calc\\geometria.json, dados.h_trilho e niveis.topo_trilho; TR-37 em DADOS.md",
+  "tipo": "TR-37",
+  "h": 120.0,
+  "h_catalogo": 122.0,
+  "topo": 8600.0,
+  "x_eixo": [560.0, 16060.0],
+  "vao_entre_trilhos": 15500.0
+ },
+ "ponte_rolante": {
+  "fonte": "calc\\geometria.json, dados; catálogo Bauma citado em DADOS.md",
+  "capacidade_Q_kN": 160.0,
+  "vao_A": 15500.0,
+  "altura_de_elevacao_H": 7000.0,
+  "B": 310.0,
+  "C_catalogo": 1500.0,
+  "folga_C": 200.0,
+  "C": 1700.0,
+  "D": 1600.0,
+  "nivel_maxima_elevacao_gancho": 7000.0,
+  "nivel_topo_trilho": 8600.0,
+  "nivel_banzo_inferior": 10300.0,
+  "relacoes": [
+   "topo do trilho = H + D = 7.000 + 1.600 = 8.600",
+   "banzo inferior = H + D + C = 8.600 + 1.700 = 10.300, com C = 1.500 do catálogo + 200 de folga",
+   "vão livre = A + 2B = 15.500 + 620 = 16.120",
+   "excentricidade = B + h_pilar/2 = 310 + 250 = 560"
+  ],
+  "significado_das_letras": "não confirmado no catálogo; deduzido das contas de DADOS.md: B é a folga lateral do trilho à face do pilar, C a altura livre acima do trilho e D a distância do gancho na elevação máxima ao topo do trilho"
+ },
+ "trelica": {
+  "fonte": "calc\\geometria.json, dados, cobertura e portico",
+  "h_apoio": 1000.0,
+  "h_meio": 1800.0,
+  "inclinacao_pct": 9.93,
+  "teta_graus": 5.668,
+  "tan_teta": 0.09926,
+  "comprimento_agua": 8099.6,
+  "y_banzo_inferior": 10300.0,
+  "y_banzo_superior_no_apoio": 11300.0,
+  "y_cumeeira": 12100.0,
+  "paineis_banzo_inferior_real": [2238.6, 1890.7, 1890.7, 2040.0],
+  "nos_reais_de_extremidade": {
+   "4": {
+    "x": 250.0,
+    "y": 10300.0
+   },
+   "5": {
+    "x": 250.0,
+    "y": 11300.0
+   },
+   "10": {
+    "x": 16370.0,
+    "y": 10300.0
+   },
+   "11": {
+    "x": 16370.0,
+    "y": 11300.0
+   }
+  },
+  "nota_modelo": "no modelo a treliça vai até o eixo do pilar: os nós 5 e 11 ficam em y = 11275.2, e a treliça real começa na face do pilar (x = 250) com y = 11300.0"
+ },
+ "tercas": {
+  "fonte": "calc\\geometria.json, tercas e cobertura",
+  "n_por_agua": 5,
+  "espacamento_ao_longo_do_telhado": 1900.0,
+  "espacamento_em_projecao": 1890.7,
+  "calha_s": 349.6,
+  "cumeeira_s": 150.0,
+  "itens": [
+   {
+    "terca": 1,
+    "agua": "esquerda",
+    "s_do_beiral": 349.6,
+    "x": 597.9,
+    "y_banzo_superior": 11334.5,
+    "faixa_projecao_horizontal": 1543.3,
+    "sobre_no": false,
+    "aplicacao_no_modelo": [
+     {
+      "no": 5,
+      "fracao": 0.545
+     },
+     {
+      "no": 20,
+      "fracao": 0.455
+     }
+    ]
+   },
+   {
+    "terca": 2,
+    "agua": "esquerda",
+    "s_do_beiral": 2249.6,
+    "x": 2488.6,
+    "y_banzo_superior": 11522.2,
+    "faixa_projecao_horizontal": 1890.7,
+    "sobre_no": true,
+    "aplicacao_no_modelo": [
+     {
+      "no": 21,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 3,
+    "agua": "esquerda",
+    "s_do_beiral": 4149.6,
+    "x": 4379.3,
+    "y_banzo_superior": 11709.9,
+    "faixa_projecao_horizontal": 1890.7,
+    "sobre_no": true,
+    "aplicacao_no_modelo": [
+     {
+      "no": 22,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 4,
+    "agua": "esquerda",
+    "s_do_beiral": 6049.6,
+    "x": 6270.0,
+    "y_banzo_superior": 11897.5,
+    "faixa_projecao_horizontal": 1890.7,
+    "sobre_no": true,
+    "aplicacao_no_modelo": [
+     {
+      "no": 23,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 5,
+    "agua": "esquerda",
+    "s_do_beiral": 7949.6,
+    "x": 8160.7,
+    "y_banzo_superior": 12085.2,
+    "faixa_projecao_horizontal": 1094.6,
+    "sobre_no": false,
+    "aplicacao_no_modelo": [
+     {
+      "no": 24,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 6,
+    "agua": "direita",
+    "s_do_beiral": 7949.6,
+    "x": 8459.3,
+    "y_banzo_superior": 12085.2,
+    "faixa_projecao_horizontal": 1094.6,
+    "sobre_no": false,
+    "aplicacao_no_modelo": [
+     {
+      "no": 24,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 7,
+    "agua": "direita",
+    "s_do_beiral": 6049.6,
+    "x": 10350.0,
+    "y_banzo_superior": 11897.5,
+    "faixa_projecao_horizontal": 1890.7,
+    "sobre_no": true,
+    "aplicacao_no_modelo": [
+     {
+      "no": 25,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 8,
+    "agua": "direita",
+    "s_do_beiral": 4149.6,
+    "x": 12240.7,
+    "y_banzo_superior": 11709.9,
+    "faixa_projecao_horizontal": 1890.7,
+    "sobre_no": true,
+    "aplicacao_no_modelo": [
+     {
+      "no": 26,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 9,
+    "agua": "direita",
+    "s_do_beiral": 2249.6,
+    "x": 14131.4,
+    "y_banzo_superior": 11522.2,
+    "faixa_projecao_horizontal": 1890.7,
+    "sobre_no": true,
+    "aplicacao_no_modelo": [
+     {
+      "no": 27,
+      "fracao": 1.0
+     }
+    ]
+   },
+   {
+    "terca": 10,
+    "agua": "direita",
+    "s_do_beiral": 349.6,
+    "x": 16022.1,
+    "y_banzo_superior": 11334.5,
+    "faixa_projecao_horizontal": 1543.3,
+    "sobre_no": false,
+    "aplicacao_no_modelo": [
+     {
+      "no": 11,
+      "fracao": 0.545
+     },
+     {
+      "no": 28,
+      "fracao": 0.455
+     }
+    ]
+   }
+  ]
+ },
+ "longarinas": {
+  "fonte": "calc\\geometria.json, longarinas e fechamento_lateral",
+  "itens": [
+   {
+    "longarina": 1,
+    "y": 2200.0,
+    "faixa_inferior": 0.0,
+    "faixa_superior": 1000.0,
+    "faixa_total": 1000.0
+   },
+   {
+    "longarina": 2,
+    "y": 4200.0,
+    "faixa_inferior": 1000.0,
+    "faixa_superior": 1000.0,
+    "faixa_total": 2000.0
+   },
+   {
+    "longarina": 3,
+    "y": 6200.0,
+    "faixa_inferior": 1000.0,
+    "faixa_superior": 1000.0,
+    "faixa_total": 2000.0
+   },
+   {
+    "longarina": 4,
+    "y": 8200.0,
+    "faixa_inferior": 1000.0,
+    "faixa_superior": 1000.0,
+    "faixa_total": 2000.0
+   },
+   {
+    "longarina": 5,
+    "y": 10200.0,
+    "faixa_inferior": 1000.0,
+    "faixa_superior": 750.0,
+    "faixa_total": 1750.0
+   },
+   {
+    "longarina": 6,
+    "y": 11700.0,
+    "faixa_inferior": 750.0,
+    "faixa_superior": 100.0,
+    "faixa_total": 850.0
+   }
+  ],
+  "fechamento_lateral": {
+   "alvenaria": [0.0, 2200.0],
+   "telha_sanduiche": [
+    [2200.0, 8200.0],
+    [10200.0, 11800.0]
+   ],
+   "brises": [8200.0, 10200.0],
+   "espacamento_tipico_longarinas": 2000.0
+  }
+ },
+ "edificio": {
+  "fonte": "calc\\geometria.json, edificio",
+  "comprimento": 60000.0,
+  "n_porticos": 9,
+  "n_vaos": 8,
+  "distancia_entre_porticos": 7500.0,
+  "largura_entre_eixos": 16620.0,
+  "altura_topo_pilar": 11800.0,
+  "altura_cumeeira": 12100.0
+ },
+ "linhas_do_desenho": {
+  "fonte": "calc\\geometria.json, portico.nos e portico.barras (30 nós e 47 barras: inclui o console, barras 46 e 47, que não está no modelo do AcadFrame)",
+  "nos": [
+   {
+    "no": 1,
+    "x": 0.0,
+    "y": 0.0,
+    "descricao": "base do pilar esquerdo"
+   },
+   {
+    "no": 2,
+    "x": 0.0,
+    "y": 7880.0,
+    "descricao": "pilar esquerdo, nível do topo do console"
+   },
+   {
+    "no": 3,
+    "x": 0.0,
+    "y": 8600.0,
+    "descricao": "pilar esquerdo, nível do topo do trilho"
+   },
+   {
+    "no": 4,
+    "x": 0.0,
+    "y": 10300.0,
+    "descricao": "pilar esquerdo, banzo inferior"
+   },
+   {
+    "no": 5,
+    "x": 0.0,
+    "y": 11275.2,
+    "descricao": "pilar esquerdo, banzo superior"
+   },
+   {
+    "no": 6,
+    "x": 0.0,
+    "y": 11800.0,
+    "descricao": "topo do pilar esquerdo"
+   },
+   {
+    "no": 7,
+    "x": 16620.0,
+    "y": 0.0,
+    "descricao": "base do pilar direito"
+   },
+   {
+    "no": 8,
+    "x": 16620.0,
+    "y": 7880.0,
+    "descricao": "pilar direito, nível do topo do console"
+   },
+   {
+    "no": 9,
+    "x": 16620.0,
+    "y": 8600.0,
+    "descricao": "pilar direito, nível do topo do trilho"
+   },
+   {
+    "no": 10,
+    "x": 16620.0,
+    "y": 10300.0,
+    "descricao": "pilar direito, banzo inferior"
+   },
+   {
+    "no": 11,
+    "x": 16620.0,
+    "y": 11275.2,
+    "descricao": "pilar direito, banzo superior"
+   },
+   {
+    "no": 12,
+    "x": 16620.0,
+    "y": 11800.0,
+    "descricao": "topo do pilar direito"
+   },
+   {
+    "no": 13,
+    "x": 2488.6,
+    "y": 10300.0,
+    "descricao": "banzo inferior"
+   },
+   {
+    "no": 14,
+    "x": 4379.3,
+    "y": 10300.0,
+    "descricao": "banzo inferior"
+   },
+   {
+    "no": 15,
+    "x": 6270.0,
+    "y": 10300.0,
+    "descricao": "banzo inferior"
+   },
+   {
+    "no": 16,
+    "x": 8310.0,
+    "y": 10300.0,
+    "descricao": "banzo inferior, meio do vão"
+   },
+   {
+    "no": 17,
+    "x": 10350.0,
+    "y": 10300.0,
+    "descricao": "banzo inferior"
+   },
+   {
+    "no": 18,
+    "x": 12240.7,
+    "y": 10300.0,
+    "descricao": "banzo inferior"
+   },
+   {
+    "no": 19,
+    "x": 14131.4,
+    "y": 10300.0,
+    "descricao": "banzo inferior"
+   },
+   {
+    "no": 20,
+    "x": 1313.0,
+    "y": 11405.5,
+    "descricao": "banzo superior, nó intermediário do 1º painel"
+   },
+   {
+    "no": 21,
+    "x": 2488.6,
+    "y": 11522.2,
+    "descricao": "banzo superior"
+   },
+   {
+    "no": 22,
+    "x": 4379.3,
+    "y": 11709.9,
+    "descricao": "banzo superior"
+   },
+   {
+    "no": 23,
+    "x": 6270.0,
+    "y": 11897.5,
+    "descricao": "banzo superior"
+   },
+   {
+    "no": 24,
+    "x": 8310.0,
+    "y": 12100.0,
+    "descricao": "banzo superior, cumeeira"
+   },
+   {
+    "no": 25,
+    "x": 10350.0,
+    "y": 11897.5,
+    "descricao": "banzo superior"
+   },
+   {
+    "no": 26,
+    "x": 12240.7,
+    "y": 11709.9,
+    "descricao": "banzo superior"
+   },
+   {
+    "no": 27,
+    "x": 14131.4,
+    "y": 11522.2,
+    "descricao": "banzo superior"
+   },
+   {
+    "no": 28,
+    "x": 15307.0,
+    "y": 11405.5,
+    "descricao": "banzo superior, nó intermediário do 1º painel"
+   },
+   {
+    "no": 29,
+    "x": 560.0,
+    "y": 7880.0,
+    "descricao": "console esquerdo, eixo da viga de rolamento"
+   },
+   {
+    "no": 30,
+    "x": 16060.0,
+    "y": 7880.0,
+    "descricao": "console direito, eixo da viga de rolamento"
+   }
+  ],
+  "barras_por_tipo": {
+   "pilar": [
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5],
+    [5, 6],
+    [7, 8],
+    [8, 9],
+    [9, 10],
+    [10, 11],
+    [11, 12]
+   ],
+   "banzo inferior": [
+    [4, 13],
+    [13, 14],
+    [14, 15],
+    [15, 16],
+    [16, 17],
+    [17, 18],
+    [18, 19],
+    [19, 10]
+   ],
+   "banzo superior": [
+    [5, 20],
+    [20, 21],
+    [21, 22],
+    [22, 23],
+    [23, 24],
+    [24, 25],
+    [25, 26],
+    [26, 27],
+    [27, 28],
+    [28, 11]
+   ],
+   "montante": [
+    [13, 21],
+    [14, 22],
+    [15, 23],
+    [16, 24],
+    [17, 25],
+    [18, 26],
+    [19, 27]
+   ],
+   "diagonal": [
+    [4, 20],
+    [20, 13],
+    [13, 22],
+    [14, 23],
+    [15, 24],
+    [17, 24],
+    [18, 25],
+    [19, 26],
+    [28, 19],
+    [10, 28]
+   ],
+   "console": [
+    [2, 29],
+    [8, 30]
+   ]
+  }
+ },
+ "cotas_sugeridas": {
+  "fonte": "valores de calc\\geometria.json; a escolha das cotas é deste script",
+  "horizontais": [
+   {
+    "texto": "vão entre eixos",
+    "x1": 0.0,
+    "x2": 16620.0,
+    "valor": 16620.0
+   },
+   {
+    "texto": "vão livre",
+    "x1": 250.0,
+    "x2": 16370.0,
+    "valor": 16120.0
+   },
+   {
+    "texto": "vão da ponte (A)",
+    "x1": 560.0,
+    "x2": 16060.0,
+    "valor": 15500.0
+   },
+   {
+    "texto": "excentricidade da viga de rolamento",
+    "x1": 0.0,
+    "x2": 560.0,
+    "valor": 560.0
+   },
+   {
+    "texto": "folga B",
+    "x1": 250.0,
+    "x2": 560.0,
+    "valor": 310.0
+   }
+  ],
+  "verticais": [
+   {
+    "texto": "topo da alvenaria",
+    "y1": 0.0,
+    "y2": 2200.0,
+    "valor": 2200.0
+   },
+   {
+    "texto": "elevação máxima do gancho (H)",
+    "y1": 0.0,
+    "y2": 7000.0,
+    "valor": 7000.0
+   },
+   {
+    "texto": "topo do console",
+    "y1": 0.0,
+    "y2": 7880.0,
+    "valor": 7880.0
+   },
+   {
+    "texto": "viga de rolamento",
+    "y1": 7880.0,
+    "y2": 8480.0,
+    "valor": 600.0
+   },
+   {
+    "texto": "trilho",
+    "y1": 8480.0,
+    "y2": 8600.0,
+    "valor": 120.0
+   },
+   {
+    "texto": "topo do trilho",
+    "y1": 0.0,
+    "y2": 8600.0,
+    "valor": 8600.0
+   },
+   {
+    "texto": "D",
+    "y1": 7000.0,
+    "y2": 8600.0,
+    "valor": 1600.0
+   },
+   {
+    "texto": "C (1.500 + 200 de folga)",
+    "y1": 8600.0,
+    "y2": 10300.0,
+    "valor": 1700.0
+   },
+   {
+    "texto": "banzo inferior",
+    "y1": 0.0,
+    "y2": 10300.0,
+    "valor": 10300.0
+   },
+   {
+    "texto": "treliça no apoio",
+    "y1": 10300.0,
+    "y2": 11300.0,
+    "valor": 1000.0
+   },
+   {
+    "texto": "treliça no meio",
+    "y1": 10300.0,
+    "y2": 12100.0,
+    "valor": 1800.0
+   },
+   {
+    "texto": "topo do pilar",
+    "y1": 0.0,
+    "y2": 11800.0,
+    "valor": 11800.0
+   },
+   {
+    "texto": "cumeeira (eixo do banzo superior)",
+    "y1": 0.0,
+    "y2": 12100.0,
+    "valor": 12100.0
+   }
+  ]
+ },
+ "divergencias": {
+  "fonte": "calc\\geometria.json, divergencias (texto da Entrega 1 contra o desenho)",
+  "itens": [
+   {
+    "item": "altura total do pilar",
+    "texto_E1": "11.500 mm (item 7 do memorial)",
+    "desenho": "11.800 mm = 10.300 + 1.000 + 500",
+    "adotado": "11.800 mm (vale o desenho)"
+   },
+   {
+    "item": "montantes por meia água",
+    "texto_E1": "7 montantes: 1.000, 1.106, 1.222, 1.313, 1.410, 1.598 e 1.800 mm",
+    "desenho": "5 montantes: 1.000 (apoio), 1.222, 1.410, 1.598 e 1.800 mm",
+    "adotado": "desenho"
+   },
+   {
+    "item": "nós do banzo inferior por meia água",
+    "texto_E1": "1.063, 1.175, 912, 979, 1.891 e 2.040 mm",
+    "desenho": "2.239 + 1.891 + 1.891 + 2.040 = 8.060 mm; a prancha em PDF ainda mostra os rótulos 1.063 e 912 sobre os vãos de 2.239 e 1.891 mm (no DWG a cota já mede certo)",
+    "adotado": "geometria do desenho; corrigir os dois rótulos ao reimprimir a seção"
+   },
+   {
+    "item": "diagonais por meia água",
+    "texto_E1": "6 diagonais: 1.534, 1.696, 1.598, 1.716, 2.475 e 2.721 mm; 46°, 46°, 55°, 55°, 40° e 41°",
+    "desenho": "5 diagonais (ver tabela de barras); os rótulos 1.611 e 2.385 / 55° da prancha estão desatualizados",
+    "adotado": "comprimentos e ângulos calculados pelas coordenadas"
+   },
+   {
+    "item": "posição dos brises",
+    "texto_E1": "brises nos últimos 2.000 mm",
+    "desenho": "brises entre as longarinas de 8.200 e 10.200 mm; telha sanduíche de 10.200 mm até o topo (11.800 mm)",
+    "adotado": "desenho"
+   },
+   {
+    "item": "eixo da viga de rolamento",
+    "texto_E1": "B = 310 mm (trilho a 310 mm da face do pilar)",
+    "desenho": "viga e trilho desenhados a 520 mm do eixo do pilar, mas as cotas A = 15.500 e B = 310 e o enrijecedor do console estão a 560 mm",
+    "adotado": "e = hp/2 + B = 560 mm (cotas); deslocar o bloco da viga 40 mm ao reimprimir"
+   },
+   {
+    "item": "diagonal 3 da água esquerda",
+    "texto_E1": "não se aplica",
+    "desenho": "a linha chega cerca de 10 mm abaixo do eixo do banzo superior; na água direita chega certo",
+    "adotado": "nó no eixo do banzo superior"
+   }
+  ]
+ },
+ "a_confirmar": {
+  "fonte": "calc\\geometria.json, a_confirmar",
+  "itens": [
+   "Modelo do pórtico com a treliça levada até o eixo do pilar (como no exemplo de 2021): o primeiro painel fica 250 mm mais longo que o real. Confirmar com o professor se aceita ou se quer trecho rígido entre o eixo e a face do pilar.",
+   "Console modelado como barra (barras 46 e 47) com e = 560 mm. O slide da Aula 05 (p. 8) aplica força e momento M = F x e direto no nó do pilar; as duas formas são equivalentes para o pilar.",
+   "Terça 1 (a 348 mm da extremidade da treliça) e terça 5 (a 149 mm da cumeeira) não estão sobre nó: no modelo a terça 1 foi repartida entre os nós 5 e 20 e a terça 5 foi levada ao nó da cumeeira. A flexão local do banzo superior no 1º painel fica para a verificação das barras (Entrega 3).",
+   "Base dos pilares engastada no modelo (como no exemplo de 2021); confirmar com o professor.",
+   "Diagonal 3 com ângulo abaixo de 40° (faixa de 40° a 60° citada na Entrega 1); aceitar ou mover o nó quando o professor devolver a Entrega 1.",
+   "Página 2 do manuscrito entregue (itens 4 a 6) não foi relida; conferidas as páginas 1 e 3, iguais ao rascunho 02-memorial-cursiva.pdf."
+  ]
+ },
+ "conferencias": [
+  {
+   "nome": "topo do console = 7.880",
+   "ok": true
+  },
+  {
+   "nome": "topo do trilho = console + viga + trilho",
+   "ok": true
+  },
+  {
+   "nome": "banzo inferior = topo do trilho + C",
+   "ok": true
+  },
+  {
+   "nome": "vão entre eixos = A + 2 x excentricidade",
+   "ok": true
+  },
+  {
+   "nome": "cumeeira = banzo inferior + altura no meio",
+   "ok": true
+  },
+  {
+   "nome": "nós do modelo (cm) = nós 1 a 28 da geometria (mm) / 10",
+   "ok": true
+  }
+ ]
+}

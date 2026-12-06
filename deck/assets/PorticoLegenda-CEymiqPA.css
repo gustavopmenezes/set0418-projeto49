@@ -1,0 +1,37 @@
+
+.portico-legenda-item[data-v-7b4a0672] { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+}
+.portico-legenda-item svg[data-v-7b4a0672] { flex: none;
+}
+.portico-legenda-vazado[data-v-7b4a0672] { fill: var(--papel); stroke: var(--cinza5); stroke-width: 1.6px;
+}
+.portico-legenda-cheio[data-v-7b4a0672] { fill: var(--cinza5);
+}
+.portico-legenda-claro[data-v-7b4a0672] { stroke: var(--cinza2); stroke-width: 3px;
+}
+.portico-legenda-escuro[data-v-7b4a0672] { stroke: var(--cinza5); stroke-width: 2.5px;
+}
+.portico-legenda-placa[data-v-7b4a0672] { stroke: var(--cinza5); stroke-width: 4px;
+}
+.portico-legenda-risco[data-v-7b4a0672] { stroke: var(--cinza5); stroke-width: 1.5px; fill: none;
+}
+.portico-legenda-a[data-v-7b4a0672] { stroke: var(--cor-a); stroke-width: 3px;
+}
+.portico-legenda-b[data-v-7b4a0672] { stroke: var(--cor-b); stroke-width: 3px; stroke-dasharray: 7 4;
+}
+.portico-legenda-area[data-v-7b4a0672] { fill: var(--cinza2); fill-opacity: 0.45; stroke: var(--cinza5); stroke-width: 1.5px;
+}
+.portico-legenda-tracao[data-v-7b4a0672] { fill: var(--cor-a);
+}
+.portico-legenda-compressao[data-v-7b4a0672] { fill: var(--papel); stroke: var(--cor-b); stroke-width: 1.2px;
+}
+.portico-legenda-b-risco[data-v-7b4a0672] { stroke: var(--cor-b); stroke-width: 2px; fill: none;
+}
+.portico-legenda-terca[data-v-7b4a0672] { fill: var(--cinza4);
+}
+.portico-legenda-xis[data-v-7b4a0672] { stroke: var(--papel); stroke-width: 1.8px; fill: none;
+}
+.portico-legenda-cota-antes[data-v-7b4a0672] { stroke: var(--cinza5); stroke-width: 2px; stroke-dasharray: 7 4;
+}
+.portico-legenda-ressalva[data-v-7b4a0672] { font-weight: 700; color: var(--cinza5);
+}
