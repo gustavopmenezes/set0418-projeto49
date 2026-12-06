@@ -501,6 +501,61 @@
   .two-figs figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
   @media (max-width: 820px) { .two-figs { grid-template-columns: 1fr; } }
 
+  /* ---------- Popups Globais Estilo Pontes (Hover em Termos, Tabelas e Cards) ---------- */
+  .gloss-term {
+    border-bottom: 1.5px dotted #184980;
+    cursor: help;
+    border-radius: 2px;
+    transition: background-color 0.14s ease;
+  }
+  .gloss-term:hover {
+    background: #fef3c7;
+    border-bottom-color: #d97706;
+  }
+  .kpi[data-tip-title], tr[data-tip-title], .cost-kpi[data-tip-title], .sheet-bar[data-tip-title] {
+    cursor: help;
+  }
+  #global-hover-popup {
+    position: fixed;
+    display: none;
+    pointer-events: none;
+    z-index: 9999;
+    max-width: 340px;
+    background: rgba(15, 23, 42, 0.97);
+    color: #f8fafc;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  }
+  #global-hover-popup .gp-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 2px;
+  }
+  #global-hover-popup .gp-tit {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fcd34d;
+    margin-bottom: 4px;
+  }
+  #global-hover-popup .gp-body {
+    color: #e2e8f0;
+  }
+  #global-hover-popup .gp-sub {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+
   footer {
     text-align: center;
     color: var(--muted);
@@ -1537,6 +1592,131 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // ---------- 6. Glossário Interativo Global e Popups Contextuais (estilo Pontes) ----------
+  var pop = document.createElement("div");
+  pop.id = "global-hover-popup";
+  document.body.appendChild(pop);
+
+  var GLOSS_DB = [
+    ["ponte rolante", "Equipamento de Movimentação", "Viga móvel aérea Bauma UVET (Q = 160 kN, H = 7,0 m, P1 = 10,83 t, P2 = 12,18 t) que transfere ações verticais excêntricas e forças horizontais transversais/longitudinais aos trilhos."],
+    ["viga de rolamento", "Caminho de Rolamento", "Viga biapoiada de 7,5 m (PSA 600 × 109 em ASTM A36) sem contenção lateral intermediária; verifica flexão oblíqua, FLT e fadiga com interação máxima Sd/Rd = 0,994."],
+    ["trilho TR-37", "Via de Rolamento", "Trilho ferroviário/industrial (37 kg/m, altura 122 mm) fixado com clipes sobre a mesa superior da PSA 600 × 109 na cota +8,60 m."],
+    ["trilho", "Nível do Trilho", "Cota +8,60 m onde correm as rodas da ponte; governa a flecha horizontal de serviço dos pilares (1,57 cm ≤ H/500 = 1,72 cm, uso 0,91)."],
+    ["console", "Apoio da Viga de Rolamento", "Mísula/braço curto soldado à mesa interna do pilar na cota +7,88 m, transmitindo reação de 204,16 kN com excentricidade e = 560 mm (M = 114,3 kN·m)."],
+    ["treliça", "Cobertura Metálica", "Treliça Pratt em duplas cantoneiras ASTM A36 vencendo 16,62 m (altura h_a = 1.000 mm nos apoios e h_m = 1.800 mm no centro, i = 9,93%)."],
+    ["banzo", "Banzo Superior e Inferior", "Cordas principais da treliça em 2L 76 × 7,94 (ASTM A36, afastamento 6,35 mm); governadas por compressão e flexo-compressão N+M (uso 0,93 / 0,998 na C4 com Ly = 440,1 cm)."],
+    ["terças", "Terças de Cobertura", "Perfis U 152 × 12,2 apoiados sobre os nós do banzo superior, travados por correntes Ø16 a meio vão (L/250 em serviço; Sd/Rd = 0,94)."],
+    ["longarinas", "Tapamento Lateral", "Perfis U 152 × 15,6 nos pilares para fixação das telhas trapezoidais laterais e venezianas contra pressão/sucção do vento."],
+    ["contraventamento", "Estabilidade Espacial", "Sistemas em X de barras redondas Ø19 (cobertura, banzo inferior e filas A/B nos vãos 1–2, 4–5 e 8–9) com escoras 2L 102 × 6,35 em cruz."],
+    ["oitões", "Fachadas Extremas (Eixos 1 e 9)", "Paredes frontais com pilares de fechamento W 250 × 32,7 (ASTM A572 Gr.50), verga W 250 × 22,3, montantes W 150 × 13,0 e portão 4,0 × 4,0 m."],
+    ["base B1", "Fundação Engastada (Errata 1:2025)", "Placa sem nervuras CH 57,15 × 760 × 390 mm + 6 chumbadores Ø32 (ASTM A36) + graute 60 mm + bloco 1.100 × 650 × 1.100 mm pela Tabela 18."],
+    ["chumbadores", "Ancoragem na Fundação", "Barras roscadas ASTM A36 (6 Ø32 mm na B1) com porca/contraporca e arruelas especiais soldadas à placa para resistir ao arrancamento e cisalhamento."],
+    ["graute", "Nivelamento de Base", "Argamassa fluida expansiva (fck ≥ 40 MPa) aplicada em camada de 60 mm sob a placa de base para garantir contato uniforme no bloco."],
+    ["AcadFrame", "Análise Estrutural Plana", "Software GMEC/EESC-USP (28 nós, 45 barras, portico.exe em Fortran) usado em análise linear e não linear geométrica posicional (2ª ordem)."],
+    ["u₂/u₁", "Sensibilidade de 2ª Ordem", "Razão entre deslocamento lateral de 2ª e 1ª ordem no topo do pilar (1,032 ≤ 1,10 na C1): classifica o pórtico como de pequena deslocabilidade."],
+    ["Sd/Rd", "Fator de Utilização", "Razão entre esforço solicitante de cálculo (Sd) e resistente de cálculo (Rd). Valores entre 0,90 e 1,00 são destacados em âmbar como dimensionamento justo."],
+    ["NBR 8800:2024", "Norma Brasileira de Aço", "Regra principal de dimensionamento ELU/ELS no Brasil, incluindo a Errata 1:2025 (Tabela 18 e parâmetros de estabilidade B1/B2)."],
+    ["Errata 1:2025", "Atualização Normativa de Bases", "Corrige o cálculo de placas de base B1 (lx = d + 4·a1), reduzindo momento no balanço da chapa de 53,6 mm adotado em CH 57,15 mm."],
+    ["SINAPI 10/2026", "Referência Oficial de Custos", "Banco CAIXA/IBGE São Paulo (sem desoneração) acoplado às composições analíticas de aço, pintura, fundações e fechamentos."],
+    ["BDI", "Benefícios e Despesas Indiretas", "Acréscimo de 22,12% (padrão TCU Acórdão 2622/2013 para edifícios) sobre o Custo Direto, cobrindo administração central, tributos, riscos e lucro."],
+    ["IFC4", "Gêmeo Digital BIM Aberto", "Esquema buildingSMART usado no arquivo galpao-projeto49.ifc (1.369 sólidos extrudados auditados com diferença de apenas 0,44% para o BOM)."],
+    ["FLT", "Flambagem Lateral com Torção", "Instabilidade da mesa comprimida sem contenção lateral na flexão; crítica na viga de rolamento PSA 600 × 109 (vão 7,5 m)."],
+    ["ELS", "Estado-Limite de Serviço", "Verifica conforto e funcionalidade em uso (deslocamentos H/500 no trilho, L/250 nas terças e L/750 na viga de rolamento)."],
+    ["ELU", "Estado-Limite Último", "Verifica segurança contra ruptura, escoamento e flambagem sob combinações majoradas C1 a C7."],
+    ["brises", "Ventilação Natural", "Venezianas metálicas no terço superior das fachadas laterais (2,0 m de altura), reduzindo carga térmica interna sem entrada de chuva."],
+    ["alvenaria", "Fechamento Inferior", "Parede em blocos de concreto até +2,20 m para proteção mecânica perimetral antes do fechamento em telha sanduíche."]
+  ];
+
+  // Auto-marcação segura em nós de texto dentro de main e header (pula botões, links, SVG, códigos e seletores)
+  var glossRe = new RegExp("(?<![\p{L}\p{N}])(" + GLOSS_DB.map(function (it) {
+    return it[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }).sort(function (a,b) { return b.length - a.length; }).join("|") + ")(?![\p{L}\p{N}])", "giu");
+  var glossMap = {};
+  GLOSS_DB.forEach(function (it) { glossMap[it[0].toLowerCase()] = it; });
+
+  function marcarGlossarioDom() {
+    var alvos = document.querySelectorAll("main p, main h2, main h3, main .bim-step p, main .summary-box td, header .kpi .l");
+    var SKIP = /^(A|BUTTON|SCRIPT|STYLE|SVG|CODE|PRE|INPUT|SELECT|OPTION|TEXTAREA)$/i;
+    alvos.forEach(function (root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var nos = [], cur;
+      while ((cur = w.nextNode())) {
+        var p = cur.parentElement;
+        if (!p || SKIP.test(p.tagName) || p.closest("a,button,.gloss-term,.sheet-tools,.toolbar")) continue;
+        if (cur.nodeValue && glossRe.test(cur.nodeValue)) nos.push(cur);
+        glossRe.lastIndex = 0;
+      }
+      nos.forEach(function (tn) {
+        var txt = tn.nodeValue;
+        var frag = document.createDocumentFragment(), last = 0, m;
+        glossRe.lastIndex = 0;
+        while ((m = glossRe.exec(txt))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+          var sp = document.createElement("span");
+          sp.className = "gloss-term";
+          sp.setAttribute("data-gloss", m[0].toLowerCase());
+          sp.textContent = m[0];
+          frag.appendChild(sp);
+          last = m.index + m[0].length;
+        }
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+      });
+    });
+  }
+  marcarGlossarioDom();
+
+  // Atributos de popup para KPIs, linhas de resumo e pranchas
+  document.querySelectorAll("header .kpi").forEach(function (el, idx) {
+    var msgs = [
+      ["Dimensões Principais do Galpão", "Vão livre entre apoios de trilho A = 15,5 m; vão entre eixos = 16,62 m; 9 pórticos cada 7,5 m (comprimento total = 60,0 m; área 997,2 m²)."],
+      ["Ponte Rolante Bauma UVET", "Capacidade Q = 160 kN, gancho a H = 7,0 m, roda máxima P2 = 12,18 t; trilho TR-37 na cota +8,60 m e folga superior C = 1,70 m."],
+      ["Sensibilidade de 2ª Ordem Global", "Relação u₂/u₁ = 1,032 ≤ 1,10 (NBR 8800:2024 4.10.4.2): pequena deslocabilidade confirmada no AcadFrame não linear posicional."],
+      ["Inventário Metálico e BIM 3D", "96,6 t de aço contabilizando ligações (96,9 kg/m²); 1.369 sólidos auditados em IFC4 com 0,44% de aderência geométrica ao BOM."]
+    ];
+    if (msgs[idx]) { el.setAttribute("data-tip-cat", "Indicador-Chave"); el.setAttribute("data-tip-title", msgs[idx][0]); el.setAttribute("data-tip-body", msgs[idx][1]); }
+  });
+  document.querySelectorAll("#tab-resumo-p49 tbody tr").forEach(function (tr) {
+    var tds = tr.querySelectorAll("td");
+    if (tds.length >= 5) {
+      var ehJ = tr.getAttribute("data-justo") === "1";
+      tr.setAttribute("data-tip-cat", ehJ ? "Aproveitamento Justo (Sd/Rd ≥ 0,90)" : "Subsistema Verificado");
+      tr.setAttribute("data-tip-title", tds[0].textContent.trim() + " — " + tds[1].textContent.trim());
+      tr.setAttribute("data-tip-body", "Aço: " + tds[2].textContent.trim() + ". Governante: " + tds[3].textContent.trim() + ". Taxa máx.: " + tds[4].textContent.trim() + ".");
+    }
+  });
+
+  function showPopup(cat, tit, body, sub, x, y) {
+    pop.innerHTML = (cat ? "<div class='gp-tag'>" + cat + "</div>" : "")
+      + "<div class='gp-tit'>" + tit + "</div>"
+      + "<div class='gp-body'>" + body + "</div>"
+      + (sub ? "<div class='gp-sub'>" + sub + "</div>" : "");
+    pop.style.display = "block";
+    var pw = pop.offsetWidth || 320, ph = pop.offsetHeight || 110;
+    var left = Math.min(window.innerWidth - pw - 12, Math.max(10, x + 14));
+    var top = (y + ph + 24 > window.innerHeight) ? Math.max(10, y - ph - 12) : (y + 16);
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+  }
+
+  document.addEventListener("mousemove", function (ev) {
+    var g = ev.target && ev.target.closest ? ev.target.closest(".gloss-term") : null;
+    if (g) {
+      var it = glossMap[g.getAttribute("data-gloss")];
+      if (it) {
+        showPopup(it[1], it[0].toUpperCase(), it[2], "Termo técnico SET0418 · Projeto 49", ev.clientX, ev.clientY);
+        return;
+      }
+    }
+    var row = ev.target && ev.target.closest ? ev.target.closest("[data-tip-title]") : null;
+    if (row) {
+      showPopup(row.getAttribute("data-tip-cat") || "Projeto 49", row.getAttribute("data-tip-title"), row.getAttribute("data-tip-body"), "", ev.clientX, ev.clientY);
+      return;
+    }
+    pop.style.display = "none";
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") pop.style.display = "none"; });
 })();
 </script>
 <script>
