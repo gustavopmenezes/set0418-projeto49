@@ -39,15 +39,39 @@
   #leg div { display:flex; align-items:center; gap:8px; font-size:13px; padding:1px 0; }
   #ajuda { left:316px; bottom:12px; padding:6px 10px; font-size:12.5px; color:var(--fraco); }
   body.semui .painel { display:none !important; }
+
+  #barra-topo { position:absolute; top:12px; left:12px; display:flex; align-items:center; gap:6px; padding:6px 10px; z-index:15; flex-wrap:wrap; width:fit-content; max-width:calc(100% - 368px); }
+  #barra-topo button { font-size:12.5px; padding:4px 9px; font-weight:600; white-space:nowrap; }
+  body.embed #esq { top:58px; max-height:calc(100% - 70px); width:264px; transition:transform .22s ease, opacity .22s ease; z-index:16; }
+  body.embed.gaveta-fechada #esq { transform:translateX(-290px); opacity:0; pointer-events:none; }
+  body.embed #ajuda { display:none; }
+  @media (max-width: 820px) {
+    #barra-topo { top:8px; left:8px; right:8px; max-width:none; padding:4px 6px; gap:4px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    #barra-topo::-webkit-scrollbar { display:none; }
+    #barra-topo button { font-size:11px; padding:3px 7px; }
+    body.embed #esq { top:46px; width:246px; max-height:calc(100% - 54px); }
+    #dir { left:8px; right:8px; width:auto; top:auto; bottom:8px; max-height:36%; font-size:11.5px; padding:8px 10px; }
+  }
+
 </style>
 </head>
 <body>
 <div id="cena"></div>
 
+<div id="barra-topo" class="painel">
+  <button id="btn-gaveta" title="Mostrar/ocultar painel de grupos e vistas">☰ Camadas</button>
+  <button id="btn-zin" title="Aproximar">+ Zoom</button>
+  <button id="btn-zout" title="Afastar">− Zoom</button>
+  <button id="btn-zfit" title="Enquadrar galpão inteiro">Enquadrar</button>
+  <button id="btn-cor-rapida" title="Alternar cores por subsistema ou mapa de aproveitamento Sd/Rd">Mapa Sd/Rd</button>
+  <button id="btn-roda" title="Quando desligado, a roda do mouse rola a página sem prender no 3D">Roda = Zoom: OFF</button>
+</div>
+
+
 <div id="esq" class="painel">
   <header>
     <h1>Galpão do projeto 49</h1>
-    <div class="sub">SET0418 · EESC-USP · Gustavo Paixão Menezes (10311771). <span id="gerado"></span><br><a href="../" style="color:var(--marca);text-decoration:none;font-weight:600">← Voltar ao portal do Projeto 49</a> · <a href="galpao-projeto49.ifc" download style="color:var(--marca);text-decoration:none;font-weight:600">Baixar IFC4 (3,2 MB)</a></div>
+    <div class="sub">SET0418 · EESC-USP · Gustavo Paixão Menezes (10311771). <span id="gerado"></span><br><a href="galpao-projeto49.ifc" download style="color:var(--marca);text-decoration:none;font-weight:600">⬇ Baixar IFC4 (3,2 MB)</a></div>
   </header>
   <div class="rol">
     <h2>Vistas</h2>
@@ -336,6 +360,135 @@
   }
   if (par.cam && par.alvo) cameraLivre(par.cam.split(",").map(Number), par.alvo.split(",").map(Number));
 
+
+  // ---------- modo embed, zoom suave sem prender scroll e coreografia por postMessage ----------
+  var ehEmbed = par.embed === "1";
+  if (ehEmbed) {
+    document.body.classList.add("embed", "gaveta-fechada");
+    ctl.enableZoom = false;
+  } else {
+    el("btn-roda").textContent = "Roda = Zoom: ON";
+    el("btn-roda").classList.add("ativo");
+  }
+
+  // Permite Ctrl+roda para dar zoom mesmo com Roda=OFF
+  var zoomRodaManual = !ehEmbed;
+  renderer.domElement.addEventListener("wheel", function (ev) {
+    if (zoomRodaManual) return;
+    if (ev.ctrlKey || ev.metaKey) {
+      ev.preventDefault();
+      fatorZoom(ev.deltaY < 0 ? 0.86 : 1.16);
+    }
+  }, { passive: false });
+
+  function fatorZoom(k) {
+    if (cam === camO) {
+      camO.zoom = Math.max(0.3, Math.min(8, camO.zoom / k));
+      camO.updateProjectionMatrix();
+    } else {
+      var v = cam.position.clone().sub(ctl.target);
+      var d = Math.max(1200, Math.min(260000, v.length() * k));
+      cam.position.copy(ctl.target).add(v.normalize().multiplyScalar(d));
+    }
+    ctl.update();
+    desenhar();
+  }
+
+  el("btn-gaveta").onclick = function () {
+    if (!document.body.classList.contains("embed")) document.body.classList.add("embed");
+    var fechada = document.body.classList.toggle("gaveta-fechada");
+    el("btn-gaveta").classList.toggle("ativo", !fechada);
+    tamanho(); desenhar();
+  };
+  el("btn-zin").onclick = function () { cancelarAnim(); fatorZoom(0.78); };
+  el("btn-zout").onclick = function () { cancelarAnim(); fatorZoom(1.28); };
+  el("btn-zfit").onclick = function () { cancelarAnim(); mostrar(null); vista("persp1"); };
+  el("btn-cor-rapida").onclick = function () {
+    var novo = modo === "u" ? "grupo" : "u";
+    definirModo(novo);
+    el("btn-cor-rapida").classList.toggle("ativo", novo === "u");
+  };
+  el("btn-roda").onclick = function () {
+    zoomRodaManual = !zoomRodaManual;
+    ctl.enableZoom = zoomRodaManual;
+    el("btn-roda").textContent = "Roda = Zoom: " + (zoomRodaManual ? "ON" : "OFF");
+    el("btn-roda").classList.toggle("ativo", zoomRodaManual);
+  };
+
+  var animId = 0;
+  function cancelarAnim() { if (animId) { cancelAnimationFrame(animId); animId = 0; } }
+  renderer.domElement.addEventListener("pointerdown", cancelarAnim);
+
+  function selecionarPorNome(nome) {
+    var p = M.pecas.filter(function (q) { return q.n === nome; })[0];
+    mostrar(p || null);
+  }
+
+  function irParaCena(cfg) {
+    if (!cfg) return;
+    cancelarAnim();
+    if (Array.isArray(cfg.ocultar)) {
+      grupos.forEach(function (g) {
+        g.visivel = cfg.ocultar.indexOf(g.nome) < 0;
+      });
+      aplicar();
+    }
+    if (cfg.modo) {
+      definirModo(cfg.modo);
+      el("btn-cor-rapida").classList.toggle("ativo", cfg.modo === "u");
+    }
+    if (cfg.vista && VISTAS[cfg.vista] && !cfg.cam) {
+      if (VISTAS[cfg.vista].orto) {
+        vista(cfg.vista);
+        if (cfg.selNome) selecionarPorNome(cfg.selNome); else if (cfg.limparSel) mostrar(null);
+        return;
+      }
+    }
+    cam = camP; cam.up.set(0, 0, 1); camP.clearViewOffset(); ctl.object = cam;
+    var p0 = cam.position.clone(), t0 = ctl.target.clone();
+    var p1, t1;
+    if (cfg.cam && cfg.alvo) {
+      p1 = new THREE.Vector3(cfg.cam[0], cfg.cam[1], cfg.cam[2]);
+      t1 = new THREE.Vector3(cfg.alvo[0], cfg.alvo[1], cfg.alvo[2]);
+    } else if (cfg.vista && VISTAS[cfg.vista]) {
+      var vv = VISTAS[cfg.vista];
+      if (vv.dentro) {
+        t1 = new THREE.Vector3(X0 + (X1 - X0) * 0.55, (Y0 + Y1) / 2, ZT * 0.62);
+        p1 = new THREE.Vector3(X0 + 2500, Y0 + (Y1 - Y0) * 0.30, 3200);
+      } else {
+        var dd = new THREE.Vector3(vv.dir[0], vv.dir[1], vv.dir[2]).normalize();
+        t1 = centro.clone();
+        p1 = t1.clone().addScaledVector(dd, raio * 2.75);
+      }
+    } else {
+      return;
+    }
+    var ini = performance.now(), dur = cfg.duracao || 650;
+    function passo(agora) {
+      var u = Math.min(1, (agora - ini) / dur);
+      var e = 1 - Math.pow(1 - u, 3);
+      cam.position.lerpVectors(p0, p1, e);
+      ctl.target.lerpVectors(t0, t1, e);
+      cam.lookAt(ctl.target);
+      ctl.update();
+      desenhar();
+      if (u < 1) {
+        animId = requestAnimationFrame(passo);
+      } else {
+        animId = 0;
+        if (cfg.selNome) selecionarPorNome(cfg.selNome);
+        else if (cfg.limparSel) mostrar(null);
+      }
+    }
+    tamanho();
+    animId = requestAnimationFrame(passo);
+  }
+
+  window.addEventListener("message", function (ev) {
+    if (!ev.data || ev.data.tipo !== "v3d-cena") return;
+    irParaCena(ev.data.cfg);
+  });
+
   window.__v3d = {
     camera: cameraLivre,
     pronto: true, grupos: grupos.map(function (g) { return g.nome; }), nPecas: M.pecas.length,
@@ -348,7 +501,8 @@
     },
     idPorNome: function (n) { var p = M.pecas.filter(function (q) { return q.n === n; })[0]; return p ? p.id : null; },
     selecionada: function () { return selecionada ? selecionada.id : null; },
-    visiveis: function () { return grupos.filter(function (g) { return g.visivel; }).length; }
+    visiveis: function () { return grupos.filter(function (g) { return g.visivel; }).length; },
+    irParaCena: irParaCena
   };
 })();
 </script>
