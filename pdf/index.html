@@ -4,16 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SET0418 · Projeto nº 49 — Versão Digital Completa (Formato TCC)</title>
-  <meta http-equiv="refresh" content="0; url=./SET0418-Projeto49-Memorial-Completo-TCC.pdf">
-  <script>window.location.replace("./SET0418-Projeto49-Memorial-Completo-TCC.pdf");</script>
+  <meta http-equiv="refresh" content="2; url=./SET0418-Projeto49-Memorial-Completo-TCC.pdf">
+  <script src="../telemetry.js"></script>
+  <script>
+    (function () {
+      var target = "./SET0418-Projeto49-Memorial-Completo-TCC.pdf";
+      if (!new URLSearchParams(location.search || "").get("stay")) {
+        setTimeout(function () { window.location.replace(target); }, 280);
+      }
+    })();
+  </script>
   <style>
     body { font-family: "Segoe UI", system-ui, sans-serif; background: #f3f4f6; color: #111827; margin: 0; padding: 24px; display: flex; min-height: 100vh; align-items: center; justify-content: center; }
-    .card { max-width: 520px; background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 24px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+    .card { max-width: 540px; background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 24px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
     h1 { font-size: 18px; margin: 0 0 8px; color: #0f172a; }
     p { font-size: 14px; line-height: 1.5; color: #475569; margin: 0 0 18px; }
-    .btn { display: inline-block; padding: 11px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; margin: 4px 6px 4px 0; }
+    .btn { display: inline-block; padding: 11px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; margin: 4px 6px 4px 0; cursor: pointer; }
     .btn-primary { background: #184980; color: #fff; }
     .btn-sec { background: #fff; color: #184980; border: 1px solid #cbd5e1; }
+    .contact { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 13px; color: #334155; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .contact a { color: #184980; font-weight: 700; text-decoration: none; }
+    .contact button { border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -22,6 +33,11 @@
     <p>Abrindo o PDF único completo (126 páginas): Memorial de Cálculo (Caps. 1 a 20), Anexos F, G e H e Pranchas F01 a F04.<br><strong>Gustavo Paixão Menezes (10311771) · EESC-USP</strong></p>
     <a class="btn btn-primary" href="./SET0418-Projeto49-Memorial-Completo-TCC.pdf">Abrir / Baixar PDF Completo (13.0 MB)</a>
     <a class="btn btn-sec" href="../">Abrir Modelo BIM 3D (IFC4)</a>
+    <div class="contact">
+      <span>Contato do autor:</span>
+      <a href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="pdf_card">✉️ gustavopmenezes@usp.br</a>
+      <button type="button" data-p49-copy-email data-p49-source="pdf_card">📋 Copiar e-mail</button>
+    </div>
   </div>
 </body>
 </html>

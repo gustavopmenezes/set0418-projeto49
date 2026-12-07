@@ -9,41 +9,52 @@
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; overflow:hidden; font:14px/1.4 "Segoe UI", system-ui, sans-serif; color:var(--tinta); background:var(--fundo); }
 
-  /* ---------- Shell Sólido: Sidebar Esquerda Full-Height + Palco 3D à Direita ---------- */
-  #app-shell { display:flex; width:100vw; height:100vh; overflow:hidden; }
+  /* ---------- Shell Sólido: Sidebar Esquerda Full-Height + Palco 3D à Direita (Grok V6) ---------- */
+  #app-shell { display:flex; width:100vw; height:100vh; overflow:hidden; position:relative; }
   #esq {
     width:332px; flex:0 0 332px; height:100vh; background:#ffffff;
     border-right:1px solid var(--linha); display:flex; flex-direction:column; z-index:20;
     box-shadow: 2px 0 12px rgba(15,23,42,.06);
+    transition: flex-basis 180ms ease, width 180ms ease;
+    position:relative; overflow:hidden;
   }
-  body.gaveta-fechada #esq { display:none; }
+  #esq.modo-mapa { width:440px; flex-basis:440px; }
+  #esq.modo-escritorio { width:332px; flex-basis:332px; }
+  body.gaveta-fechada #esq { flex-basis:0; width:0; min-width:0; overflow:hidden; border-right:0; box-shadow:none; }
   #stage-col { flex:1 1 0; min-width:0; height:100vh; position:relative; overflow:hidden; background:#eef1f5; }
   #cena { position:absolute; inset:0; }
   canvas { display:block; }
 
-  #esq header { padding:10px 12px 9px; border-bottom:1px solid var(--linha); background:#f8fafc; }
-  #esq h1 { font-size:15px; margin:0 0 2px; color:#0f172a; }
-  #esq .sub { color:var(--fraco); font-size:11.5px; line-height:1.38; }
+  #esq header { padding:7px 10px 6px; border-bottom:1px solid var(--linha); background:#f8fafc; flex:none; }
+  .esq-hrow { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:28px; }
+  #esq h1 { font-size:14.5px; margin:0; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #btn-recolher {
+    width:28px; height:28px; padding:0; flex:none; border-radius:7px; font-weight:800; font-size:15px;
+    background:#fff; border:1px solid #cbd5e1; color:#184980; display:inline-flex; align-items:center; justify-content:center;
+  }
+  #btn-recolher:hover { background:#eaf2fb; border-color:#184980; }
+  #esq .sub { color:var(--fraco); font-size:11px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
   .cta-modal {
-    width:100%; margin-top:7px; padding:7px 10px; border-radius:7px; border:1px solid #184980;
-    background:#184980; color:#fff; font-weight:700; font-size:12.5px; cursor:pointer;
+    width:100%; margin:0 0 6px; padding:7px 10px; border-radius:7px; border:1px solid #184980;
+    background:#184980; color:#fff; font-weight:700; font-size:12px; cursor:pointer;
   }
   .cta-modal:hover { background:#0f2f54; }
-  .pr-links { margin-top:7px; padding-top:6px; border-top:1px solid var(--linha); display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  .pr-links { margin:0 0 8px; padding-bottom:7px; border-bottom:1px solid var(--linha); display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
   .pr-links .pr-btn {
     font-size:11px; font-weight:700; padding:2.5px 7px; border-radius:5px;
     border:1px solid #cbd5e1; background:#fff; color:#184980; cursor:pointer;
   }
   .pr-links .pr-btn:hover { background:#eaf2fb; border-color:#184980; }
 
-  .esq-tabs { display:flex; border-bottom:1px solid var(--linha); background:#fff; }
+  .esq-tabs { display:flex; border-bottom:1px solid var(--linha); background:#fff; flex:none; }
   .esq-tab {
-    flex:1; padding:8px 6px; border:0; border-bottom:2.5px solid transparent; border-radius:0;
-    background:transparent; font-size:12px; font-weight:700; color:var(--fraco); cursor:pointer;
+    flex:1; padding:7px 4px; border:0; border-bottom:2.5px solid transparent; border-radius:0;
+    background:transparent; font-size:11.8px; font-weight:700; color:var(--fraco); cursor:pointer; white-space:nowrap;
   }
   .esq-tab.ativo { color:#184980; border-bottom-color:#184980; background:#f8fafc; }
   .rol { overflow:auto; padding:8px 12px 14px; flex:1; }
-  .rol[hidden] { display:none !important; }
+  .rol[hidden], #esq-modo-host[hidden] { display:none !important; }
+  #esq-modo-host { flex:1; overflow:auto; padding:8px 12px 14px; background:#f8fafc; }
 
   h2 { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--fraco); margin:12px 0 6px; }
   .botoes { display:flex; flex-wrap:wrap; gap:5px; }
@@ -92,13 +103,16 @@
   body.embed #vista-dock, body.embed #nav-prev, body.embed #nav-next, body.embed #ajuda, body.embed #walk-choice-modal { display:none !important; }
   #dir { display:none; position:absolute; left:10px; top:54px; width:268px; max-height:calc(100% - 66px); overflow:auto; padding:10px 12px; z-index:17; font-size:12px; background:#fff; border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
   body.embed #dir:not([hidden]) { display:block; }
-  body.semui .painel, body.semui #esq, body.semui #vista-dock, body.semui #nav-prev, body.semui #nav-next, body.embed #cinema-ctrl, body.semui #cinema-ctrl, body.embed #cinema-subs, body.semui #cinema-subs, body.embed #cinema-welcome, body.semui #cinema-welcome, body.embed #cinema-fab, body.semui #cinema-fab { display:none !important; }
+  body.semui .painel, body.semui #esq, body.semui #vista-dock, body.semui #nav-prev, body.semui #nav-next, body.semui #hud-orc, body.semui #esq-rail, body.semui #stage-minis, body.semui #hud-4d-rail, body.semui #h4-rail-fab, body.semui #viz-pop, body.semui #sheet-mapa, body.semui #sheet-escritorio, body.semui #sheet-orc, body.semui #v6-hydro-hud, body.semui #v6-maint-badge, body.embed #cinema-ctrl, body.semui #cinema-ctrl, body.embed #cinema-subs, body.semui #cinema-subs, body.embed #cinema-welcome, body.semui #cinema-welcome, body.embed #cinema-fab, body.semui #cinema-fab, body.embed #hud-4d-rail, body.embed #h4-rail-fab { display:none !important; }
 
-  /* ---------- Controles no Palco 3D (#stage-col) ---------- */
+  /* ---------- Controles no Palco 3D (#stage-col · V6 UI Limpa) ---------- */
   .painel { position:absolute; background:var(--painel); border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
-  #barra-topo { top:10px; left:10px; display:flex; align-items:center; gap:5px; padding:5px 8px; z-index:18; flex-wrap:wrap; width:fit-content; max-width:calc(100% - 158px); }
-  body.embed #barra-topo, body.semui #barra-topo { max-width:calc(100% - 20px); }
-  #barra-topo button { font-size:11.8px; padding:4px 7.5px; font-weight:600; white-space:nowrap; }
+  #barra-topo { top:8px; left:8px; height:40px; display:flex; align-items:center; gap:5px; padding:4px 7px; z-index:18; flex-wrap:nowrap; overflow:hidden; width:fit-content; max-width:calc(100% - 268px); }
+  body.gaveta-fechada #barra-topo { left:52px; max-width:calc(100% - 312px); }
+  body.orc-recolhido #barra-topo { max-width:calc(100% - 220px); }
+  body.gaveta-fechada.orc-recolhido #barra-topo { max-width:calc(100% - 264px); }
+  body.embed #barra-topo, body.semui #barra-topo { left:8px; max-width:calc(100% - 20px); }
+  #barra-topo button { font-size:11.8px; padding:4px 8px; font-weight:600; white-space:nowrap; height:30px; display:inline-flex; align-items:center; gap:4px; }
   #btn-pan.ativo { background:#b45309; border-color:#b45309; color:#fff; }
   #btn-entrar.ativo { background:#047857; border-color:#047857; color:#fff; }
   #btn-pessoa { background:#0f766e; border-color:#14b8a6; color:#fff; font-weight:700; }
@@ -109,21 +123,95 @@
   #btn-env.ativo { background:#0284c7; border-color:#0284c7; color:#fff; }
   #btn-montar.ativo { background:#dc2626; border-color:#dc2626; color:#fff; }
   #btn-mont4d.ativo { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+  #btn-viz.ativo { background:#184980; border-color:#184980; color:#fff; }
+
+  #viz-pop {
+    position:absolute; top:52px; left:8px; width:292px; max-width:calc(100vw - 16px); z-index:30;
+    background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:9px;
+    box-shadow:0 16px 36px rgba(15,23,42,.24); display:grid; grid-template-columns:1fr 1fr; gap:5px;
+  }
+  #viz-pop[hidden] { display:none !important; }
+  body.gaveta-fechada #viz-pop { left:52px; }
+  #viz-pop button { min-height:32px; font-size:11.4px; font-weight:600; padding:4px 6px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #viz-pop .vp-row3 { grid-column:1 / -1; display:grid; grid-template-columns:44px 44px 1fr; gap:5px; }
+  #viz-pop .vp-help { grid-column:1 / -1; font-size:11px; color:#64748b; padding-top:4px; border-top:1px solid #e2e8f0; line-height:1.3; }
+  .vp-mob-only { display:none !important; }
+  body.is-mobile .vp-mob-only { display:inline-flex !important; align-items:center; justify-content:center; }
+
+  #esq-rail {
+    position:absolute; top:8px; left:8px; width:36px; height:36px; padding:0; z-index:22;
+    border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #475569;
+    font-size:18px; font-weight:800; display:none; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(15,23,42,.26);
+  }
+  body.gaveta-fechada #esq-rail { display:flex; }
+  body.embed #esq-rail { display:none !important; }
+  #esq-rail:hover { background:#184980; border-color:#60a5fa; }
+
+  #stage-minis {
+    position:absolute; left:8px; bottom:72px; z-index:22; display:none; flex-direction:column; gap:6px;
+  }
+  body.gaveta-fechada #stage-minis { display:flex; }
+  body.embed #stage-minis { display:none !important; }
+  #stage-minis[hidden] { display:none !important; }
+  #stage-minis button {
+    width:40px; height:40px; padding:0; border-radius:10px; background:rgba(15,23,42,.92); color:#fff;
+    border:1.5px solid #475569; font-size:18px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  #stage-minis button:hover { background:#184980; border-color:#60a5fa; }
+
+  /* ---------- HUD Orçamento Vivo BDI (#hud-orc canto superior direito) ---------- */
+  #hud-orc {
+    position:absolute; top:8px; right:8px; width:252px; height:176px; z-index:18; padding:8px 10px 6px;
+    background:rgba(255,255,255,.97); border:1px solid #cbd5e1; border-radius:10px;
+    box-shadow:0 8px 22px rgba(15,23,42,.16); font-variant-numeric:tabular-nums; overflow:hidden;
+  }
+  #hud-orc[hidden] { display:none !important; }
+  body.orc-recolhido #hud-orc { width:200px; height:44px; padding:6px 10px; }
+  body.orc-recolhido #hud-orc .orc-body-wrap, body.orc-recolhido #hud-orc .orc-nums small, body.orc-recolhido #hud-orc .orc-gasto-col { display:none; }
+  .orc-top { display:flex; justify-content:space-between; align-items:center; height:18px; margin-bottom:2px; }
+  .orc-kicker { font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#184980; }
+  #orc-min { width:22px; height:20px; padding:0; border-radius:5px; font-size:11px; border:1px solid #cbd5e1; background:#f8fafc; }
+  .orc-nums { display:flex; justify-content:space-between; align-items:baseline; gap:6px; }
+  .orc-nums b { font-size:15px; color:#0f172a; line-height:1.1; display:block; }
+  .orc-nums small { font-size:9.5px; color:#64748b; display:block; }
+  .orc-gasto-col { text-align:right; }
+  .orc-gasto-col b { font-size:13px; color:#047857; }
+  .orc-bar { height:6px; background:#e6e9ed; border-radius:4px; margin:5px 0; overflow:hidden; }
+  .orc-bar i { display:block; height:100%; width:0%; background:#184980; transition:width .25s ease; }
+  .orc-moedas { display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; font-size:10px; font-weight:700; position:relative; height:34px; align-items:center; }
+  .orc-moedas .bk { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:1px 4px; border-radius:4px; background:#f8fafc; }
+  .bk.mat { color:#0369a1; border-left:3px solid #0284c7; } .bk.mo { color:#b45309; border-left:3px solid #d97706; }
+  .bk.eq { color:#6d28d9; border-left:3px solid #7c3aed; } .bk.bdi { color:#047857; border-left:3px solid #059669; }
+  span.moeda {
+    position:absolute; width:7px; height:7px; border-radius:50%; pointer-events:none;
+    box-shadow:0 0 4px rgba(15,23,42,.35); transition:transform 700ms cubic-bezier(.22,1,.36,1), opacity 700ms ease; z-index:4;
+  }
+  .orc-etapa { margin-top:4px; }
+  .orc-seta { position:relative; height:17px; background:#f1f5f9; border-radius:4px; overflow:hidden; }
+  .orc-seta i { display:block; height:100%; width:0%; background:#f59e0b; border-radius:4px; opacity:.85; transition:width .25s ease; }
+  .orc-seta em { position:absolute; inset:0; font-style:normal; font-size:9.8px; font-weight:700; line-height:17px; padding:0 5px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .orc-split { display:flex; height:8px; border-radius:4px; overflow:hidden; margin-top:4px; background:#e2e8f0; }
+  .orc-split i { display:block; height:100%; }
+  #orc-pill-mob { display:none; }
 
   .proj-read-time {
-    margin-top:5px; padding:4px 8px; border-radius:6px; background:#eff6ff; border:1px solid #bfdbfe;
-    color:#1e3a8a; font-size:11.2px; line-height:1.3; font-variant-numeric:tabular-nums;
+    margin:0 0 6px; padding:4px 8px; border-radius:6px; background:#eff6ff; border:1px solid #bfdbfe;
+    color:#1e3a8a; font-size:11px; line-height:1.3; font-variant-numeric:tabular-nums;
   }
   .proj-read-time span { color:#475569; }
 
-  /* ---------- Dock Unificado no Topo (Título + Categoria + Próximo + Seletor Colorido + Legenda) ---------- */
+  /* ---------- Dock Unificado no Topo (entre barra e orçamento) ---------- */
   #vista-dock {
-    position:absolute; top:56px; left:50%; transform:translateX(-50%); z-index:16;
+    position:absolute; top:56px; left:8px; right:268px; width:auto; max-width:none; transform:none; z-index:16;
     background:rgba(15,23,42,.93); color:#f8fafc; border:1px solid rgba(148,163,184,.36);
-    border-radius:12px; padding:6px 12px; display:flex; flex-direction:column; gap:5px;
-    box-shadow:0 10px 26px rgba(0,0,0,.26); backdrop-filter:blur(6px);
-    max-width:calc(100% - 28px); width:max-content; pointer-events:auto;
+    border-radius:11px; padding:5px 10px; display:flex; flex-direction:column; gap:4px;
+    box-shadow:0 10px 26px rgba(0,0,0,.24); backdrop-filter:blur(6px); pointer-events:auto;
   }
+  body.gaveta-fechada #vista-dock { left:52px; }
+  body.orc-recolhido #vista-dock { right:216px; }
+  body.gaveta-fechada.orc-recolhido #vista-dock { right:216px; }
   #vista-dock[hidden] { display:none !important; }
   .vd-row1 { display:flex; align-items:center; gap:7px; flex-wrap:nowrap; min-width:0; }
   #vt-cat { background:#2563eb; color:#fff; font-weight:800; font-size:10px; letter-spacing:.05em; padding:2px 8px; border-radius:999px; white-space:nowrap; flex:none; }
@@ -199,9 +287,9 @@
   }
   #deck-first-hint[hidden], .nav-next-badge[hidden] { display:none !important; }
 
-  /* ---------- Popups 3D flutuantes + Pin ao clicar c/ setas SVG ---------- */
-  #callouts-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:14; overflow:visible; }
-  #callouts-cards { position:absolute; inset:0; pointer-events:none; z-index:15; overflow:hidden; }
+  /* ---------- Popups 3D flutuantes + Pin Compacto 240x168 ---------- */
+  #callouts-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; overflow:visible; }
+  #callouts-cards { position:absolute; inset:0; pointer-events:none; z-index:12; overflow:hidden; }
   .co-card {
     position:absolute; max-width:255px; background:rgba(15,23,42,.93); color:#f8fafc;
     border:1.5px solid #38bdf8; border-radius:8px; padding:6px 9px; font-size:11.2px; line-height:1.34;
@@ -215,20 +303,27 @@
   .co-card .co-tit { font-weight:700; color:#fde68a; font-size:11.8px; }
   .co-card.warn .co-tit { color:#fef08a; }
   #pinned-callout {
-    position:absolute; z-index:19; width:276px; max-width:calc(100% - 24px);
+    position:absolute; z-index:14; width:240px; max-height:168px; max-width:calc(100% - 16px);
     background:rgba(255,255,255,.97); color:#0f172a; border:2px solid #f59e0b; border-radius:10px;
-    padding:9px 11px; font-size:11.6px; line-height:1.38; box-shadow:0 14px 32px rgba(15,23,42,.28);
+    padding:8px 10px; font-size:11.4px; line-height:1.32; box-shadow:0 12px 28px rgba(15,23,42,.26); overflow:hidden;
   }
   #pinned-callout[hidden] { display:none !important; }
   #pinned-callout .pc-x {
-    position:absolute; top:6px; right:6px; width:22px; height:22px; border-radius:50%; padding:0;
+    position:absolute; top:5px; right:5px; width:21px; height:21px; border-radius:50%; padding:0;
     border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; font-size:14px; font-weight:700;
     display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
   }
   #pinned-callout .pc-x:hover { background:#dc2626; border-color:#dc2626; color:#fff; }
-  #pinned-callout .pc-tit { font-weight:700; font-size:12.6px; color:#0f172a; padding-right:26px; margin-bottom:2px; }
-  #pinned-callout .pc-sub { font-size:11px; color:#184980; font-weight:600; margin-bottom:5px; }
-  #pinned-callout .pc-warn { margin-top:5px; padding:5px 7px; border-radius:6px; background:#fef2f2; border-left:3px solid #dc2626; color:#7f1d1d; font-size:11px; font-weight:600; }
+  #pinned-callout .pc-tit { font-weight:700; font-size:12px; color:#0f172a; padding-right:24px; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #pinned-callout .pc-sub { font-size:10.8px; color:#184980; font-weight:600; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #pinned-callout .pc-linha { font-size:11.5px; font-weight:700; color:#0f172a; display:flex; justify-content:space-between; gap:4px; align-items:baseline; background:#f8fafc; border:1px solid #e2e8f0; border-radius:5px; padding:3px 6px; }
+  #pinned-callout .pc-linha span { font-size:10.5px; font-weight:600; color:#475569; }
+  #pinned-callout .pc-warn { margin-top:4px; padding:3px 6px; border-radius:5px; background:#fef2f2; border-left:3px solid #dc2626; color:#7f1d1d; font-size:10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #pc-abrir-ficha {
+    width:100%; margin-top:6px; height:28px; background:#184980; color:#fff; border:0; border-radius:6px;
+    font-size:11.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  #pc-abrir-ficha:hover { background:#0f2f54; }
   table.custo-contabil { width:100%; border-collapse:collapse; margin:6px 0 4px; font-size:11.2px; background:#fff; border:1px solid #cbd5e1; }
   table.custo-contabil th { background:#f1f5f9; color:#475569; font-size:10px; text-transform:uppercase; padding:3px 5px; text-align:right; border-bottom:1px solid #cbd5e1; }
   table.custo-contabil th:first-child { text-align:left; }
@@ -238,15 +333,15 @@
   table.custo-contabil tr.cc-tot td { border-top:2px solid #0f172a; font-weight:700; background:#fffbeb; color:#0f172a; }
   table.custo-contabil tr.cc-lote td { background:#eaf2fb; font-weight:700; color:#184980; }
 
-  #ajuda { right:12px; bottom:52px; padding:5px 9px; font-size:11.5px; color:var(--fraco); max-width:340px; z-index:15; }
-  #hud-walk, #hud-4d {
+  #ajuda { display:none !important; }
+  #hud-walk {
     position:absolute; left:50%; transform:translateX(-50%); bottom:52px; z-index:22;
     max-width:calc(100% - 20px); background:rgba(15,23,42,.95); color:#f8fafc;
     border:1px solid rgba(148,163,184,.38); border-radius:10px;
     padding:8px 12px; box-shadow:0 12px 30px rgba(0,0,0,.34); font-size:12px;
+    display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px;
   }
-  #hud-walk { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
-  #hud-walk[hidden], #hud-4d[hidden], #walk-crosshair[hidden], #walk-choice-modal[hidden], #ui-tooltip[hidden] { display:none !important; }
+  #hud-walk[hidden], #walk-crosshair[hidden], #walk-choice-modal[hidden], #ui-tooltip[hidden], #hud-4d-rail[hidden], #h4-rail-fab[hidden], #v6-hydro-hud[hidden], #v6-maint-badge[hidden], #sheet-orc[hidden], #sheet-mapa[hidden], #sheet-escritorio[hidden] { display:none !important; }
   #cena.modo-walk { cursor:grab; }
   #cena.modo-walk.dragging { cursor:grabbing; }
   #hud-walk .hw-badge { background:#065f46; color:#a7f3d0; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
@@ -254,53 +349,159 @@
   #hud-walk .hw-4d-row { display:flex; align-items:center; gap:5px; padding-left:6px; border-left:1px solid rgba(148,163,184,.32); flex-wrap:wrap; }
   #hud-walk .hw-4d-lbl { font-size:11px; color:#d8b4fe; font-weight:700; }
   #hud-walk .hw-4d-stat { font-size:11px; color:#fde68a; font-weight:700; min-width:90px; text-align:center; font-variant-numeric:tabular-nums; }
-  #hud-walk button, #hud-4d button { background:#1e293b; color:#f8fafc; border-color:#475569; font-size:11.5px; padding:3.5px 8px; }
-  #hud-walk button.ativo, #hud-4d button.ativo { background:#059669; border-color:#059669; color:#fff; }
-  #hud-4d button.next-pri { background:#d97706; border-color:#f59e0b; color:#fff; font-weight:700; }
+  #hud-walk button, #hud-4d-rail button { background:#1e293b; color:#f8fafc; border-color:#475569; font-size:11.2px; padding:3px 7px; }
+  #hud-walk button.ativo, #hud-4d-rail button.ativo { background:#059669; border-color:#059669; color:#fff; }
   #hud-walk .hw-dica { color:#cbd5e1; font-size:11px; width:100%; border-top:1px solid rgba(255,255,255,.12); padding-top:4px; }
-  #hud-4d { width:min(780px, calc(100% - 20px)); }
-  #hud-4d .h4-top { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-  #hud-4d input[type="range"] { flex:1; min-width:110px; accent-color:#f59e0b; cursor:pointer; }
-  #hud-4d .h4-pills { display:flex; gap:3px; flex-wrap:wrap; margin-top:5px; }
-  #hud-4d .h4-pills button { font-size:10.5px; padding:2px 6px; }
-  #hud-4d .h4-pills button.ativo { background:#f59e0b; border-color:#f59e0b; color:#0f172a; font-weight:700; }
-  #hud-4d .h4-fase { margin-top:5px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
-  #hud-4d .h4-tit { font-weight:700; color:#fde68a; font-size:12.5px; }
-  #hud-4d .h4-ton { color:#93c5fd; font-size:11.5px; font-variant-numeric:tabular-nums; }
-  #hud-4d .h4-crit { margin-top:5px; padding:5px 8px; border-radius:6px; background:rgba(220,38,38,.20); border-left:3px solid #ef4444; color:#fecaca; font-size:11.5px; line-height:1.35; }
-  #hud-4d .h4-crit.ok { background:rgba(16,185,129,.18); border-left-color:#10b981; color:#a7f3d0; }
 
-  /* ---------- Gantt 4D Estilo Pontes (Fábrica vs Gargalo In Loco) ---------- */
-  #h4-gantt { margin-top:6px; padding-top:6px; border-top:1px solid rgba(148,163,184,.25); }
+  /* ---------- Trilho 4D Minimo no Palco (36 px) + FAB (32 px) ---------- */
+  #hud-4d-rail {
+    position:absolute; left:8px; right:128px; bottom:58px; height:36px; z-index:26;
+    display:flex; align-items:center; gap:6px; padding:0 8px; border-radius:999px;
+    background:rgba(15,23,42,.95); color:#f8fafc; border:1px solid rgba(148,163,184,.4);
+    box-shadow:0 8px 24px rgba(0,0,0,.3); font-size:11.5px;
+  }
+  body.gaveta-fechada #hud-4d-rail { left:56px; }
+  #hud-4d-rail input[type="range"] { flex:1; min-width:80px; accent-color:#f59e0b; cursor:pointer; }
+  #h4-rail-open { background:#7c3aed; border-color:#a78bfa; color:#fff; font-weight:700; border-radius:999px; }
+  #h4-rail-tit { max-width:210px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; color:#fde68a; font-size:11.2px; }
+  #h4-rail-min { width:26px; height:26px; padding:0; border-radius:50%; flex:none; }
+  #h4-rail-fab {
+    position:absolute; left:8px; bottom:58px; width:32px; height:32px; padding:0; z-index:26;
+    border-radius:50%; background:#0f172a; color:#fde68a; border:1.5px solid #f59e0b;
+    font-size:14px; font-weight:800; box-shadow:0 6px 16px rgba(0,0,0,.32);
+    display:flex; align-items:center; justify-content:center;
+  }
+  body.gaveta-fechada #h4-rail-fab { left:56px; }
+
+  /* ---------- HUD Hidraulico Fase 8 & Badge Manutencao Fase 9 ---------- */
+  #v6-hydro-hud {
+    position:absolute; left:8px; bottom:102px; width:min(340px, calc(100% - 148px)); z-index:15;
+    background:rgba(15,23,42,.94); color:#f8fafc; border:1.5px solid #38bdf8; border-radius:10px;
+    padding:8px 10px; font-size:11px; line-height:1.35; box-shadow:0 10px 26px rgba(0,0,0,.32);
+  }
+  body.gaveta-fechada #v6-hydro-hud { left:56px; }
+  .vh-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#38bdf8; margin-bottom:4px; }
+  .vh-prem { font-size:9.8px; color:#fde68a; background:rgba(217,119,6,.25); border-radius:999px; padding:1px 6px; }
+  .vh-row { display:flex; align-items:center; gap:6px; margin-bottom:3px; }
+  .vh-row input[type="range"] { flex:1; accent-color:#38bdf8; }
+  #vh-qcalha { font-weight:700; color:#e0f2fe; }
+  #vh-lamina { font-size:10.2px; color:#cbd5e1; }
+  #vh-check-status { margin-top:4px; padding-top:4px; border-top:1px solid rgba(148,163,184,.28); font-weight:700; color:#34d399; }
+  #v6-maint-badge {
+    position:absolute; left:8px; top:112px; z-index:15;
+    background:rgba(15,23,42,.93); color:#fde68a; border:1.5px solid #f59e0b; border-radius:999px;
+    padding:4px 12px; font-size:11.5px; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.28);
+  }
+  body.gaveta-fechada #v6-maint-badge { left:56px; }
+
+  /* ---------- Aba Cronograma dentro de #esq + Arvore 11 Fases / 128 Sub-etapas + Modos ---------- */
+  .cron-tools {
+    position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:4px; flex-wrap:nowrap;
+    height:36px; padding:3px 4px; margin:-4px -4px 6px; background:#f8fafc; border-bottom:1px solid #cbd5e1;
+  }
+  .cron-tools button { padding:3px 7px; font-size:11px; font-weight:700; height:26px; flex:none; }
+  .cron-tools button.next-pri { background:#d97706; border-color:#f59e0b; color:#fff; }
+  .cron-tools button.ativo { background:#059669; border-color:#059669; color:#fff; }
+  #h4-ton { margin-left:auto; font-size:10.2px; font-weight:700; color:#184980; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  #rol-cron .h4-crit { margin:0 0 7px; padding:5px 8px; border-radius:6px; background:#fef2f2; border-left:3px solid #dc2626; color:#7f1d1d; font-size:11px; line-height:1.34; }
+  #rol-cron .h4-crit.ok { background:#f0fdf4; border-left-color:#10b981; color:#065f46; }
+
+  .cron-tree { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-direction:column; gap:3px; }
+  .cron-node { border:1px solid #e2e8f0; border-left:3px solid #cbd5e1; border-radius:7px; background:#fff; overflow:hidden; }
+  .cron-node.gargalo { border-left-color:#dc2626; }
+  .cron-node.ativo { background:#eaf2fb; border-left-color:#184980; }
+  .cron-node.ativo.gargalo { border-left-color:#dc2626; }
+  .cron-head {
+    width:100%; border:0; background:transparent; display:grid; grid-template-columns:14px 1fr 78px;
+    align-items:center; gap:5px; padding:5px 7px; text-align:left; font-size:11.5px; cursor:pointer;
+  }
+  .cron-head:hover { background:rgba(24,73,128,.05); border-color:transparent; }
+  .cron-chev { font-size:10px; color:#64748b; transition:transform .14s; }
+  .cron-node.open .cron-chev { transform:rotate(90deg); }
+  .cron-nm { min-width:0; line-height:1.2; color:#0f172a; }
+  .cron-nm small { display:block; font-size:9.8px; color:#64748b; font-weight:400; }
+  .cron-pv { text-align:right; font-variant-numeric:tabular-nums; line-height:1.15; }
+  .cron-pv b { display:block; font-size:10.5px; color:#184980; }
+  .cron-pv small { display:block; font-size:9.5px; color:#475569; }
+  .cron-pv small.fora { color:#64748b; font-size:9.2px; }
+  .cron-mode-row { display:none; padding:0 8px 5px 22px; }
+  .cron-node.open .cron-mode-row { display:block; }
+  .cron-mode-btn { width:100%; font-size:11px; font-weight:700; color:#184980; background:#eff6ff; border-color:#bfdbfe; padding:3.5px 8px; }
+  .cron-kids { display:none; list-style:none; margin:0; padding:2px 6px 6px 16px; border-top:1px dashed #cbd5e1; background:#f8fafc; }
+  .cron-node.open .cron-kids { display:block; }
+  .cron-kid button {
+    width:100%; border:0; background:transparent; display:grid; grid-template-columns:64px 1fr 56px;
+    align-items:center; gap:4px; padding:3px 4px; text-align:left; font-size:10.8px; border-radius:4px; cursor:pointer;
+  }
+  .cron-kid button:hover { background:#e2e8f0; }
+  .cron-kid.ativo button { background:#dbeafe; font-weight:700; }
+  .ck-id { font-family:Consolas, monospace; font-size:9.6px; color:#184980; font-weight:700; }
+  .ck-nm { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#1e293b; }
+  .ck-pv { text-align:right; font-size:9.8px; color:#475569; font-variant-numeric:tabular-nums; }
+
+  /* ---------- Modos Lateral Mapa & Escritorio + Sheets Mobile ---------- */
+  .mode-head { display:flex; align-items:center; justify-content:space-between; gap:6px; height:36px; padding-bottom:6px; border-bottom:1px solid #cbd5e1; margin-bottom:7px; }
+  .mode-head strong { font-size:12.5px; color:#0f172a; }
+  .mode-acts { display:flex; gap:4px; }
+  .mode-acts button { font-size:11px; padding:3px 8px; font-weight:700; }
+  .mp-canvas { position:relative; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#dbeafe; margin-bottom:6px; }
+  .sp-map-svg { width:100%; height:240px; display:block; }
+  .mp-stamp { position:absolute; top:6px; right:6px; background:#065f46; color:#ecfdf5; font-size:9.8px; font-weight:800; padding:2px 7px; border-radius:999px; }
+  .mp-note { font-size:10.6px; color:#334155; background:#fffbeb; border:1px solid #fcd34d; border-radius:6px; padding:5px 7px; margin-bottom:7px; line-height:1.3; }
+  .mp-list { display:flex; flex-direction:column; gap:5px; }
+  .mp-card { background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:5px 7px; font-size:10.8px; }
+  .mp-card span { font-size:9.8px; color:#64748b; }
+  .of-scene { background:#0f172a; color:#f8fafc; border-radius:9px; padding:10px; margin-bottom:7px; display:flex; flex-direction:column; gap:8px; }
+  .of-avatar { display:flex; align-items:center; gap:6px; }
+  .of-hat { width:18px; height:11px; border-radius:10px 10px 2px 2px; background:#facc15; display:inline-block; }
+  .of-vest { width:24px; height:14px; border-radius:4px; background:#f97316; display:inline-block; }
+  .of-desk { background:#1e293b; border:1px solid #38bdf8; border-radius:6px; padding:6px 8px; font-size:11px; color:#7dd3fc; font-weight:700; text-align:center; }
+  .of-bars { display:flex; flex-direction:column; gap:4px; font-size:10.4px; }
+  .of-bars i { display:block; height:6px; border-radius:3px; margin-top:2px; }
+  .of-bars .b-eng { background:#38bdf8; } .of-bars .b-fld { background:#94a3b8; }
+  .of-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:11px; }
+  .of-list li { background:#fff; border:1px solid #e2e8f0; border-radius:5px; padding:4px 6px; }
+  .of-list li.ok { border-left:3px solid #16a34a; } .of-list li.cur { border-left:3px solid #2563eb; background:#eff6ff; }
+  .of-list li em { font-style:normal; float:right; font-size:10px; color:#64748b; }
+
+  #sheet-orc, #sheet-mapa, #sheet-escritorio {
+    position:fixed; left:0; right:0; bottom:0; z-index:40; background:#fff;
+    border-top:2px solid #184980; box-shadow:0 -12px 32px rgba(15,23,42,.35); overflow:auto;
+  }
+  #sheet-orc { height:220px; padding:10px 12px; }
+  #sheet-mapa, #sheet-escritorio { top:0; height:100vh; padding:10px 12px; background:#f8fafc; }
+
+  /* ---------- Gantt 4D Compacto na Aba Cronograma (#rol-cron) ---------- */
+  #h4-gantt { margin-top:6px; padding:7px; border-radius:8px; background:#0f172a; color:#e2e8f0; }
   #h4-gantt[hidden] { display:none !important; }
   .g4-grid { display:flex; flex-direction:column; gap:2.5px; }
   .g4-row {
-    display:grid; grid-template-columns:195px 1fr 124px; align-items:center; gap:6px;
-    padding:2px 6px; border-radius:5px; border-left:3px solid transparent; cursor:pointer; font-size:10.5px;
-    background:rgba(30,41,59,.55); transition:background .15s;
+    display:grid; grid-template-columns:168px 1fr; align-items:center; gap:5px;
+    padding:2px 5px; border-radius:5px; border-left:3px solid transparent; cursor:pointer; font-size:10.3px;
+    background:rgba(30,41,59,.65); transition:background .15s;
   }
-  .g4-row:hover { background:rgba(51,65,85,.78); }
-  .g4-row.on { background:rgba(217,119,6,.28); border-left-color:#f59e0b; }
+  .g4-row:hover { background:rgba(51,65,85,.82); }
+  .g4-row.on { background:rgba(217,119,6,.32); border-left-color:#f59e0b; }
   .g4-row.gargalo { border-left-color:#ef4444; }
   .g4-nm { display:flex; align-items:center; justify-content:space-between; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#e2e8f0; }
-  .g4-nm b { color:#fde68a; margin-right:3px; }
-  .g4-nm em { font-style:normal; color:#94a3b8; font-size:10px; }
-  .g4-track { position:relative; height:12px; background:rgba(15,23,42,.85); border-radius:4px; border:1px solid rgba(71,85,105,.55); }
+  .g4-nm b { color:#fde68a; margin-right:2px; }
+  .g4-nm em { font-style:normal; color:#94a3b8; font-size:9.5px; }
+  .g4-track { position:relative; height:11px; background:rgba(15,23,42,.9); border-radius:4px; border:1px solid rgba(71,85,105,.55); }
   .g4-bar-fab { position:absolute; top:1.5px; height:3px; background:#f59e0b; border-radius:2px; opacity:.88; }
-  .g4-bar-loc { position:absolute; bottom:1.5px; height:5.5px; background:#38bdf8; border-radius:2px; }
+  .g4-bar-loc { position:absolute; bottom:1.5px; height:5px; background:#38bdf8; border-radius:2px; }
   .g4-row.gargalo .g4-bar-loc { background:#ef4444; }
   .g4-row.on .g4-bar-loc { box-shadow:0 0 8px rgba(250,204,21,.75); }
-  .g4-tag { font-size:9.5px; font-weight:700; text-align:right; white-space:nowrap; color:#93c5fd; }
+  .g4-tag { display:block; font-size:9.2px; font-weight:700; color:#93c5fd; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .g4-tag.ind { color:#fca5a5; }
-  .g4-axis { display:grid; grid-template-columns:195px 1fr 124px; gap:6px; margin-top:3px; font-size:9.5px; color:#94a3b8; }
+  .g4-axis { display:grid; grid-template-columns:168px 1fr; gap:5px; margin-top:4px; font-size:9.5px; color:#94a3b8; }
   .g4-axis-nums { display:flex; justify-content:space-between; }
-  .g4-foot { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:4px; font-size:10.5px; color:#cbd5e1; }
+  .g4-foot { display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:4px; font-size:10px; color:#cbd5e1; }
   .g4-foot b { color:#34d399; }
 
-  /* ---------- ViewCube AutoCAD Style (OpenSpace Port, Z-Up) ---------- */
-  #viewcube { position:absolute; top:10px; right:12px; width:128px; height:164px; z-index:20; user-select:none; pointer-events:auto; }
+  /* ---------- ViewCube Canto Inferior Direito (108x128) ---------- */
+  #viewcube { position:absolute; top:auto; bottom:64px; right:12px; width:108px; height:128px; z-index:20; user-select:none; pointer-events:auto; }
   body.embed #viewcube, body.semui #viewcube, #viewcube[hidden] { display:none !important; }
-  #vcStage { position:absolute; left:24px; top:14px; width:80px; height:80px; perspective:360px; }
+  #vcStage { position:absolute; left:14px; top:12px; width:80px; height:80px; perspective:360px; }
   #vcCube { position:absolute; left:19px; top:19px; width:42px; height:42px; transform-style:preserve-3d; }
   #vcCube .vf {
     position:absolute; width:42px; height:42px; display:grid; place-items:center;
@@ -315,25 +516,23 @@
   #vcCube .vc-n { transform:rotateY(180deg) translateZ(21px); }
   #vcCube .vc-e { transform:rotateY(90deg) translateZ(21px); }
   #vcCube .vc-w { transform:rotateY(-90deg) translateZ(21px); }
-  #vcRing { position:absolute; left:10px; top:0px; width:108px; height:108px; border-radius:50%; border:2px solid rgba(100,116,139,.48); pointer-events:none; }
+  #vcRing { position:absolute; left:4px; top:2px; width:100px; height:100px; border-radius:50%; border:2px solid rgba(100,116,139,.48); pointer-events:none; }
   #vcRing span {
-    position:absolute; left:50%; top:50%; width:20px; height:20px; margin:-10px; display:grid; place-items:center;
-    border-radius:50%; background:#0f172a; border:1px solid #475569; color:#f8fafc; font:800 10px/1 system-ui;
+    position:absolute; left:50%; top:50%; width:18px; height:18px; margin:-9px; display:grid; place-items:center;
+    border-radius:50%; background:#0f172a; border:1px solid #475569; color:#f8fafc; font:800 9.5px/1 system-ui;
     cursor:pointer; pointer-events:auto;
   }
   #vcRing span:hover { background:#f59e0b; border-color:#f59e0b; color:#0f172a; }
-  #vcRing .cN { transform:translateY(-54px); background:#b91c1c; border-color:#f87171; }
-  #vcRing .cS { transform:translateY(54px); }
-  #vcRing .cE { transform:translateX(54px); }
-  #vcRing .cW { transform:translateX(-54px); }
-  #vcLabel { position:absolute; left:0; right:0; top:111px; text-align:center; font-size:10px; font-weight:700; color:#0f172a; background:rgba(255,255,255,.9); border:1px solid #cbd5e1; border-radius:999px; padding:1px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  #vc-nav-bar { position:absolute; left:0; right:0; top:132px; display:flex; justify-content:center; gap:3px; }
-  #vc-nav-bar button { width:23px; height:23px; padding:0; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; border-radius:5px; background:rgba(15,23,42,.9); color:#f8fafc; border:1px solid #475569; }
-  #vc-nav-bar button:hover { background:#184980; border-color:#60a5fa; }
+  #vcRing .cN { transform:translateY(-50px); background:#b91c1c; border-color:#f87171; }
+  #vcRing .cS { transform:translateY(50px); }
+  #vcRing .cE { transform:translateX(50px); }
+  #vcRing .cW { transform:translateX(-50px); }
+  #vcLabel { position:absolute; left:0; right:0; top:108px; text-align:center; font-size:9.8px; font-weight:700; color:#0f172a; background:rgba(255,255,255,.92); border:1px solid #cbd5e1; border-radius:999px; padding:1px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #vc-nav-bar { display:none !important; }
 
   /* ---------- Cartão Prancha CAD F04 ao Lado do Corte L1 ---------- */
   #cad-detail-card {
-    position:absolute; right:68px; top:168px; z-index:18; width:min(278px, 30vw); max-height:calc(100% - 248px);
+    position:absolute; right:12px; top:192px; z-index:14; width:min(268px, 28vw); max-height:calc(100% - 260px);
     background:rgba(255,255,255,.97); border:2px solid #184980; border-radius:10px;
     box-shadow:0 14px 34px rgba(15,23,42,.30); display:flex; flex-direction:column; overflow:hidden;
   }
@@ -350,12 +549,13 @@
   #apresentacao-modal.ap-morph-out { animation:modalMorphOut .26s ease forwards; pointer-events:none; }
   #apresentacao-modal.ap-morph-in { animation:modalMorphIn .28s cubic-bezier(.22,1,.36,1); }
   #btn-voltar-slide-2d {
-    position:absolute; top:156px; bottom:auto; left:50%; transform:translateX(-50%); z-index:26;
+    position:absolute; top:112px; bottom:auto; left:8px; transform:none; z-index:26;
     background:rgba(15,23,42,.95); color:#f8fafc; border:2px solid #38bdf8; border-radius:999px;
-    padding:6px 12px; display:flex; align-items:center; gap:8px; box-shadow:0 12px 30px rgba(0,0,0,.38); font-size:12px;
+    padding:5px 11px; display:flex; align-items:center; gap:7px; box-shadow:0 12px 30px rgba(0,0,0,.38); font-size:11.8px;
   }
+  body.gaveta-fechada #btn-voltar-slide-2d { left:52px; }
   #btn-voltar-slide-2d[hidden] { display:none !important; }
-  #btn-voltar-slide-2d button { background:#0284c7; color:#fff; border-color:#38bdf8; border-radius:999px; font-size:11.5px; font-weight:700; padding:4px 10px; }
+  #btn-voltar-slide-2d button { background:#0284c7; color:#fff; border-color:#38bdf8; border-radius:999px; font-size:11.2px; font-weight:700; padding:3.5px 9px; }
   #btn-voltar-slide-2d button.sec { background:#1e293b; border-color:#64748b; color:#e2e8f0; }
 
   /* ---------- Popup Escolha 1ª Pessoa vs 3ª Pessoa c/ GIFs ---------- */
@@ -364,9 +564,33 @@
     display:flex; align-items:center; justify-content:center; padding:18px;
   }
   .wc-box {
-    width:min(760px, 100%); background:#0f172a; color:#f8fafc; border:1px solid rgba(148,163,184,.42);
+    width:min(760px, 100%); max-height:92vh; overflow-y:auto; background:#0f172a; color:#f8fafc; border:1px solid rgba(148,163,184,.42);
     border-radius:14px; padding:16px 18px; box-shadow:0 24px 60px rgba(0,0,0,.5); position:relative;
   }
+  .wc-close-contact {
+    margin-top:13px; padding-top:11px; border-top:1px solid rgba(148,163,184,.28);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px;
+  }
+  .wc-cc-txt { font-size:12px; color:#e2e8f0; line-height:1.35; }
+  .wc-cc-txt b { color:#fde68a; }
+  .wc-cc-acts { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .wc-cc-btn {
+    display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px;
+    font-size:11.6px; font-weight:700; text-decoration:none; cursor:pointer;
+    border:1px solid #475569; background:#1e293b; color:#f8fafc; white-space:nowrap;
+  }
+  .wc-cc-btn:hover { border-color:#38bdf8; background:#0f2f54; color:#fff; }
+  .wc-cc-btn.pri { background:#184980; border-color:#60a5fa; }
+  .esq-contact {
+    display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:4px;
+    padding-top:4px; border-top:1px dashed #cbd5e1; font-size:10.8px; color:#334155;
+  }
+  .esq-contact a { color:#184980; font-weight:700; text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .esq-contact a:hover { text-decoration:underline; }
+  .esq-contact button {
+    font-size:10px; padding:1px 6px; border-radius:4px; border:1px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700;
+  }
+  .esq-contact .esq-pdf-lnk { margin-left:auto; }
   .wc-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
   .wc-head h3 { margin:0; font-size:17px; color:#fff; }
   .wc-head p { margin:4px 0 0; font-size:12.5px; color:#cbd5e1; }
@@ -555,6 +779,13 @@
   .pdf-stage canvas { background:#fff; box-shadow:0 4px 18px rgba(0,0,0,.35); display:block; }
   .pdf-stage iframe { width:100%; height:68vh; border:0; background:#fff; }
 
+  body.is-mobile #app-shell { display:block; }
+  body.is-mobile #esq {
+    position:absolute; left:0; top:0; bottom:0; width:min(332px, 86vw); flex:none; z-index:28;
+    transform:translateX(0); transition:transform 180ms ease;
+  }
+  body.is-mobile.gaveta-fechada #esq { transform:translateX(-105%); pointer-events:none; }
+  body.is-mobile #stage-col { position:absolute; inset:0; height:100vh; }
   body.is-mobile #ajuda, body.is-mobile .hw-dica { display:none !important; }
   body.is-mobile #apresentacao-modal { padding:0; }
   body.is-mobile .ap-box { max-width:100vw; max-height:100dvh; border-radius:0; border:0; }
@@ -563,44 +794,69 @@
   body.is-mobile .ap-tabs { flex-wrap:nowrap; overflow-x:auto; }
   body.is-mobile .ap-tab { padding:3.5px 7.5px; font-size:10.5px; white-space:nowrap; }
   body.is-mobile .ap-close-circle { width:28px; height:28px; font-size:17px; }
-  body.is-mobile #barra-topo { top:5px; left:5px; padding:3px 5px; gap:3px; max-width:calc(100% - 94px); }
-  body.is-mobile #barra-topo button { font-size:10px; padding:2.5px 5.5px; }
-  body.is-mobile #viewcube { transform:scale(.64); transform-origin:top right; top:4px; right:4px; }
-  body.is-mobile #vista-dock { max-width:calc(100% - 98px); padding:4px 7px; border-radius:9px; }
+  body.is-mobile #barra-topo { top:4px; left:48px; height:36px; gap:4px; padding:2px 4px; flex-wrap:nowrap; max-width:calc(100% - 220px); }
+  body.is-mobile:not(.gaveta-fechada) #barra-topo { left:8px; }
+  body.is-mobile #barra-topo .bt-lbl, body.is-mobile #btn-env { display:none !important; }
+  body.is-mobile #barra-topo button { width:32px; height:32px; padding:0; justify-content:center; font-size:15px; }
+  body.is-mobile #hud-orc { top:6px; right:8px; width:160px; height:32px; padding:4px 8px; cursor:pointer; }
+  body.is-mobile #hud-orc .orc-top, body.is-mobile #hud-orc .orc-nums, body.is-mobile #hud-orc .orc-bar, body.is-mobile #hud-orc .orc-moedas, body.is-mobile #hud-orc .orc-etapa, body.is-mobile #hud-orc .orc-body-wrap { display:none !important; }
+  body.is-mobile #orc-pill-mob { display:flex; flex-direction:column; justify-content:center; gap:2px; height:100%; }
+  body.is-mobile #orc-pill-mob span { font-size:11px; font-weight:800; color:#0f172a; line-height:1; white-space:nowrap; }
+  body.is-mobile #orc-pill-mob i { display:block; height:4px; background:#184980; border-radius:3px; width:0%; }
+  body.is-mobile #viewcube { display:none; }
+  body.is-mobile.vc-mob-on #viewcube { display:block; bottom:48px; right:8px; transform:scale(.55); transform-origin:bottom right; }
+  body.is-mobile #vista-dock { top:42px; left:8px; right:8px; padding:3px 7px; border-radius:8px; max-width:none; }
+  body.is-mobile .vd-row2 { display:none; }
   body.is-mobile #vt-txt { max-width:170px; font-size:10.5px; }
   body.is-mobile #vt-read, body.is-mobile #vista-legend { display:none; }
   body.is-mobile .nav-circle { width:34px; height:34px; font-size:18px; }
   body.is-mobile #nav-prev, body.is-mobile #deck-prev { left:6px; }
   body.is-mobile #nav-next, body.is-mobile #deck-next { right:6px; }
   body.is-mobile .deck-hint-pill { right:46px; font-size:10px; padding:2.5px 8px; }
-  body.is-mobile #hud-walk { bottom:50px; padding:4px 7px; gap:4px; font-size:10.5px; }
-  body.is-mobile #hud-walk button { font-size:10px; padding:2.5px 6px; }
-  body.is-mobile #hud-4d { bottom:48px; max-height:46vh; overflow:auto; }
-  body.is-mobile #cad-detail-card { width:min(190px, 38vw); right:8px; top:112px; }
-  body.is-mobile #pinned-callout { width:min(248px, 64vw); max-height:52vh; overflow:auto; font-size:10.6px; }
+  body.is-mobile #stage-minis { left:8px; bottom:44px; }
+  body.is-mobile #stage-minis button { width:36px; height:36px; font-size:16px; }
+  body.is-mobile #hud-4d-rail { left:8px; right:8px; bottom:40px; height:32px; }
+  body.is-mobile #h4-rail-fab { left:8px; bottom:44px; }
+  body.is-mobile.walk-ativa #h4-rail-fab { left:140px; bottom:44px; }
+  body.is-mobile #cad-detail-card { width:min(190px, 38vw); right:8px; top:82px; }
+  body.is-mobile #pinned-callout { width:240px; max-height:152px; font-size:10.5px; }
   body.is-mobile #cinema-subs { bottom:46px; font-size:11.8px; padding:4px 10px; }
-  body.is-mobile #cinema-ctrl { bottom:5px; padding:3px 7px; gap:3px; }
+  body.is-mobile #cinema-ctrl { bottom:5px; padding:3px 7px; gap:3px; height:32px; }
   body.is-mobile #cinema-ctrl button { padding:2px 6px; font-size:10px; }
-  body.is-mobile #hud-walk, body.is-mobile #hud-4d { bottom:42px; padding:4px 8px; font-size:10.5px; }
   body.is-mobile #hud-walk { display:none !important; }
   body.is-mobile .wc-grid { grid-template-columns:1fr 1fr; gap:8px; }
   body.is-mobile .wc-box { padding:10px 12px; }
   body.is-mobile .wc-card { padding:7px; gap:4px; }
   body.is-mobile .wc-card .wc-tit { font-size:12px; }
   body.is-mobile .wc-card .wc-desc { display:none; }
-  @media (max-width: 820px) {
-    #esq { width:260px; flex:0 0 260px; }
+  @media (max-width: 1100px), (max-height: 520px) {
     #ajuda { display:none; }
   }
   
 </style>
+<script src="../telemetry.js" defer></script>
 </head>
 <body>
 <div id="app-shell">
   <aside id="esq" aria-label="Painel lateral BIM">
     <header>
-      <h1>Galpão do Projeto 49</h1>
-      <div class="sub">SET0418 · EESC-USP · Gustavo P. Menezes (10311771)<br><span id="gerado"></span></div>
+      <div class="esq-hrow">
+        <h1>Galpão do Projeto 49</h1>
+        <button type="button" id="btn-recolher" aria-label="Recolher painel" data-tip="Recolher painel lateral para liberar 100% da tela (tecla \)" data-tip-cat="INTERFACE">⟨</button>
+      </div>
+      <div class="sub">SET0418 · EESC-USP · Gustavo P. Menezes (10311771) · <span id="gerado"></span></div>
+      <div class="esq-contact">
+        <a href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="3d_sidebar">✉️ gustavopmenezes@usp.br</a>
+        <button type="button" data-p49-copy-email data-p49-source="3d_sidebar" title="Copiar e-mail">📋</button>
+        <a class="esq-pdf-lnk" href="../pdf/" target="_blank" rel="noopener">📄 PDF TCC</a>
+      </div>
+    </header>
+    <div class="esq-tabs" role="tablist">
+      <button type="button" id="etab-cam" class="esq-tab ativo" role="tab" onclick="abaSidebar('cam')">Camadas</button>
+      <button type="button" id="etab-cron" class="esq-tab" role="tab" onclick="abaSidebar('cron')">Cronograma</button>
+      <button type="button" id="etab-ficha" class="esq-tab" role="tab" onclick="abaSidebar('ficha')">Ficha</button>
+    </div>
+    <div class="rol" id="rol-cam">
       <div class="proj-read-time" id="proj-read-time">⏱ Tempo de leitura do projeto estimado: <b>~5 min</b> <span id="proj-read-rem">(29 etapas guiadas)</span></div>
       <a href="../#modal=1" class="cta-modal" style="text-align:center;text-decoration:none;display:block">📊 Abrir Slides, Geom. cm/cm &amp; Custos</a>
       <div class="pr-links">
@@ -611,20 +867,12 @@
         <button type="button" class="pr-btn" onclick="abrirPranchaPopup('F04')">F04 (A2)</button>
         <a href="galpao-projeto49.ifc" download style="margin-left:auto;font-size:11px;font-weight:700;color:#184980;text-decoration:none">⬇ .IFC4</a>
       </div>
-    </header>
-    <div class="esq-tabs">
-      <button type="button" id="etab-cam" class="esq-tab ativo" onclick="abaSidebar('cam')">☰ Camadas &amp; Vistas</button>
-      <button type="button" id="etab-ficha" class="esq-tab" onclick="abaSidebar('ficha')">🔍 Ficha &amp; Simulador</button>
-    </div>
-    <div class="rol" id="rol-cam">
       <h2>Vistas Gerais (Por Dentro = Início)</h2>
       <div class="botoes" id="vistas"></div>
       <h2>Elementos-Tipo (Custo &amp; Perfil)</h2>
       <div class="botoes" id="vistas-elem"></div>
       <h2>Ligações-Tipo (L1–L6 c/ Furos)</h2>
       <div class="botoes" id="vistas-lig"></div>
-      <h2>Montagem 4D (Fases 1–8)</h2>
-      <div class="botoes" id="vistas-4d"></div>
       <h2>Cores</h2>
       <div class="botoes">
         <button id="m-grupo" class="ativo">por grupo</button>
@@ -658,35 +906,99 @@
       <div id="niveis-chips" aria-label="Planos de nível (passe o mouse ou clique para destacar)"></div>
       <label class="grupo"><input type="checkbox" id="arestas" checked> arestas das peças</label>
     </div>
+    <div class="rol" id="rol-cron" hidden>
+      <div class="cron-tools">
+        <button type="button" id="h4-prev" aria-label="Fase anterior" data-tip="Fase anterior" data-tip-cat="4D">◀</button>
+        <button type="button" id="h4-next" class="next-pri" data-tip="Próxima fase 4D" data-tip-cat="4D">Próxima ▶</button>
+        <button type="button" id="h4-play" data-tip="Reproduzir sequência 4D" data-tip-cat="4D">▶</button>
+        <button type="button" id="h4-speed" data-tip="Velocidade 4D (1× / 2× / 4× / 8×)" data-tip-cat="4D">2×</button>
+        <button type="button" id="h4-som" data-tip="Ligar/desligar áudio procedural Web Audio (23 timbres)" data-tip-cat="ÁUDIO">🔇</button>
+        <button type="button" id="h4-cargas" class="ativo" data-tip="Mostrar/ocultar setas de carga crítica" data-tip-cat="CARGAS">⚡</button>
+        <span id="h4-ton">0,0 t · 0/1369 pç</span>
+      </div>
+      <div class="h4-crit ok" id="h4-crit">Etapa civil: acompanhe sub-etapa a sub-etapa ou arraste o trilho embaixo.</div>
+      <ol class="cron-tree" id="cron-tree"></ol>
+      <div id="h4-gantt"></div>
+    </div>
     <div class="rol" id="rol-ficha" hidden>
       <div class="ficha-box" id="ficha-conteudo">
-        <p style="color:#5b6470;font-size:12.5px;margin:8px 0">Clique em qualquer peça estrutural, chapa de ligação ou parafuso 3D para ver ID Steel Frame, propriedades do perfil, pré-furação, custos unitários SINAPI/BDI, fornecedor e simulador interativo de troca de perfil.</p>
+        <p style="color:#5b6470;font-size:12.5px;margin:8px 0">Clique em qualquer peça estrutural, chapa de ligação ou parafuso 3D e depois em “Abrir ficha completa” para ver propriedades do perfil, pré-furação, custos SINAPI/BDI e simulador.</p>
       </div>
     </div>
+    <div id="esq-modo-host" hidden></div>
   </aside>
 
   <main id="stage-col">
     <div id="cena"></div>
 
-    <div id="barra-topo" class="painel">
-      <button id="btn-gaveta" class="ativo" data-tip="Mostrar ou ocultar painel lateral" data-tip-cat="INTERFACE">☰ Painel</button>
-      <button id="btn-pan" data-tip="Alternar mãozinha (ou Ctrl + arrastar)" data-tip-cat="CÂMERA">✋ Mãozinha (Ctrl)</button>
-      <button id="btn-entrar" data-tip="Explorar a pé (escolhe 1ª ou 3ª Pessoa com GIF)" data-tip-cat="3D LIVRE">🚶 Andar (1ª/3ª)</button>
-      <button id="btn-pessoa" hidden data-tip="Alternar rapidamente 1ª / 3ª Pessoa (tecla V)" data-tip-cat="3D LIVRE">👁 Ver em 1ª Pessoa (V)</button>
-      <button id="btn-lig" class="ativo" data-tip="Mostrar/ocultar fixadores, furos Ødf, gussets e soldas" data-tip-cat="LIGAÇÕES">🔩 Parafusos &amp; Furos</button>
-      <button id="btn-env" class="ativo" data-tip="Alternar Telhas: Meia 50% / 100% / Translúcidas / Ocultas" data-tip-cat="ENVOLTÓRIA">🏠 Telhas: Meia 50%</button>
-      <button id="btn-callouts" class="ativo" data-tip="Mostrar/ocultar popups 3D com custos (%) e dimensões" data-tip-cat="POPUPS">🏷 Popups 3D</button>
-      <button id="btn-montar" class="ativo" data-tip="Parafuso entrando de um lado + porca e arruela pelo outro" data-tip-cat="ANIMAÇÃO">⏹ Parafusos: Animando</button>
-      <button id="btn-mont4d" data-tip="Abrir simulador passo a passo da Montagem 4D (Fases 1–8)" data-tip-cat="MONTAGEM 4D">🏗 Montagem 4D</button>
-      <button id="btn-zin" data-tip="Aproximar câmera" data-tip-cat="ZOOM">+ Zoom</button>
-      <button id="btn-zout" data-tip="Afastar câmera" data-tip-cat="ZOOM">− Zoom</button>
-      <button id="btn-zfit" data-tip="Reenquadrar galpão inicial" data-tip-cat="CÂMERA">Enquadrar</button>
-      <button id="btn-cor-rapida" data-tip="Colorir por taxa de trabalho Sd/Rd" data-tip-cat="NORMA">Mapa Sd/Rd</button>
-      <button id="btn-roda" data-tip="Ativar/desativar zoom na roda do mouse" data-tip-cat="CÂMERA">Roda = Zoom: ON</button>
-      <button id="btn-lang-top" data-tip="Trocar idioma da interface, slides, legendas e voz (10 idiomas)" data-tip-cat="IDIOMA">🌐 PT</button>
-      <button id="btn-fs" data-tip="Entrar/sair de tela cheia horizontal no celular ou desktop" data-tip-cat="TELA">⛶</button>
-      <button id="btn-cinema" data-tip="Abrir controles de Play, Voz IA e Legendas" data-tip-cat="CINEMA">🎬 Cinema</button>
+    <button type="button" id="esq-rail" aria-label="Abrir painel" data-tip="Abrir painel lateral (Camadas, Cronograma, Ficha · tecla \)" data-tip-cat="INTERFACE">⟩</button>
+    <div id="stage-minis" hidden>
+      <button type="button" id="btn-mini-mapa" aria-label="Mapa logístico SP" data-tip="Abrir mapa logístico offline de SP → São Carlos" data-tip-cat="LOGÍSTICA">🗺</button>
+      <button type="button" id="btn-mini-escritorio" aria-label="Escritório de Engenharia" data-tip="Abrir Escritório de Engenharia (Fase −1 · 16 sem.)" data-tip-cat="ENGENHARIA">🏢</button>
     </div>
+
+    <div id="barra-topo" class="painel">
+      <button type="button" id="btn-gaveta" hidden aria-hidden="true"></button>
+      <button type="button" id="btn-mont4d" data-tip="Abrir simulador físico Montagem 4D (Fases −1 a 9)" data-tip-cat="MONTAGEM 4D">🏗 <span class="bt-lbl">Montagem 4D</span></button>
+      <button type="button" id="btn-entrar" data-tip="Explorar a pé (1ª ou 3ª Pessoa)" data-tip-cat="3D LIVRE">🚶 <span class="bt-lbl">Andar</span></button>
+      <button type="button" id="btn-env" class="ativo" data-tip="Alternar Telhas: Meia 50% / 100% / Translúcidas / Ocultas" data-tip-cat="ENVOLTÓRIA">🏠 <span class="bt-lbl">Telhas: Meia 50%</span></button>
+      <button type="button" id="btn-cinema" data-tip="Abrir controles de Play, Voz IA e Legendas" data-tip-cat="CINEMA">🎬 <span class="bt-lbl">Cinema</span></button>
+      <button type="button" id="btn-viz" aria-expanded="false" aria-controls="viz-pop" data-tip="Câmera, ligações, idioma e ferramentas" data-tip-cat="VISUALIZAÇÃO">⚙ <span class="bt-lbl">Visualização</span></button>
+    </div>
+
+    <div id="viz-pop" hidden>
+      <button type="button" id="btn-pan" data-tip="Alternar mãozinha (ou Ctrl + arrastar)" data-tip-cat="CÂMERA">✋ Mãozinha</button>
+      <button type="button" id="btn-lig" class="ativo" data-tip="Mostrar/ocultar fixadores, furos Ødf, gussets e soldas" data-tip-cat="LIGAÇÕES">🔩 Parafusos &amp; Furos</button>
+      <button type="button" id="btn-callouts" class="ativo" data-tip="Mostrar/ocultar popups 3D com custos e dimensões" data-tip-cat="POPUPS">🏷 Popups 3D</button>
+      <button type="button" id="btn-montar" class="ativo" data-tip="Parafuso entrando dos dois lados" data-tip-cat="ANIMAÇÃO">⏹ Parafusos Anim.</button>
+      <div class="vp-row3">
+        <button type="button" id="btn-zin" data-tip="Aproximar câmera" data-tip-cat="ZOOM">+</button>
+        <button type="button" id="btn-zout" data-tip="Afastar câmera" data-tip-cat="ZOOM">−</button>
+        <button type="button" id="btn-zfit" data-tip="Reenquadrar galpão inicial" data-tip-cat="CÂMERA">Enquadrar</button>
+      </div>
+      <button type="button" id="btn-cor-rapida" data-tip="Colorir por taxa de trabalho Sd/Rd" data-tip-cat="NORMA">🎨 Mapa Sd/Rd</button>
+      <button type="button" id="btn-roda" data-tip="Ativar/desativar zoom na roda do mouse" data-tip-cat="CÂMERA">🖱 Roda = Zoom: ON</button>
+      <button type="button" id="vc-proj" data-tip="Alternar Perspectiva / Ortogonal CAD" data-tip-cat="CÂMERA">📐 Persp./Orto</button>
+      <button type="button" id="vc-home" data-vc="HOME" data-tip="Vista Interna (Por Dentro)" data-tip-cat="CÂMERA">🏠 Início</button>
+      <button type="button" id="vc-iso" data-vc="ISO" data-tip="Isométrica SO" data-tip-cat="CÂMERA">🧊 Isométrica</button>
+      <button type="button" id="btn-lang-top" data-tip="Trocar idioma" data-tip-cat="IDIOMA">🌐 PT</button>
+      <button type="button" id="btn-fs" data-tip="Tela cheia horizontal" data-tip-cat="TELA">⛶ Tela cheia</button>
+      <button type="button" id="btn-pessoa" hidden data-tip="Alternar 1ª / 3ª Pessoa (tecla V)" data-tip-cat="3D LIVRE">👁 1ª/3ª Pessoa (V)</button>
+      <button type="button" id="btn-env-mob" class="vp-mob-only" data-tip="Alternar Telhas">🏠 Telhas</button>
+      <button type="button" id="btn-vc-mob" class="vp-mob-only" data-tip="Mostrar/ocultar Cubo 3D">🧭 Cubo 3D</button>
+      <div class="vp-help">Arrastar gira · Direito ou Ctrl move · Roda dá zoom · Tecla \ recolhe painel</div>
+    </div>
+
+    <aside id="hud-orc" aria-label="Orçamento vivo da obra">
+      <div id="orc-pill-mob"><span id="orc-pill-num">R$ 3,06 mi</span><i id="orc-pill-bar"></i></div>
+      <header class="orc-top">
+        <span class="orc-kicker">Escopo 3 · c/ BDI</span>
+        <button type="button" id="orc-min" aria-label="Recolher orçamento">▾</button>
+      </header>
+      <div class="orc-nums">
+        <div>
+          <b id="orc-saldo">R$ 3.056.056</b>
+          <small>saldo restante</small>
+        </div>
+        <div class="orc-gasto-col">
+          <b id="orc-gasto">R$ 0</b>
+          <small>consumido</small>
+        </div>
+      </div>
+      <div class="orc-body-wrap">
+        <div class="orc-bar" aria-hidden="true"><i id="orc-bar-i"></i></div>
+        <div class="orc-moedas" id="orc-moedas">
+          <span class="bk mat">Mat —</span>
+          <span class="bk mo">MO —</span>
+          <span class="bk eq">Equip. —</span>
+          <span class="bk bdi">BDI —</span>
+        </div>
+        <div class="orc-etapa">
+          <div class="orc-seta"><i id="orc-seta-i"></i><em id="orc-pct-obra">0% desta etapa no Escopo 3</em></div>
+          <div class="orc-split" id="orc-split"></div>
+        </div>
+      </div>
+    </aside>
 
     <svg id="callouts-svg" aria-hidden="true"></svg>
     <div id="callouts-cards"></div>
@@ -695,7 +1007,7 @@
     <div id="vista-dock">
       <div class="vd-row1">
         <span class="vt-cat" id="vt-cat" data-cat="gerais">VISTAS GERAIS</span>
-        <span class="vt-idx" id="vt-idx">1 / 29</span>
+        <span class="vt-idx" id="vt-idx">1 / 32</span>
         <span class="vt-txt" id="vt-txt">Por Dentro · Perspectiva Interna do Galpão (Eixo 1→9)</span>
         <span id="vt-read">⏱ ~5 min</span>
         <button type="button" id="vt-next" data-tip="Avançar para a próxima etapa (→ / PageDown)" data-tip-cat="PRÓXIMO PASSO">Próximo › Persp. 1 (50%)</button>
@@ -705,7 +1017,7 @@
           <button type="button" class="vl-pill ativo" data-cat="gerais" data-tip="Vistas Gerais (8): perspectivas 50% telha, plantas, elevações e corte" data-tip-cat="CATEGORIA"><span class="vl-sw"></span>Gerais</button>
           <button type="button" class="vl-pill" data-cat="elem" data-tip="Elementos-Tipo (6): pórtico, pilar, treliça, VR, terças e blocos c/ % obra" data-tip-cat="CATEGORIA"><span class="vl-sw"></span>Elementos</button>
           <button type="button" class="vl-pill" data-cat="lig" data-tip="Ligações L1–L6 (6): parafusos entrando dos dois lados + furos Ødf" data-tip-cat="CATEGORIA"><span class="vl-sw"></span>Ligações</button>
-          <button type="button" class="vl-pill" data-cat="m4d" data-tip="Montagem 4D (8 fases): sequência executiva + cargas críticas" data-tip-cat="CATEGORIA"><span class="vl-sw"></span>Montagem 4D</button>
+          <button type="button" class="vl-pill" data-cat="m4d" data-tip="Montagem 4D (11 fases F−1 a F9): engenharia, logística, execução, chuva e manutenção" data-tip-cat="CATEGORIA"><span class="vl-sw"></span>Montagem 4D</button>
           <button type="button" class="vl-pill" data-cat="walk" data-tip="3D Livre: escolher 1ª ou 3ª Pessoa com cursor sempre solto" data-tip-cat="CATEGORIA"><span class="vl-sw"></span>3D Livre</button>
         </div>
         <div id="vista-dots" aria-label="Navegação rápida entre vistas"></div>
@@ -733,14 +1045,6 @@
         </div>
       </div>
       <div id="vcLabel">Persp. · Eixos 1–9</div>
-      <div id="vc-nav-bar">
-        <button type="button" id="vc-home" data-vc="HOME" data-tip="Início: Vista Interna (Por Dentro)" data-tip-cat="NAVEGAÇÃO CAD">🏠</button>
-        <button type="button" id="vc-iso" data-vc="ISO" data-tip="Isométrica SO (Meia-Telha)" data-tip-cat="NAVEGAÇÃO CAD">🧊</button>
-        <button type="button" id="vc-zin" data-tip="Aproximar zoom" data-tip-cat="NAVEGAÇÃO CAD">+</button>
-        <button type="button" id="vc-zout" data-tip="Afastar zoom" data-tip-cat="NAVEGAÇÃO CAD">−</button>
-        <button type="button" id="vc-pan" data-tip="Alternar Pan / Mover câmera" data-tip-cat="NAVEGAÇÃO CAD">✋</button>
-        <button type="button" id="vc-proj" data-tip="Alternar Perspectiva / Ortogonal CAD" data-tip-cat="NAVEGAÇÃO CAD">📐</button>
-      </div>
     </div>
 
     <div id="cad-detail-card" hidden>
@@ -787,6 +1091,14 @@
             <span class="wc-cta">Entrar em 3ª Pessoa (Tecla 3 / Enter)</span>
           </button>
         </div>
+        <div class="wc-close-contact">
+          <div class="wc-cc-txt"><b>Obrigado por explorar o Projeto nº 49!</b><br>Gustavo Paixão Menezes · Engenharia Civil EESC-USP (SET0418)</div>
+          <div class="wc-cc-acts">
+            <a class="wc-cc-btn pri" href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="3d_walk_modal">✉️ gustavopmenezes@usp.br</a>
+            <button type="button" class="wc-cc-btn" data-p49-copy-email data-p49-source="3d_walk_modal">📋 Copiar e-mail</button>
+            <a class="wc-cc-btn" href="../pdf/" target="_blank" rel="noopener">📄 PDF TCC Completo</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -822,25 +1134,35 @@
       </div>
     </div>
 
-    <div id="hud-4d" hidden>
-      <div class="h4-top">
-        <button type="button" id="h4-prev">◀ Anterior</button>
-        <button type="button" id="h4-next" class="next-pri">Próxima Fase ▶</button>
-        <input type="range" id="sl-4d" min="0" max="8" step="0.02" value="1">
-        <button type="button" id="h4-play">▶ Auto</button>
-        <button type="button" id="h4-gantt-btn" class="ativo" data-tip="Mostrar/ocultar cronograma Gantt (14 sem. vs 9 sem. industrializado)">📅 Gantt 14 sem.</button>
-        <button type="button" id="h4-som" data-tip="Ligar/desligar efeitos sonoros de obra (Warcraft/AoE Web Audio)">🔇 Som 4D</button>
-        <button type="button" id="h4-cargas" class="ativo">⚡ Cargas Críticas: ON</button>
-        <button type="button" id="h4-fechar">✕ Fechar</button>
-      </div>
-      <div class="h4-pills" id="h4-pills"></div>
-      <div class="h4-fase">
-        <span class="h4-tit" id="h4-tit">Fase 1/8 — Fundações B1/B2/B3, Graute e Chumbadores</span>
-        <span class="h4-ton" id="h4-ton">6,2 t montadas · Sem. 0–4</span>
-      </div>
-      <div class="h4-crit ok" id="h4-crit">Etapa civil: clique em Próxima Fase ▶ para ler cada etapa com calma.</div>
-      <div id="h4-gantt"></div>
+    <div id="hud-4d-rail" hidden>
+      <button type="button" id="h4-rail-open">Cronograma</button>
+      <span id="h4-rail-tit">F−1 · Escritório</span>
+      <input type="range" id="sl-4d" min="-1" max="10" step="0.01" value="1">
+      <button type="button" id="h4-rail-prev" aria-label="Fase anterior">◀</button>
+      <button type="button" id="h4-rail-play" aria-label="Reproduzir 4D">▶</button>
+      <button type="button" id="h4-rail-next" aria-label="Próxima fase">▶</button>
+      <button type="button" id="h4-rail-min" aria-label="Recolher trilho">⟨</button>
     </div>
+    <button type="button" id="h4-rail-fab" hidden aria-label="Mostrar trilho 4D">4D</button>
+
+    <div id="v6-hydro-hud" hidden>
+      <div class="vh-head"><span>🌧 Chuva &amp; Vazão NBR 10844</span><span class="vh-prem">I = 178 mm/h premissa</span></div>
+      <div class="vh-row"><span>Intensidade I:</span><input type="range" id="vh-intensity" min="60" max="240" step="2" value="178"><b id="vh-intensity-val">178 mm/h</b></div>
+      <div id="vh-qcalha">1.505,9 L/min por calha</div>
+      <div id="vh-lamina">26,3 mm (Manning 0,5%)</div>
+      <div id="vh-check-status">Checklist goteiras: 0/6 pontos</div>
+    </div>
+    <div id="v6-maint-badge" hidden>🗓 Pós-Obra · Manutenção</div>
+
+    <div id="sheet-orc" hidden>
+      <header class="orc-top"><span class="orc-kicker">Escopo 3 · c/ BDI</span><button type="button" id="sorc-close">✕ Fechar</button></header>
+      <div class="orc-nums"><div><b id="sorc-saldo">R$ 3.056.056</b><small>saldo</small></div><div class="orc-gasto-col"><b id="sorc-gasto">R$ 0</b><small>consumido</small></div></div>
+      <div class="orc-bar"><i id="sorc-bar-i"></i></div>
+      <div class="orc-moedas" id="sorc-moedas"><span class="bk mat">Mat —</span><span class="bk mo">MO —</span><span class="bk eq">Equip. —</span><span class="bk bdi">BDI —</span></div>
+      <div class="orc-etapa"><div class="orc-seta"><i id="sorc-seta-i"></i><em id="sorc-pct-obra">0% desta etapa</em></div><div class="orc-split" id="sorc-split"></div></div>
+    </div>
+    <div id="sheet-mapa" hidden></div>
+    <div id="sheet-escritorio" hidden></div>
 
     <div id="dir" hidden></div>
     <div id="ajuda" class="painel">Arrastar: girar · Direito/Ctrl: mover · Roda: zoom · PageDown/PageUp ou ‹/›: percurso completo · Clique em peça/parafuso: ficha + % obra.</div>
@@ -893,6 +1215,8 @@
 
 <script src="visualizador/three.bundle.js"></script>
 <script src="visualizador/modelo.js"></script>
+<script src="visualizador/cronograma_4d_v6.js"></script>
+<script src="visualizador/engine_4d_v6.js"></script>
 <script>window.__PDFJS_DIR = "../vendor/pdfjs/"; window.__PATH_PR = "../pranchas/"; window.__PATH_DOC = "../documentos/"; window.__PATH_I18N = "../i18n/"; window.__PATH_AUDIO = "../audio/"; window.__IS_ROOT = false;</script>
 <script>
 (function () {
@@ -923,6 +1247,7 @@
     modal: par.modal || "",
     tab: par.tab || "1",
     prancha: par.prancha || "",
+    fase: par.fase !== undefined ? par.fase : "",
     fase4d: par.fase4d || "",
     passeio: par.passeio || "",
     lang: par.lang || (function () { try { return localStorage.getItem("p49_lang") || "pt"; } catch (e) { return "pt"; } })()
@@ -937,7 +1262,8 @@
     if (state.modal) parts.push("modal=" + state.modal);
     if (state.tab && state.tab !== "1" && state.modal === "1") parts.push("tab=" + state.tab);
     if (state.prancha) parts.push("prancha=" + encodeURIComponent(state.prancha));
-    if (state.fase4d) parts.push("fase4d=" + encodeURIComponent(state.fase4d));
+    if (state.fase !== "" && state.fase !== undefined) parts.push("fase=" + encodeURIComponent(state.fase));
+    else if (state.fase4d) parts.push("fase4d=" + encodeURIComponent(state.fase4d));
     if (state.passeio === "1") parts.push("passeio=1");
     if (state.lang && state.lang !== "pt") parts.push("lang=" + encodeURIComponent(state.lang));
     if (ehEmbed) parts.push("embed=1");
@@ -947,8 +1273,8 @@
     try {
       return (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
         || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "")
-        || Math.min(window.innerWidth || 9999, window.innerHeight || 9999) <= 560
-        || (window.innerWidth || 9999) <= 920;
+        || (window.innerHeight || 9999) <= 520
+        || (window.innerWidth || 9999) <= 1100;
     } catch (e) { return false; }
   }
   function updateMobileBodyClass() {
@@ -1759,21 +2085,26 @@
       var iStd = 0, iAnc = 0;
       for (var i = 0; i < boltDefs.length; i++) {
         var b = boltDefs[i];
-        var vis = !is4D || prog >= b.faseLig - 0.15;
-        if (!vis) {
-          instBoltShank.setMatrixAt(i, _mHide);
-          instBoltHead.setMatrixAt(i, _mHide);
-          instBoltNut.setMatrixAt(i, _mHide);
-          if (b.isAnc) instAncWasher.setMatrixAt(iAnc++, _mHide);
-          else instBoltWasher.setMatrixAt(iStd++, _mHide);
-          continue;
-        }
         _qTot.multiplyQuaternions(b.qBase, _qSpin);
         var o = calcBoltOffsets(b, t);
         if (b.isAnc) {
-          // Haste chumbada 525 mm no bloco estacionária; quadradinho 75x75 entra RETO (b.qBase); só porca+contraporca giram (_qTot)
+          var ancCk = !is4D ? { stem: true, nut: true } : ((typeof v6Engine !== "undefined" && v6Engine && v6Engine.getAnchorLockCheck) ? v6Engine.getAnchorLockCheck(prog, b.pos.x, b.pos.y) : { stem: prog >= 0.45, nut: prog >= b.faseLig - 0.15 });
+          if (!ancCk.stem) {
+            instBoltShank.setMatrixAt(i, _mHide);
+            instBoltHead.setMatrixAt(i, _mHide);
+            instBoltNut.setMatrixAt(i, _mHide);
+            instAncWasher.setMatrixAt(iAnc++, _mHide);
+            continue;
+          }
+          // Haste chumbada em F0.06 antes da concretagem; arruela/porca/contraporca SOMENTE apos pouso do pilar
           _vPos.set(b.pos.x + b.dir.x * -262, b.pos.y + b.dir.y * -262, b.pos.z + b.dir.z * -262);
           _vSca.set(b.rShank, 750, b.rShank); _m4.compose(_vPos, b.qBase, _vSca); instBoltShank.setMatrixAt(i, _m4);
+          if (!ancCk.nut) {
+            instAncWasher.setMatrixAt(iAnc++, _mHide);
+            instBoltHead.setMatrixAt(i, _mHide);
+            instBoltNut.setMatrixAt(i, _mHide);
+            continue;
+          }
           var dw = 5 + o.offWash;
           _vPos.set(b.pos.x + b.dir.x * dw, b.pos.y + b.dir.y * dw, b.pos.z + b.dir.z * dw);
           _vSca.set(75, 10, 75); _m4.compose(_vPos, b.qBase, _vSca); instAncWasher.setMatrixAt(iAnc++, _m4);
@@ -1784,6 +2115,14 @@
           _vPos.set(b.pos.x + b.dir.x * dn, b.pos.y + b.dir.y * dn, b.pos.z + b.dir.z * dn);
           _vSca.set(b.rHead, b.hHead + 4, b.rHead); _m4.compose(_vPos, _qTot, _vSca); instBoltNut.setMatrixAt(i, _m4);
         } else {
+          var vis = !is4D || prog >= b.faseLig - 0.15;
+          if (!vis) {
+            instBoltShank.setMatrixAt(i, _mHide);
+            instBoltHead.setMatrixAt(i, _mHide);
+            instBoltNut.setMatrixAt(i, _mHide);
+            instBoltWasher.setMatrixAt(iStd++, _mHide);
+            continue;
+          }
           var pxB = b.pos.x + b.dir.x * o.offBolt, pyB = b.pos.y + b.dir.y * o.offBolt, pzB = b.pos.z + b.dir.z * o.offBolt;
           _vPos.set(pxB, pyB, pzB);
           _vSca.set(b.rShank, b.grip + b.hHead * 2.2, b.rShank); _m4.compose(_vPos, b.qBase, _vSca); instBoltShank.setMatrixAt(i, _m4);
@@ -2482,7 +2821,7 @@
   }
   function atualizarVisibilidadePiso() {
     var chk = el("chk-piso") ? el("chk-piso").checked : true;
-    var ocultarPorVista = l1CutAtivo || state.vista === "el-blocos" || state.vista === "lig-L1" || state.vista === "base" || (modo4DAberto && prog4D < 1.95);
+    var ocultarPorVista = l1CutAtivo || state.vista === "el-blocos" || state.vista === "lig-L1" || state.vista === "base" || (modo4DAberto && prog4D < 0.99);
     pisoSpaceXGroup.visible = chk && !ocultarPorVista;
   }
   if (el("chk-piso")) el("chk-piso").onchange = function () { atualizarVisibilidadePiso(); desenhar(); };
@@ -2551,7 +2890,11 @@
   function atualizarVisibilidadePonte() {
     var chk = el("chk-crane") ? el("chk-crane").checked : true;
     var vNow = VISTAS[state.vista];
-    var ocultarPorVista = l1CutAtivo || !!(vNow && vNow.isLig) || (typeof modo4DAberto !== "undefined" && modo4DAberto && (typeof prog4D !== "undefined" ? prog4D : 8) < 7.85);
+    if (typeof modo4DAberto !== "undefined" && modo4DAberto) {
+      craneGroup.visible = !!(chk && (typeof prog4D !== "undefined" ? prog4D : 8) >= 5.7549 && !l1CutAtivo);
+      return;
+    }
+    var ocultarPorVista = l1CutAtivo || !!(vNow && vNow.isLig);
     craneGroup.visible = !!(chk && !ocultarPorVista);
   }
   if (el("chk-crane")) el("chk-crane").onchange = function () { atualizarVisibilidadePonte(); desenhar(); };
@@ -2573,18 +2916,32 @@
       mt.clippingPlanes = useHalf ? [clipHalfPlane] : [];
       mt.needsUpdate = true;
     });
-    if (el("chk-env-telhas")) envTelhasGroup.visible = el("chk-env-telhas").checked;
-    if (el("chk-env-calhas")) envCalhasGroup.visible = el("chk-env-calhas").checked;
-    if (el("chk-env-cant")) envCantGroup.visible = el("chk-env-cant").checked;
-    if (el("chk-env-paraf")) envParafGroup.visible = el("chk-env-paraf").checked;
+    if (typeof modo4DAberto !== "undefined" && modo4DAberto) {
+      if (el("chk-env-telhas") && !el("chk-env-telhas").checked) envTelhasGroup.visible = false;
+      if (el("chk-env-calhas") && !el("chk-env-calhas").checked) envCalhasGroup.visible = false;
+      if (el("chk-env-cant") && !el("chk-env-cant").checked) envCantGroup.visible = false;
+      if (el("chk-env-paraf") && !el("chk-env-paraf").checked) envParafGroup.visible = false;
+    } else {
+      if (el("chk-env-telhas")) envTelhasGroup.visible = el("chk-env-telhas").checked;
+      if (el("chk-env-calhas")) envCalhasGroup.visible = el("chk-env-calhas").checked;
+      if (el("chk-env-cant")) envCantGroup.visible = el("chk-env-cant").checked;
+      if (el("chk-env-paraf")) envParafGroup.visible = el("chk-env-paraf").checked;
+    }
     if (grupos[17]) {
       var usarChapadoLegado = (envMode === "off" && !suppressDuringLigOr4D && grupos[17].visivel);
       grupos[17].malha.visible = usarChapadoLegado && !(el("chk-env-telhas") && el("chk-env-telhas").checked && on);
       grupos[17].arestas.visible = grupos[17].malha.visible && el("arestas").checked;
     }
+    var envTxt = envMode === "meia" ? "Telhas: Meia 50%" : (envMode === "opaco" ? "Telhas: 100%" : (envMode === "transp" ? "Telhas: Translúc." : "Telhas: Ocultas"));
     if (el("btn-env")) {
       el("btn-env").classList.toggle("ativo", envMode !== "off");
-      el("btn-env").textContent = envMode === "meia" ? "🏠 Telhas: Meia 50%" : (envMode === "opaco" ? "🏠 Telhas: 100%" : (envMode === "transp" ? "🏠 Telhas: Translúc." : "🏠 Telhas: Ocultas"));
+      var lblE = el("btn-env").querySelector(".bt-lbl");
+      if (lblE) lblE.textContent = envTxt;
+      else el("btn-env").textContent = "🏠 " + envTxt;
+    }
+    if (el("btn-env-mob")) {
+      el("btn-env-mob").classList.toggle("ativo", envMode !== "off");
+      el("btn-env-mob").textContent = "🏠 " + envTxt;
     }
     if (el("env-m-meia")) el("env-m-meia").classList.toggle("ativo", envMode === "meia");
     if (el("env-m-opaco")) el("env-m-opaco").classList.toggle("ativo", envMode === "opaco");
@@ -2611,7 +2968,7 @@
     gerais: { nome:"VISTAS GERAIS", cor:"#2563eb", first:"dentro" },
     elem:   { nome:"ELEMENTOS-TIPO", cor:"#059669", first:"el-portico" },
     lig:    { nome:"LIGAÇÕES L1–L6", cor:"#d97706", first:"lig-L1" },
-    m4d:    { nome:"MONTAGEM 4D", cor:"#7c3aed", first:"m4d-1" },
+    m4d:    { nome:"MONTAGEM 4D", cor:"#7c3aed", first:"m4d-eng" },
     walk:   { nome:"3D LIVRE", cor:"#0d9488" }
   };
   var VISTAS_TOUR = [
@@ -2710,6 +3067,10 @@
          { p:[7500,8135,12160], tone:"cost", badge:"LIGAÇÃO L6 (540× · 0,24%)", tit:"Clipe L 76×6,35 + 2× Ø12,7 A307 dos dois lados (Ø14,5)", sub:"Sd/Rd = 0,64 · R$ 10,38/conj. · Verba total L1–L6 = 8,11% Esc.2 · Próx: Montagem 4D!" }
        ] },
 
+    { k:"m4d-eng", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase −1: Escritório de Engenharia & BIM (16 sem. > 14 sem. obra)", short:"4D F−1 · Escritório", is4D:true, fase4d:-0.45, cam:[-46000,-12500,8200], alvo:[-34000,2000,1400],
+       callouts:[
+         { p:[-34000,2000,3200], tone:"info", badge:"FASE −1 · 16 SEM.", tit:"Projeto + Detalhamento (16 sem.) > Obra (14 sem.)", sub:"R$ 0 · fora do Escopo 3 · Compatibilização BIM antes da mobilização" }
+       ] },
     { k:"m4d-1", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 1/8: Fundações B1/B2/B3, Graute & Chumbadores Ø32", short:"4D Fase 1 · Bases", is4D:true, fase4d:1, cam:[14500,-6200,3900], alvo:[7500,3200,450],
        callouts:[
          { p:[7500,0,320], tone:"cost", badge:"FASE 1/8 · 6,2 t (6%)", tit:"18 Blocos B1 + 8 Blocos B2/B3 + Graute 60 mm + 108 Ø32", sub:"Escopo 2 Fundações = R$ 53.465 (2,25% Esc.2) · Gabarito chumbadores ±3 mm" },
@@ -2745,7 +3106,15 @@
     { k:"m4d-8", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8/8: Telhas TR-40/PU & Vento Semi-Aberto Cpi=+0,80", short:"4D Fase 8 · Telhas", is4D:true, fase4d:8, cam:[-16000,-21000,15800], alvo:[30000,8310,6800],
        callouts:[
          { p:[37500,6200,12100], tone:"warn", badge:"⚠ CARGA CRÍTICA #4", tit:"Cobertura fechada antes das paredes → Sobrepressão Cpi = +0,80!", sub:"Gera a maior sucção nas terças U 152 (NBR 6123) antes da conclusão lateral" },
-         { p:[45000,8310,12250], tone:"cost", badge:"FASE 8/8 · 100% ESC.3", tit:"Obra Completa Escopo 3 = R$ 3.056.056 (R$ 3.065/m²)", sub:"Próx. passo (→ / PageDown): Explorar o 3D livre em 1ª ou 3ª Pessoa!" }
+         { p:[45000,8310,12250], tone:"cost", badge:"FASE 8/8 · 100% ESC.3", tit:"Obra Completa Escopo 3 = R$ 3.056.056 (R$ 3.065/m²)", sub:"Próx. passo (→): Inspeção de Chuva (Fase 8) e Manutenção (Fase 9)" }
+       ] },
+    { k:"m4d-chuva", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8: Teste de Chuva, Calhas & Engenheiro de Goteiras", short:"4D F8 · Chuva & Calhas", is4D:true, fase4d:8.55, cam:[-11500,-16500,13800], alvo:[18000,8310,6800],
+       callouts:[
+         { p:[15000,385,11350], tone:"info", badge:"CHUVA · 178 mm/h (PREMISSA)", tit:"Engenheiro de Calhas e Goteiras (único capacete azul #1d4ed8)", sub:"Calha galv. nº 24 + 10 descidas PVC DN150 · R$ 0 · fora do Escopo 3" }
+       ] },
+    { k:"m4d-manut", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 9: Plano de Manutenção Pós-Entrega (6m a 10 anos)", short:"4D F9 · Manutenção", is4D:true, fase4d:9.35, cam:[-16000,-21000,15800], alvo:[30000,8310,6800],
+       callouts:[
+         { p:[30000,8310,11800], tone:"info", badge:"FASE 9 · PÓS-ENTREGA", tit:"5 Ciclos Recorrentes: 6m, 1 ano, 2 anos, 5–7 anos, 10 anos", sub:"Limpeza calhas, torque L3/L5, repintura + auditoria · R$ 0 · fora do Escopo 3" }
        ] }
   ];
   var VISTAS = {};
@@ -2776,14 +3145,11 @@
     }
   }
   function posicionarDockTopo() {
-    var dock = el("vista-dock"), bar = el("barra-topo"), st = el("stage-col"), vc = el("viewcube");
+    var dock = el("vista-dock"), bar = el("barra-topo"), st = el("stage-col");
     if (!dock || !bar || !st || ehEmbed) return;
     var btR = bar.getBoundingClientRect(), stR = st.getBoundingClientRect();
-    var topPx = Math.max(46, Math.round(btR.bottom - stR.top + 8));
+    var topPx = Math.max(46, Math.round(btR.bottom - stR.top + 6));
     dock.style.top = topPx + "px";
-    var vcW = (vc && !vc.hidden && !document.body.classList.contains("semui")) ? 142 : 0;
-    dock.style.left = Math.round(Math.max(120, (st.clientWidth - vcW) * 0.5)) + "px";
-    dock.style.maxWidth = Math.max(240, st.clientWidth - vcW - 24) + "px";
     var btn2d = el("btn-voltar-slide-2d");
     if (btn2d) {
       var dR = dock.getBoundingClientRect();
@@ -2873,20 +3239,19 @@
       ligacoesGroup.visible = true;
       el("btn-lig").classList.add("ativo");
     }
-    if (v.is4D && v.fase4d) {
+    if (v.is4D && v.fase4d !== undefined) {
       ativarCorteL1(false);
       modo4DAberto = true;
       play4D = false;
-      el("hud-4d").hidden = false;
-      el("ajuda").hidden = true;
-      el("hud-4d").style.bottom = walkActive ? "132px" : (isMobileUI() ? "42px" : "52px");
+      syncHud4DRailVis();
       el("btn-mont4d").classList.add("ativo");
+      if (!isMobileUI() && !ehEmbed && !document.body.classList.contains("gaveta-fechada")) window.abaSidebar("cron", true);
       grupos.forEach(function (g) { g.visivel = true; });
-      aplicarProgresso4D(v.fase4d);
+      aplicarProgresso4D(v.fase4d, { isScrub: true });
     } else {
       if (modo4DAberto && !walkActive) fecharMontagem4D(true);
       ativarCorteL1(k === "lig-L1" || k === "base");
-      aplicarEnvoltoria(!!v.isLig || (modo4DAberto && prog4D < 7.15));
+      aplicarEnvoltoria(!!v.isLig || (modo4DAberto && prog4D < 7.0));
     }
     atualizarVisibilidadePiso();
     if (typeof atualizarVisibilidadePonte === "function") atualizarVisibilidadePonte();
@@ -2922,14 +3287,13 @@
     atualizarNavTour(k);
     if (window.__syncCinemaStep) window.__syncCinemaStep();
     if (!fromPop) syncUrl(true);
-    if (v.is4D && v.fase4d && !fromPop) {
-      // Pequeno drop visual (0.65 -> 1.0 da fase) para deixar nítido o encaixe da etapa atual
-      var fTarget = v.fase4d, fFrom = Math.max(0.1, fTarget - 0.85), d0 = performance.now();
+    if (v.is4D && v.fase4d !== undefined && !fromPop) {
+      var fTarget = v.fase4d, fFrom = Math.max(-0.98, fTarget - 0.25), d0 = performance.now();
       var stepDrop = function (ag) {
         if (!modo4DAberto || state.vista !== k) { animDrop4DId = 0; return; }
-        var u = Math.min(1, (ag - d0) / 520);
+        var u = Math.min(1, (ag - d0) / 480);
         var e = 1 - Math.pow(1 - u, 3);
-        aplicarProgresso4D(fFrom + (fTarget - fFrom) * e);
+        aplicarProgresso4D(fFrom + (fTarget - fFrom) * e, { isScrub: true });
         if (u < 1) animDrop4DId = requestAnimationFrame(stepDrop);
         else animDrop4DId = 0;
       };
@@ -2979,7 +3343,7 @@
 
   function avancarTour() {
     if (walkActive) {
-      if (modo4DAberto && Math.ceil(prog4D || 1) < 8) { if (el("hw-4d-next")) el("hw-4d-next").click(); return; }
+      if (modo4DAberto && (prog4D < 9.95)) { if (el("hw-4d-next")) el("hw-4d-next").click(); return; }
       limparTeclasWalk(); sairPasseio(true); vista("dentro"); return;
     }
     var i = VISTAS_TOUR.findIndex(function (v) { return v.k === state.vista; });
@@ -2988,8 +3352,8 @@
   }
   function voltarTour() {
     if (walkActive) {
-      if (modo4DAberto && Math.ceil(prog4D || 1) > 1) { if (el("hw-4d-prev")) el("hw-4d-prev").click(); return; }
-      limparTeclasWalk(); sairPasseio(true); vista("m4d-8"); return;
+      if (modo4DAberto && (prog4D > -0.95)) { if (el("hw-4d-prev")) el("hw-4d-prev").click(); return; }
+      limparTeclasWalk(); sairPasseio(true); vista("m4d-manut"); return;
     }
     var i = VISTAS_TOUR.findIndex(function (v) { return v.k === state.vista; });
     if (i > 0) vista(VISTAS_TOUR[i - 1].k);
@@ -3098,11 +3462,14 @@
     el("leg").appendChild(d);
   });
 
-  window.abaSidebar = function (aba) {
-    el("etab-cam").classList.toggle("ativo", aba === "cam");
-    el("etab-ficha").classList.toggle("ativo", aba === "ficha");
-    el("rol-cam").hidden = (aba !== "cam");
-    el("rol-ficha").hidden = (aba !== "ficha");
+  window.abaSidebar = function (aba, keepMode) {
+    if (el("etab-cam")) el("etab-cam").classList.toggle("ativo", aba === "cam");
+    if (el("etab-cron")) el("etab-cron").classList.toggle("ativo", aba === "cron");
+    if (el("etab-ficha")) el("etab-ficha").classList.toggle("ativo", aba === "ficha");
+    if (el("rol-cam")) el("rol-cam").hidden = (aba !== "cam");
+    if (el("rol-cron")) el("rol-cron").hidden = (aba !== "cron");
+    if (el("rol-ficha")) el("rol-ficha").hidden = (aba !== "ficha");
+    if (!keepMode && typeof v6Engine !== "undefined" && v6Engine && v6Engine.getMode()) v6Engine.closeMode();
   };
 
   // ---------- Ficha Completa + Simulador Interativo What-If ----------
@@ -3133,12 +3500,7 @@
   function renderFichaStandalone(htmlBody) {
     el("ficha-conteudo").innerHTML = htmlBody;
     if (window.__trEl) window.__trEl(el("ficha-conteudo"));
-    window.abaSidebar("ficha");
-    if (document.body.classList.contains("gaveta-fechada") && !(isMobileUI() && walkActive)) {
-      document.body.classList.remove("gaveta-fechada");
-      el("btn-gaveta").classList.add("ativo");
-      tamanho();
-    }
+    // Regra V6 (Grok UX §6): clicar em peça preenche a ficha em segundo plano SEM trocar a aba atual nem reabrir gaveta recolhida
   }
 
   function abrirFichaEmbed(titulo, sub, resumoStr, rowsHtml, idStr) {
@@ -3225,25 +3587,55 @@
     return box;
   }
 
-  function setPinnedCallout(anchorVec, titulo, sub, tableHtml, warnTxt, box3) {
+  function setPinnedCallout(anchorVec, titulo, sub, compactHtml, warnTxt, box3) {
     pinnedCalloutState = {
       anchor: anchorVec.clone(), box: box3 || null,
-      titulo: titulo, sub: sub, tableHtml: tableHtml || "", warnTxt: warnTxt || ""
+      titulo: titulo, sub: sub, compactHtml: compactHtml || "", warnTxt: warnTxt || ""
     };
     var pc = el("pinned-callout");
     if (!pc) return;
     pc.innerHTML = "<button type='button' class='pc-x' aria-label='Fechar popup'>×</button>"
       + "<div class='pc-tit'>" + esc(titulo) + "</div>"
       + "<div class='pc-sub'>" + esc(sub) + "</div>"
-      + tableHtml
-      + (warnTxt ? ("<div class='pc-warn'>" + esc(warnTxt) + "</div>") : "");
+      + (compactHtml ? ("<div class='pc-meta'>" + compactHtml + "</div>") : "")
+      + (warnTxt ? ("<div class='pc-warn'>" + esc(warnTxt) + "</div>") : "")
+      + "<button type='button' id='pc-abrir-ficha'>Abrir ficha completa →</button>";
     pc.querySelector(".pc-x").onclick = function () {
       pinnedCalloutState = null;
       pc.hidden = true;
       desenhar();
     };
+    var btnAF = pc.querySelector("#pc-abrir-ficha");
+    if (btnAF) btnAF.onclick = function () {
+      if (typeof setGaveta === "function") setGaveta(false);
+      else { document.body.classList.remove("gaveta-fechada"); tamanho(); }
+      window.abaSidebar("ficha");
+      desenhar();
+    };
     if (window.__trEl) window.__trEl(pc);
     pc.hidden = false;
+  }
+
+  function collectStageExclusionRects() {
+    var st = el("stage-col");
+    if (!st) return [];
+    var stR = st.getBoundingClientRect(), out = [];
+    ["barra-topo","vista-dock","hud-orc","viewcube","hud-4d-rail","h4-rail-fab","cinema-ctrl","cinema-subs","v6-hydro-hud","v6-maint-badge","stage-minis","hud-walk"].forEach(function (id) {
+      var nd = el(id);
+      if (!nd || nd.hidden) return;
+      var cs = getComputedStyle(nd);
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+      var r = nd.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return;
+      out.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 6, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 });
+    });
+    return out;
+  }
+
+  function overlapAreaRects(a, b) {
+    var ox = Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l));
+    var oy = Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+    return ox * oy;
   }
 
   function atualizarCallouts3D() {
@@ -3255,6 +3647,7 @@
       if (pc) pc.hidden = true;
       return;
     }
+    var excl = collectStageExclusionRects();
     var svgHtml = "";
     var cardHtml = "";
     function proj(vec3) {
@@ -3270,7 +3663,7 @@
         pc.hidden = true; svg.innerHTML = ""; return;
       }
       pc.hidden = false;
-      var pw = Math.min(286, pc.offsetWidth || 276), ph = Math.max(120, pc.offsetHeight || 190);
+      var pw = Math.min(240, pc.offsetWidth || 236), ph = Math.min(168, Math.max(96, pc.offsetHeight || 138));
       var bxMnX = pa.x, bxMxX = pa.x, bxMnY = pa.y, bxMxY = pa.y;
       if (pinnedCalloutState.box) {
         var pts = [
@@ -3285,22 +3678,25 @@
         });
       }
       var dockEl = el("vista-dock"), stEl = el("stage-col");
-      var topFloor = (dockEl && !dockEl.hidden && stEl) ? Math.max(124, Math.round(dockEl.getBoundingClientRect().bottom - stEl.getBoundingClientRect().top + 10)) : 124;
+      var topFloor = (dockEl && !dockEl.hidden && stEl) ? Math.max(108, Math.round(dockEl.getBoundingClientRect().bottom - stEl.getBoundingClientRect().top + 8)) : 108;
       var cands = [
-        { x: bxMxX + 26, y: Math.max(topFloor, pa.y - ph * 0.5) },
-        { x: bxMnX - pw - 26, y: Math.max(topFloor, pa.y - ph * 0.5) },
-        { x: Math.min(w - pw - 74, pa.x + 28), y: h - ph - 66 },
-        { x: Math.max(68, pa.x - pw - 28), y: topFloor + 4 }
+        { x: bxMxX + 24, y: Math.max(topFloor, pa.y - ph * 0.5) },
+        { x: bxMnX - pw - 24, y: Math.max(topFloor, pa.y - ph * 0.5) },
+        { x: Math.max(14, pa.x - pw * 0.5), y: bxMnY - ph - 24 },
+        { x: Math.max(14, pa.x - pw * 0.5), y: bxMxY + 24 },
+        { x: w - pw - 24, y: topFloor + 8 },
+        { x: 24, y: h - ph - 64 }
       ];
-      var chosen = cands[0], bestScore = -1e9;
+      var chosen = cands[0], bestScore = -1e12;
       cands.forEach(function (cd) {
-        var cx = Math.max(68, Math.min(w - pw - 74, cd.x));
-        var minY = (cx + pw > w - 165) ? Math.max(topFloor, 186) : topFloor;
-        var cy = Math.max(minY, Math.min(h - ph - 60, cd.y));
-        var ovX = Math.max(0, Math.min(cx + pw, bxMxX) - Math.max(cx, bxMnX));
-        var ovY = Math.max(0, Math.min(cy + ph, bxMxY) - Math.max(cy, bxMnY));
+        var cx = Math.max(14, Math.min(w - pw - 14, cd.x));
+        var cy = Math.max(topFloor, Math.min(h - ph - 52, cd.y));
+        var cr = { l: cx, t: cy, r: cx + pw, b: cy + ph };
+        var ovBox = overlapAreaRects(cr, { l: bxMnX, t: bxMnY, r: bxMxX, b: bxMxY });
+        var ovUi = 0;
+        excl.forEach(function (er) { ovUi += overlapAreaRects(cr, er); });
         var distC = Math.hypot((cx + pw * 0.5) - pa.x, (cy + ph * 0.5) - pa.y);
-        var sc = -(ovX * ovY * 4) - Math.abs(distC - 210);
+        var sc = -(ovBox * 4) - (ovUi * 12) - Math.abs(distC - 190);
         if (sc > bestScore) { bestScore = sc; chosen = { x: cx, y: cy }; }
       });
       pc.style.left = Math.round(chosen.x) + "px";
@@ -3314,24 +3710,38 @@
 
     if (!calloutsAtivo || walkActive) { svg.innerHTML = ""; host.innerHTML = ""; return; }
     var dockEl2 = el("vista-dock"), stEl2 = el("stage-col");
-    var topFloor2 = (dockEl2 && !dockEl2.hidden && stEl2) ? Math.max(126, Math.round(dockEl2.getBoundingClientRect().bottom - stEl2.getBoundingClientRect().top + 10)) : 126;
+    var topFloor2 = (dockEl2 && !dockEl2.hidden && stEl2) ? Math.max(112, Math.round(dockEl2.getBoundingClientRect().bottom - stEl2.getBoundingClientRect().top + 8)) : 112;
     var vObj = VISTAS[state.vista];
-    var cos = (vObj && vObj.callouts) ? vObj.callouts : [];
+    var cos = (vObj && vObj.callouts) ? vObj.callouts.slice(0, 2) : [];
     if (!cos.length) { svg.innerHTML = ""; host.innerHTML = ""; return; }
-    var usedY = [];
+    var placed = [];
     cos.forEach(function (co, idx) {
       var p3 = new THREE.Vector3(co.p[0], co.p[1], co.p[2]);
       var p2 = proj(p3);
       if (!p2 || p2.x < 10 || p2.x > w - 10 || p2.y < 10 || p2.y > h - 10) return;
-      var cw = 252, ch = 78;
-      var onRight = (p2.x > w * 0.45);
-      var lx = onRight ? Math.min(w - cw - 74, Math.max(w * 0.52, p2.x + 28)) : Math.max(68, Math.min(w * 0.48 - cw, p2.x - cw - 28));
-      var minYCo = (onRight && lx + cw > w - 165) ? Math.max(topFloor2, 186) : topFloor2;
-      var ly = Math.max(minYCo, Math.min(h - ch - 76, p2.y - 36 + (idx % 2 === 1 ? 66 : -20)));
-      usedY.forEach(function (uy) { if (Math.abs(ly - uy) < ch + 10) ly = Math.min(h - ch - 76, uy + ch + 12); });
-      usedY.push(ly);
-      var ex = onRight ? lx : (lx + cw);
-      var ey = ly + ch * 0.5;
+      var cw = 246, ch = 76;
+      var optsC = [
+        { x: p2.x + 26, y: p2.y - 38 + (idx % 2 ? 56 : -14) },
+        { x: p2.x - cw - 26, y: p2.y - 38 + (idx % 2 ? 56 : -14) },
+        { x: 18, y: topFloor2 + 6 + idx * (ch + 12) },
+        { x: 18, y: h - ch - 62 - idx * (ch + 12) }
+      ];
+      var bestC = optsC[0], bestS = -1e12;
+      optsC.forEach(function (oc) {
+        var cx = Math.max(14, Math.min(w - cw - 14, oc.x));
+        var cy = Math.max(topFloor2, Math.min(h - ch - 56, oc.y));
+        var rc = { l: cx, t: cy, r: cx + cw, b: cy + ch };
+        var pen = 0;
+        excl.forEach(function (er) { pen += overlapAreaRects(rc, er) * 10; });
+        placed.forEach(function (pr) { pen += overlapAreaRects(rc, pr) * 14; });
+        var dist = Math.hypot((cx + cw * 0.5) - p2.x, (cy + ch * 0.5) - p2.y);
+        var sc = -pen - dist * 0.35;
+        if (sc > bestS) { bestS = sc; bestC = { x: cx, y: cy }; }
+      });
+      var lx = bestC.x, ly = bestC.y;
+      placed.push({ l: lx - 4, t: ly - 4, r: lx + cw + 4, b: ly + ch + 4 });
+      var ex = Math.max(lx, Math.min(lx + cw, p2.x));
+      var ey = Math.max(ly, Math.min(ly + ch, p2.y));
       var strokeC = co.tone === "warn" ? "#f59e0b" : (co.tone === "cost" ? "#22c55e" : "#38bdf8");
       svgHtml += "<circle cx='" + p2.x.toFixed(1) + "' cy='" + p2.y.toFixed(1) + "' r='4.5' fill='" + strokeC + "' stroke='#0f172a' stroke-width='1.5'/>"
         + "<line x1='" + p2.x.toFixed(1) + "' y1='" + p2.y.toFixed(1) + "' x2='" + ex.toFixed(1) + "' y2='" + ey.toFixed(1) + "' stroke='" + strokeC + "' stroke-width='1.8' stroke-dasharray='4 2'/>";
@@ -3376,7 +3786,10 @@
       if (optPoint) {
         var bx = new THREE.Box3().setFromCenterAndSize(optPoint, new THREE.Vector3(900, 900, 900));
         if (!walkActive) animarCameraParaCaixa(bx, 380);
-        setPinnedCallout(optPoint, meta.titulo, meta.sfTag + " · Uso Sd/Rd = " + pt(meta.u, 2), rxBtnHtml + tabCusto, "", bx);
+        var pvLigU = (meta.matU + meta.moU + meta.eqU) * 1.2212;
+        var pvLigLote = pvLigU * (meta.qtdIguais || 1);
+        var resLig = "PV unit.: <b>" + brl(pvLigU) + "</b> · Lote (" + (meta.qtdIguais || 1) + "×): <b>" + brl(pvLigLote) + "</b>";
+        setPinnedCallout(optPoint, meta.titulo, meta.sfTag + " · Sd/Rd = " + pt(meta.u, 2), resLig, "", bx);
       }
     }
     desenhar();
@@ -3417,7 +3830,9 @@
       if (optPoint) {
         var bx = new THREE.Box3().setFromCenterAndSize(optPoint, new THREE.Vector3(2400, 2400, 2400));
         if (!walkActive) animarCameraParaCaixa(bx, 380);
-        setPinnedCallout(optPoint, meta.titulo, tagId + " · " + meta.regra.slice(0, 72), tabCusto, "", bx);
+        var pvEnvTot = (meta.matTot + meta.moTot + (meta.eqTot || 0)) * 1.2212;
+        var resEnv = "PV unit.: <b>" + brl(pvEnvTot / qN) + "/" + esc(meta.un) + "</b> · Subsistema: <b>" + brl(pvEnvTot) + "</b>";
+        setPinnedCallout(optPoint, meta.titulo, tagId + " · " + meta.regra.slice(0, 64), resEnv, "", bx);
       }
     }
     desenhar();
@@ -3534,7 +3949,10 @@
 
     if (!fromPop) {
       if (!walkActive) animarCameraParaCaixa(boxP, 380);
-      setPinnedCallout(infoP.center, p.n, p.sfId + " · " + p.p + " (" + p.qtdIguais + "×)", tabCusto, blkInfo ? blkInfo.warn : "", boxP);
+      var resP = (pvU > 0)
+        ? ("PV unit.: <b>" + brl(pvU) + "</b> · Lote (" + qtdCusto + "×): <b>" + brl(pvU * qtdCusto) + "</b>" + (p.u !== null && p.u !== undefined ? (" · Sd/Rd = <b>" + pt(p.u, 2) + "</b>") : ""))
+        : (p.u !== null && p.u !== undefined ? ("Sd/Rd = <b>" + pt(p.u, 2) + "</b> · " + p.qtdIguais + " iguais") : (p.qtdIguais + " peças iguais"));
+      setPinnedCallout(infoP.center, p.n, p.sfId + " · " + p.p + " (" + p.qtdIguais + "×)", resP, blkInfo ? blkInfo.warn : "", boxP);
     }
 
     if (fam && SIM_CANDIDATOS[fam]) {
@@ -3584,7 +4002,7 @@
     );
     if (optPoint) {
       var bx = new THREE.Box3().setFromCenterAndSize(optPoint, new THREE.Vector3(2800, 2800, 2200));
-      setPinnedCallout(optPoint, tit, sub, "<table class='custo-contabil'><tbody><tr><td>Capacidade Q</td><td><b>160 kN (16 tf)</b></td></tr><tr><td>Reação Máx.</td><td><b>204,16 kN</b></td></tr><tr><td>Momento Console</td><td><b>114,33 kN·m</b></td></tr></tbody></table>", "", bx);
+      setPinnedCallout(optPoint, tit, sub, "Q = <b>160 kN (16 tf)</b> · R_máx = <b>204,16 kN</b> · Fora do Escopo 3", "", bx);
     }
     desenhar();
   }
@@ -3756,7 +4174,7 @@
       cam.lookAt(ctl.target); tamanho(); ctl.update(); desenhar(); return;
     }
   }
-  document.querySelectorAll("#viewcube [data-vc]").forEach(function (b) {
+  document.querySelectorAll("#viewcube [data-vc], #viz-pop [data-vc]").forEach(function (b) {
     b.addEventListener("click", function () { vcGo(b.getAttribute("data-vc")); });
   });
   if (el("vc-zin")) el("vc-zin").onclick = function () { cancelarAnim(); fatorZoom(0.78); };
@@ -3853,8 +4271,8 @@
     }
     el("hw-voar").classList.toggle("ativo", flyMode);
     if (el("hw-4d-stat")) {
-      var fInt = Math.max(1, Math.min(8, Math.ceil(prog4D || 0.01)));
-      el("hw-4d-stat").textContent = modo4DAberto ? ("Fase " + fInt + "/8") : "Obra 100%";
+      var fV6 = prog4D < 0 ? -1 : (prog4D >= 9 ? 9 : Math.floor(prog4D));
+      el("hw-4d-stat").textContent = modo4DAberto ? (fV6 >= 0 ? ("F" + fV6) : "F−1") : "Obra 100%";
     }
     if (el("hw-4d-play")) el("hw-4d-play").classList.toggle("ativo", modo4DAberto && play4D);
     if (el("mc-touch-hud")) el("mc-touch-hud").hidden = !(walkActive && (isMobileUI() || forceTouchHud));
@@ -3906,9 +4324,10 @@
     if (emTerceira !== undefined) thirdPerson = !!emTerceira;
     if (!walkActive) {
       walkPos.set(X0 + 4800, (Y0 + Y1) * 0.5, 0); walkYaw = 0; walkPitch = 0.06; flyMode = false; vz = 0;
-      if (!fromPop && modo4DAberto && prog4D >= 7.98) fecharMontagem4D(true);
+      if (!fromPop && modo4DAberto && prog4D >= 9.95) fecharMontagem4D(true);
     }
     walkActive = true; state.passeio = "1"; ctl.enabled = false;
+    document.body.classList.add("walk-ativa");
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     el("btn-entrar").classList.add("ativo"); el("btn-pessoa").hidden = false; el("hud-walk").hidden = false;
     el("btn-pessoa").classList.remove("pulse-hint");
@@ -3916,8 +4335,7 @@
     el("btn-pessoa").classList.add("pulse-hint");
     if (el("walk-crosshair")) el("walk-crosshair").hidden = true;
     cena.classList.add("modo-walk");
-    el("ajuda").hidden = true;
-    if (modo4DAberto) el("hud-4d").hidden = true;
+    if (typeof syncHud4DRailVis === "function") syncHud4DRailVis();
     posicionarCameraPasseio(); atualizarHudWalk(); atualizarNavTour(state.vista); tamanho(); desenhar();
     if (!walkRaf) { walkPrevTs = 0; walkRaf = requestAnimationFrame(walkTick); }
     if (!fromPop) syncUrl(true);
@@ -3931,14 +4349,14 @@
     limparTeclasWalk();
     if (!walkActive) return;
     walkActive = false; flyMode = false; vz = 0; state.passeio = "";
+    document.body.classList.remove("walk-ativa");
     if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = 0; }
     avatarGroup.visible = false; ctl.enabled = true;
     el("btn-entrar").classList.remove("ativo"); el("btn-pessoa").hidden = true; el("hud-walk").hidden = true;
     el("btn-pessoa").classList.remove("pulse-hint");
     if (el("walk-crosshair")) el("walk-crosshair").hidden = true;
     cena.classList.remove("modo-walk", "dragging");
-    if (modo4DAberto) el("hud-4d").hidden = false;
-    el("ajuda").hidden = !!modo4DAberto; el("hud-4d").style.bottom = "14px";
+    if (typeof syncHud4DRailVis === "function") syncHud4DRailVis();
     if (!fromPop) {
       vista(VISTAS[state.vista] ? state.vista : "dentro", true);
       syncUrl(true);
@@ -4026,27 +4444,18 @@
   if (el("wc-pick-1p")) el("wc-pick-1p").onclick = function () { iniciarPasseioModo(false); };
   if (el("wc-pick-3p")) el("wc-pick-3p").onclick = function () { iniciarPasseioModo(true); };
   if (el("hw-4d-prev")) el("hw-4d-prev").onclick = function () {
-    play4D = false;
-    var cur = modo4DAberto ? Math.max(1, Math.min(8, Math.ceil(prog4D || 1))) : 8;
-    modo4DAberto = true; grupos.forEach(function (g) { g.visivel = true; });
-    aplicarProgresso4D(Math.max(1, cur - 1));
+    if (!modo4DAberto) { abrirMontagem4D(-0.5, false, true); }
+    else if (typeof stepPhase4D === "function") stepPhase4D(-1);
     atualizarHudWalk();
   };
   if (el("hw-4d-next")) el("hw-4d-next").onclick = function () {
-    play4D = false;
-    grupos.forEach(function (g) { g.visivel = true; });
-    if (!modo4DAberto || prog4D >= 7.98) { modo4DAberto = true; ativarCorteL1(false); aplicarProgresso4D(1); }
-    else {
-      var cur = Math.max(1, Math.min(8, Math.ceil(prog4D || 1)));
-      if (cur < 8) aplicarProgresso4D(cur + 1);
-    }
+    if (!modo4DAberto || prog4D >= 9.95) { abrirMontagem4D(-0.5, false, true); }
+    else if (typeof stepPhase4D === "function") stepPhase4D(1);
     atualizarHudWalk();
   };
   if (el("hw-4d-play")) el("hw-4d-play").onclick = function () {
-    grupos.forEach(function (g) { g.visivel = true; });
-    if (!modo4DAberto || prog4D >= 7.98) { modo4DAberto = true; prog4D = 0.05; }
-    play4D = !play4D;
-    if (play4D) { ts4D = 0; raf4D = requestAnimationFrame(tick4D); }
+    if (!modo4DAberto) abrirMontagem4D(-0.5, true, true);
+    else if (typeof togglePlay4D === "function") togglePlay4D();
     atualizarHudWalk();
   };
   if (el("hw-4d-full")) el("hw-4d-full").onclick = function () {
@@ -4065,12 +4474,26 @@
     if (ev.key === "Escape") {
       limparTeclasWalk();
       if (el("cin-lang-pop") && !el("cin-lang-pop").hidden) { el("cin-lang-pop").hidden = true; return; }
+      if (el("viz-pop") && !el("viz-pop").hidden) { if (typeof toggleVizPop === "function") toggleVizPop(false); else el("viz-pop").hidden = true; return; }
+      if (el("sheet-orc") && !el("sheet-orc").hidden) { el("sheet-orc").hidden = true; return; }
+      if ((el("sheet-mapa") && !el("sheet-mapa").hidden) || (el("sheet-escritorio") && !el("sheet-escritorio").hidden) || (typeof v6Engine !== "undefined" && v6Engine && v6Engine.getMode())) {
+        if (v6Engine) v6Engine.closeMode();
+        return;
+      }
+      if (pinnedCalloutState && el("pinned-callout") && !el("pinned-callout").hidden) {
+        pinnedCalloutState = null; el("pinned-callout").hidden = true; desenhar(); return;
+      }
       if (el("cinema-welcome") && !el("cinema-welcome").hidden) { if (window.__closeWelcomeManual) window.__closeWelcomeManual(); return; }
       if (walkChoiceOpen) { fecharWalkChoiceModal(); return; }
       if (el("prancha-modal") && !el("prancha-modal").hidden) { fecharPranchaPopup(); return; }
       if (el("apresentacao-modal") && !el("apresentacao-modal").hidden) { fecharModal(); return; }
       if (peek2DState && el("btn-voltar-slide-2d") && !el("btn-voltar-slide-2d").hidden) { voltarSlide2D(); return; }
       if (walkActive) { sairPasseio(); return; }
+    }
+    if (ev.key === "\\" && !emInput && !algumModalAberto() && !ehEmbed) {
+      ev.preventDefault();
+      if (typeof setGaveta === "function") setGaveta(!document.body.classList.contains("gaveta-fechada"));
+      return;
     }
     if (ev.code === "Space" && !walkActive && !emInput && !walkChoiceOpen && (!el("cinema-welcome") || el("cinema-welcome").hidden)) {
       ev.preventDefault();
@@ -4102,14 +4525,14 @@
       }
       if (key === "PageDown") {
         ev.preventDefault();
-        if (modo4DAberto && Math.ceil(prog4D || 1) < 8) { if (el("hw-4d-next")) el("hw-4d-next").click(); }
+        if (modo4DAberto && (prog4D < 9.95)) { if (el("hw-4d-next")) el("hw-4d-next").click(); }
         else { limparTeclasWalk(); sairPasseio(true); vista("dentro"); }
         return;
       }
       if (key === "PageUp") {
         ev.preventDefault();
-        if (modo4DAberto && Math.ceil(prog4D || 1) > 1) { if (el("hw-4d-prev")) el("hw-4d-prev").click(); }
-        else { limparTeclasWalk(); sairPasseio(true); vista("m4d-8"); }
+        if (modo4DAberto && (prog4D > -0.95)) { if (el("hw-4d-prev")) el("hw-4d-prev").click(); }
+        else { limparTeclasWalk(); sairPasseio(true); vista("m4d-manut"); }
         return;
       }
       if (key === "[") { ev.preventDefault(); if (el("hw-4d-prev")) el("hw-4d-prev").click(); return; }
@@ -4137,214 +4560,105 @@
   window.addEventListener("blur", function () { limparTeclasWalk(); ctrlAtivo = false; atualizarModoPan(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) limparTeclasWalk(); });
 
-  // ---------- Simulador 4D Estilo Warcraft/AoE (Equipe + Fumaça/Faíscas + Áudio + Gantt 14 sem. vs 9 sem.) ----------
+  // ---------- Gaveta Recolhível, Popover ⚙ Visualização, Orçamento Vivo & Motor 4D V6 ----------
+  function toggleVizPop(forceOpen) {
+    var vp = el("viz-pop"), bv = el("btn-viz");
+    if (!vp || !bv) return;
+    var nextOpen = forceOpen !== undefined ? !!forceOpen : vp.hidden;
+    vp.hidden = !nextOpen;
+    bv.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+    bv.classList.toggle("ativo", nextOpen);
+  }
+  if (el("btn-viz")) el("btn-viz").onclick = function (ev) {
+    ev.stopPropagation();
+    toggleVizPop();
+  };
+  document.addEventListener("pointerdown", function (ev) {
+    var vp = el("viz-pop");
+    if (vp && !vp.hidden && !ev.target.closest("#viz-pop, #btn-viz")) toggleVizPop(false);
+  });
+  if (el("btn-env-mob")) el("btn-env-mob").onclick = function () { if (el("btn-env")) el("btn-env").click(); };
+  if (el("btn-vc-mob")) el("btn-vc-mob").onclick = function () {
+    var on = document.body.classList.toggle("vc-mob-on");
+    this.classList.toggle("ativo", on);
+    if (typeof desenhar === "function") desenhar();
+  };
+
+  function setGaveta(fechada) {
+    var fc = !!fechada;
+    document.body.classList.toggle("gaveta-fechada", fc);
+    if (el("btn-gaveta")) el("btn-gaveta").classList.toggle("ativo", !fc);
+    if (!fc && el("dir")) el("dir").hidden = true;
+    toggleVizPop(false);
+    aplicarViewOffset(); tamanho(); desenhar();
+  }
+  window.setGaveta = setGaveta;
+  window.__v6Resize = function () { aplicarViewOffset(); tamanho(); desenhar(); };
+  if (el("btn-recolher")) el("btn-recolher").onclick = function () { setGaveta(true); };
+  if (el("esq-rail")) el("esq-rail").onclick = function () { setGaveta(false); };
+  if (el("btn-gaveta")) el("btn-gaveta").onclick = function () { setGaveta(!document.body.classList.contains("gaveta-fechada")); };
+  if (el("esq")) el("esq").addEventListener("transitionend", function (ev) {
+    if (ev.target === el("esq") && (ev.propertyName === "flex-basis" || ev.propertyName === "transform" || ev.propertyName === "width")) {
+      aplicarViewOffset(); tamanho(); desenhar();
+    }
+  });
+
+  if (el("orc-min")) el("orc-min").onclick = function (ev) {
+    ev.stopPropagation();
+    var rec = document.body.classList.toggle("orc-recolhido");
+    this.textContent = rec ? "▸" : "▾";
+  };
+  if (el("hud-orc")) el("hud-orc").onclick = function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("#orc-min")) return;
+    if (!isMobileUI()) return;
+    if (el("sheet-orc")) el("sheet-orc").hidden = false;
+  };
+  if (el("sorc-close")) el("sorc-close").onclick = function () {
+    if (el("sheet-orc")) el("sheet-orc").hidden = true;
+  };
+
+  var v6Engine = (window.Engine4DV6 && window.Engine4DV6.init) ? window.Engine4DV6.init({
+    THREE: THREE, scene: scene, renderer: renderer, grupos: grupos, M: M,
+    X0: X0, X1: X1, Y0: Y0, Y1: Y1, ZT: ZT,
+    craneGroup: craneGroup, trolleyGroup: trolleyGroup, pisoSpaceXGroup: pisoSpaceXGroup,
+    envTelhasGroup: envTelhasGroup, envCalhasGroup: envCalhasGroup, envCantGroup: envCantGroup, envParafGroup: envParafGroup,
+    getCam: function () { return cam; },
+    isMobile: isMobileUI,
+    isWalkActive: function () { return walkActive; },
+    isModo4D: function () { return modo4DAberto; },
+    getModo: function () { return modo; },
+    vista: vista,
+    desenhar: desenhar,
+    setEnvModo: window.setEnvModo,
+    el: el, pt: pt, brl: brl, esc: esc
+  }) : null;
+
   var GANTT_TOTAL_SEM = 14;
-  var FASES_4D = [
-    { f: 1, short: "Fundações B1/B2 & Graute", ini: 0, fim: 4, fabIni: 0, fabFim: 4, gargalo: true, econ: "−2,5 sem.", tagInd: "IN LOCO · −2,5 sem.", ton: "6,2 t (bases/chumb.)", crit: false, msg: "ETAPA CIVIL IN LOCO (Sem. 0–4): fôrmas, armadura, concretagem, cura >= 75% e graute 60 mm. GARGALO: blocos/cálices pré-moldados cortariam −2,5 semanas operando em paralelo com a fábrica do aço!" },
-    { f: 2, short: "Núcleo Vão 1–2 (Pilares + X)", ini: 4, fim: 6, fabIni: 0, fabFim: 3, gargalo: false, econ: "", tagInd: "Fábrica + Içam.", ton: "24,8 t", crit: true, msg: "CARGA CRÍTICA #1 (Sem. 4–6): pilares VS 500×97 chegam prontos da fábrica e são erguidos por guindaste 30 t; antes do fechamento com X/escoras L5, trabalham em BALANÇO LIVRE de 11,8 m!" },
-    { f: 3, short: "Içamento Treliças (Eixos 1–2)", ini: 5, fim: 7, fabIni: 1, fabFim: 4, gargalo: false, econ: "", tagInd: "Pré-solda Fáb.", ton: "31,4 t", crit: true, msg: "CARGA CRÍTICA #2 (Sem. 5–7): módulos Pratt 2L já vêm soldados da fábrica (L4); o içamento c/ balancim 2 pontos sofre risco de flambagem fora do plano até receber as terças." },
-    { f: 4, short: "Pórticos Restantes (Eixos 3–9)", ini: 6, fim: 9, fabIni: 2, fabFim: 6, gargalo: false, econ: "", tagInd: "Modular Guind.", ton: "62,0 t", crit: false, msg: "AVANÇO MODULAR (Sem. 6–9): os 7 eixos restantes acoplam em sequência ao núcleo 1–2, aparafusando escoras 2L e módulos em X com chave pneumática de alto torque." },
-    { f: 5, short: "Terças, Longarinas & Tirantes", ini: 8, fim: 11, fabIni: 4, fabFim: 7, gargalo: true, econ: "−1,5 sem.", tagInd: "IN LOCO · −1,5 sem.", ton: "77,6 t", crit: false, msg: "GARGALO IN LOCO (Sem. 8–11): montagem em altura de 128 terças, 80 longarinas e 480 tirantes Ø16 (540× L6) peça a peça! Cassetes pré-montados no solo poupariam −1,5 semana." },
-    { f: 6, short: "Vigas Rolamento & Trilho TR-37", ini: 9, fim: 11, fabIni: 5, fabFim: 8, gargalo: false, econ: "", tagInd: "Laser + L3", ton: "91,9 t", crit: true, msg: "CARGA CRÍTICA #3 (Sem. 9–11): içamento de PSA 600×109 (816 kg/vão) sobre consoles (+7,88 m) com alinhamento a laser do trilho TR-37 e aperto L3 (4× Ø19 A325)." },
-    { f: 7, short: "Oitões W A572 & Portão 4×4", ini: 10, fim: 12, fabIni: 7, fabFim: 9, gargalo: false, econ: "", tagInd: "Empenas W 250", ton: "96,6 t", crit: false, msg: "FECHAMENTO EMPENAS (Sem. 10–12): pilares de fechamento W 250×32,7 + mãos-francesas L 51 e requadro do portão 4×4 m fecham a rigidez das extremidades." },
-    { f: 8, short: "Telhas TR-40, Calha & Rufos", ini: 11, fim: 14, fabIni: 8, fabFim: 10, gargalo: true, econ: "−1,0 sem.", tagInd: "IN LOCO · −1,0 sem.", ton: "96,6 t (100% E3)", crit: true, msg: "GARGALO IN LOCO & CARGA #4 (Sem. 11–14): 4.200 parafusos EPDM (Onda Alta), calha nº 24 + contrarrufo contínuo e descidas PVC DN150; cobertura antes das paredes cria Cpi=+0,80!" }
-  ];
+  var FASES_4D = (v6Engine && v6Engine.schedule && v6Engine.schedule.fases) ? v6Engine.schedule.fases : [];
 
-  // Equipe Warcraft/AoE 4D + Nuvens de Poeira/Fumaça + Faíscas de Solda/Parafusadeira
-  var workers4DGroup = new THREE.Group(); workers4DGroup.visible = false; scene.add(workers4DGroup);
-  var smoke4DGroup = new THREE.Group(); smoke4DGroup.visible = false; scene.add(smoke4DGroup);
-  var sparks4DGroup = new THREE.Group(); sparks4DGroup.visible = false; scene.add(sparks4DGroup);
-  var workers4DList = [], smoke4DPuffs = [], sparks4DList = [];
-  var WORK_SPOTS_4D = {
-    1: [[7500, -480, 0], [0, -480, 0], [15000, -480, 0], [7500, 16950, 0], [22500, -480, 0], [30000, -480, 0]],
-    2: [[7200, -420, 0], [3800, 150, 3940], [7200, 180, 7880], [280, -420, 0], [7500, 16500, 3940], [3750, 16500, 0]],
-    3: [[7500, 4400, 10300], [7500, 8310, 11800], [7500, 12200, 10300], [0, 8310, 11800], [0, 3500, 10300], [7500, 2000, 10300]],
-    4: [[22500, -400, 0], [30000, 150, 7880], [37500, -400, 0], [45000, 8310, 11200], [52500, 16600, 3940], [26250, 0, 10800]],
-    5: [[11250, 4300, 11500], [18750, 12200, 11500], [26250, 2400, 11300], [33750, -320, 8200], [41250, 16800, 6200], [48750, 8310, 12100]],
-    6: [[7500, 560, 8150], [15000, 560, 8150], [22500, 560, 8450], [11250, 16060, 8150], [30000, 16060, 8450], [3750, 560, 7950]],
-    7: [[320, 4379, 4200], [320, 12241, 4200], [320, 8310, 4050], [59680, 4379, 4200], [59680, 12241, 8200], [320, 6310, 0]],
-    8: [[33500, 385, 11400], [38500, 4500, 11800], [43500, 12200, 11800], [48500, 385, 11400], [53500, 8310, 12350], [31200, 16235, 11400]]
+  if (el("btn-mini-mapa")) el("btn-mini-mapa").onclick = function () {
+    if (!v6Engine) return;
+    if (v6Engine.getMode() === "mapa") v6Engine.closeMode();
+    else v6Engine.openMode("mapa");
   };
-  (function () {
-    var gBox = new THREE.BoxGeometry(1, 1, 1);
-    var gHead = new THREE.SphereGeometry(110, 10, 8);
-    var gHel = new THREE.SphereGeometry(128, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55);
-    var mSkin = new THREE.MeshLambertMaterial({ color: 0xd9b596 });
-    var mPants = new THREE.MeshLambertMaterial({ color: 0x1e293b });
-    var mTool = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
-    var mHard1 = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
-    var mHard2 = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
-    var vestCols = [0xf97316, 0xeab308, 0x22c55e, 0x0ea5e9, 0xf97316, 0xec4899];
-    for (var wi = 0; wi < 6; wi++) {
-      var wg = new THREE.Group();
-      var mVest = new THREE.MeshLambertMaterial({ color: vestCols[wi % vestCols.length] });
-      function bx(w, d, h, mt, px, py, pz) { var m = new THREE.Mesh(gBox, mt); m.scale.set(w, d, h); m.position.set(px, py, pz); m.raycast = function () {}; return m; }
-      var lLeg = bx(115, 115, 760, mPants, 0, 85, 380), rLeg = bx(115, 115, 760, mPants, 0, -85, 380);
-      var torso = bx(210, 340, 520, mVest, 0, 0, 1020);
-      var lArm = new THREE.Group(); lArm.position.set(0, 215, 1240); lArm.add(bx(95, 95, 450, mSkin, 0, 0, -210));
-      var rArm = new THREE.Group(); rArm.position.set(0, -215, 1240); rArm.add(bx(95, 95, 450, mSkin, 0, 0, -210));
-      // Ferramenta Warcraft/AoE (marreta / parafusadeira / tocha de solda)
-      var toolMesh = bx(380, 95, 110, mTool, 190, 0, -400);
-      rArm.add(toolMesh);
-      var hd = new THREE.Mesh(gHead, mSkin); hd.position.set(0, 0, 1460); hd.raycast = function () {};
-      var hl = new THREE.Mesh(gHel, wi % 2 === 0 ? mHard1 : mHard2); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0, 1485); hl.raycast = function () {};
-      wg.add(lLeg, rLeg, torso, lArm, rArm, hd, hl);
-      workers4DGroup.add(wg);
-      workers4DList.push({ grp: wg, rArm: rArm, lArm: lArm, phaseOffset: wi * 1.15, spot: [7500, 0, 0] });
-    }
-    var gSmoke = new THREE.SphereGeometry(1, 9, 7);
-    for (var si = 0; si < 24; si++) {
-      var smMat = new THREE.MeshBasicMaterial({ color: si % 3 === 0 ? 0xfef3c7 : 0xe2e8f0, transparent: true, opacity: 0.55, depthWrite: false });
-      var sm = new THREE.Mesh(gSmoke, smMat); sm.raycast = function () {};
-      smoke4DGroup.add(sm);
-      smoke4DPuffs.push({ mesh: sm, mat: smMat, workerIdx: si % 6, life: (si * 0.17) % 1.0, dx: ((si % 5) - 2) * 160, dy: (((si * 3) % 5) - 2) * 160 });
-    }
-    var gSpark = new THREE.BoxGeometry(85, 85, 85);
-    for (var ki = 0; ki < 18; ki++) {
-      var skMat = new THREE.MeshBasicMaterial({ color: ki % 2 === 0 ? 0xfacc15 : 0x38bdf8, transparent: true, opacity: 0.9 });
-      var sk = new THREE.Mesh(gSpark, skMat); sk.raycast = function () {};
-      sparks4DGroup.add(sk);
-      sparks4DList.push({ mesh: sk, mat: skMat, workerIdx: ki % 6, phase: ki * 0.43 });
-    }
-  })();
-
-  // Som procedural Web Audio estilo Warcraft / AoE (opt-in por botão, zero erro em autoplay)
-  var sfx4DEnabled = false, _audioCtx = null, _lastSfxTs = 0, _lastPhaseAudio = -1;
-  function toggleSom4D(forceState) {
-    sfx4DEnabled = forceState !== undefined ? !!forceState : !sfx4DEnabled;
-    if (sfx4DEnabled) {
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (AC && !_audioCtx) _audioCtx = new AC();
-        if (_audioCtx && _audioCtx.state === "suspended") _audioCtx.resume();
-        playHammerHit(1.0);
-      } catch (e) { sfx4DEnabled = false; }
-    }
-    [el("h4-som"), el("hw-4d-som")].forEach(function (b) {
-      if (!b) return;
-      b.classList.toggle("ativo", sfx4DEnabled);
-      b.textContent = sfx4DEnabled ? "🔊 Som: ON" : (b.id === "h4-som" ? "🔇 Som 4D" : "🔇 Som");
-    });
-  }
-  function playHammerHit(pitchMul) {
-    if (!sfx4DEnabled || !_audioCtx) return;
-    try {
-      var now = _audioCtx.currentTime;
-      var osc = _audioCtx.createOscillator(), gain = _audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(320 * (pitchMul || 1), now);
-      osc.frequency.exponentialRampToValueAtTime(95, now + 0.085);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.connect(gain); gain.connect(_audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.095);
-    } catch (e) {}
-  }
-  if (el("h4-som")) el("h4-som").onclick = function () { toggleSom4D(); this.blur(); };
-  if (el("hw-4d-som")) el("hw-4d-som").onclick = function () { toggleSom4D(); this.blur(); };
-
-  var gantt4DOpen = true;
-  function renderGantt4D(faseInt) {
-    var box = el("h4-gantt");
-    if (!box) return;
-    box.hidden = !gantt4DOpen;
-    if (!gantt4DOpen) return;
-    var html = "<div class='g4-grid'>";
-    FASES_4D.forEach(function (fd) {
-      var fabLeft = (fd.fabIni / GANTT_TOTAL_SEM) * 100, fabW = ((fd.fabFim - fd.fabIni) / GANTT_TOTAL_SEM) * 100;
-      var locLeft = (fd.ini / GANTT_TOTAL_SEM) * 100, locW = ((fd.fim - fd.ini) / GANTT_TOTAL_SEM) * 100;
-      html += "<div class='g4-row" + (fd.f === faseInt ? " on" : "") + (fd.gargalo ? " gargalo" : "") + "' data-gf='" + fd.f + "'>"
-        + "<div class='g4-nm'><span><b>" + fd.f + ".</b>" + esc(fd.short) + "</span><em>" + (fd.fim - fd.ini) + "s</em></div>"
-        + "<div class='g4-track'><i class='g4-bar-fab' style='left:" + fabLeft.toFixed(1) + "%;width:" + fabW.toFixed(1) + "%' data-tip='Fabricação paralela em fábrica' data-tip-cat='CRONOGRAMA'></i>"
-        + "<i class='g4-bar-loc' style='left:" + locLeft.toFixed(1) + "%;width:" + locW.toFixed(1) + "%'></i></div>"
-        + "<div class='g4-tag" + (fd.gargalo ? " ind" : "") + "'>" + esc(fd.tagInd) + "</div></div>";
-    });
-    html += "</div><div class='g4-axis'><span>Etapa (laranja = fábrica)</span><div class='g4-axis-nums'><span>0</span><span>4</span><span>8</span><span>12</span><span>14 sem.</span></div><span>Foco In Loco</span></div>"
-      + "<div class='g4-foot'><span>Convencional: <b>~14 semanas</b> (~3,5 meses)</span><span>Industrializando gargalos (F1+F5+F8): <b>~9 semanas (−36%)</b></span></div>";
-    box.innerHTML = html;
-    if (window.__trEl) window.__trEl(box);
-    box.querySelectorAll(".g4-row").forEach(function (r) {
-      r.onclick = function () {
-        var fn = Number(r.getAttribute("data-gf"));
-        play4D = false;
-        if (!walkActive && state.vista && state.vista.indexOf("m4d-") === 0) vista("m4d-" + fn);
-        else aplicarProgresso4D(fn);
-      };
-    });
-  }
-  if (el("h4-gantt-btn")) el("h4-gantt-btn").onclick = function () {
-    gantt4DOpen = !gantt4DOpen;
-    this.classList.toggle("ativo", gantt4DOpen);
-    if (modo4DAberto) renderGantt4D(Math.max(1, Math.min(8, Math.ceil(prog4D || 1))));
-    this.blur();
+  if (el("btn-mini-escritorio")) el("btn-mini-escritorio").onclick = function () {
+    if (!v6Engine) return;
+    if (v6Engine.getMode() === "escritorio") v6Engine.closeMode();
+    else v6Engine.openMode("escritorio");
   };
 
-  var vfx4DRafId = 0, _vfxPrevTs = 0;
-  function stepWorkersVfx(ag) {
-    if (!modo4DAberto) return;
-    var fInt = Math.max(1, Math.min(8, Math.ceil(prog4D || 1)));
-    var spots = WORK_SPOTS_4D[fInt] || WORK_SPOTS_4D[1];
-    workers4DGroup.visible = true;
-    smoke4DGroup.visible = true;
-    sparks4DGroup.visible = true;
-    var sec = ag * 0.001;
-    for (var wi = 0; wi < workers4DList.length; wi++) {
-      var w = workers4DList[wi];
-      var sp = spots[wi % spots.length];
-      w.grp.position.set(sp[0] + Math.sin(sec * 1.4 + w.phaseOffset) * 180, sp[1] + Math.cos(sec * 1.1 + w.phaseOffset) * 180, sp[2]);
-      w.grp.rotation.z = sec * 0.7 + w.phaseOffset;
-      var swing = Math.sin(sec * 9.5 + w.phaseOffset);
-      w.rArm.rotation.y = -0.65 + swing * 0.95;
-      w.lArm.rotation.y = 0.25 - swing * 0.35;
-    }
-    var dt = _vfxPrevTs ? Math.min(0.08, (ag - _vfxPrevTs) / 1000) : 0.016;
-    _vfxPrevTs = ag;
-    for (var si = 0; si < smoke4DPuffs.length; si++) {
-      var pf = smoke4DPuffs[si];
-      pf.life = (pf.life + dt * 0.68) % 1.0;
-      var wk = workers4DList[pf.workerIdx];
-      var sz = 110 + pf.life * 320;
-      pf.mesh.scale.set(sz, sz, sz * 0.78);
-      pf.mesh.position.set(wk.grp.position.x + pf.dx * pf.life, wk.grp.position.y + pf.dy * pf.life, wk.grp.position.z + 320 + pf.life * 1450);
-      pf.mat.opacity = Math.max(0, (1.0 - pf.life) * 0.62);
-    }
-    for (var ki = 0; ki < sparks4DList.length; ki++) {
-      var spk = sparks4DList[ki];
-      var wk2 = workers4DList[spk.workerIdx];
-      var burst = (sec * 4.5 + spk.phase) % 1.0;
-      spk.mesh.position.set(
-        wk2.grp.position.x + Math.cos(spk.phase * 7) * burst * 420,
-        wk2.grp.position.y + Math.sin(spk.phase * 11) * burst * 420,
-        wk2.grp.position.z + 950 + burst * 650 - burst * burst * 420
-      );
-      var scS = (1.0 - burst) * 1.1;
-      spk.mesh.scale.set(scS, scS, scS);
-      spk.mat.opacity = 1.0 - burst;
-    }
-    if (sfx4DEnabled && (ag - _lastSfxTs > 290)) {
-      _lastSfxTs = ag;
-      playHammerHit(0.85 + (fInt * 0.05) + Math.random() * 0.25);
-    }
-  }
-  function tickVfx4D(ag) {
-    if (!modo4DAberto) { vfx4DRafId = 0; _vfxPrevTs = 0; return; }
-    var modalAb = (el("apresentacao-modal") && !el("apresentacao-modal").hidden) || (el("prancha-modal") && !el("prancha-modal").hidden);
-    if (!modalAb && !document.hidden) {
-      stepWorkersVfx(ag);
-      if (!walkActive && !play4D && !(animLigAtiva && ligacoesGroup.visible)) desenhar();
-    }
-    vfx4DRafId = requestAnimationFrame(tickVfx4D);
-  }
-  function iniciarVfx4D() {
-    if (!vfx4DRafId) { _vfxPrevTs = 0; vfx4DRafId = requestAnimationFrame(tickVfx4D); }
-  }
-  function pararVfx4D() {
-    if (vfx4DRafId) { cancelAnimationFrame(vfx4DRafId); vfx4DRafId = 0; }
-    workers4DGroup.visible = false; smoke4DGroup.visible = false; sparks4DGroup.visible = false;
+  function syncHud4DRailVis() {
+    var semui = document.body.classList.contains("semui");
+    var showBar = !!(modo4DAberto && !walkActive && !rail4DMinimized && !ehEmbed && !semui);
+    var showFab = !!(modo4DAberto && (walkActive || rail4DMinimized) && !ehEmbed && !semui);
+    if (el("hud-4d-rail")) el("hud-4d-rail").hidden = !showBar;
+    if (el("h4-rail-fab")) el("h4-rail-fab").hidden = !showFab;
+    if (el("stage-minis")) el("stage-minis").hidden = !(modo4DAberto && !walkActive && !ehEmbed && !semui);
   }
 
+  // Setas 3D de Cargas Críticas nas Fases de Campo (0..7)
   var cargas4DGroup = new THREE.Group(); cargas4DGroup.visible = false; scene.add(cargas4DGroup);
-  var arrowsPorFase = { 1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[] };
+  var arrowsPorFase = { 0:[],1:[],2:[],3:[],4:[],5:[],6:[],7:[] };
   (function () {
     function seta4D(fase, orig, dir, len, cor, headLen, headWid) {
       var d = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
@@ -4352,171 +4666,281 @@
       ah.traverse(function (o) { if (o.raycast) o.raycast = function () {}; });
       cargas4DGroup.add(ah); arrowsPorFase[fase].push(ah);
     }
-    [0, 7500, 15000].forEach(function (ex) { seta4D(1, [ex, 0, 1400], [0, 0, -1], 1300, 0x16a34a, 420, 260); seta4D(1, [ex, 16620, 1400], [0, 0, -1], 1300, 0x16a34a, 420, 260); });
-    [0, 7500].forEach(function (ex) { [5000, 8000, 11000].forEach(function (zz) { seta4D(2, [ex, -2200, zz], [0, 1, 0], 1950, 0xef4444, 580, 320); }); seta4D(2, [ex - 2000, 0, 11600], [1, 0, 0], 1800, 0xf97316, 540, 300); });
-    [7500].forEach(function (ex) { seta4D(3, [ex, 4400, 11800], [0, 0, 1], 2400, 0x0284c7, 650, 350); seta4D(3, [ex, 12200, 11800], [0, 0, 1], 2400, 0x0284c7, 650, 350); seta4D(3, [ex - 1900, 8310, 12100], [1, 0, 0], 1750, 0xef4444, 560, 320); seta4D(3, [ex + 1900, 8310, 12100], [-1, 0, 0], 1750, 0xef4444, 560, 320); });
-    [22500, 30000, 37500, 52500].forEach(function (ex) { seta4D(4, [ex - 2100, 0, 9500], [1, 0, 0], 1900, 0xf97316, 560, 300); seta4D(4, [ex - 2100, 16620, 9500], [1, 0, 0], 1900, 0xf97316, 560, 300); });
-    [11250, 26250, 41250].forEach(function (xx) { seta4D(5, [xx, 4400, 13400], [0, 0, -1], 1450, 0x0284c7, 450, 260); seta4D(5, [xx, 12200, 13400], [0, 0, -1], 1450, 0x0284c7, 450, 260); });
-    [3750, 11250, 18750].forEach(function (xx) { seta4D(6, [xx, 560, 8550], [0, 0, 1], 1800, 0x0284c7, 500, 280); });
-    [7500, 15000].forEach(function (ex) { seta4D(6, [ex, 560, 9800], [0, 0, -1], 1700, 0xef4444, 520, 300); });
-    [6000, 10600].forEach(function (yy) { seta4D(7, [-2400, yy, 6800], [1, 0, 0], 2100, 0xf97316, 580, 320); seta4D(7, [62400, yy, 6800], [-1, 0, 0], 2100, 0xf97316, 580, 320); });
-    for (var px = 7500; px <= 52500; px += 15000) [4200, 12400].forEach(function (py) { seta4D(8, [px, py, 10200], [0, 0, 1], 2100, 0xef4444, 620, 340); });
+    [0, 7500, 15000].forEach(function (ex) { seta4D(0, [ex, 0, 1400], [0, 0, -1], 1300, 0x16a34a, 420, 260); seta4D(0, [ex, 16620, 1400], [0, 0, -1], 1300, 0x16a34a, 420, 260); });
+    [0, 7500].forEach(function (ex) { [5000, 8000, 11000].forEach(function (zz) { seta4D(1, [ex, -2200, zz], [0, 1, 0], 1950, 0xef4444, 580, 320); }); seta4D(1, [ex - 2000, 0, 11600], [1, 0, 0], 1800, 0xf97316, 540, 300); });
+    [7500].forEach(function (ex) { seta4D(2, [ex, 4400, 11800], [0, 0, 1], 2400, 0x0284c7, 650, 350); seta4D(2, [ex, 12200, 11800], [0, 0, 1], 2400, 0x0284c7, 650, 350); seta4D(2, [ex - 1900, 8310, 12100], [1, 0, 0], 1750, 0xef4444, 560, 320); seta4D(2, [ex + 1900, 8310, 12100], [-1, 0, 0], 1750, 0xef4444, 560, 320); });
+    [22500, 30000, 37500, 52500].forEach(function (ex) { seta4D(3, [ex - 2100, 0, 9500], [1, 0, 0], 1900, 0xf97316, 560, 300); seta4D(3, [ex - 2100, 16620, 9500], [1, 0, 0], 1900, 0xf97316, 560, 300); });
+    [11250, 26250, 41250].forEach(function (xx) { seta4D(4, [xx, 4400, 13400], [0, 0, -1], 1450, 0x0284c7, 450, 260); seta4D(4, [xx, 12200, 13400], [0, 0, -1], 1450, 0x0284c7, 450, 260); });
+    [3750, 11250, 18750].forEach(function (xx) { seta4D(5, [xx, 560, 8550], [0, 0, 1], 1800, 0x0284c7, 500, 280); });
+    [7500, 15000].forEach(function (ex) { seta4D(5, [ex, 560, 9800], [0, 0, -1], 1700, 0xef4444, 520, 300); });
+    [6000, 10600].forEach(function (yy) { seta4D(6, [-2400, yy, 6800], [1, 0, 0], 2100, 0xf97316, 580, 320); seta4D(6, [62400, yy, 6800], [-1, 0, 0], 2100, 0xf97316, 580, 320); });
+    for (var px = 7500; px <= 52500; px += 15000) [4200, 12400].forEach(function (py) { seta4D(7, [px, py, 10200], [0, 0, 1], 2100, 0xef4444, 620, 340); });
   })();
 
-  for (var fi = 1; fi <= 8; fi++) {
-    (function (fn) {
-      var bp = document.createElement("button"); bp.textContent = "Fase " + fn; bp.dataset.f = fn;
-      bp.onclick = function () { play4D = false; el("h4-play").textContent = "▶ Auto"; el("h4-play").classList.remove("ativo"); aplicarProgresso4D(fn); };
-      el("h4-pills").appendChild(bp);
-    })(fi);
+  function renderGantt4D(activePhase) {
+    var box = el("h4-gantt");
+    if (!box || !FASES_4D.length) return;
+    box.hidden = false;
+    var spanTotal = 30; // -16..14 semanas (Engenharia 16 sem. > Obra 14 sem.)
+    var html = "<div class='g4-grid'>";
+    FASES_4D.forEach(function (fd) {
+      var f = fd.fase;
+      var isGarg = (f === 0 || f === 4 || f === 7);
+      var lbl = (f >= 0 ? ("F" + f) : "F−1") + ". " + (fd.curto || fd.nome || "");
+      var trackHtml = "";
+      if (fd.semanas && fd.semanas.length === 2) {
+        var s0 = fd.semanas[0], s1 = fd.semanas[1];
+        var leftP = ((s0 + 16) / spanTotal) * 100;
+        var wP = Math.max(4, ((s1 - s0) / spanTotal) * 100);
+        if (f > 0 && f <= 7) {
+          var fL = ((Math.max(0, s0 - 3) + 16) / spanTotal) * 100;
+          var fW = Math.max(4, ((Math.max(1, s0 - Math.max(0, s0 - 3))) / spanTotal) * 100);
+          trackHtml += "<i class='g4-bar-fab' style='left:" + fL.toFixed(1) + "%;width:" + fW.toFixed(1) + "%'></i>";
+        }
+        trackHtml += "<i class='g4-bar-loc' style='left:" + leftP.toFixed(1) + "%;width:" + wP.toFixed(1) + "%;background:" + esc(fd.cor || "#2563eb") + "'></i>";
+      } else {
+        trackHtml = "<i class='g4-bar-loc' style='left:60%;width:40%;background:repeating-linear-gradient(90deg,#16a34a 0 6px,#86efac 6px 10px)'></i>";
+      }
+      html += "<div class='g4-row" + (f === activePhase ? " on" : "") + (isGarg ? " gargalo" : "") + "' data-gf='" + f + "'>"
+        + "<div class='g4-nm'><span><b>" + esc(lbl) + "</b></span><em>" + (fd.semanas ? ((fd.semanas[1] - fd.semanas[0]) + "s") : "10a") + "</em></div>"
+        + "<div class='g4-track'>" + trackHtml + "</div></div>";
+    });
+    html += "</div><div class='g4-axis'><span>Engenharia 16 sem. × Obra 14 sem.</span><div class='g4-axis-nums'><span>−16</span><span>0</span><span>7</span><span>14s</span></div></div>"
+      + "<div class='g4-foot'><span>Convencional: <b>14 sem. campo</b> (+16 eng.)</span><span>Gargalos F0+F4+F7 industrializados: <b>~9 sem. (−36%)</b></span></div>";
+    box.innerHTML = html;
+    if (window.__trEl) window.__trEl(box);
+    box.querySelectorAll(".g4-row").forEach(function (r) {
+      r.onclick = function () {
+        var fn = Number(r.getAttribute("data-gf"));
+        if (window.v6JumpToPhase) window.v6JumpToPhase(fn);
+      };
+    });
   }
 
-  var modo4DAberto = false, play4D = false, mostrarCargas4D = true, prog4D = 8, raf4D = 0, ts4D = 0;
-  function aplicarProgresso4D(prog) {
-    prog4D = Math.max(0.05, Math.min(8, prog));
-    el("sl-4d").value = prog4D.toFixed(2);
-    var faseInt = Math.max(1, Math.min(8, Math.ceil(prog4D || 0.01)));
-    var restaurar = !modo4DAberto;
-    grupos.forEach(function (g) {
-      var posAttr = g.malha.geometry.getAttribute("position"), arr = posAttr.array, orig = g.posOrig;
-      if (restaurar) {
-        arr.set(orig);
-        g.arestas.visible = g.visivel && el("arestas").checked;
-        g.malha.geometry.setAttribute("color", new THREE.BufferAttribute(modo === "u" ? g.cu : g.cg, 3));
-      } else {
-        var grPronto = prog4D >= (g.maxFase || 8) - 0.01;
-        g.arestas.visible = g.visivel && el("arestas").checked && grPronto;
-        var cArr = g.c4d, cOrig = g.cg;
-        g.pecas.forEach(function (p) {
-          var lim0 = (p.fase4d - 1) + p.ordemX * 0.62, lim1 = lim0 + 0.36, k0 = p.k0, k1 = k0 + p.kLen;
-          if (prog4D >= lim1) { for (var k = k0; k < k1; k++) arr[k] = orig[k]; }
-          else if (prog4D <= lim0) { for (var k = k0; k < k1; k += 3) { arr[k] = orig[k0]; arr[k + 1] = orig[k0 + 1]; arr[k + 2] = -99999; } }
-          else { var u = (prog4D - lim0) / (lim1 - lim0), dz = (1 - (1 - Math.pow(1 - u, 3))) * 2600; for (var k = k0; k < k1; k += 3) { arr[k] = orig[k]; arr[k + 1] = orig[k + 1]; arr[k + 2] = orig[k + 2] + dz; } }
-          if (modo === "grupo") {
-            var isCur = (p.fase4d === faseInt);
-            for (var c = k0; c < k1; c += 3) {
-              if (isCur) {
-                cArr[c] = Math.min(1, cOrig[c] * 1.18 + 0.06);
-                cArr[c + 1] = Math.min(1, cOrig[c + 1] * 1.18 + 0.06);
-                cArr[c + 2] = Math.min(1, cOrig[c + 2] * 1.18 + 0.06);
-              } else {
-                cArr[c] = cOrig[c] * 0.44 + 0.36;
-                cArr[c + 1] = cOrig[c + 1] * 0.44 + 0.36;
-                cArr[c + 2] = cOrig[c + 2] * 0.44 + 0.36;
-              }
-            }
-          }
-        });
-        if (modo === "grupo") {
-          g.malha.geometry.setAttribute("color", new THREE.BufferAttribute(cArr, 3));
-          g.malha.geometry.getAttribute("color").needsUpdate = true;
-        }
-      }
-      posAttr.needsUpdate = true;
+  var modo4DAberto = false, play4D = false, mostrarCargas4D = true, prog4D = 8, rail4DMinimized = false;
+  var SPEEDS_4D = [1, 2, 4, 8], speed4DIdx = 1;
+  var v6DynRaf = 0, v6DynPrevTs = 0;
+
+  function updatePlayButtonsUI() {
+    [el("h4-play"), el("h4-rail-play")].forEach(function (b) {
+      if (!b) return;
+      b.classList.toggle("ativo", play4D);
+      b.textContent = play4D ? "⏸" : "▶";
     });
+    if (el("h4-speed")) el("h4-speed").textContent = SPEEDS_4D[speed4DIdx] + "×";
+  }
+
+  function ensureV6DynLoop() {
+    if (!modo4DAberto) {
+      if (v6DynRaf) { cancelAnimationFrame(v6DynRaf); v6DynRaf = 0; }
+      v6DynPrevTs = 0;
+      return;
+    }
+    if (v6DynRaf) return;
+    v6DynPrevTs = 0;
+    var step = function (ag) {
+      if (!modo4DAberto) { v6DynRaf = 0; v6DynPrevTs = 0; return; }
+      var modalAb = (el("apresentacao-modal") && !el("apresentacao-modal").hidden) || (el("prancha-modal") && !el("prancha-modal").hidden);
+      var dt = v6DynPrevTs ? Math.min(0.05, (ag - v6DynPrevTs) / 1000) : 0.016;
+      v6DynPrevTs = ag;
+      if (!modalAb && !document.hidden) {
+        if (play4D) {
+          var nxt = prog4D + dt * 0.16 * SPEEDS_4D[speed4DIdx];
+          if (nxt >= 10) {
+            aplicarProgresso4D(10, { isScrub: false });
+            play4D = false;
+            updatePlayButtonsUI();
+          } else {
+            aplicarProgresso4D(nxt, { isScrub: false });
+          }
+        }
+        if (v6Engine) v6Engine.tickDynamic(dt);
+        if (!walkActive && !play4D && !(animLigAtiva && ligacoesGroup.visible)) desenhar();
+      }
+      v6DynRaf = requestAnimationFrame(step);
+    };
+    v6DynRaf = requestAnimationFrame(step);
+  }
+
+  function aplicarProgresso4D(prog, opts) {
+    prog4D = Math.max(-1, Math.min(10, Number(prog || 0)));
+    if (el("sl-4d")) el("sl-4d").value = prog4D.toFixed(3);
+    var activePhase = prog4D < 0 ? -1 : (prog4D >= 9 ? 9 : Math.floor(prog4D));
+    if (v6Engine) v6Engine.applyProgress(prog4D, opts || {});
     atualizarInstanciasLig4D(modo4DAberto, prog4D);
     atualizarBoltsAnim(explosaoAtual, modo4DAberto, prog4D);
-    aplicarEnvoltoria((VISTAS[state.vista] && VISTAS[state.vista].isLig) || (modo4DAberto && prog4D < 7.15));
+    aplicarEnvoltoria((VISTAS[state.vista] && VISTAS[state.vista].isLig) || (modo4DAberto && prog4D < 7.0));
     atualizarVisibilidadePiso();
     if (typeof atualizarVisibilidadePonte === "function") atualizarVisibilidadePonte();
-    cargas4DGroup.visible = modo4DAberto && mostrarCargas4D;
-    Object.keys(arrowsPorFase).forEach(function (fk) { arrowsPorFase[fk].forEach(function (ah) { ah.visible = Number(fk) === faseInt; }); });
-    var infoF = FASES_4D[faseInt - 1];
-    el("h4-tit").textContent = "Fase " + infoF.f + "/8 · " + (infoF.tit || infoF.short); el("h4-ton").textContent = infoF.ton + " montadas · Sem. " + infoF.ini + "–" + infoF.fim;
-    el("h4-crit").textContent = infoF.msg; el("h4-crit").classList.toggle("ok", !infoF.crit);
-    Array.prototype.forEach.call(el("h4-pills").children, function (b) { b.classList.toggle("ativo", Number(b.dataset.f) === faseInt); });
-    el("h4-prev").disabled = faseInt <= 1; el("h4-next").disabled = faseInt >= 8;
+    cargas4DGroup.visible = modo4DAberto && mostrarCargas4D && activePhase >= 0 && activePhase <= 7;
+    Object.keys(arrowsPorFase).forEach(function (fk) { arrowsPorFase[fk].forEach(function (ah) { ah.visible = Number(fk) === activePhase; }); });
+
+    var subNow = v6Engine ? v6Engine.findSubAt(prog4D) : null;
+    var faseObj = FASES_4D.filter(function (f) { return f.fase === activePhase; })[0] || FASES_4D[0];
+    if (el("h4-crit") && subNow) {
+      var critTxt = (subNow.id || "") + " · " + (subNow.descricao || subNow.nome || "");
+      el("h4-crit").textContent = critTxt;
+      var isWarn = (subNow.alerta || "").toLowerCase().indexOf("crit") >= 0 || (subNow.id || "").indexOf("G") >= 0;
+      el("h4-crit").classList.toggle("ok", !isWarn);
+    } else if (el("h4-crit") && faseObj) {
+      el("h4-crit").textContent = faseObj.nome || "";
+      el("h4-crit").classList.toggle("ok", true);
+    }
+    [el("h4-prev"), el("h4-rail-prev")].forEach(function (b) { if (b) b.disabled = (activePhase <= -1 && prog4D <= -0.95); });
+    [el("h4-next"), el("h4-rail-next")].forEach(function (b) { if (b) b.disabled = (prog4D >= 9.95); });
+
     if (modo4DAberto) {
-      state.fase4d = String(faseInt);
-      renderGantt4D(faseInt);
-      if (window.__trEl) window.__trEl(el("hud-4d"));
-      stepWorkersVfx(performance.now());
-      iniciarVfx4D();
-      if (_lastPhaseAudio !== faseInt) { _lastPhaseAudio = faseInt; playHammerHit(1.25); }
+      state.fase = String(activePhase);
+      state.fase4d = (activePhase >= 0 && activePhase <= 7) ? String(activePhase + 1) : "";
+      renderGantt4D(activePhase);
+      ensureV6DynLoop();
     } else {
-      pararVfx4D();
+      if (v6DynRaf) { cancelAnimationFrame(v6DynRaf); v6DynRaf = 0; }
     }
     if (walkActive) atualizarHudWalk();
     desenhar();
   }
-  function tick4D(ag) {
-    if (!play4D) return;
-    var dt = ts4D ? Math.min(0.05, (ag - ts4D) / 1000) : 0.016; ts4D = ag;
-    var nxt = prog4D + dt * 0.35;
-    if (nxt >= 8) { aplicarProgresso4D(8); play4D = false; el("h4-play").textContent = "▶ Auto"; el("h4-play").classList.remove("ativo"); if (walkActive) atualizarHudWalk(); return; }
-    aplicarProgresso4D(nxt); raf4D = requestAnimationFrame(tick4D);
-  }
+
   function abrirMontagem4D(faseIni, autoPlay, fromPop) {
     ativarCorteL1(false);
-    modo4DAberto = true; el("hud-4d").hidden = !!walkActive; el("ajuda").hidden = true;
-    el("hud-4d").style.bottom = "14px";
-    el("btn-mont4d").classList.add("ativo");
+    modo4DAberto = true;
+    rail4DMinimized = false;
+    document.body.classList.add("modo-4d");
+    syncHud4DRailVis();
+    if (el("btn-mont4d")) el("btn-mont4d").classList.add("ativo");
     grupos.forEach(function (g) { g.visivel = true; }); aplicar();
-    if (!walkActive && (state.vista === "dentro" || state.vista.indexOf("lig-") === 0)) vista("m4d-" + (faseIni || 1), true);
-    aplicarProgresso4D(faseIni !== undefined ? faseIni : 1);
+    var pTarget = (faseIni !== undefined && !isNaN(Number(faseIni))) ? Number(faseIni) : -0.5;
+    aplicarProgresso4D(pTarget, { isScrub: true });
+    if (!fromPop && !isMobileUI() && !ehEmbed) {
+      setGaveta(false);
+      window.abaSidebar("cron", true);
+    }
     play4D = !!autoPlay;
-    el("h4-play").textContent = play4D ? "⏸ Pausar" : "▶ Auto";
-    el("h4-play").classList.toggle("ativo", play4D);
-    if (play4D && !raf4D) { ts4D = 0; raf4D = requestAnimationFrame(tick4D); }
+    updatePlayButtonsUI();
+    ensureV6DynLoop();
     if (!fromPop) syncUrl(true);
   }
   function fecharMontagem4D(fromPop) {
-    modo4DAberto = false; play4D = false; state.fase4d = "";
-    pararVfx4D();
-    if (raf4D) { cancelAnimationFrame(raf4D); raf4D = 0; }
-    el("hud-4d").hidden = true; el("btn-mont4d").classList.remove("ativo"); el("ajuda").hidden = !!walkActive;
-    cargas4DGroup.visible = false; aplicarProgresso4D(8);
+    modo4DAberto = false; play4D = false; state.fase = ""; state.fase4d = "";
+    document.body.classList.remove("modo-4d");
+    if (v6Engine && v6Engine.getMode()) v6Engine.closeMode();
+    if (el("sheet-orc")) el("sheet-orc").hidden = true;
+    if (v6DynRaf) { cancelAnimationFrame(v6DynRaf); v6DynRaf = 0; }
+    syncHud4DRailVis();
+    if (el("btn-mont4d")) el("btn-mont4d").classList.remove("ativo");
+    cargas4DGroup.visible = false;
+    aplicarProgresso4D(8, { isScrub: true });
+    updatePlayButtonsUI();
     if (walkActive) atualizarHudWalk();
     if (!fromPop) syncUrl(true);
   }
-  el("btn-mont4d").onclick = function () {
+
+  var PHASE_VISTA_MAP = { "-1":"m4d-eng", "0":"m4d-1", "1":"m4d-2", "2":"m4d-3", "3":"m4d-4", "4":"m4d-5", "5":"m4d-6", "6":"m4d-7", "7":"m4d-8", "8":"m4d-chuva", "9":"m4d-manut" };
+  window.v6JumpToPhase = function (faseNum) {
+    play4D = false; updatePlayButtonsUI();
+    var fn = Math.max(-1, Math.min(9, Math.round(Number(faseNum || 0))));
+    if (!modo4DAberto) abrirMontagem4D(fn + 0.5, false, true);
+    else aplicarProgresso4D(fn + 0.5, { isScrub: true });
+    if (!walkActive && PHASE_VISTA_MAP[String(fn)] && state.vista && state.vista.indexOf("m4d-") === 0) {
+      vista(PHASE_VISTA_MAP[String(fn)]);
+    } else if (fn === -1 && !walkActive) {
+      vista("m4d-eng");
+    } else if (fn === 8 && !walkActive) {
+      vista("m4d-chuva");
+    }
+    syncUrl(true);
+  };
+  window.v6JumpToP = function (pVal, subObj) {
+    play4D = false; updatePlayButtonsUI();
+    if (!modo4DAberto) abrirMontagem4D(pVal, false, true);
+    else aplicarProgresso4D(pVal, { isScrub: true });
+    if (subObj && subObj.coreografia === "escritorio_engenharia" && !walkActive) vista("m4d-eng");
+    else if (subObj && subObj.coreografia === "chuva_inspecao" && !walkActive) vista("m4d-chuva");
+    syncUrl(true);
+  };
+
+  function stepPhase4D(delta) {
+    play4D = false; updatePlayButtonsUI();
+    var cur = prog4D < 0 ? -1 : (prog4D >= 9 ? 9 : Math.floor(prog4D));
+    var nxt = Math.max(-1, Math.min(9, cur + delta));
+    var pJump = (nxt === -1) ? -0.45 : (nxt === 8 ? 8.55 : (nxt === 9 ? 9.35 : nxt + 0.55));
+    if (!walkActive && state.vista && state.vista.indexOf("m4d-") === 0 && PHASE_VISTA_MAP[String(nxt)]) {
+      vista(PHASE_VISTA_MAP[String(nxt)]);
+    } else {
+      aplicarProgresso4D(pJump, { isScrub: true });
+    }
+    syncUrl(true);
+  }
+  function togglePlay4D() {
+    if (!modo4DAberto) { abrirMontagem4D(-0.98, true); return; }
+    if (prog4D >= 9.95) prog4D = -0.98;
+    play4D = !play4D;
+    updatePlayButtonsUI();
+    if (play4D) ensureV6DynLoop();
+  }
+  function syncSomButtons() {
+    if (!v6Engine) return;
+    var on = v6Engine.soundState().enabled;
+    [el("h4-som"), el("hw-4d-som")].forEach(function (b) {
+      if (!b) return;
+      b.classList.toggle("ativo", on);
+      b.textContent = (b.id === "h4-som") ? (on ? "🔊" : "🔇") : (on ? "🔊 Som: ON" : "🔇 Som");
+    });
+  }
+
+  if (el("btn-mont4d")) el("btn-mont4d").onclick = function () {
     if (modo4DAberto) {
       fecharMontagem4D();
       if (!walkActive && state.vista && state.vista.indexOf("m4d-") === 0) vista("persp1");
     } else if (!walkActive) {
-      vista("m4d-1");
+      vista("m4d-eng");
+      if (!isMobileUI() && !ehEmbed) { setGaveta(false); window.abaSidebar("cron", true); }
     } else {
-      abrirMontagem4D(1, false);
+      abrirMontagem4D(-0.5, false);
     }
   };
-  el("h4-fechar").onclick = function () {
-    fecharMontagem4D();
-    if (!walkActive && state.vista && state.vista.indexOf("m4d-") === 0) vista("persp1");
+  if (el("h4-rail-open")) el("h4-rail-open").onclick = function () { setGaveta(false); window.abaSidebar("cron", true); this.blur(); };
+  if (el("h4-rail-min")) el("h4-rail-min").onclick = function () { rail4DMinimized = true; syncHud4DRailVis(); this.blur(); };
+  if (el("h4-rail-fab")) el("h4-rail-fab").onclick = function () {
+    if (walkActive) { setGaveta(false); window.abaSidebar("cron", true); }
+    else { rail4DMinimized = false; syncHud4DRailVis(); }
+    this.blur();
   };
-  el("h4-prev").onclick = function () {
-    play4D = false;
-    var cur = Math.max(1, Math.min(8, Math.ceil(prog4D)));
-    if (cur > 1) {
-      if (!walkActive && state.vista && state.vista.indexOf("m4d-") === 0) vista("m4d-" + (cur - 1));
-      else aplicarProgresso4D(cur - 1);
-    }
-    this.blur(); syncUrl(true);
+  if (el("h4-prev")) el("h4-prev").onclick = function () { stepPhase4D(-1); this.blur(); };
+  if (el("h4-rail-prev")) el("h4-rail-prev").onclick = function () { stepPhase4D(-1); this.blur(); };
+  if (el("h4-next")) el("h4-next").onclick = function () { stepPhase4D(1); this.blur(); };
+  if (el("h4-rail-next")) el("h4-rail-next").onclick = function () { stepPhase4D(1); this.blur(); };
+  if (el("h4-play")) el("h4-play").onclick = function () { togglePlay4D(); this.blur(); };
+  if (el("h4-rail-play")) el("h4-rail-play").onclick = function () { togglePlay4D(); this.blur(); };
+  if (el("h4-speed")) el("h4-speed").onclick = function () {
+    speed4DIdx = (speed4DIdx + 1) % SPEEDS_4D.length;
+    updatePlayButtonsUI();
+    this.blur();
   };
-  el("h4-next").onclick = function () {
-    play4D = false;
-    var cur = Math.max(1, Math.min(8, Math.ceil(prog4D)));
-    if (cur < 8) {
-      if (!walkActive && state.vista && state.vista.indexOf("m4d-") === 0) vista("m4d-" + (cur + 1));
-      else aplicarProgresso4D(cur + 1);
-    }
-    this.blur(); syncUrl(true);
+  if (el("h4-som")) el("h4-som").onclick = function () { if (v6Engine) v6Engine.toggleSound(); syncSomButtons(); this.blur(); };
+  if (el("hw-4d-som")) el("hw-4d-som").onclick = function () { if (v6Engine) v6Engine.toggleSound(); syncSomButtons(); this.blur(); };
+  if (el("h4-cargas")) el("h4-cargas").onclick = function () {
+    mostrarCargas4D = !mostrarCargas4D;
+    this.classList.toggle("ativo", mostrarCargas4D);
+    aplicarProgresso4D(prog4D, { isScrub: true });
+    this.blur();
   };
-  el("sl-4d").oninput = function () { play4D = false; el("h4-play").textContent = "▶ Auto"; el("h4-play").classList.remove("ativo"); aplicarProgresso4D(Number(this.value)); };
-  el("sl-4d").onchange = function () { this.blur(); };
-  el("h4-play").onclick = function () { if (prog4D >= 7.98) prog4D = 0.05; play4D = !play4D; this.textContent = play4D ? "⏸ Pausar" : "▶ Auto"; this.classList.toggle("ativo", play4D); if (play4D) { ts4D = 0; raf4D = requestAnimationFrame(tick4D); } this.blur(); };
-  el("h4-cargas").onclick = function () { mostrarCargas4D = !mostrarCargas4D; this.textContent = "⚡ Cargas Críticas: " + (mostrarCargas4D ? "ON" : "OFF"); this.classList.toggle("ativo", mostrarCargas4D); aplicarProgresso4D(prog4D); this.blur(); };
+  if (el("sl-4d")) {
+    el("sl-4d").oninput = function () {
+      play4D = false; updatePlayButtonsUI();
+      aplicarProgresso4D(Number(this.value), { isScrub: true });
+    };
+    el("sl-4d").onchange = function () { this.blur(); };
+  }
+
+  renderGantt4D(-1);
+  if (v6Engine) v6Engine.applyProgress(8, { isScrub: true });
 
   function fatorZoom(k) {
     if (cam === camO) { camO.zoom = Math.max(0.3, Math.min(8, camO.zoom / k)); camO.updateProjectionMatrix(); }
     else { var v = cam.position.clone().sub(ctl.target), d = Math.max(250, Math.min(260000, v.length() * k)); cam.position.copy(ctl.target).add(v.normalize().multiplyScalar(d)); }
     ctl.update(); desenhar();
   }
-  el("btn-gaveta").onclick = function () {
-    var fechada = document.body.classList.toggle("gaveta-fechada");
-    el("btn-gaveta").classList.toggle("ativo", !fechada);
-    if (!fechada) { el("dir").hidden = true; }
-    aplicarViewOffset(); tamanho(); desenhar();
-  };
   el("btn-zin").onclick = function () { cancelarAnim(); fatorZoom(0.78); };
   el("btn-zout").onclick = function () { cancelarAnim(); fatorZoom(1.28); };
   el("btn-zfit").onclick = function () { cancelarAnim(); sairPasseio(); if (modo4DAberto) fecharMontagem4D(); mostrar(null); vista("dentro"); };
@@ -4927,7 +5351,7 @@
       _ptVistas[v.k] = { cat: v.cat, tit: v.tit, short: v.short, callouts: (v.callouts || []).map(function (c) { return { badge: c.badge, tit: c.tit, sub: c.sub }; }) };
     });
     Object.keys(CAT_INFO).forEach(function (k) { _ptCats[k] = CAT_INFO[k].nome; });
-    FASES_4D.forEach(function (f) { _ptFases.push({ short: f.short, tagInd: f.tagInd, ton: f.ton, tit: f.tit, msg: f.msg }); });
+    FASES_4D.forEach(function (f) { _ptFases.push({ short: f.curto || f.nome || "", tit: f.nome || "", msg: f.notas || "" }); });
     M.grupos.forEach(function (g, i) { _ptGrupos[i] = g.nome; });
   }
   function normI18n(s) { return String(s || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim(); }
@@ -5122,9 +5546,9 @@
         CAT_INFO[ck].nome = (lang !== "pt" && u && u.cats && u.cats[ck]) ? u.cats[ck] : _ptCats[ck];
       });
       FASES_4D.forEach(function (f, fi) {
-        var orig = _ptFases[fi], tf = (lang !== "pt" && u && u.fases4d && u.fases4d[fi]) || null;
-        f.short = (tf && tf.short) || orig.short; f.tagInd = (tf && tf.tagInd) || orig.tagInd;
-        f.ton = (tf && tf.ton) || orig.ton; f.tit = (tf && tf.tit) || orig.tit; f.msg = (tf && tf.msg) || orig.msg;
+        var orig = _ptFases[fi] || {}, tf = (lang !== "pt" && u && u.fases4d && u.fases4d[fi]) || null;
+        if (orig.short !== undefined) f.curto = (tf && tf.short) || orig.short;
+        if (orig.tit !== undefined) f.nome = (tf && tf.tit) || orig.tit;
       });
       M.grupos.forEach(function (g, gi) {
         var tg = (lang !== "pt" && u && u.groups && u.groups[gi]) ? u.groups[gi] : _ptGrupos[gi];
@@ -5133,7 +5557,7 @@
       });
       // Botões de vistas na sidebar e dots
       VISTAS_TOUR.forEach(function (v, idx) {
-        ["vistas","vistas-elem","vistas-lig","vistas-4d"].forEach(function (cid) {
+        ["vistas","vistas-elem","vistas-lig"].forEach(function (cid) {
           var host = el(cid); if (!host) return;
           Array.prototype.forEach.call(host.children, function (b) {
             if (b.dataset.k === v.k) { b.textContent = v.short; b.dataset.tip = v.tit; b.dataset.tipCat = v.cat; }
@@ -5186,12 +5610,12 @@
       if (_dynI18nRaf) return;
       _dynI18nRaf = requestAnimationFrame(function () {
         _dynI18nRaf = 0;
-        ["ficha-conteudo","pinned-callout","hud-4d","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
+        ["ficha-conteudo","pinned-callout","rol-cron","h4-gantt","hud-4d-rail","hud-orc","viz-pop","esq-modo-host","sheet-orc","sheet-mapa","sheet-escritorio","v6-hydro-hud","v6-maint-badge","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
           if (el(id) && !el(id).hidden) trDomTree(el(id), activeUiDict.dom, state.lang);
         });
       });
     });
-    ["ficha-conteudo","pinned-callout","h4-gantt","hud-4d","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
+    ["ficha-conteudo","pinned-callout","rol-cron","h4-gantt","hud-4d-rail","hud-orc","viz-pop","esq-modo-host","sheet-orc","sheet-mapa","sheet-escritorio","v6-hydro-hud","v6-maint-badge","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
       if (el(id)) dynObs.observe(el(id), { childList:true, subtree:true, characterData:true });
     });
   }
@@ -5268,8 +5692,8 @@
     if (walkActive && !cinemaPlaying) { subEl.hidden = true; return; }
     var txt = getSubtitleForKey(key);
     if (!txt) { subEl.hidden = true; return; }
-    var h4Vis = !!(el("hud-4d") && !el("hud-4d").hidden && el("apresentacao-modal") && el("apresentacao-modal").hidden);
-    subEl.style.bottom = h4Vis ? ((el("hud-4d").offsetHeight || 96) + 62) + "px" : "";
+    var h4Vis = !!(el("hud-4d-rail") && !el("hud-4d-rail").hidden && el("apresentacao-modal") && el("apresentacao-modal").hidden);
+    subEl.style.bottom = h4Vis ? "54px" : "";
     subEl.textContent = txt;
     subEl.hidden = false;
   }
@@ -5504,13 +5928,15 @@
 
   // Auto-abertura do Modal Startup + Tela de Boas-Vindas 1-Toque (Mobile Fullscreen/Rotação + Voz IA)
   if (window.__IS_ROOT && !ehEmbed) {
-    if (par.fase4d) abrirMontagem4D(Number(par.fase4d), false, true);
+    if (par.fase !== undefined && par.fase !== "") abrirMontagem4D(Number(par.fase) + 0.5, false, true);
+    else if (par.fase4d) abrirMontagem4D(Math.max(0.05, Number(par.fase4d) - 0.05), false, true);
     if (par.passeio === "1") iniciarPasseioModo(true, true);
     var semExplicitVista = !par.vista || par.vista === "dentro";
-    var abrirAuto = par.modal !== "0" && !par.prancha && !par.fase4d && !par.passeio && (par.modal === "1" || semExplicitVista);
+    var hasFaseLink = (par.fase !== undefined && par.fase !== "") || !!par.fase4d;
+    var abrirAuto = par.modal !== "0" && !par.prancha && !hasFaseLink && !par.passeio && (par.modal === "1" || semExplicitVista);
     if (abrirAuto) abrirModal(state.tab || "1", true);
     else if (par.prancha && PDF_DOCS[par.prancha]) window.abrirPranchaPopup(par.prancha, true);
-    var skipWlc = par.modal === "0" || par.passeio === "1" || !!par.prancha || !!par.fase4d || par.skipwelcome === "1" || (par.vista && par.vista !== "dentro");
+    var skipWlc = par.modal === "0" || par.passeio === "1" || !!par.prancha || hasFaseLink || par.skipwelcome === "1" || (par.vista && par.vista !== "dentro");
     if (!skipWlc && el("cinema-welcome")) el("cinema-welcome").hidden = false;
     atualizarRotateTip();
     updateCinemaControlsUI();
@@ -5543,7 +5969,7 @@
     getAncWasherSample: function (t) { return window.__sampleAncWasherState ? window.__sampleAncWasherState(t) : null; },
     pisoOpaque: function () { return !!pisoSpaceXGroup.visible && !matPisoSpaceX.transparent && matPisoSpaceX.opacity === 1.0; },
     corteL1Ativo: function () { return !!l1CutAtivo && cutawayL1Group.visible; },
-    workers4DCount: function () { return workers4DGroup.visible ? workers4DList.length : 0; },
+    workers4DCount: function () { var s = v6Engine ? v6Engine.getStats(prog4D) : null; return s ? (s.whiteHatCount + s.blueHatCount) : 0; },
     vcGo: vcGo,
     toggleRaioXChapas: function (f) { if (window.toggleRaioXChapas) window.toggleRaioXChapas(f); },
     raioXChapasAtivo: function () { return !!window.raioXChapas; },
@@ -5557,6 +5983,15 @@
     abrirMontagem4D: abrirMontagem4D,
     setProgresso4D: aplicarProgresso4D,
     fecharMontagem4D: fecharMontagem4D,
+    setGaveta: setGaveta,
+    abaSidebar: window.abaSidebar,
+    v6State: function () { return v6Engine ? v6Engine.getStats(prog4D) : null; },
+    v6Budget: function (p) { return v6Engine ? v6Engine.computeBudgetAt(p !== undefined ? p : prog4D) : null; },
+    v6SetP: function (p, opts) { if (!modo4DAberto) abrirMontagem4D(p, false, true); else aplicarProgresso4D(p, opts || { isScrub: true }); return v6Engine ? v6Engine.getStats(prog4D) : null; },
+    v6OpenMode: function (m) { if (v6Engine) v6Engine.openMode(m); },
+    v6CloseMode: function () { if (v6Engine) v6Engine.closeMode(); },
+    v6ToggleSound: function (f) { return v6Engine ? v6Engine.toggleSound(f) : false; },
+    v6AnchorLockCheck: function (p, x, y) { return v6Engine ? v6Engine.getAnchorLockCheck(p, x, y) : null; },
     idPorNome: function (n) { var p = M.pecas.filter(function (q) { return q.n === n; })[0]; return p ? p.id : null; },
     selecionada: function () { return selecionada ? selecionada.id : null; },
     setPinnedCallout: setPinnedCallout,
