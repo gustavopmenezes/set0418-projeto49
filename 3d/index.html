@@ -99,10 +99,11 @@
 
   #vista-titulo-badge {
     position:absolute; top:82px; left:50%; transform:translateX(-50%); z-index:16;
-    background:rgba(15,23,42,.88); color:#f8fafc; border:1px solid rgba(148,163,184,.4);
+    background:rgba(15,23,42,.90); color:#f8fafc; border:1px solid rgba(148,163,184,.4);
     border-radius:999px; padding:5px 15px; display:flex; align-items:center; gap:9px;
     box-shadow:0 6px 20px rgba(0,0,0,.22); max-width:calc(100% - 130px); pointer-events:none;
   }
+  #vista-titulo-badge .vt-cat { background:#2563eb; color:#fff; font-weight:800; font-size:10px; letter-spacing:.05em; padding:1.5px 7px; border-radius:999px; white-space:nowrap; }
   #vista-titulo-badge .vt-idx { background:#f59e0b; color:#0f172a; font-weight:800; font-size:11px; padding:1.5px 7px; border-radius:999px; white-space:nowrap; }
   #vista-titulo-badge .vt-txt { font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
@@ -116,12 +117,65 @@
     box-shadow:0 6px 18px rgba(15,23,42,.22); transition:opacity .2s, background .15s;
   }
   .nav-circle span { display:inline-block; }
-  #nav-prev { left:14px; }
-  #nav-prev:not(.inativo) span { animation:bobLeft 2.0s ease-in-out infinite; }
-  #nav-next { right:14px; }
-  #nav-next:not(.inativo) span { animation:bobRight 2.0s ease-in-out infinite; }
+  #nav-prev, #deck-prev { left:14px; }
+  #nav-prev:not(.inativo) span, #deck-prev:not(.inativo) span { animation:bobLeft 2.0s ease-in-out infinite; }
+  #nav-next, #deck-next { right:14px; }
+  #nav-next:not(.inativo) span, #deck-next:not(.inativo) span { animation:bobRight 2.0s ease-in-out infinite; }
   .nav-circle:hover:not(.inativo) { background:#184980; color:#fff; }
-  .nav-circle.inativo { opacity:.32; border-color:#94a3b8; color:#64748b; cursor:default; }
+  .nav-circle.inativo { opacity:.32; border-color:#94a3b8; color:#64748b; cursor:default; pointer-events:none; }
+  .deck-arrow { z-index:25; }
+  .deck-hint-pill {
+    position:absolute; top:50%; right:64px; transform:translateY(-50%); z-index:25;
+    background:rgba(15,23,42,.92); color:#fde68a; border:1px solid #f59e0b; border-radius:999px;
+    padding:4px 11px; font-size:11.5px; font-weight:700; white-space:nowrap; pointer-events:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.28); animation:bobRight 2.0s ease-in-out infinite;
+  }
+  .nav-next-badge {
+    position:absolute; top:calc(50% + 30px); right:14px; z-index:17;
+    background:#047857; color:#ecfdf5; border:1px solid #10b981; border-radius:999px;
+    padding:3px 9px; font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none;
+    box-shadow:0 4px 12px rgba(0,0,0,.24);
+  }
+  #deck-first-hint[hidden], .nav-next-badge[hidden] { display:none !important; }
+
+  /* ---------- Popups 3D flutuantes + Pin ao clicar c/ setas SVG ---------- */
+  #callouts-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:14; overflow:visible; }
+  #callouts-cards { position:absolute; inset:0; pointer-events:none; z-index:15; overflow:hidden; }
+  .co-card {
+    position:absolute; max-width:255px; background:rgba(15,23,42,.93); color:#f8fafc;
+    border:1.5px solid #38bdf8; border-radius:8px; padding:6px 9px; font-size:11.2px; line-height:1.34;
+    box-shadow:0 8px 22px rgba(0,0,0,.26); backdrop-filter:blur(4px); pointer-events:auto;
+  }
+  .co-card.warn { border-color:#f59e0b; background:rgba(69,26,3,.95); color:#fef3c7; }
+  .co-card.cost { border-color:#22c55e; background:rgba(15,23,42,.94); }
+  .co-card .co-tag { display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:999px; background:#0284c7; color:#fff; margin-bottom:2px; }
+  .co-card.warn .co-tag { background:#d97706; color:#fff; }
+  .co-card.cost .co-tag { background:#16a34a; color:#fff; }
+  .co-card .co-tit { font-weight:700; color:#fde68a; font-size:11.8px; }
+  .co-card.warn .co-tit { color:#fef08a; }
+  #pinned-callout {
+    position:absolute; z-index:19; width:276px; max-width:calc(100% - 24px);
+    background:rgba(255,255,255,.97); color:#0f172a; border:2px solid #f59e0b; border-radius:10px;
+    padding:9px 11px; font-size:11.6px; line-height:1.38; box-shadow:0 14px 32px rgba(15,23,42,.28);
+  }
+  #pinned-callout[hidden] { display:none !important; }
+  #pinned-callout .pc-x {
+    position:absolute; top:6px; right:6px; width:22px; height:22px; border-radius:50%; padding:0;
+    border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; font-size:14px; font-weight:700;
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  #pinned-callout .pc-x:hover { background:#dc2626; border-color:#dc2626; color:#fff; }
+  #pinned-callout .pc-tit { font-weight:700; font-size:12.6px; color:#0f172a; padding-right:26px; margin-bottom:2px; }
+  #pinned-callout .pc-sub { font-size:11px; color:#184980; font-weight:600; margin-bottom:5px; }
+  #pinned-callout .pc-warn { margin-top:5px; padding:5px 7px; border-radius:6px; background:#fef2f2; border-left:3px solid #dc2626; color:#7f1d1d; font-size:11px; font-weight:600; }
+  table.custo-contabil { width:100%; border-collapse:collapse; margin:6px 0 4px; font-size:11.2px; background:#fff; border:1px solid #cbd5e1; }
+  table.custo-contabil th { background:#f1f5f9; color:#475569; font-size:10px; text-transform:uppercase; padding:3px 5px; text-align:right; border-bottom:1px solid #cbd5e1; }
+  table.custo-contabil th:first-child { text-align:left; }
+  table.custo-contabil td { padding:3px 5px; border-bottom:1px solid #eef2f6; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.custo-contabil td:first-child { text-align:left; white-space:normal; }
+  table.custo-contabil tr.cc-sub td { border-top:1px solid #94a3b8; font-weight:600; background:#f8fafc; }
+  table.custo-contabil tr.cc-tot td { border-top:2px solid #0f172a; font-weight:700; background:#fffbeb; color:#0f172a; }
+  table.custo-contabil tr.cc-lote td { background:#eaf2fb; font-weight:700; color:#184980; }
 
   #vista-dots {
     position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:16;
@@ -200,13 +254,16 @@
   .ap-tabs { display:flex; gap:5px; flex-wrap:wrap; }
   .ap-tab { background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:12px; font-weight:700; padding:5.5px 11px; border-radius:7px; }
   .ap-tab.active { background:#2563eb; color:#fff; border-color:#60a5fa; }
-  .ap-close { background:#dc2626; color:#fff; border:1px solid #ef4444; font-weight:700; font-size:12.5px; padding:6px 12px; border-radius:7px; }
-  .ap-close:hover { background:#b91c1c; }
+  .ap-close-circle {
+    width:36px; height:36px; border-radius:50%; padding:0; margin-left:auto; flex:none;
+    background:#dc2626; color:#fff; border:1px solid #f87171; font-weight:700; font-size:21px; line-height:1;
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .ap-close-circle:hover { background:#b91c1c; }
   .ap-body, .pm-body { flex:1; min-height:0; overflow:auto; background:#f3f5f8; display:flex; flex-direction:column; }
   .ap-pane { display:none; flex:1; min-height:0; overflow:auto; }
   .ap-pane.active { display:flex; flex-direction:column; }
-  .deck-bar { background:#fff; border-bottom:1px solid #d6dde6; padding:7px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  .deck-stage { flex:1; min-height:480px; background:#faf9f6; }
+  .deck-stage { position:relative; flex:1; min-height:480px; background:#faf9f6; }
   .deck-stage iframe { width:100%; height:100%; border:0; display:block; }
 
   /* ---------- PDF.js Viewer Card ---------- */
@@ -229,7 +286,7 @@
     <header>
       <h1>Galpão do Projeto 49</h1>
       <div class="sub">SET0418 · EESC-USP · Gustavo P. Menezes (10311771)<br><span id="gerado"></span></div>
-      <a href="../#modal=1" class="cta-modal" style="text-align:center;text-decoration:none;display:block">📊 Abrir Slides, Custos &amp; PDFs</a>
+      <a href="../#modal=1" class="cta-modal" style="text-align:center;text-decoration:none;display:block">📊 Abrir Slides, Geom. cm/cm &amp; Custos</a>
       <div class="pr-links">
         <span style="font-size:11px;font-weight:700;color:#475569">Pranchas:</span>
         <button type="button" class="pr-btn" onclick="abrirPranchaPopup('F01')">F01 (A3)</button>
@@ -246,6 +303,8 @@
     <div class="rol" id="rol-cam">
       <h2>Vistas Gerais (Por Dentro = Início)</h2>
       <div class="botoes" id="vistas"></div>
+      <h2>Elementos-Tipo (Custo &amp; Perfil)</h2>
+      <div class="botoes" id="vistas-elem"></div>
       <h2>Ligações-Tipo (L1–L6 c/ Furos)</h2>
       <div class="botoes" id="vistas-lig"></div>
       <h2>Cores</h2>
@@ -264,7 +323,8 @@
       <div class="grp-tot" id="grp-tot"></div>
       <h2>Envoltória 2D/3D (Telhas, Calhas &amp; Fixação)</h2>
       <div class="botoes" style="margin-bottom:5px">
-        <button type="button" id="env-m-opaco" class="ativo" onclick="setEnvModo('opaco')">opacas</button>
+        <button type="button" id="env-m-meia" class="ativo" onclick="setEnvModo('meia')">meia 50%</button>
+        <button type="button" id="env-m-opaco" onclick="setEnvModo('opaco')">opacas 100%</button>
         <button type="button" id="env-m-transp" onclick="setEnvModo('transp')">translúcidas</button>
         <button type="button" id="env-m-off" onclick="setEnvModo('off')">ocultar</button>
       </div>
@@ -292,8 +352,9 @@
       <button id="btn-entrar" title="Andar estilo Minecraft (mouse gira câmera direto + WASD ou setas ↑↓←→)">🚶 Andar (1ª/3ª)</button>
       <button id="btn-pessoa" hidden title="Alternar 1ª/3ª pessoa (V)">👤 3ª Pessoa (V)</button>
       <button id="btn-lig" class="ativo" title="Mostrar/ocultar fixadores, furos Ødf, gussets e soldas">🔩 Parafusos &amp; Furos</button>
-      <button id="btn-env" class="ativo" title="Alternar Telhas TR-40/PU 30 mm, Calhas, Cantoneiras e Parafusos EPDM">🏠 Telhas: Opacas</button>
-      <button id="btn-montar" title="Desparafusar/animar parafusos mostrando os furos Ødf">▶ Animar Parafusos</button>
+      <button id="btn-env" class="ativo" title="Alternar Telhas 50% Meia-Telha / 100% Opacas / Translúcidas / Ocultas">🏠 Telhas: Meia 50%</button>
+      <button id="btn-callouts" class="ativo" title="Mostrar/ocultar setas e popups 3D com dimensões e custos">🏷 Popups 3D</button>
+      <button id="btn-montar" class="ativo" title="Desparafusar/animar parafusos mostrando os furos Ødf">⏹ Parafusos: Animando</button>
       <button id="btn-mont4d" title="Simulador passo a passo da sequência construtiva 4D">🏗 Montagem 4D</button>
       <button id="btn-zin">+ Zoom</button>
       <button id="btn-zout">− Zoom</button>
@@ -302,13 +363,19 @@
       <button id="btn-roda">Roda = Zoom: ON</button>
     </div>
 
+    <svg id="callouts-svg" aria-hidden="true"></svg>
+    <div id="callouts-cards"></div>
+    <div id="pinned-callout" hidden></div>
+
     <div id="vista-titulo-badge">
-      <span class="vt-idx" id="vt-idx">1 / 13</span>
+      <span class="vt-cat" id="vt-cat">VISTAS GERAIS</span>
+      <span class="vt-idx" id="vt-idx">1 / 20</span>
       <span class="vt-txt" id="vt-txt">Por Dentro · Perspectiva Interna do Galpão (Eixo 1→9)</span>
     </div>
 
     <button type="button" id="nav-prev" class="nav-circle inativo" aria-label="Vista anterior" title="Vista anterior"><span>‹</span></button>
     <button type="button" id="nav-next" class="nav-circle" aria-label="Próxima vista" title="Próxima vista"><span>›</span></button>
+    <span id="nav-next-badge" class="nav-next-badge" hidden>3D 3ª Pessoa →</span>
     <div id="vista-dots" aria-label="Navegação rápida entre vistas"></div>
 
     <div id="walk-crosshair" hidden aria-hidden="true"></div>
@@ -348,10 +415,10 @@
   <div class="pm-box">
     <div class="pm-head">
       <strong id="pm-titulo">Prancha PDF</strong>
-      <div class="toolbar">
+      <div class="toolbar" style="margin-left:auto">
         <a id="pm-nova-aba" class="tbtn dl" href="#" target="_blank" rel="noopener">↗ Abrir em nova página</a>
         <a id="pm-baixar" class="tbtn dl" href="#" download>⬇ Baixar PDF</a>
-        <button type="button" id="pm-fechar" class="ap-close">✕ Fechar</button>
+        <button type="button" id="pm-fechar" class="ap-close-circle" aria-label="Fechar" title="Fechar (Esc)">×</button>
       </div>
     </div>
     <div class="pm-body">
@@ -388,7 +455,7 @@
     vista: par.vista || "dentro",
     modo: par.modo || "grupo",
     lig: par.lig === "0" ? "0" : "1",
-    env: par.env || "opaco",
+    env: par.env || "meia",
     peca: par.peca || par.sel || "",
     modal: par.modal || "",
     tab: par.tab || "1",
@@ -401,7 +468,7 @@
     var parts = ["vista=" + encodeURIComponent(state.vista)];
     if (state.modo !== "grupo") parts.push("modo=" + state.modo);
     if (state.lig === "0") parts.push("lig=0");
-    if (state.env !== "opaco") parts.push("env=" + encodeURIComponent(state.env));
+    if (state.env !== "meia") parts.push("env=" + encodeURIComponent(state.env));
     if (state.peca) parts.push("peca=" + encodeURIComponent(state.peca));
     if (state.modal) parts.push("modal=" + state.modal);
     if (state.tab && state.tab !== "1" && state.modal === "1") parts.push("tab=" + state.tab);
@@ -506,9 +573,11 @@
   // ---------- Cena WebGL ----------
   var cena = el("cena");
   var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.localClippingEnabled = true;
   renderer.setClearColor(0xf3f4f6);
   cena.appendChild(renderer.domElement);
+  var clipHalfPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), -30000);
   var scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f98, 1.9));
   var sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(-0.5, -0.8, 1.2); scene.add(sol);
@@ -611,10 +680,12 @@
     linhas(pn, 0x1f4f8f);
   })();
 
-  // ---------- Ligações 3D + Furos Reais Ødf Estacionários + Cliques Completos ----------
+  // ---------- Ligações 3D em InstancedMesh (60 FPS) + Furos Reais Ødf Estacionários ----------
   var ligacoesGroup = new THREE.Group();
   scene.add(ligacoesGroup);
-  var ligMeshes = [], parafusosAnim = [], tercasPos = [], zLongs = [2200, 4200, 6200, 8200, 10200, 11700];
+  var ligInstMeshes = [], holeDefs = [], plateDefs = [], weldDefs = [], boltDefs = [];
+  var tercasPos = [], zLongs = [2200, 4200, 6200, 8200, 10200, 11700];
+  var atualizarBoltsAnim = function () {}, atualizarInstanciasLig4D = function () {};
 
   (function () {
     var matBolt = new THREE.MeshLambertMaterial({ color: 0x334155 });
@@ -624,11 +695,12 @@
     var matHoleCore = new THREE.MeshBasicMaterial({ color: 0x05080f, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     var matHoleRim = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, side: THREE.DoubleSide });
     var geoHex = new THREE.CylinderGeometry(1, 1, 1, 6);
-    var geoCyl = new THREE.CylinderGeometry(1, 1, 1, 12);
-    var geoHole = new THREE.CylinderGeometry(1, 1, 1, 16);
-    var geoRim = new THREE.RingGeometry(0.84, 1.18, 20);
+    var geoCyl = new THREE.CylinderGeometry(1, 1, 1, 10);
+    var geoHole = new THREE.CylinderGeometry(1, 1, 1, 14);
+    var geoRimInst = new THREE.RingGeometry(0.84, 1.18, 16);
+    geoRimInst.rotateX(-Math.PI / 2);
     var geoBox = new THREE.BoxGeometry(1, 1, 1);
-    var yAxis = new THREE.Vector3(0, 1, 0);
+    var yAxis = new THREE.Vector3(0, 1, 0), xAxis = new THREE.Vector3(1, 0, 0);
 
     var LIG_CONT = {};
     function nextLigId(cod, sub) {
@@ -674,105 +746,59 @@
       return 5;
     }
 
-    function addPart(parent, geo, mat, sx, sy, sz, px, py, pz, ligMeta, sfTag) {
-      var m = new THREE.Mesh(geo, mat);
-      m.scale.set(sx, sy, sz);
-      if (px || py || pz) m.position.set(px || 0, py || 0, pz || 0);
-      m.userData.lig = Object.assign({}, ligMeta, { sfTag: sfTag || nextLigId(ligMeta.cod, "COMP") });
-      parent.add(m);
-      ligMeshes.push(m);
-      return m;
-    }
-
     function addOrientBox(px, py, pz, dirVec, w, h, d, mat, ligMeta) {
-      var m = new THREE.Mesh(geoBox, mat);
-      m.position.set(px, py, pz);
-      m.scale.set(w, h, d);
+      var q = new THREE.Quaternion();
       if (dirVec) {
         var dn = new THREE.Vector3(dirVec[0], dirVec[1], dirVec[2]).normalize();
-        m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dn);
+        q.setFromUnitVectors(xAxis, dn);
       }
-      m.userData.lig = Object.assign({}, ligMeta, { sfTag: nextLigId(ligMeta.cod, "CH") });
-      m.userData.faseLig = faseDaLig(px, pz, ligMeta.cod);
-      ligacoesGroup.add(m);
-      ligMeshes.push(m);
-      return m;
+      var m4 = new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), q, new THREE.Vector3(w, h, d));
+      var meta = Object.assign({}, ligMeta, { sfTag: nextLigId(ligMeta.cod, "CH") });
+      var rec = { m4: m4, faseLig: faseDaLig(px, pz, ligMeta.cod), meta: meta };
+      if (mat === matWeld) weldDefs.push(rec); else plateDefs.push(rec);
     }
 
     function addTiltedBoxX(px, py, pz, rx, w, h, d, mat, ligMeta) {
-      var m = new THREE.Mesh(geoBox, mat);
-      m.position.set(px, py, pz);
-      m.scale.set(w, h, d);
-      if (rx) m.rotation.x = rx;
-      m.userData.lig = Object.assign({}, ligMeta, { sfTag: nextLigId(ligMeta.cod, "CH") });
-      m.userData.faseLig = faseDaLig(px, pz, ligMeta.cod);
-      ligacoesGroup.add(m);
-      ligMeshes.push(m);
-      return m;
+      var q = new THREE.Quaternion().setFromAxisAngle(xAxis, rx || 0);
+      var m4 = new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), q, new THREE.Vector3(w, h, d));
+      var meta = Object.assign({}, ligMeta, { sfTag: nextLigId(ligMeta.cod, "CH") });
+      var rec = { m4: m4, faseLig: faseDaLig(px, pz, ligMeta.cod), meta: meta };
+      if (mat === matWeld) weldDefs.push(rec); else plateDefs.push(rec);
     }
 
     function criarParafusoComFuro(pos, dir, diam, df, grip, ligMeta, tipo) {
       var dNorm = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
+      var qBase = new THREE.Quaternion().setFromUnitVectors(yAxis, dNorm);
+      var pVec = new THREE.Vector3(pos[0], pos[1], pos[2]);
       var sfTag = nextLigId(ligMeta.cod, tipo === "chumbador" ? "CHUMB" : "PAR");
       var fLig = faseDaLig(pos[0], pos[2], ligMeta.cod);
+      var metaBolt = Object.assign({}, ligMeta, { sfTag: sfTag });
 
-      // 1) Furo estacionário real (diâmetro df) com anel metálico usinado nas 2 faces
       if (df > 0) {
-        var holeG = new THREE.Group();
-        holeG.position.set(pos[0], pos[1], pos[2]);
-        holeG.quaternion.setFromUnitVectors(yAxis, dNorm);
-        holeG.userData.faseLig = fLig;
         var lenH = (tipo === "chumbador" ? 62 : (grip + 8));
-        var hCore = new THREE.Mesh(geoHole, matHoleCore);
-        hCore.scale.set(df * 0.5, lenH, df * 0.5);
-        hCore.renderOrder = 8;
-        hCore.userData.lig = Object.assign({}, ligMeta, {
+        var metaFuro = Object.assign({}, ligMeta, {
           sfTag: sfTag.replace("-PAR-", "-FURO-").replace("-CHUMB-", "-FURO-"),
           titulo: "Furo Usinado Ø" + String(df).replace(".", ",") + " mm · " + ligMeta.cod,
           obs: "Furo estacionário na chapa para receber " + ligMeta.titulo
         });
-        holeG.add(hCore);
-        ligMeshes.push(hCore);
-        var rFace = new THREE.Mesh(geoRim, matHoleRim);
-        rFace.rotation.x = Math.PI / 2;
-        rFace.position.y = lenH * 0.5 + 0.35;
-        rFace.scale.set(df * 0.52, df * 0.52, 1);
-        rFace.userData.lig = hCore.userData.lig;
-        holeG.add(rFace);
-        ligMeshes.push(rFace);
-        var rFace2 = rFace.clone();
-        rFace2.position.y = -lenH * 0.5 - 0.35;
-        rFace2.userData.lig = hCore.userData.lig;
-        holeG.add(rFace2);
-        ligMeshes.push(rFace2);
-        ligacoesGroup.add(holeG);
+        var mCore = new THREE.Matrix4().compose(pVec, qBase, new THREE.Vector3(df * 0.5, lenH, df * 0.5));
+        var pTop = pVec.clone().addScaledVector(dNorm, lenH * 0.5 + 0.35);
+        var pBot = pVec.clone().addScaledVector(dNorm, -lenH * 0.5 - 0.35);
+        var sRim = new THREE.Vector3(df * 0.52, 1, df * 0.52);
+        holeDefs.push({
+          mCore: mCore,
+          mRim1: new THREE.Matrix4().compose(pTop, qBase, sRim),
+          mRim2: new THREE.Matrix4().compose(pBot, qBase, sRim),
+          faseLig: fLig,
+          meta: metaFuro
+        });
       }
 
-      // 2) Conjunto parafuso/arruela/porca móvel na animação
-      var g = new THREE.Group();
-      g.position.set(pos[0], pos[1], pos[2]);
-      g.quaternion.setFromUnitVectors(yAxis, dNorm);
-      g.userData.faseLig = fLig;
-      var inner = new THREE.Group();
-      g.add(inner);
-
-      var rHead = diam * 0.92, hHead = diam * 0.66, rShank = diam * 0.5, rWash = diam * 1.15;
-      if (tipo === "chumbador") {
-        addPart(inner, geoCyl, matBolt, rShank, 110, rShank, 0, -25, 0, ligMeta, sfTag);
-        addPart(inner, geoBox, matWasher, diam * 2.35, 10, diam * 2.35, 0, 5, 0, ligMeta, sfTag);
-        addPart(inner, geoHex, matBolt, rHead, hHead + 6, rHead, 0, 22, 0, ligMeta, sfTag);
-        addPart(inner, geoHex, matBolt, rHead, hHead + 4, rHead, 0, 48, 0, ligMeta, sfTag);
-      } else {
-        var half = grip / 2;
-        addPart(inner, geoCyl, matBolt, rShank, grip + hHead * 2.2, rShank, 0, 0, 0, ligMeta, sfTag);
-        addPart(inner, geoHex, matBolt, rHead, hHead, rHead, 0, -half - hHead / 2, 0, ligMeta, sfTag);
-        addPart(inner, geoCyl, matWasher, rWash, 4.5, rWash, 0, half + 2.2, 0, ligMeta, sfTag);
-        addPart(inner, geoHex, matBolt, rHead, hHead, rHead, 0, half + 4.5 + hHead / 2, 0, ligMeta, sfTag);
-      }
-      ligacoesGroup.add(g);
-      parafusosAnim.push({
-        grupo: g, inner: inner, basePos: new THREE.Vector3(pos[0], pos[1], pos[2]),
-        dir: dNorm, curso: tipo === "chumbador" ? 135 : 165, faseLig: fLig
+      boltDefs.push({
+        pos: pVec, dir: dNorm, qBase: qBase,
+        diam: diam, rHead: diam * 0.92, hHead: diam * 0.66, rShank: diam * 0.5, rWash: diam * 1.15,
+        grip: grip, half: grip * 0.5, isAnc: tipo === "chumbador",
+        curso: tipo === "chumbador" ? 135 : 165, faseLig: fLig, meta: metaBolt
       });
     }
 
@@ -800,7 +826,6 @@
 
     M.eixos.forEach(function (exObj, ie) {
       var ex = exObj.x;
-      // L6 Clipes de Terça L 76×76×6,35 soldados EM CIMA do banzo sup. c/ 2 parafusos HORIZONTAIS na alma U 152
       tercasPos.forEach(function (tp) {
         var isEsq = tp.y < Y_MID_L;
         var ang = isEsq ? +ANG_L : -ANG_L;
@@ -808,17 +833,13 @@
         var ny = -Math.sin(ang), nz = Math.cos(ang);
         var ty = sDown * COS_L, tz = -SIN_L;
         var ay = tp.yBotBack, az = tp.z;
-        // Aba de base soldada sobre o banzo superior 2L 76×7,94
         addTiltedBoxX(ex, ay + 38 * ty + 4 * ny, az + 38 * tz + 4 * nz, ang, 140, 76, 8, matPlate, M_L6_TER);
         addTiltedBoxX(ex - 72, ay + 38 * ty + 2 * ny, az + 38 * tz + 2 * nz, ang, 8, 72, 8, matWeld, M_L6_TER);
         addTiltedBoxX(ex + 72, ay + 38 * ty + 2 * ny, az + 38 * tz + 2 * nz, ang, 8, 72, 8, matWeld, M_L6_TER);
-        // Aba vertical encostada atrás da alma plana da terça U 152×12,2
         addTiltedBoxX(ex, ay + 4 * ty + 60 * ny, az + 4 * tz + 60 * nz, ang, 140, 8, 118, matPlate, M_L6_TER);
-        // 2 parafusos HORIZONTAIS Ø12,7 A307 + furos Ø14,5 perpendiculares à alma
         criarParafusoComFuro([ex - 36, ay + 1.5 * ty + 68 * ny, az + 1.5 * tz + 68 * nz], [0, ty, tz], 12.7, 14.5, 16, M_L6_TER, "parafuso");
         criarParafusoComFuro([ex + 36, ay + 1.5 * ty + 68 * ny, az + 1.5 * tz + 68 * nz], [0, ty, tz], 12.7, 14.5, 16, M_L6_TER, "parafuso");
       });
-      // L4 Chapa de Nó Central (Cumeeira Nó 24 + Nós Internos do Banzo Inferior) sanduichada entre 2L
       addOrientBox(ex, Y_MID_L, 11965, null, 9, 360, 260, matPlate, M_L4_TR);
       addOrientBox(ex - 6, Y_MID_L, 12055, null, 6, 220, 10, matWeld, M_L4_TR);
       addOrientBox(ex + 6, Y_MID_L, 12055, null, 6, 220, 10, matWeld, M_L4_TR);
@@ -827,7 +848,6 @@
       });
       M.filas.forEach(function (flObj, ifl) {
         var fy = flObj.y, sIn = ifl === 0 ? 1 : -1;
-        // L1 Base B1
         dxAnc.forEach(function (dx) {
           dyAnc.forEach(function (dy) {
             criarParafusoComFuro([ex + dx, fy + dy, 0], [0, 0, 1], 32, 50, 0, M_L1_CHUMB, "chumbador");
@@ -837,7 +857,6 @@
         addOrientBox(ex, fy - sIn * 245, 7, null, 255, 14, 14, matWeld, M_L1_CHUMB);
         addOrientBox(ex + 9, fy, 4, null, 10, 445, 8, matWeld, M_L1_CHUMB);
         addOrientBox(ex - 9, fy, 4, null, 10, 445, 8, matWeld, M_L1_CHUMB);
-        // L2 Console Soldado + L3 Apoio VR
         addOrientBox(ex - 102, fy + sIn * 255, zCons - 245, null, 12, 12, 480, matWeld, M_L2_SOLDA);
         addOrientBox(ex + 102, fy + sIn * 255, zCons - 245, null, 12, 12, 480, matWeld, M_L2_SOLDA);
         addOrientBox(ex, fy + sIn * 255, zCons - 4, null, 210, 12, 12, matWeld, M_L2_SOLDA);
@@ -856,13 +875,11 @@
             criarParafusoComFuro([ex + sxClip, fy + sIn * (560 + 110), zTrilhoInf], [0, 0, 1], 19, 20.5, 34, M_L3_PAR, "parafuso");
           }
         }
-        // L4 Apoio da Treliça no Pilar
         addOrientBox(ex, fy + sIn * 380, zBI + 40, null, 10, 320, 220, matPlate, M_L4_TR);
         addOrientBox(ex + 9, fy + sIn * 360, zBI + 12, null, 8, 250, 10, matWeld, M_L4_TR);
         addOrientBox(ex - 9, fy + sIn * 360, zBI + 12, null, 8, 250, 10, matWeld, M_L4_TR);
         addOrientBox(ex, fy + sIn * 360, 11340, null, 10, 280, 200, matPlate, M_L4_TR);
         addOrientBox(ex + 9, fy + sIn * 350, 11330, null, 8, 230, 10, matWeld, M_L4_TR);
-        // L6 Cantoneira assento sob a Longarina U 152×15,6 (mesa ext. pilar + 2× Ø12,7 A307)
         zLongs.forEach(function (zl) {
           addOrientBox(ex, fy - sIn * 294, zl - 31, null, 130, 88, 10, matPlate, M_L6_TER);
           addOrientBox(ex, fy - sIn * 255, zl - 64, null, 130, 10, 76, matPlate, M_L6_TER);
@@ -873,7 +890,6 @@
       });
     });
 
-    // L5 Vãos contraventados (1-2, 4-5, 8-9)
     [0, 3, 7].forEach(function (iv) {
       var xA = M.eixos[iv].x, xB = M.eixos[iv + 1].x, Lvao = xB - xA;
       M.filas.forEach(function (flObj) {
@@ -901,6 +917,105 @@
       });
     });
 
+    // Constrói os 9 InstancedMeshes com frustumCulled=false e metadados O(1)
+    function makeInst(geo, mat, count, metaArr) {
+      var im = new THREE.InstancedMesh(geo, mat, Math.max(1, count));
+      im.frustumCulled = false;
+      im.userData.ligInstArr = metaArr;
+      ligacoesGroup.add(im);
+      ligInstMeshes.push(im);
+      return im;
+    }
+
+    var instHoleCore = makeInst(geoHole, matHoleCore, holeDefs.length, holeDefs.map(function (h) { return h.meta; }));
+    instHoleCore.renderOrder = 8;
+    var rimMetas = [];
+    holeDefs.forEach(function (h) { rimMetas.push(h.meta, h.meta); });
+    var instHoleRim = makeInst(geoRimInst, matHoleRim, holeDefs.length * 2, rimMetas);
+    var instPlateDark = makeInst(geoBox, matPlate, plateDefs.length, plateDefs.map(function (p) { return p.meta; }));
+    var instPlateWeld = makeInst(geoBox, matWeld, weldDefs.length, weldDefs.map(function (w) { return w.meta; }));
+
+    var stdBolts = boltDefs.filter(function (b) { return !b.isAnc; });
+    var ancBolts = boltDefs.filter(function (b) { return b.isAnc; });
+    var boltMetas = boltDefs.map(function (b) { return b.meta; });
+    var instBoltShank = makeInst(geoCyl, matBolt, boltDefs.length, boltMetas);
+    var instBoltHead = makeInst(geoHex, matBolt, boltDefs.length, boltMetas);
+    var instBoltNut = makeInst(geoHex, matBolt, boltDefs.length, boltMetas);
+    var instBoltWasher = makeInst(geoCyl, matWasher, stdBolts.length, stdBolts.map(function (b) { return b.meta; }));
+    var instAncWasher = makeInst(geoBox, matWasher, ancBolts.length, ancBolts.map(function (b) { return b.meta; }));
+
+    var _mHide = new THREE.Matrix4().makeScale(0, 0, 0);
+    atualizarInstanciasLig4D = function (is4D, prog) {
+      for (var i = 0; i < holeDefs.length; i++) {
+        var h = holeDefs[i], vis = !is4D || prog >= h.faseLig - 0.15;
+        instHoleCore.setMatrixAt(i, vis ? h.mCore : _mHide);
+        instHoleRim.setMatrixAt(i * 2, vis ? h.mRim1 : _mHide);
+        instHoleRim.setMatrixAt(i * 2 + 1, vis ? h.mRim2 : _mHide);
+      }
+      for (var j = 0; j < plateDefs.length; j++) {
+        var p = plateDefs[j];
+        instPlateDark.setMatrixAt(j, (!is4D || prog >= p.faseLig - 0.15) ? p.m4 : _mHide);
+      }
+      for (var k = 0; k < weldDefs.length; k++) {
+        var w = weldDefs[k];
+        instPlateWeld.setMatrixAt(k, (!is4D || prog >= w.faseLig - 0.15) ? w.m4 : _mHide);
+      }
+      instHoleCore.instanceMatrix.needsUpdate = true;
+      instHoleRim.instanceMatrix.needsUpdate = true;
+      instPlateDark.instanceMatrix.needsUpdate = true;
+      instPlateWeld.instanceMatrix.needsUpdate = true;
+    };
+    atualizarInstanciasLig4D(false, 8);
+
+    var _m4 = new THREE.Matrix4(), _vPos = new THREE.Vector3(), _vSca = new THREE.Vector3(), _qSpin = new THREE.Quaternion(), _qTot = new THREE.Quaternion();
+    atualizarBoltsAnim = function (t, is4D, prog) {
+      var ang = t * 4 * Math.PI;
+      _qSpin.setFromAxisAngle(yAxis, ang);
+      var iStd = 0, iAnc = 0;
+      for (var i = 0; i < boltDefs.length; i++) {
+        var b = boltDefs[i];
+        var vis = !is4D || prog >= b.faseLig - 0.15;
+        if (!vis) {
+          instBoltShank.setMatrixAt(i, _mHide);
+          instBoltHead.setMatrixAt(i, _mHide);
+          instBoltNut.setMatrixAt(i, _mHide);
+          if (b.isAnc) instAncWasher.setMatrixAt(iAnc++, _mHide);
+          else instBoltWasher.setMatrixAt(iStd++, _mHide);
+          continue;
+        }
+        var off = t * b.curso;
+        _qTot.multiplyQuaternions(b.qBase, _qSpin);
+        var px = b.pos.x + b.dir.x * off, py = b.pos.y + b.dir.y * off, pz = b.pos.z + b.dir.z * off;
+        if (b.isAnc) {
+          _vPos.set(px + b.dir.x * -25, py + b.dir.y * -25, pz + b.dir.z * -25);
+          _vSca.set(b.rShank, 110, b.rShank); _m4.compose(_vPos, _qTot, _vSca); instBoltShank.setMatrixAt(i, _m4);
+          _vPos.set(px + b.dir.x * 22, py + b.dir.y * 22, pz + b.dir.z * 22);
+          _vSca.set(b.rHead, b.hHead + 6, b.rHead); _m4.compose(_vPos, _qTot, _vSca); instBoltHead.setMatrixAt(i, _m4);
+          _vPos.set(px + b.dir.x * 48, py + b.dir.y * 48, pz + b.dir.z * 48);
+          _vSca.set(b.rHead, b.hHead + 4, b.rHead); _m4.compose(_vPos, _qTot, _vSca); instBoltNut.setMatrixAt(i, _m4);
+          _vPos.set(px + b.dir.x * 5, py + b.dir.y * 5, pz + b.dir.z * 5);
+          _vSca.set(b.diam * 2.35, 10, b.diam * 2.35); _m4.compose(_vPos, _qTot, _vSca); instAncWasher.setMatrixAt(iAnc++, _m4);
+        } else {
+          _vPos.set(px, py, pz);
+          _vSca.set(b.rShank, b.grip + b.hHead * 2.2, b.rShank); _m4.compose(_vPos, _qTot, _vSca); instBoltShank.setMatrixAt(i, _m4);
+          var dHead = -b.half - b.hHead * 0.5;
+          _vPos.set(px + b.dir.x * dHead, py + b.dir.y * dHead, pz + b.dir.z * dHead);
+          _vSca.set(b.rHead, b.hHead, b.rHead); _m4.compose(_vPos, _qTot, _vSca); instBoltHead.setMatrixAt(i, _m4);
+          var dNut = b.half + 4.5 + b.hHead * 0.5;
+          _vPos.set(px + b.dir.x * dNut, py + b.dir.y * dNut, pz + b.dir.z * dNut);
+          _m4.compose(_vPos, _qTot, _vSca); instBoltNut.setMatrixAt(i, _m4);
+          var dW = b.half + 2.2;
+          _vPos.set(px + b.dir.x * dW, py + b.dir.y * dW, pz + b.dir.z * dW);
+          _vSca.set(b.rWash, 4.5, b.rWash); _m4.compose(_vPos, _qTot, _vSca); instBoltWasher.setMatrixAt(iStd++, _m4);
+        }
+      }
+      instBoltShank.instanceMatrix.needsUpdate = true;
+      instBoltHead.instanceMatrix.needsUpdate = true;
+      instBoltNut.instanceMatrix.needsUpdate = true;
+      if (stdBolts.length) instBoltWasher.instanceMatrix.needsUpdate = true;
+      if (ancBolts.length) instAncWasher.instanceMatrix.needsUpdate = true;
+    };
+
     if (state.lig === "0") {
       ligacoesGroup.visible = false;
       el("btn-lig").classList.remove("ativo");
@@ -910,11 +1025,7 @@
   var animLigId = 0, animLigAtiva = false, explosaoAtual = 0;
   function definirExplosao(t) {
     explosaoAtual = Math.max(0, Math.min(1, t));
-    var ang = explosaoAtual * 4 * Math.PI;
-    parafusosAnim.forEach(function (b) {
-      b.grupo.position.copy(b.basePos).addScaledVector(b.dir, explosaoAtual * b.curso);
-      b.inner.rotation.y = ang;
-    });
+    atualizarBoltsAnim(explosaoAtual, typeof modo4DAberto !== "undefined" && modo4DAberto, typeof prog4D !== "undefined" ? prog4D : 8);
     desenhar();
   }
   function pararAnimLig() {
@@ -929,14 +1040,19 @@
     el("btn-lig").classList.add("ativo");
     animLigAtiva = true;
     el("btn-montar").classList.add("ativo");
-    el("btn-montar").textContent = "⏹ Parar Animação";
+    el("btn-montar").textContent = "⏹ Parafusos: Animando";
     var t0 = performance.now();
     function tick(ag) {
       if (!animLigAtiva) return;
-      var phase = ((ag - t0) % 2800) / 2800;
-      var tri = phase < 0.5 ? (phase * 2) : (2 - phase * 2);
-      var ease = tri < 0.5 ? 2 * tri * tri : 1 - Math.pow(-2 * tri + 2, 2) / 2;
-      definirExplosao(ease);
+      var modalAberto = (el("apresentacao-modal") && !el("apresentacao-modal").hidden) || (el("prancha-modal") && !el("prancha-modal").hidden);
+      if (!modalAberto && !document.hidden && ligacoesGroup.visible) {
+        var phase = ((ag - t0) % 2800) / 2800;
+        var tri = phase < 0.5 ? (phase * 2) : (2 - phase * 2);
+        var ease = tri < 0.5 ? 2 * tri * tri : 1 - Math.pow(-2 * tri + 2, 2) / 2;
+        explosaoAtual = ease;
+        atualizarBoltsAnim(ease, typeof modo4DAberto !== "undefined" && modo4DAberto, typeof prog4D !== "undefined" ? prog4D : 8);
+        desenhar();
+      }
       animLigId = requestAnimationFrame(tick);
     }
     animLigId = requestAnimationFrame(tick);
@@ -961,8 +1077,8 @@
   telhasEnvoltoriaGroup.add(envTelhasGroup, envCalhasGroup, envCantGroup, envParafGroup);
   scene.add(telhasEnvoltoriaGroup);
 
-  var envMeshes = [], envMatsTransp = [];
-  var envMode = state.env || "opaco"; // "opaco" | "transp" | "off"
+  var envMeshes = [], envMatsTransp = [], envAllMats = [];
+  var envMode = state.env || "meia"; // "meia" | "opaco" | "transp" | "off"
   var M_ENV_PAR_COB = null, M_ENV_PAR_LAT = null;
 
   (function () {
@@ -985,6 +1101,7 @@
     var matCantEsc = new THREE.MeshLambertMaterial({ color: 0x334155, side: THREE.DoubleSide });
     var matParHead = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
     var matParEpdm = new THREE.MeshLambertMaterial({ color: 0x0f172a });
+    envAllMats.push(matTelhaTop, matTelhaForro, matTelhaRib, matPuCore, matAlv, matBrise, matCalha, matCalhaIn, matCant, matCantEsc, matParHead, matParEpdm);
 
     var gBox = new THREE.BoxGeometry(1, 1, 1);
     var gCyl = new THREE.CylinderGeometry(1, 1, 1, 10);
@@ -1394,21 +1511,27 @@
     if (totParEl) totParEl.textContent = (ptsCobPar.length + ptsLatPar.length).toLocaleString("pt-BR") + " un";
   })();
 
+  var pinnedCalloutState = null;
+  var calloutsAtivo = true;
+
   function aplicarEnvoltoria(suppressDuringLigOr4D) {
     var on = envMode !== "off" && !suppressDuringLigOr4D;
     telhasEnvoltoriaGroup.visible = on;
     var transp = envMode === "transp";
+    var useHalf = envMode === "meia";
     envMatsTransp.forEach(function (mt) {
       mt.transparent = transp;
       mt.opacity = transp ? 0.34 : 1.0;
       mt.depthWrite = !transp;
+    });
+    envAllMats.forEach(function (mt) {
+      mt.clippingPlanes = useHalf ? [clipHalfPlane] : [];
       mt.needsUpdate = true;
     });
     if (el("chk-env-telhas")) envTelhasGroup.visible = el("chk-env-telhas").checked;
     if (el("chk-env-calhas")) envCalhasGroup.visible = el("chk-env-calhas").checked;
     if (el("chk-env-cant")) envCantGroup.visible = el("chk-env-cant").checked;
     if (el("chk-env-paraf")) envParafGroup.visible = el("chk-env-paraf").checked;
-    // Evita z-fighting c/ grupo 17 plano quando telhas 3D reais estiverem ligadas
     if (grupos[17]) {
       var usarChapadoLegado = (envMode === "off" && !suppressDuringLigOr4D && grupos[17].visivel);
       grupos[17].malha.visible = usarChapadoLegado && !(el("chk-env-telhas") && el("chk-env-telhas").checked && on);
@@ -1416,8 +1539,9 @@
     }
     if (el("btn-env")) {
       el("btn-env").classList.toggle("ativo", envMode !== "off");
-      el("btn-env").textContent = envMode === "opaco" ? "🏠 Telhas: Opacas" : (envMode === "transp" ? "🏠 Telhas: Translúc." : "🏠 Telhas: Ocultas");
+      el("btn-env").textContent = envMode === "meia" ? "🏠 Telhas: Meia 50%" : (envMode === "opaco" ? "🏠 Telhas: 100%" : (envMode === "transp" ? "🏠 Telhas: Translúc." : "🏠 Telhas: Ocultas"));
     }
+    if (el("env-m-meia")) el("env-m-meia").classList.toggle("ativo", envMode === "meia");
     if (el("env-m-opaco")) el("env-m-opaco").classList.toggle("ativo", envMode === "opaco");
     if (el("env-m-transp")) el("env-m-transp").classList.toggle("ativo", envMode === "transp");
     if (el("env-m-off")) el("env-m-off").classList.toggle("ativo", envMode === "off");
@@ -1429,29 +1553,94 @@
     desenhar();
   };
   if (el("btn-env")) el("btn-env").onclick = function () {
-    var nxt = envMode === "opaco" ? "transp" : (envMode === "transp" ? "off" : "opaco");
-    window.setEnvModo(nxt);
+    var ordem = ["meia", "opaco", "transp", "off"];
+    var idx = ordem.indexOf(envMode);
+    window.setEnvModo(ordem[(idx + 1) % ordem.length]);
   };
   ["chk-env-telhas", "chk-env-calhas", "chk-env-cant", "chk-env-paraf"].forEach(function (cid) {
     if (el(cid)) el(cid).onchange = function () { aplicarEnvoltoria(VISTAS[state.vista] && VISTAS[state.vista].isLig); desenhar(); };
   });
 
-  // ---------- Sequência de Vistas (Início = Por Dentro + Vistas Gerais + Envoltória + 6 Conexões L1..L6) ----------
+  // ---------- Sequência de Vistas (Gerais → Elementos-Tipo c/ Custos → Ligações L1..L6 → Auto 3D 3ª Pessoa) ----------
+  var OBRA_E2_REF = 2377504.58;
+  var OBRA_E3_REF = 3056056.32;
   var VISTAS_TOUR = [
-    { k:"dentro", tit:"Por Dentro · Perspectiva Interna do Galpão (Eixo 1→9)", short:"por dentro", dir:[-1,-0.22,0.10], dentro:true },
-    { k:"persp1", tit:"Perspectiva 1 · Vista Geral Nordeste", short:"perspectiva 1", dir:[-1.0,-1.15,0.55] },
-    { k:"persp2", tit:"Perspectiva 2 · Fachada e Cobertura", short:"perspectiva 2", dir:[1.0,-1.15,0.55] },
-    { k:"persp3", tit:"Perspectiva 3 · Corte e Estrutura Interna", short:"perspectiva 3", dir:[1.0,1.15,0.55] },
-    { k:"planta", tit:"Planta do Telhado · Terças e Contraventamento", short:"planta do telhado", dir:[0,0,1], orto:true, up:[0,1,0] },
-    { k:"elev", tit:"Elevação da Fila A · Pilares e X Vertical", short:"elevação fila A", dir:[0,-1,0], orto:true },
-    { k:"oitao", tit:"Elevação do Oitão · Portão 4×4 m e Perfis W", short:"elevação oitão", dir:[-1,0,0], orto:true },
-    { k:"env-telha", tit:"Envoltória 2D/3D · Telha TR-40/PU 30, Calha, Cantoneira & Parafusos EPDM", short:"telha & calha", cam:[10200,-2900,13250], alvo:[7500,650,11520], showEnv:true },
-    { k:"lig-L1", tit:"Ligação L1 · Base Engastada B1 (CH 57,15 · 6× Ø32 · Furos Ø50)", short:"L1 Base B1", cam:[8480,-980,760], alvo:[7500,0,140], isLig:true },
-    { k:"lig-L2", tit:"Ligação L2 · Console Curto → Pilar (Solda E70XX c=8 mm)", short:"L2 Console", cam:[8850,1550,8180], alvo:[7500,260,7680], isLig:true },
-    { k:"lig-L3", tit:"Ligação L3 · Apoio VR PSA 600 + TR-37 (4× Ø19 A325 · Furos Ø20,5)", short:"L3 VR+TR37", cam:[9080,1920,8600], alvo:[7500,560,8180], isLig:true },
-    { k:"lig-L4", tit:"Ligação L4 · Nó da Treliça Pratt (CH 6,35 · Solda E70XX c=5 mm)", short:"L4 Nó Treliça", cam:[9450,3850,10680], alvo:[7500,2489,10300], isLig:true },
-    { k:"lig-L5", tit:"Ligação L5 · Contraventamento Escora + X (Gusset CH 9,5 · 5× Ø19 A325)", short:"L5 Contrav. X", cam:[9350,1900,7450], alvo:[7500,120,7880], isLig:true },
-    { k:"lig-L6", tit:"Ligação L6 · Clipe Terça L 76 (2× Ø12,7 Horiz. na Alma + Furos Ø14,5)", short:"L6 Terça/Long.", cam:[8420,7350,12420], alvo:[7500,8135,12160], isLig:true }
+    { k:"dentro", cat:"VISTAS GERAIS", tit:"Por Dentro · Perspectiva Interna (Meia-Telha · Eixo 1→9)", short:"por dentro", dir:[-1,-0.22,0.10], dentro:true,
+       callouts:[
+         { p:[15000,560,8180], tone:"info", badge:"VIGA ROLAM.", tit:"PSA 600×109 + TR-37 (+8,60 m)", sub:"Sd/Rd = 0,994 · 16 vãos = R$ 481,6 mil (20,3% Esc.2)" },
+         { p:[30500,8310,12220], tone:"cost", badge:"MEIA-TELHA 50%", tit:"Frente aberta (Eixos 1–5) · Posterior c/ TR-40/PU", sub:"Obra completa Escopo 3: R$ 3.056.056 (R$ 3.065/m²)" }
+       ] },
+    { k:"persp1", cat:"VISTAS GERAIS", tit:"Perspectiva 1 · Vista Nordeste (Metade Sem Telha + Metade Fechada)", short:"perspectiva 1 (50%)", dir:[-1.0,-1.15,0.55],
+       callouts:[
+         { p:[7500,0,6000], tone:"info", badge:"EIXOS 1–5 ABERTOS", tit:"Estrutura 100% visível na metade frontal", sub:"18 pilares VS 500×97 · 9 treliças 2L · 96.615 kg aço" },
+         { p:[45000,4000,11900], tone:"cost", badge:"EIXOS 5–9 FECHADOS", tit:"Telha sanduíche TR-40/PU 30 mm + Calhas nº 24", sub:"Fixação Onda Alta Ø5,5×75 EPDM · Brises +8,20..+10,20 m" }
+       ] },
+    { k:"persp2", cat:"VISTAS GERAIS", tit:"Perspectiva 2 · Fachada e Cobertura", short:"perspectiva 2", dir:[1.0,-1.15,0.55] },
+    { k:"persp3", cat:"VISTAS GERAIS", tit:"Perspectiva 3 · Corte Posterior e Estrutura Interna", short:"perspectiva 3", dir:[1.0,1.15,0.55] },
+    { k:"planta", cat:"VISTAS GERAIS", tit:"Planta do Telhado · Terças e Contraventamento em X", short:"planta do telhado", dir:[0,0,1], orto:true, up:[0,1,0] },
+    { k:"elev", cat:"VISTAS GERAIS", tit:"Elevação da Fila A · Pilares e X Vertical (Vãos 1-2, 4-5, 8-9)", short:"elevação fila A", dir:[0,-1,0], orto:true },
+    { k:"oitao", cat:"VISTAS GERAIS", tit:"Elevação do Oitão · Portão 4×4 m e Perfis W A572 Gr.50", short:"elevação oitão", dir:[-1,0,0], orto:true },
+    { k:"env-telha", cat:"VISTAS GERAIS", tit:"Corte da Envoltória (Eixo 5) · Telha TR-40/PU 30, Calha nº 24 & EPDM", short:"telha & calha (corte)", cam:[26200,-3400,13450], alvo:[30200,650,11450], showEnv:true,
+       callouts:[
+         { p:[30000,2489,11730], tone:"info", badge:"REGRA ONDA ALTA", tit:"Cobertura TR-40 / PU 30 mm (i = 9,93%)", sub:"Parafuso Ø5,5×75 EPDM na crista s/ 5 terças U 152×12,2" },
+         { p:[30000,385,11260], tone:"cost", badge:"CALHA INTERNA Nº 24", tit:"Calha U 260×180 mm + Condutores Ø150 + Pingadeira", sub:"120 m calha + 156 m rufos · Subsistema: R$ 24.769 c/ BDI" }
+       ] },
+
+    { k:"el-portico", cat:"ELEMENTOS-TIPO", tit:"Pórtico-Tipo Completo (Eixo 2) · 10,95 t · ~R$ 264 mil/pórtico (11,1% Esc.2)", short:"1. Pórtico-Tipo", isElem:true, cam:[18500,-9200,7600], alvo:[7500,8310,6100],
+       callouts:[
+         { p:[7500,8310,12100], tone:"cost", badge:"PÓRTICO COMPLETO", tit:"1 de 9 Eixos · Vão 16,62 m · Altura +12,10 m", sub:"Pilares + Consoles + Treliça + Bases B1 ≈ R$ 264.167 (11,1% da obra)" },
+         { p:[7500,0,5900], tone:"info", badge:"MODELO P-DELTA", tit:"Análise Não-Linear AcadFrame · u2/u1 = 1,032", sub:"Pilar VS 500×97 engastado em B1 (CH 57,15 + 6 Ø32)" }
+       ] },
+    { k:"el-pilar", cat:"ELEMENTOS-TIPO", tit:"Pilar-Tipo VS 500×97 · 11,80 m · R$ 31.242/pilar · Lote 18× = R$ 634,5 mil", short:"2. Pilar-Tipo VS", isElem:true, cam:[12600,-5100,6400], alvo:[7500,0,5900],
+       callouts:[
+         { p:[7500,0,5900], tone:"cost", badge:"PILAR VS 500×97", tit:"11,80 m · 1.149 kg · R$ 31.242/un. (1,31% obra/un.)", sub:"18 Pilares + Consoles = R$ 634.546 c/ BDI (26,7% Esc.2)" },
+         { p:[7500,560,7880], tone:"info", badge:"CONSOLE E = 560 mm", tit:"Console PS 500×200 + Solda E70XX c=8 mm (L2)", sub:"ELS Trilho Ht/500 = 0,93 · clique na peça p/ simular VS 550" }
+       ] },
+    { k:"el-trelica", cat:"ELEMENTOS-TIPO", tit:"Treliça Pratt 2L · Média ~R$ 950–1.070/barra · 9× = R$ 268,6 mil (11,3%)", short:"3. Treliça & Barras", isElem:true, cam:[16400,8310,11350], alvo:[7500,8310,11150],
+       callouts:[
+         { p:[7500,2489,10950], tone:"cost", badge:"BANZO & BARRAS 2L", tit:"Barra média treliça: ~R$ 950–1.070/un. (banzos/diag.)", sub:"2L 76×7,94 · 2L 64×6,35 · 2L 51×4,76 · 9 treliças = R$ 268.557 (11,3%)" },
+         { p:[7500,560,11220], tone:"warn", badge:"NÓ 5 · ΣFx=0", tit:"Barra 19: N19 = −193,3 kN (Ly = 440,1 cm)", sub:"2L 76×7,94 vence flambagem fora do plano (Sd/Rd = 0,93)" }
+       ] },
+    { k:"el-vr", cat:"ELEMENTOS-TIPO", tit:"Viga de Rolamento PSA 600×109 + TR-37 · R$ 30,1 mil/vão · Lote 20,3%", short:"4. VR + Trilho TR-37", isElem:true, cam:[14200,4800,8800], alvo:[7500,560,8250],
+       callouts:[
+         { p:[11250,560,8250], tone:"cost", badge:"VÃO VR + TRILHO", tit:"PSA 600×109 (R$ 24.400) + TR-37 (R$ 5.702) = R$ 30.102/vão", sub:"16 vãos completos = R$ 481.643 c/ BDI (20,3% Esc.2)" },
+         { p:[7500,560,8600], tone:"info", badge:"SEM CONTENÇÃO LAT.", tit:"Flexo-torção + fadiga Δσ ≤ 16,5 kN/cm² (Sd/Rd = 0,994)", sub:"Clipes ferroviários Ø19 A325 + 4× Ø19 apoio no console (L3)" }
+       ] },
+    { k:"el-tirantes", cat:"ELEMENTOS-TIPO", tit:"Terças, Longarinas & Tirantes Ø16/Ø19 · Lote R$ 394,2 mil + X R$ 342 mil", short:"5. Terças & Tirantes", isElem:true, cam:[14600,5400,14500], alvo:[7500,4600,11700],
+       callouts:[
+         { p:[11250,4379,11700], tone:"cost", badge:"TERÇA + TIRANTES Ø16", tit:"U 152×12,2 (R$ 1.840/terça) + Tirantes Ø16 (R$ 68/un.)", sub:"80 terças + 96 longarinas + 352 tirantes = R$ 394.210 (16,6% Esc.2)" },
+         { p:[3750,6200,11600], tone:"info", badge:"CONTRAV. X Ø19 / ESC.", tit:"Tirante X cob. Ø19 (~R$ 436/barra) + Escoras 2L 102×6,35", sub:"Subsistema Contraventamentos (vãos 1-2, 4-5, 8-9) = R$ 342.029 (14,4%)" }
+       ] },
+    { k:"el-blocos", cat:"ELEMENTOS-TIPO", tit:"Blocos B1/B2/B3 & Graute · R$ 2.667/B1 + R$ 190/graute (⚠ Faltam Estacas SPT!)", short:"6. Blocos & Fundação", isElem:true, cam:[10400,-2500,1550], alvo:[7500,0,320],
+       callouts:[
+         { p:[7500,0,220], tone:"cost", badge:"BLOCO B1 + GRAUTE", tit:"Bloco 1100×650×1100: R$ 2.667/un. · Graute 60mm: R$ 190/un.", sub:"Escopo 2 Fundações (escav/fôrma/CA-50/conc/graute) = R$ 53.465 (2,25%)" },
+         { p:[7500,0,-240], tone:"warn", badge:"⚠ FALTA FUNDAÇÃO SPT", tit:"Atenção: blocos rasos NÃO incluem estacas/tubulões!", sub:"Dependendo da sondagem SPT do terreno, falta orçar fundação profunda + piso industrial." }
+       ] },
+
+    { k:"lig-L1", cat:"LIGAÇÕES L1–L6", tit:"Ligação L1 · Base Engastada B1 (CH 57,15 · 6× Ø32 · Furos Ø50)", short:"L1 Base B1", cam:[8480,-980,760], alvo:[7500,0,140], isLig:true,
+       callouts:[
+         { p:[7500,0,90], tone:"info", badge:"LIGAÇÃO L1 (18×)", tit:"CH 57,15×760×390 + 6× Ø32 A36 (Furo Ø50 · Tab. 18)", sub:"Sd/Rd = 0,94 · Chumbador: R$ 186,09/un. c/ BDI · Base B1: R$ 4.220/un." }
+       ] },
+    { k:"lig-L2", cat:"LIGAÇÕES L1–L6", tit:"Ligação L2 · Console Curto → Pilar (Solda E70XX c=8 mm)", short:"L2 Console", cam:[8850,1550,8180], alvo:[7500,260,7680], isLig:true,
+       callouts:[
+         { p:[7500,255,7760], tone:"info", badge:"LIGAÇÃO L2 (18×)", tit:"Filete duplo E70XX c = 8 mm + Enrijecedor 12,5 mm", sub:"Sd/Rd = 0,76 (100% soldada em fábrica) · R$ 108,32/conj. c/ BDI" }
+       ] },
+    { k:"lig-L3", cat:"LIGAÇÕES L1–L6", tit:"Ligação L3 · Apoio VR PSA 600 + TR-37 (4× Ø19 A325 · Furos Ø20,5)", short:"L3 VR+TR37", cam:[9080,1920,8600], alvo:[7500,560,8180], isLig:true,
+       callouts:[
+         { p:[7500,560,7920], tone:"info", badge:"LIGAÇÃO L3 (416×)", tit:"4× Ø19 ASTM A325 + Furos Ø20,5 + Clipes TR-37", sub:"Sd/Rd = 0,58 · R$ 32,97/conj. c/ BDI · Lote = R$ 13.716" }
+       ] },
+    { k:"lig-L4", cat:"LIGAÇÕES L1–L6", tit:"Ligação L4 · Nó da Treliça Pratt (CH 6,35 · Solda E70XX c=5 mm)", short:"L4 Nó Treliça", cam:[9450,3850,10680], alvo:[7500,2489,10300], isLig:true,
+       callouts:[
+         { p:[7500,2489,10350], tone:"info", badge:"LIGAÇÃO L4 (90×)", tit:"Chapa Gusset CH 6,35 + Soldas Balanceadas no CG", sub:"Sd/Rd = 0,78 · R$ 113,69/nó c/ BDI · zero excentricidade" }
+       ] },
+    { k:"lig-L5", cat:"LIGAÇÕES L1–L6", tit:"Ligação L5 · Contraventamento Escora + X (Gusset CH 9,5 · 5× Ø19 A325)", short:"L5 Contrav. X", cam:[9350,1900,7450], alvo:[7500,120,7880], isLig:true,
+       callouts:[
+         { p:[7710,0,7880], tone:"info", badge:"LIGAÇÃO L5 (144×)", tit:"Gusset CH 9,5×280×360 + 3+2× Ø19 A325 (Furos Ø20,5)", sub:"Sd/Rd = 0,69 · R$ 59,96/nó c/ BDI · torqueamento rápido em altura" }
+       ] },
+    { k:"lig-L6", cat:"LIGAÇÕES L1–L6", tit:"Ligação L6 · Clipe Terça L 76 (2× Ø12,7 Horiz. na Alma + Furos Ø14,5)", short:"L6 Terça/Long.", cam:[8420,7350,12420], alvo:[7500,8135,12160], isLig:true,
+       callouts:[
+         { p:[7500,8135,12160], tone:"info", badge:"LIGAÇÃO L6 (540×)", tit:"Clipe L 76×6,35 soldado EM CIMA do banzo + 2× Ø12,7 A307", sub:"Furos Ø14,5 na alma U 152 · Sd/Rd = 0,64 · Próximo passo (›): 3D 3ª Pessoa!" }
+       ] }
   ];
   var VISTAS = {};
   VISTAS_TOUR.forEach(function (v) { VISTAS[v.k] = v; });
@@ -1460,11 +1649,11 @@
   VISTAS["no"] = Object.assign({}, VISTAS["lig-L4"], { k:"no" });
   VISTAS["console"] = Object.assign({}, VISTAS["lig-L2"], { k:"console" });
   VISTAS["base"] = Object.assign({}, VISTAS["lig-L1"], { k:"base" });
-  VISTAS["cumeeira"] = { k:"cumeeira", tit:"Cumeeira · Nó 24 (CH 6,35) e Clipes L6 das Terças", cam:[8750,7450,12380], alvo:[7500,8310,12110], isLig:true };
+  VISTAS["cumeeira"] = { k:"cumeeira", cat:"LIGAÇÕES L1–L6", tit:"Cumeeira · Nó 24 (CH 6,35) e Clipes L6 das Terças", cam:[8750,7450,12380], alvo:[7500,8310,12110], isLig:true };
   VISTAS["ligacao"] = Object.assign({}, VISTAS["lig-L5"], { k:"ligacao" });
 
   function painelEsquerdoAtivo() {
-    if (!ehEmbed) return false; // standalone usa flex column sólido: cena já é livre!
+    if (!ehEmbed) return false;
     if (document.body.classList.contains("semui")) return false;
     var w = cena.clientWidth || window.innerWidth || 0;
     if (w <= 680) return false;
@@ -1499,19 +1688,28 @@
     for (var i = 0; i < VISTAS_TOUR.length; i++) if (VISTAS_TOUR[i].k === k) { idx = i; break; }
     if (idx < 0 && k === "persp4") idx = 0;
     var vObj = VISTAS[k];
+    if (el("vt-cat") && vObj) el("vt-cat").textContent = vObj.cat || "BIM 3D";
     if (el("vt-idx")) el("vt-idx").textContent = (idx >= 0 ? (idx + 1) : "·") + " / " + VISTAS_TOUR.length;
     if (el("vt-txt") && vObj) el("vt-txt").textContent = vObj.tit || vObj.short;
     if (el("nav-prev")) el("nav-prev").classList.toggle("inativo", idx <= 0);
-    if (el("nav-next")) el("nav-next").classList.toggle("inativo", idx < 0 || idx >= VISTAS_TOUR.length - 1);
+    var isUltima = idx === VISTAS_TOUR.length - 1;
+    if (el("nav-next")) {
+      el("nav-next").classList.remove("inativo");
+      el("nav-next").title = isUltima ? "Próximo: Entrar no 3D em 3ª Pessoa (Minecraft)" : "Próxima vista";
+    }
+    if (el("nav-next-badge")) el("nav-next-badge").hidden = !isUltima;
     document.querySelectorAll("#vista-dots .vdot").forEach(function (d, j) { d.classList.toggle("ativo", j === idx); });
-    Array.prototype.forEach.call(el("vistas").children, function (b) { b.classList.toggle("ativo", b.dataset.k === k); });
-    Array.prototype.forEach.call(el("vistas-lig").children, function (b) { b.classList.toggle("ativo", b.dataset.k === k); });
+    ["vistas", "vistas-elem", "vistas-lig"].forEach(function (cid) {
+      if (el(cid)) Array.prototype.forEach.call(el(cid).children, function (b) { b.classList.toggle("ativo", b.dataset.k === k); });
+    });
   }
 
   function vista(k, fromPop) {
     var v = VISTAS[k]; if (!v) return;
     if (k === "persp4") k = "dentro";
     state.vista = k;
+    pinnedCalloutState = null;
+    if (el("pinned-callout")) el("pinned-callout").hidden = true;
     var w = cena.clientWidth, h = cena.clientHeight;
     if (w < 10 || h < 10) { pendenteInit = { vista: k }; return; }
 
@@ -1553,15 +1751,17 @@
     if (!fromPop) syncUrl(true);
   }
 
-  VISTAS_TOUR.forEach(function (v, idx) {
+  VISTAS_TOUR.forEach(function (v) {
     var b = document.createElement("button");
     b.textContent = v.short; b.dataset.k = v.k;
     b.onclick = function () { vista(v.k); };
-    if (v.isLig) el("vistas-lig").appendChild(b); else el("vistas").appendChild(b);
+    if (v.isLig) el("vistas-lig").appendChild(b);
+    else if (v.isElem && el("vistas-elem")) el("vistas-elem").appendChild(b);
+    else el("vistas").appendChild(b);
 
     var dot = document.createElement("button");
     dot.className = "vdot" + (v.isLig ? " lig" : "");
-    dot.title = v.tit;
+    dot.title = v.cat + " · " + v.tit;
     dot.onclick = function () { vista(v.k); };
     el("vista-dots").appendChild(dot);
   });
@@ -1572,6 +1772,12 @@
   el("nav-next").onclick = function () {
     var i = VISTAS_TOUR.findIndex(function (v) { return v.k === state.vista; });
     if (i >= 0 && i < VISTAS_TOUR.length - 1) vista(VISTAS_TOUR[i + 1].k);
+    else if (i === VISTAS_TOUR.length - 1) entrarPasseio(true);
+  };
+  if (el("btn-callouts")) el("btn-callouts").onclick = function () {
+    calloutsAtivo = !calloutsAtivo;
+    this.classList.toggle("ativo", calloutsAtivo);
+    desenhar();
   };
 
   // ---------- Grupos com Qtd + Massa + Barra Abas Sidebar ----------
@@ -1593,9 +1799,9 @@
     q.textContent = g.pecas.length + " pç" + (g.kgTot > 0 ? " · " + Math.round(g.kgTot).toLocaleString("pt-BR") + " kg" : "");
     l.appendChild(c); l.appendChild(s); l.appendChild(n); l.appendChild(q); el("grupos").appendChild(l);
   });
-  el("grp-tot").innerHTML = "<span><b>1.369 pç</b> + <b>" + parafusosAnim.length + " fix./furos</b></span><span><b>96.615 kg</b> c/ lig.</span>";
+  el("grp-tot").innerHTML = "<span><b>1.369 pç</b> + <b>" + boltDefs.length + " fix./furos</b></span><span><b>96.615 kg</b> c/ lig.</span>";
 
-  el("g-todos").onclick = function () { grupos.forEach(function (g) { g.visivel = true; }); if (envMode === "off") { envMode = "opaco"; state.env = "opaco"; } aplicar(); syncUrl(true); };
+  el("g-todos").onclick = function () { grupos.forEach(function (g) { g.visivel = true; }); if (envMode === "off") { envMode = "meia"; state.env = "meia"; } aplicar(); syncUrl(true); };
   el("g-nenhum").onclick = function () { grupos.forEach(function (g) { g.visivel = false; }); envMode = "off"; state.env = "off"; aplicar(); syncUrl(true); };
   el("g-estrutura").onclick = function () { grupos.forEach(function (g) { g.visivel = g.nome !== "fechamentos"; }); envMode = "off"; state.env = "off"; aplicar(); syncUrl(true); };
   el("ref").onchange = aplicar; el("arestas").onchange = aplicar;
@@ -1681,9 +1887,189 @@
     return null;
   }
 
-  function mostrarLigacao(meta) {
+  var BLOCK_SINAPI_MAP = {
+    "bloco 650 x 1100 x 1100 mm": { mat:1245.10, mo:812.40, eq:126.18, qtd:18, label:"Bloco Raso B1 (fck 25 MPa + CA-50 + fôrma/escav.)", warn:"⚠ Atenção Fundações (NBR 6122): este valor cobre blocos rasos + graute do Escopo 2 (R$ 53.465 total). Ainda faltam fundações profundas (estacas/tubulões conforme sondagem SPT) e piso industrial!" },
+    "bloco 900 x 320 x 900 mm": { mat:349.20, mo:227.90, eq:35.40, qtd:8, label:"Bloco Raso B2/B3 Oitões (fck 25 MPa + CA-50)", warn:"⚠ Atenção Fundações (NBR 6122): blocos rasos dos oitões. Ainda faltam fundações profundas conforme SPT e piso industrial!" },
+    "graute de 60 mm": { mat:98.50, mo:52.30, eq:5.00, qtd:18, label:"Graute Estrutural 50 MPa (base engastada B1)", warn:"Graute de nivelamento sob CH 57,15 mm (já incluso no Escopo 2 Fundações). Falta fundação profunda (estacas SPT)." },
+    "graute de 40 mm": { mat:43.20, mo:23.00, eq:2.20, qtd:8, label:"Graute Estrutural 50 MPa (oitões B2/B3)", warn:"Graute sob placas B2/B3 dos oitões (já incluso no Escopo 2). Falta fundação profunda (estacas SPT)." }
+  };
+
+  function htmlTabelaCustoFicha(matU, moU, eqU, qtd, unLabel, refTotal, refNome) {
+    var cdU = matU + moU + eqU;
+    var bdiU = cdU * 0.2212;
+    var pvU = cdU + bdiU;
+    var lotePv = pvU * (qtd || 1);
+    var pOf = function (v) { return pvU > 0 ? pt(v / pvU * 100, 1) + "%" : "0,0%"; };
+    var pObra = refTotal > 0 ? pt(pvU / refTotal * 100, 2) + "%" : "0,00%";
+    var pLote = refTotal > 0 ? pt(lotePv / refTotal * 100, 1) + "%" : "0,0%";
+    var uS = unLabel ? ("/" + esc(unLabel)) : "";
+    return "<table class='custo-contabil'>"
+      + "<thead><tr><th>Composição</th><th>Unit." + uS + "</th><th>% Item</th><th>% " + esc(refNome || "Obra") + "</th></tr></thead>"
+      + "<tbody>"
+      + "<tr><td>(1) Material (SINAPI)</td><td>" + brl(matU) + "</td><td>" + pOf(matU) + "</td><td>—</td></tr>"
+      + "<tr><td>(2) Mão de Obra</td><td>" + brl(moU) + "</td><td>" + pOf(moU) + "</td><td>—</td></tr>"
+      + "<tr><td>(3) Equip. rateado</td><td>" + brl(eqU) + "</td><td>" + pOf(eqU) + "</td><td>—</td></tr>"
+      + "<tr class='cc-sub'><td>Subtotal CD = (1)+(2)+(3)</td><td>" + brl(cdU) + "</td><td>" + pOf(cdU) + "</td><td>—</td></tr>"
+      + "<tr><td>(4) BDI TCU (+22,12%)</td><td>" + brl(bdiU) + "</td><td>" + pOf(bdiU) + "</td><td>—</td></tr>"
+      + "<tr class='cc-tot'><td>Total PV = (1)+(2)+(3)+(4)</td><td>" + brl(pvU) + "</td><td>100,0%</td><td>" + pObra + "</td></tr>"
+      + "<tr class='cc-lote'><td colspan='2'>Lote (" + (qtd || 1) + "×): " + brl(lotePv) + "</td><td colspan='2'><b>" + pLote + " da obra</b></td></tr>"
+      + "</tbody></table>";
+  }
+
+  var animCamId = 0;
+  function animarCameraParaCaixa(box, durMs) {
+    if (!box || box.isEmpty() || walkActive) return;
+    if (animCamId) { cancelAnimationFrame(animCamId); animCamId = 0; }
+    var sz = new THREE.Vector3(), ctr = new THREE.Vector3();
+    box.getSize(sz); box.getCenter(ctr);
+    var diag = Math.max(400, sz.length());
+    var dist = Math.max(2100, Math.min(13200, diag * 2.15));
+    var dir = cam.position.clone().sub(ctl.target);
+    if (dir.lengthSq() < 1) dir.set(-1, -1, 0.55);
+    dir.normalize();
+    if (Math.abs(dir.z) < 0.16) dir.z += 0.24;
+    dir.normalize();
+    var p0 = cam.position.clone(), t0 = ctl.target.clone();
+    var p1 = ctr.clone().addScaledVector(dir, dist);
+    if (p1.z < 360) p1.z = 360;
+    var ts0 = performance.now(), dur = durMs || 380;
+    function step(ag) {
+      var u = Math.min(1, (ag - ts0) / dur);
+      var e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      cam = camP; ctl.object = cam;
+      cam.position.lerpVectors(p0, p1, e);
+      ctl.target.lerpVectors(t0, ctr, e);
+      ctl.update();
+      desenhar();
+      if (u < 1) animCamId = requestAnimationFrame(step);
+      else animCamId = 0;
+    }
+    animCamId = requestAnimationFrame(step);
+  }
+
+  function caixaDaPeca(p) {
+    var box = new THREE.Box3(), ptV = new THREE.Vector3();
+    for (var i = 0; i < p.v.length; i += 3) {
+      ptV.set(p.v[i], p.v[i + 1], p.v[i + 2]);
+      box.expandByPoint(ptV);
+    }
+    return box;
+  }
+
+  function setPinnedCallout(anchorVec, titulo, sub, tableHtml, warnTxt, box3) {
+    pinnedCalloutState = {
+      anchor: anchorVec.clone(), box: box3 || null,
+      titulo: titulo, sub: sub, tableHtml: tableHtml || "", warnTxt: warnTxt || ""
+    };
+    var pc = el("pinned-callout");
+    if (!pc) return;
+    pc.innerHTML = "<button type='button' class='pc-x' aria-label='Fechar popup'>×</button>"
+      + "<div class='pc-tit'>" + esc(titulo) + "</div>"
+      + "<div class='pc-sub'>" + esc(sub) + "</div>"
+      + tableHtml
+      + (warnTxt ? ("<div class='pc-warn'>" + esc(warnTxt) + "</div>") : "");
+    pc.querySelector(".pc-x").onclick = function () {
+      pinnedCalloutState = null;
+      pc.hidden = true;
+      desenhar();
+    };
+    pc.hidden = false;
+  }
+
+  function atualizarCallouts3D() {
+    var svg = el("callouts-svg"), host = el("callouts-cards"), pc = el("pinned-callout");
+    if (!svg || !host) return;
+    var w = cena.clientWidth, h = cena.clientHeight;
+    if (w < 80 || h < 80 || ehEmbed || document.body.classList.contains("semui")) {
+      svg.innerHTML = ""; host.innerHTML = "";
+      if (pc) pc.hidden = true;
+      return;
+    }
+    var svgHtml = "";
+    var cardHtml = "";
+    function proj(vec3) {
+      var p = vec3.clone().project(cam);
+      if (p.z < -1 || p.z > 1) return null;
+      return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
+    }
+
+    if (pinnedCalloutState && pc) {
+      host.innerHTML = "";
+      var pa = proj(pinnedCalloutState.anchor);
+      if (!pa || pa.x < -120 || pa.x > w + 120 || pa.y < -120 || pa.y > h + 120) {
+        pc.hidden = true; svg.innerHTML = ""; return;
+      }
+      pc.hidden = false;
+      var pw = Math.min(286, pc.offsetWidth || 276), ph = Math.max(120, pc.offsetHeight || 190);
+      var bxMnX = pa.x, bxMxX = pa.x, bxMnY = pa.y, bxMxY = pa.y;
+      if (pinnedCalloutState.box) {
+        var pts = [
+          new THREE.Vector3(pinnedCalloutState.box.min.x, pinnedCalloutState.box.min.y, pinnedCalloutState.box.min.z),
+          new THREE.Vector3(pinnedCalloutState.box.max.x, pinnedCalloutState.box.max.y, pinnedCalloutState.box.max.z),
+          new THREE.Vector3(pinnedCalloutState.box.min.x, pinnedCalloutState.box.max.y, pinnedCalloutState.box.min.z),
+          new THREE.Vector3(pinnedCalloutState.box.max.x, pinnedCalloutState.box.min.y, pinnedCalloutState.box.max.z)
+        ];
+        pts.forEach(function (v3) {
+          var sp = proj(v3);
+          if (sp) { bxMnX = Math.min(bxMnX, sp.x); bxMxX = Math.max(bxMxX, sp.x); bxMnY = Math.min(bxMnY, sp.y); bxMxY = Math.max(bxMxY, sp.y); }
+        });
+      }
+      var cands = [
+        { x: bxMxX + 26, y: Math.max(115, pa.y - ph * 0.5) },
+        { x: bxMnX - pw - 26, y: Math.max(115, pa.y - ph * 0.5) },
+        { x: Math.min(w - pw - 62, pa.x + 28), y: h - ph - 62 },
+        { x: Math.max(14, pa.x - pw - 28), y: 118 }
+      ];
+      var chosen = cands[0], bestScore = -1e9;
+      cands.forEach(function (cd) {
+        var cx = Math.max(14, Math.min(w - pw - 62, cd.x));
+        var cy = Math.max(114, Math.min(h - ph - 58, cd.y));
+        var ovX = Math.max(0, Math.min(cx + pw, bxMxX) - Math.max(cx, bxMnX));
+        var ovY = Math.max(0, Math.min(cy + ph, bxMxY) - Math.max(cy, bxMnY));
+        var distC = Math.hypot((cx + pw * 0.5) - pa.x, (cy + ph * 0.5) - pa.y);
+        var sc = -(ovX * ovY * 4) - Math.abs(distC - 210);
+        if (sc > bestScore) { bestScore = sc; chosen = { x: cx, y: cy }; }
+      });
+      pc.style.left = Math.round(chosen.x) + "px";
+      pc.style.top = Math.round(chosen.y) + "px";
+      var tx = Math.max(chosen.x, Math.min(chosen.x + pw, pa.x));
+      var ty = Math.max(chosen.y, Math.min(chosen.y + ph, pa.y));
+      svg.innerHTML = "<circle cx='" + pa.x.toFixed(1) + "' cy='" + pa.y.toFixed(1) + "' r='5' fill='#f59e0b' stroke='#0f172a' stroke-width='2'/>"
+        + "<line x1='" + pa.x.toFixed(1) + "' y1='" + pa.y.toFixed(1) + "' x2='" + tx.toFixed(1) + "' y2='" + ty.toFixed(1) + "' stroke='#f59e0b' stroke-width='2.2'/>";
+      return;
+    }
+
+    if (!calloutsAtivo || walkActive || modo4DAberto) { svg.innerHTML = ""; host.innerHTML = ""; return; }
+    var vObj = VISTAS[state.vista];
+    var cos = (vObj && vObj.callouts) ? vObj.callouts : [];
+    if (!cos.length) { svg.innerHTML = ""; host.innerHTML = ""; return; }
+    var usedY = [];
+    cos.forEach(function (co, idx) {
+      var p3 = new THREE.Vector3(co.p[0], co.p[1], co.p[2]);
+      var p2 = proj(p3);
+      if (!p2 || p2.x < 10 || p2.x > w - 10 || p2.y < 10 || p2.y > h - 10) return;
+      var cw = 248, ch = 74;
+      var onRight = (p2.x > w * 0.45);
+      var lx = onRight ? Math.max(w - cw - 66, p2.x + 28) : Math.min(64, Math.max(14, p2.x - cw - 28));
+      if (onRight && lx + cw > w - 64) lx = w - cw - 64;
+      var ly = Math.max(118, Math.min(h - ch - 58, p2.y - 36 + (idx % 2 === 1 ? 66 : -20)));
+      usedY.forEach(function (uy) { if (Math.abs(ly - uy) < ch + 10) ly = Math.min(h - ch - 58, uy + ch + 12); });
+      usedY.push(ly);
+      var ex = onRight ? lx : (lx + cw);
+      var ey = ly + ch * 0.5;
+      var strokeC = co.tone === "warn" ? "#f59e0b" : (co.tone === "cost" ? "#22c55e" : "#38bdf8");
+      svgHtml += "<circle cx='" + p2.x.toFixed(1) + "' cy='" + p2.y.toFixed(1) + "' r='4.5' fill='" + strokeC + "' stroke='#0f172a' stroke-width='1.5'/>"
+        + "<line x1='" + p2.x.toFixed(1) + "' y1='" + p2.y.toFixed(1) + "' x2='" + ex.toFixed(1) + "' y2='" + ey.toFixed(1) + "' stroke='" + strokeC + "' stroke-width='1.8' stroke-dasharray='4 2'/>";
+      cardHtml += "<div class='co-card " + (co.tone || "info") + "' style='left:" + Math.round(lx) + "px;top:" + Math.round(ly) + "px'>"
+        + "<span class='co-tag'>" + esc(co.badge) + "</span><div class='co-tit'>" + esc(co.tit) + "</div><div>" + esc(co.sub) + "</div></div>";
+    });
+    svg.innerHTML = svgHtml;
+    host.innerHTML = cardHtml;
+  }
+
+  function mostrarLigacao(meta, optPoint) {
     limparDestaque(); selecionada = null; state.peca = "";
-    var cdU = meta.matU + meta.moU + meta.eqU, pvU = cdU * 1.2212;
+    var tabCusto = htmlTabelaCustoFicha(meta.matU, meta.moU, meta.eqU, meta.qtdIguais, "un.", OBRA_E2_REF, "Obra E2");
     var rows = [
       ["ID Steel Frame", "<span class='ficha-tag'>" + esc(meta.sfTag || meta.cod) + "</span>"],
       ["Ligação / Furos", esc(meta.furos)],
@@ -1692,10 +2078,6 @@
       ["Resistência Rd", esc(meta.rd)],
       ["Uso Sd/Rd", "<span class='u'>" + pt(meta.u, 2) + "</span><div class='barra'><i style='width:" + Math.min(100, meta.u * 100) + "%;background:" + (meta.u >= 0.9 ? "#f59e0b" : "#16a34a") + "'></i></div>"],
       ["Qtd. Iguais", "<b>" + meta.qtdIguais + " conj./un.</b> no galpão"],
-      ["Custo Mat. unit.", brl(meta.matU)],
-      ["Custo MO unit.", brl(meta.moU)],
-      ["Equip. rateado", brl(meta.eqU) + " <span class='nota'>(÷" + meta.qtdIguais + ")</span>"],
-      ["PV Unit. c/ BDI", "<b>" + brl(pvU) + "</b> (Lote: " + brl(pvU * meta.qtdIguais) + ")"],
       ["Fábrica × In Loco", esc(meta.fab)],
       ["Fornecedor (hip.)", esc(meta.fornecedor)]
     ];
@@ -1708,17 +2090,23 @@
         + "<h3>" + esc(meta.titulo) + "</h3>"
         + "<div class='nota' style='margin-bottom:6px'>" + esc(meta.sub) + "</div>"
         + "<div style='display:flex;gap:6px;margin-bottom:8px'><button type='button' class='tbtn' onclick='abaSidebar(&quot;cam&quot;)'>← Camadas</button><button type='button' class='tbtn active' onclick='vista(&quot;lig-" + meta.cod + "&quot;)'>🔍 Focar " + meta.cod + "</button></div>"
+        + tabCusto
         + "<table class='ficha-table'>" + trs + "</table>"
       );
+      if (optPoint && !walkActive) {
+        var bx = new THREE.Box3().setFromCenterAndSize(optPoint, new THREE.Vector3(900, 900, 900));
+        animarCameraParaCaixa(bx, 380);
+        setPinnedCallout(optPoint, meta.titulo, meta.sfTag + " · Uso Sd/Rd = " + pt(meta.u, 2), tabCusto, "", bx);
+      }
     }
     desenhar();
   }
 
-  function mostrarEnv(meta, instId) {
+  function mostrarEnv(meta, instId, optPoint) {
     limparDestaque(); selecionada = null; state.peca = "";
-    var cdTot = meta.matTot + meta.moTot + (meta.eqTot || 0), pvTot = cdTot * 1.2212;
     var qN = meta.qtdNum || 1;
-    var matU = meta.matTot / qN, moU = meta.moTot / qN, eqU = (meta.eqTot || 0) / qN, pvU = pvTot / qN;
+    var matU = meta.matTot / qN, moU = meta.moTot / qN, eqU = (meta.eqTot || 0) / qN;
+    var tabCusto = htmlTabelaCustoFicha(matU, moU, eqU, Math.round(qN), meta.un, OBRA_E3_REF, "Esc.3");
     var tagId = meta.sfTag + (instId !== undefined && instId !== null ? ("-" + String(instId + 1).padStart(4, "0")) : "");
     var rows = [
       ["ID Elemento", "<span class='ficha-tag'>" + esc(tagId) + "</span>"],
@@ -1727,10 +2115,6 @@
       ["Regra Técnica", "<b>" + esc(meta.regra) + "</b>"],
       ["Fixação / Mont.", esc(meta.fixacao)],
       ["Quantitativo", "<b>" + esc(meta.qtdStr) + "</b>"],
-      ["Material unit.", brl(matU) + " / " + esc(meta.un) + " <span class='nota'>(SINAPI SP)</span>"],
-      ["Mão de Obra unit.", brl(moU) + " / " + esc(meta.un)],
-      ["Equip. rateado", brl(eqU) + " <span class='nota'>(" + brl(meta.eqTot || 0) + " ÷ " + Math.round(qN) + ")</span>"],
-      ["PV c/ BDI", "<b>" + brl(pvU) + " / " + esc(meta.un) + "</b> <span class='nota'>(Subsistema: " + brl(pvTot) + ")</span>"],
       ["Fábrica × In Loco", esc(meta.fab) + " / " + esc(meta.inloco)],
       ["Fornecedor (hip.)", esc(meta.fornecedor)]
     ];
@@ -1745,10 +2129,16 @@
         + "<div style='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px'>"
         + "<button type='button' class='tbtn' onclick='abaSidebar(&quot;cam&quot;)'>← Camadas</button>"
         + "<button type='button' class='tbtn active' onclick='vista(&quot;env-telha&quot;)'>🏠 Focar Telha &amp; Calha</button>"
-        + "<button type='button' class='tbtn' onclick='setEnvModo(&quot;transp&quot;)'>👁 Translúcidas</button>"
+        + "<button type='button' class='tbtn' onclick='setEnvModo(&quot;meia&quot;)'>✂ Meia 50%</button>"
         + "</div>"
+        + tabCusto
         + "<table class='ficha-table'>" + trs + "</table>"
       );
+      if (optPoint && !walkActive) {
+        var bx = new THREE.Box3().setFromCenterAndSize(optPoint, new THREE.Vector3(2400, 2400, 2400));
+        animarCameraParaCaixa(bx, 380);
+        setPinnedCallout(optPoint, meta.titulo, tagId + " · " + meta.regra.slice(0, 72), tabCusto, "", bx);
+      }
     }
     desenhar();
   }
@@ -1760,8 +2150,10 @@
     if (!fromPop && p !== undefined) syncUrl(true);
 
     if (!p) {
+      pinnedCalloutState = null;
+      if (el("pinned-callout")) el("pinned-callout").hidden = true;
       if (ehEmbed) { el("dir").hidden = true; el("dir").dataset.id = ""; aplicarViewOffset(); }
-      else { el("ficha-conteudo").innerHTML = "<p style='color:#5b6470;font-size:12.5px'>Nenhuma peça selecionada. Clique em qualquer barra, chapa ou parafuso 3D.</p>"; }
+      else { el("ficha-conteudo").innerHTML = "<p style='color:#5b6470;font-size:12.5px'>Nenhuma peça selecionada. Clique em qualquer barra, bloco, chapa ou parafuso 3D para dar zoom e ver custos detalhados.</p>"; }
       desenhar();
       return;
     }
@@ -1780,11 +2172,14 @@
     var pulseT0 = performance.now();
     function pulsar(ag) {
       if (!destaque) return;
-      var s = 0.5 + 0.5 * Math.sin((ag - pulseT0) * 0.0052);
-      fillMat.opacity = 0.16 + 0.12 * s;
-      frontEdgeMat.color.setRGB(1.0, 0.56 + 0.36 * s, 0.02 + 0.18 * s);
-      xrayMat.opacity = 0.55 + 0.28 * s;
-      desenhar();
+      var modalAb = (el("apresentacao-modal") && !el("apresentacao-modal").hidden) || (el("prancha-modal") && !el("prancha-modal").hidden);
+      if (!modalAb && !document.hidden) {
+        var s = 0.5 + 0.5 * Math.sin((ag - pulseT0) * 0.0052);
+        fillMat.opacity = 0.16 + 0.12 * s;
+        frontEdgeMat.color.setRGB(1.0, 0.56 + 0.36 * s, 0.02 + 0.18 * s);
+        xrayMat.opacity = 0.55 + 0.28 * s;
+        desenhar();
+      }
       pulsoId = requestAnimationFrame(pulsar);
     }
     pulsoId = requestAnimationFrame(pulsar);
@@ -1792,8 +2187,15 @@
     var cat = PERFIL_CATALOGO[p.p] || null;
     var cKg = cat ? (CUSTO_KG[cat.comp] || CUSTO_KG["perfis_soldados_vs_psa"]) : CUSTO_KG["perfis_soldados_vs_psa"];
     var kgVal = Number(p.kg) || 0;
-    var matU = kgVal * cKg.mat, moU = kgVal * cKg.mo, eqU = kgVal * cKg.eq, cdU = matU + moU + eqU, pvU = cdU * 1.2212;
-    var eqTotLote = eqU * (p.qtdIguais || 1);
+    var blkInfo = BLOCK_SINAPI_MAP[p.p] || null;
+    var matU = 0, moU = 0, eqU = 0, cdU = 0, pvU = 0, qtdCusto = p.qtdIguais || 1;
+    if (kgVal > 0) {
+      matU = kgVal * cKg.mat; moU = kgVal * cKg.mo; eqU = kgVal * cKg.eq;
+    } else if (blkInfo) {
+      matU = blkInfo.mat; moU = blkInfo.mo; eqU = blkInfo.eq; qtdCusto = blkInfo.qtd || p.qtdIguais;
+    }
+    cdU = matU + moU + eqU; pvU = cdU * 1.2212;
+    var tabCusto = (cdU > 0) ? htmlTabelaCustoFicha(matU, moU, eqU, qtdCusto, "pç", OBRA_E2_REF, "Obra E2") : "";
 
     var L = [
       ["ID Steel Frame", "<span class='ficha-tag'>" + esc(p.sfId) + "</span>"],
@@ -1817,12 +2219,6 @@
       L.push(["In Loco (Obra)", esc(cat.inloco)]);
       L.push(["Fornecedor (hip.)", esc(cat.fornecedor)]);
     }
-    if (kgVal > 0) {
-      L.push(["Material unit.", brl(matU) + " <span class='nota'>(SINAPI SP)</span>"]);
-      L.push(["Mão de Obra unit.", brl(moU)]);
-      L.push(["Equip. rateado", brl(eqU) + " <span class='nota'>(" + brl(eqTotLote) + " ÷ " + p.qtdIguais + ")</span>"]);
-      L.push(["PV Unit. c/ BDI", "<b>" + brl(pvU) + "</b> <span class='nota'>(Lote: " + brl(pvU * p.qtdIguais) + ")</span>"]);
-    }
     if (p.f) L.push(["Fonte JSON", esc(p.f)]);
     L.push(["IFC4 GUID", esc(p.c) + "<br><span class='nota'>" + esc(p.id) + "</span>"]);
 
@@ -1833,7 +2229,9 @@
       return;
     }
 
-    // Simulador What-If de Perfil e Material
+    var boxP = caixaDaPeca(p), infoP = centroPeca(p);
+    var warnHtml = blkInfo ? ("<div style='margin:6px 0;padding:7px 9px;background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:6px;font-size:11.5px;color:#7f1d1d;font-weight:600'>" + esc(blkInfo.warn) + "</div>") : "";
+
     var fam = familiaDe(p), simHtml = "";
     if (fam && SIM_CANDIDATOS[fam]) {
       var cands = SIM_CANDIDATOS[fam];
@@ -1857,9 +2255,16 @@
       + "<h3>" + esc(p.n) + "</h3>"
       + "<div class='nota' style='margin-bottom:6px'>" + esc(p.s) + " · " + p.qtdIguais + " iguais</div>"
       + "<div style='display:flex;gap:6px;margin-bottom:6px'><button type='button' class='tbtn' onclick='abaSidebar(&quot;cam&quot;)'>← Voltar p/ Camadas</button><button type='button' class='tbtn' onclick='mostrar(null);abaSidebar(&quot;cam&quot;)'>Limpar</button></div>"
+      + warnHtml
+      + tabCusto
       + simHtml
       + "<table class='ficha-table'>" + rowsHtml + "</table>"
     );
+
+    if (!fromPop && !walkActive) {
+      animarCameraParaCaixa(boxP, 380);
+      setPinnedCallout(infoP.center, p.n, p.sfId + " · " + p.p + " (" + p.qtdIguais + "×)", tabCusto, blkInfo ? blkInfo.warn : "", boxP);
+    }
 
     if (fam && SIM_CANDIDATOS[fam]) {
       var updSim = function () {
@@ -1894,8 +2299,7 @@
     raios.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1), cam);
     var alvos = [];
     if (ligacoesGroup.visible) {
-      var lv = ligMeshes.filter(function (m) { return m.visible && (!m.parent || m.parent.visible) && (!m.parent.parent || m.parent.parent.visible); });
-      alvos = alvos.concat(lv);
+      alvos = alvos.concat(ligInstMeshes);
     }
     if (telhasEnvoltoriaGroup.visible) {
       var ev = envMeshes.filter(function (m) { return m.visible && (!m.parent || m.parent.visible); });
@@ -1903,13 +2307,24 @@
     }
     alvos = alvos.concat(grupos.filter(function (g) { return g.visivel && g.malha.visible; }).map(function (g) { return g.malha; }));
     var hs = raios.intersectObjects(alvos, false);
-    if (!hs.length) return null;
-    var h = hs[0];
-    if (h.object.userData.lig) return { lig: h.object.userData.lig };
-    if (h.object.userData.env) return { env: h.object.userData.env, instanceId: h.instanceId };
-    var g = h.object.userData.grupo, a = g.inicio, lo = 0, hi = a.length - 1;
-    while (lo < hi) { var m = (lo + hi + 1) >> 1; if (a[m] <= h.faceIndex) lo = m; else hi = m - 1; }
-    return { peca: g.pecas[lo] };
+    for (var hi = 0; hi < hs.length; hi++) {
+      var h = hs[hi];
+      if (h.object.userData.env) {
+        if (envMode === "meia" && h.point.x < 29995) continue;
+        return { env: h.object.userData.env, instanceId: h.instanceId, point: h.point };
+      }
+      if (h.object.userData.ligInstArr) {
+        var metaArr = h.object.userData.ligInstArr;
+        var mLig = metaArr[h.instanceId !== undefined ? h.instanceId : 0] || metaArr[0];
+        if (mLig) return { lig: mLig, point: h.point };
+      }
+      if (h.object.userData.grupo) {
+        var g = h.object.userData.grupo, a = g.inicio, lo = 0, hi2 = a.length - 1;
+        while (lo < hi2) { var m = (lo + hi2 + 1) >> 1; if (a[m] <= h.faceIndex) lo = m; else hi2 = m - 1; }
+        return { peca: g.pecas[lo], point: h.point };
+      }
+    }
+    return null;
   }
   var baixo = null, walkPointerLocked = false, walkLastClient = null;
   renderer.domElement.addEventListener("pointerdown", function (e) {
@@ -1956,8 +2371,8 @@
     if (walkActive && walkPointerLocked) {
       var hitLock = itemEm(r.left + r.width * 0.5, r.top + r.height * 0.5);
       if (!hitLock) { mostrar(null); return; }
-      if (hitLock.lig) mostrarLigacao(hitLock.lig);
-      else if (hitLock.env) mostrarEnv(hitLock.env, hitLock.instanceId);
+      if (hitLock.lig) mostrarLigacao(hitLock.lig, hitLock.point);
+      else if (hitLock.env) mostrarEnv(hitLock.env, hitLock.instanceId, hitLock.point);
       else mostrar(hitLock.peca);
       return;
     }
@@ -1967,12 +2382,12 @@
     }
     var hit = itemEm(e.clientX, e.clientY);
     if (!hit) { mostrar(null); return; }
-    if (hit.lig) mostrarLigacao(hit.lig);
-    else if (hit.env) mostrarEnv(hit.env, hit.instanceId);
+    if (hit.lig) mostrarLigacao(hit.lig, hit.point);
+    else if (hit.env) mostrarEnv(hit.env, hit.instanceId, hit.point);
     else mostrar(hit.peca);
   });
 
-  function desenhar() { if (cena.clientWidth < 10 || cena.clientHeight < 10) return; renderer.render(scene, cam); }
+  function desenhar() { if (cena.clientWidth < 10 || cena.clientHeight < 10) return; renderer.render(scene, cam); atualizarCallouts3D(); }
   window.addEventListener("resize", function () { if (tamanho()) { aplicarViewOffset(); desenhar(); } });
   if ("ResizeObserver" in window) {
     new ResizeObserver(function () {
@@ -2092,7 +2507,7 @@
     if (el("walk-crosshair")) el("walk-crosshair").hidden = true;
     cena.classList.remove("modo-walk");
     el("ajuda").hidden = !!modo4DAberto; el("hud-4d").style.bottom = "52px";
-    ctl.update(); desenhar();
+    vista(VISTAS[state.vista] ? state.vista : "dentro", true);
     if (!fromPop) syncUrl(true);
   }
   function alternarPessoa() { thirdPerson = !thirdPerson; if (walkActive) { posicionarCameraPasseio(); atualizarHudWalk(); desenhar(); } }
@@ -2191,8 +2606,8 @@
       posAttr.needsUpdate = true;
     });
     var faseInt = Math.max(1, Math.min(8, Math.ceil(prog4D || 0.01)));
-    ligMeshes.forEach(function (m) { if (m.userData.faseLig !== undefined) m.visible = !modo4DAberto || prog4D >= m.userData.faseLig - 0.15; });
-    parafusosAnim.forEach(function (b) { b.grupo.visible = !modo4DAberto || prog4D >= b.faseLig - 0.15; });
+    atualizarInstanciasLig4D(modo4DAberto, prog4D);
+    atualizarBoltsAnim(explosaoAtual, modo4DAberto, prog4D);
     aplicarEnvoltoria((VISTAS[state.vista] && VISTAS[state.vista].isLig) || (modo4DAberto && prog4D < 7.15));
     cargas4DGroup.visible = modo4DAberto && mostrarCargas4D;
     Object.keys(arrowsPorFase).forEach(function (fk) { arrowsPorFase[fk].forEach(function (ah) { ah.visible = Number(fk) === faseInt; }); });
@@ -2373,7 +2788,7 @@
       w.tit.textContent = info.tit; w.aOpen.href = info.url; w.aDl.href = info.url;
       if (slotName === "main" && el("anexog-jumps")) el("anexog-jumps").hidden = (key !== "ANEXOG");
       garantirPdfJs().then(function (pdfjs) {
-        return pdfjs.getDocument(info.url).promise;
+        return pdfjs.getDocument({ url: info.url, disableRange: true, disableStream: true }).promise;
       }).then(function (doc) {
         if (w.loadSeq !== mySeq) return;
         w.doc = doc; w.tot.textContent = doc.numPages; renderPage();
@@ -2415,7 +2830,19 @@
   if (el("pm-fechar")) el("pm-fechar").onclick = function () { fecharPranchaPopup(); };
   if (el("prancha-modal")) el("prancha-modal").addEventListener("click", function (ev) { if (ev.target === el("prancha-modal")) fecharPranchaPopup(); });
 
-  // ---------- Modal Full-Screen Startup (Slides + Custos + Boxplot + Ligações + PDFs) ----------
+  // ---------- Modal Full-Screen Startup (Slides + Geometria cm + Custos + Ligações + PDFs) ----------
+  var deckState = { page: 1, total: 43, clicks: 0, clicksTotal: 0 };
+  function atualizarSetasDeckUI() {
+    var bp = el("deck-prev"), bn = el("deck-next"), hint = el("deck-first-hint");
+    var noInicio = (deckState.page <= 1 && deckState.clicks <= 0);
+    var noFim = (deckState.page >= deckState.total && deckState.clicks >= deckState.clicksTotal);
+    if (bp) bp.classList.toggle("inativo", noInicio);
+    if (bn) {
+      bn.classList.remove("inativo");
+      bn.title = noFim ? "Entrar no passeio 3D em 3ª pessoa (→)" : "Avançar slide ou vista (→)";
+    }
+    if (hint) hint.style.display = noInicio ? "inline-flex" : "none";
+  }
   function trocarModalTab(tabId, fromPop) {
     state.tab = String(tabId);
     document.querySelectorAll(".ap-tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-mtab") === state.tab); });
@@ -2423,11 +2850,14 @@
     if (state.tab === "1") {
       var dif = el("deck-iframe");
       if (dif && !dif.src) dif.src = dif.getAttribute("data-src");
-    } else if (state.tab === "2" && window.atualizarCustoUI) {
+      atualizarSetasDeckUI();
+    } else if (state.tab === "2" && window.atualizarGeomCmUI) {
+      window.atualizarGeomCmUI();
+    } else if (state.tab === "3" && window.atualizarCustoUI) {
       window.atualizarCustoUI();
-    } else if (state.tab === "3" && window.atualizarLigBomUI) {
+    } else if (state.tab === "4" && window.atualizarLigBomUI) {
       window.atualizarLigBomUI();
-    } else if (state.tab === "4") {
+    } else if (state.tab === "5") {
       if (!pdfViewers.main) { criarPdfWidget("main", "pdf-main-host"); pdfViewers.main.load("F01", 1); }
       else setTimeout(function () { pdfViewers.main.render(); }, 30);
     }
@@ -2443,8 +2873,22 @@
     if (!el("apresentacao-modal")) return;
     state.modal = "0"; el("apresentacao-modal").hidden = true;
     if (!fromPop) syncUrl(true);
+    atualizarCallouts3D();
     desenhar();
   }
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d) return;
+    if (d.tipo === "deck-state") {
+      deckState = { page: Number(d.page || 1), total: Number(d.total || 43), clicks: Number(d.clicks || 0), clicksTotal: Number(d.clicksTotal || 0) };
+      atualizarSetasDeckUI();
+    } else if (d.tipo === "deck-finished") {
+      fecharModal();
+      entrarPasseio(true);
+    } else if (d.tipo === "deck-esc") {
+      if (el("apresentacao-modal") && !el("apresentacao-modal").hidden) fecharModal();
+    }
+  });
   if (el("apresentacao-modal")) {
     el("btn-fechar-modal").onclick = function () { fecharModal(); };
     if (el("btn-abrir-modal")) el("btn-abrir-modal").onclick = function () { abrirModal(state.tab || "1"); };
@@ -2458,16 +2902,21 @@
         pdfViewers.main.load(b.getAttribute("data-pdfkey"), 1);
       };
     });
-    window.deckGo = function (n) { var f = el("deck-iframe"); if (f && f.contentWindow) try { f.contentWindow.location.hash = "#/" + n; el("deck-status").textContent = "Slide " + n + " / 42"; } catch (e) {} };
-    window.deckCmd = function (cmd) {
-      var f = el("deck-iframe"); if (!f || !f.contentWindow) return;
-      if (cmd === "first") { window.deckGo(1); return; }
-      var km = { next:["ArrowRight","ArrowRight"], prev:["ArrowLeft","ArrowLeft"], notes:["n","KeyN"], overview:["o","KeyO"] }[cmd];
-      if (km) {
-        var ev = new KeyboardEvent("keydown", { key:km[0], code:km[1], bubbles:true, cancelable:true });
-        try { f.contentWindow.dispatchEvent(ev); if (f.contentWindow.document) f.contentWindow.document.dispatchEvent(ev); } catch (e) {}
+    window.deckGo = function (n) {
+      var f = el("deck-iframe");
+      if (f && f.contentWindow) {
+        try { f.contentWindow.postMessage({ tipo: "deck-cmd", cmd: "go", page: Number(n) }, "*"); } catch (e) {}
       }
     };
+    window.deckCmd = function (cmd) {
+      var f = el("deck-iframe");
+      if (!f || !f.contentWindow) return;
+      try { f.contentWindow.postMessage({ tipo: "deck-cmd", cmd: cmd }, "*"); } catch (e) {}
+    };
+    if (el("deck-prev")) el("deck-prev").onclick = function () { window.deckCmd("prev"); };
+    if (el("deck-next")) el("deck-next").onclick = function () { window.deckCmd("next"); };
+    if (el("deck-first-hint")) el("deck-first-hint").onclick = function () { window.deckCmd("next"); };
+    if (el("deck-iframe")) el("deck-iframe").addEventListener("load", function () { window.deckCmd("state"); });
     window.verLigacao3D = function (vkey) {
       fecharModal();
       vista(vkey);
@@ -2478,7 +2927,7 @@
   function aplicarEstadoHash() {
     suppressHist = true;
     var p = lerHash();
-    if (p.env && ["opaco","transp","off"].indexOf(p.env) >= 0) { envMode = p.env; state.env = p.env; } else { envMode = "opaco"; state.env = "opaco"; }
+    if (p.env && ["meia","opaco","transp","off"].indexOf(p.env) >= 0) { envMode = p.env; state.env = p.env; } else { envMode = "meia"; state.env = "meia"; }
     var targetVista = (p.vista && VISTAS[p.vista]) ? p.vista : "dentro";
     vista(targetVista, true);
     definirModo(p.modo === "u" ? "u" : "grupo", true);
@@ -2513,23 +2962,28 @@
     cancelarAnim();
     if (cfg.modoPasseio) { entrarPasseio(cfg.terceiraPessoa !== false, true); return; }
     if (cfg.montagem4D) { abrirMontagem4D(cfg.fase4D !== undefined ? cfg.fase4D : 1, false, true); if (cfg.vista) vista(cfg.vista, true); return; }
-    if (Array.isArray(cfg.ocultar)) { grupos.forEach(function (g) { g.visivel = cfg.ocultar.indexOf(g.nome) < 0; }); aplicar(); }
+    if (cfg.env && ["meia","opaco","transp","off"].indexOf(cfg.env) >= 0) { envMode = cfg.env; state.env = cfg.env; }
+    if (Array.isArray(cfg.ocultar)) { grupos.forEach(function (g) { g.visivel = cfg.ocultar.indexOf(g.nome) < 0; }); if (cfg.ocultar.indexOf("fechamentos") >= 0 && !cfg.env) { envMode = "off"; state.env = "off"; } aplicar(); }
     if (cfg.modo) definirModo(cfg.modo, true);
     if (cfg.selNome) { var pS = M.pecas.filter(function (q) { return q.n === cfg.selNome; })[0]; mostrar(pS || null, true); }
     if (cfg.cam && cfg.alvo) {
       cam = camP; cam.up.set(0, 0, 1); cam.position.set(cfg.cam[0], cfg.cam[1], cfg.cam[2]);
       var al = new THREE.Vector3(cfg.alvo[0], cfg.alvo[1], cfg.alvo[2]);
       if (cfg.selNome) { var pC = M.pecas.filter(function (q) { return q.n === cfg.selNome; })[0]; if (pC) al.copy(centroPeca(pC).center); }
-      ctl.object = cam; ctl.target.copy(al); cam.lookAt(al); tamanho(); ctl.update(); desenhar();
+      ctl.object = cam; ctl.target.copy(al); cam.lookAt(al); tamanho();
+      aplicarEnvoltoria(!!(VISTAS[state.vista] && VISTAS[state.vista].isLig));
+      ctl.update(); desenhar();
     } else if (cfg.vista) vista(cfg.vista, true);
   }
   window.addEventListener("message", function (ev) { if (ev.data && ev.data.tipo === "v3d-cena") irParaCena(ev.data.cfg); });
 
-  if (par.ocultar) par.ocultar.split(",").forEach(function (n) { grupos.forEach(function (g) { if (g.nome === n || String(g.i) === n) g.visivel = false; }); if (n === "fechamentos" || n === "17") { envMode = "off"; state.env = "off"; } });
+  if (par.env && ["meia","opaco","transp","off"].indexOf(par.env) >= 0) { envMode = par.env; state.env = par.env; }
+  if (par.ocultar) par.ocultar.split(",").forEach(function (n) { grupos.forEach(function (g) { if (g.nome === n || String(g.i) === n) g.visivel = false; }); if ((n === "fechamentos" || n === "17") && !par.env) { envMode = "off"; state.env = "off"; } });
   if (par.so) { var so = par.so.split(","); grupos.forEach(function (g) { g.visivel = so.indexOf(g.nome) >= 0 || so.indexOf(String(g.i)) >= 0; }); }
   tamanho(); aplicar();
   if (state.modo === "u") definirModo("u", true);
   vista(VISTAS[state.vista] ? state.vista : "dentro", true);
+  iniciarAnimLig();
   if (state.peca) {
     var p0 = M.pecas.filter(function (q) { return q.id === state.peca || q.sfId === state.peca; })[0];
     if (p0) mostrar(p0, true);
@@ -2551,7 +3005,11 @@
   window.__v3d = {
     pronto: true,
     nPecas: M.pecas.length,
-    ligacoesCount: function () { return parafusosAnim.length; },
+    ligacoesCount: function () { return boltDefs.length; },
+    animAtiva: function () { return !!animLigAtiva; },
+    drawCalls: function () { return renderer.info && renderer.info.render ? renderer.info.render.calls : -1; },
+    envModo: function () { return envMode; },
+    calloutsAtivos: function () { return !!calloutsAtivo; },
     setExplosao: function (t) { pararAnimLig(); definirExplosao(t); },
     vista: vista,
     fecharModal: fecharModal,
@@ -2564,6 +3022,7 @@
     fecharMontagem4D: fecharMontagem4D,
     idPorNome: function (n) { var p = M.pecas.filter(function (q) { return q.n === n; })[0]; return p ? p.id : null; },
     selecionada: function () { return selecionada ? selecionada.id : null; },
+    setPinnedCallout: setPinnedCallout,
     irParaCena: irParaCena
   };
 })();
