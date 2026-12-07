@@ -1110,6 +1110,7 @@
     el("btn-entrar").classList.add("ativo");
     el("btn-pessoa").hidden = false;
     el("hud-walk").hidden = false;
+    el("ajuda").hidden = true;
     if (modo4DAberto) el("hud-4d").style.bottom = "86px";
     posicionarCameraPasseio();
     atualizarHudWalk();
@@ -1126,6 +1127,7 @@
     el("btn-entrar").classList.remove("ativo");
     el("btn-pessoa").hidden = true;
     el("hud-walk").hidden = true;
+    el("ajuda").hidden = !!modo4DAberto;
     el("hud-4d").style.bottom = "12px";
     ctl.update(); desenhar();
   }
@@ -1358,6 +1360,7 @@
   function abrirMontagem4D(faseIni, autoPlay) {
     modo4DAberto = true;
     el("hud-4d").hidden = false;
+    el("ajuda").hidden = true;
     el("hud-4d").style.bottom = walkActive ? "86px" : "12px";
     el("btn-mont4d").classList.add("ativo");
     grupos.forEach(function (g) { g.visivel = true; });
@@ -1376,6 +1379,7 @@
     modo4DAberto = false; play4D = false;
     if (raf4D) { cancelAnimationFrame(raf4D); raf4D = 0; }
     el("hud-4d").hidden = true;
+    el("ajuda").hidden = !!walkActive;
     el("btn-mont4d").classList.remove("ativo");
     cargas4DGroup.visible = false;
     aplicarProgresso4D(8);
