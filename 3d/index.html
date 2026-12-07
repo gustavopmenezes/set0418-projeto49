@@ -11,11 +11,12 @@
   #cena { position:absolute; inset:0; }
   canvas { display:block; }
   .painel { position:absolute; background:var(--painel); border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
-  #esq { left:12px; top:12px; bottom:12px; width:292px; display:flex; flex-direction:column; }
-  #esq header { padding:12px 14px 8px; border-bottom:1px solid var(--linha); }
-  #esq h1 { font-size:16px; margin:0 0 2px; }
-  #esq .sub { color:var(--fraco); font-size:12.5px; }
-  #esq .rol { overflow:auto; padding:8px 14px 12px; flex:1; }
+  #esq { left:10px; top:54px; bottom:10px; width:262px; display:flex; flex-direction:column; transition:transform .22s ease, opacity .22s ease; z-index:16; }
+  body.gaveta-fechada #esq { transform:translateX(-290px); opacity:0; pointer-events:none; }
+  #esq header { padding:10px 12px 8px; border-bottom:1px solid var(--linha); }
+  #esq h1 { font-size:15px; margin:0 0 2px; }
+  #esq .sub { color:var(--fraco); font-size:12px; }
+  #esq .rol { overflow:auto; padding:8px 12px 12px; flex:1; }
   h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--fraco); margin:14px 0 6px; }
   .botoes { display:flex; flex-wrap:wrap; gap:6px; }
   button { font:inherit; font-size:13px; padding:5px 9px; border:1px solid var(--linha); border-radius:6px; background:#fff; color:var(--tinta); cursor:pointer; }
@@ -25,25 +26,57 @@
   .grupo input { margin:0; width:16px; height:16px; }
   .cor { width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); flex:none; }
   .grupo .q { margin-left:auto; color:var(--fraco); font-size:12.5px; font-variant-numeric:tabular-nums; }
-  #dir { right:12px; top:12px; width:340px; max-height:calc(100% - 24px); overflow:auto; padding:12px 14px; }
-  #dir h3 { margin:0 0 2px; font-size:15px; }
-  #dir .sub { color:var(--fraco); font-size:12.5px; margin-bottom:8px; }
+  #dir { left:10px; top:54px; width:262px; max-height:calc(100% - 66px); overflow:auto; padding:10px 12px; z-index:17; font-size:12px; }
+  #dir h3 { margin:0 24px 2px 0; font-size:14px; }
+  #dir .dir-fechar { position:absolute; top:7px; right:7px; width:22px; height:22px; padding:0; line-height:20px; text-align:center; border-radius:999px; font-weight:700; }
+  #dir .dir-tog { display:none; margin-left:8px; padding:2px 7px; font-size:11px; font-weight:700; background:#eef2ff; border-color:#c7d2fe; color:#1e40af; }
+  #dir .dir-resumo { display:none; font-size:11.5px; color:#334155; }
+  #dir .sub { color:var(--fraco); font-size:11.5px; margin-bottom:6px; }
   table { border-collapse:collapse; width:100%; }
-  td { padding:4px 0; vertical-align:top; border-top:1px solid var(--linha); font-size:13.5px; }
-  td:first-child { color:var(--fraco); width:108px; padding-right:8px; }
-  .barra { height:10px; background:#e6e9ed; border-radius:5px; overflow:hidden; margin-top:4px; }
+  td { padding:3.5px 0; vertical-align:top; border-top:1px solid var(--linha); font-size:12px; }
+  td:first-child { color:var(--fraco); width:92px; padding-right:6px; }
+  .barra { height:8px; background:#e6e9ed; border-radius:4px; overflow:hidden; margin-top:4px; }
   .barra i { display:block; height:100%; }
-  .u { font-size:20px; font-weight:600; }
-  .nota { font-size:12.5px; color:var(--fraco); }
+  .u { font-size:18px; font-weight:600; }
+  .nota { font-size:11.5px; color:var(--fraco); }
   #leg { margin-top:6px; }
   #leg div { display:flex; align-items:center; gap:8px; font-size:13px; padding:1px 0; }
-  #ajuda { left:316px; bottom:12px; padding:6px 10px; font-size:12.5px; color:var(--fraco); }
+  #ajuda { right:12px; bottom:12px; padding:6px 10px; font-size:12px; color:var(--fraco); max-width:540px; }
   body.semui .painel { display:none !important; }
 
   #barra-topo { position:absolute; top:10px; left:10px; display:flex; align-items:center; gap:5px; padding:5px 8px; z-index:18; flex-wrap:wrap; width:fit-content; max-width:calc(100% - 20px); }
   #barra-topo button { font-size:12px; padding:4px 8px; font-weight:600; white-space:nowrap; }
   #btn-pan.ativo { background:#b45309; border-color:#b45309; color:#fff; }
-  #btn-entrar.ativo { background:#047857; border-color:#047857; color:#fff; }
+  #btn-entrar.ativo, #btn-pessoa.ativo { background:#047857; border-color:#047857; color:#fff; }
+  #btn-lig.ativo { background:#334155; border-color:#334155; color:#fff; }
+  #btn-montar.ativo { background:#dc2626; border-color:#dc2626; color:#fff; }
+  #btn-mont4d.ativo { background:#b91c1c; border-color:#b91c1c; color:#fff; }
+  #hud-walk, #hud-4d {
+    position:fixed; left:50%; transform:translateX(-50%); bottom:12px; z-index:22;
+    max-width:calc(100% - 20px); background:rgba(15,23,42,0.94); color:#f8fafc;
+    border:1px solid rgba(148,163,184,0.35); border-radius:10px;
+    padding:8px 12px; box-shadow:0 12px 30px rgba(0,0,0,0.34); font-size:12px;
+  }
+  #hud-walk { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
+  #hud-walk[hidden], #hud-4d[hidden] { display:none !important; }
+  #hud-walk .hw-badge { background:#065f46; color:#a7f3d0; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; white-space:nowrap; }
+  #hud-walk .hw-badge.voo { background:#1d4ed8; color:#dbeafe; }
+  #hud-walk button, #hud-4d button { background:#1e293b; color:#f8fafc; border-color:#475569; font-size:11.5px; padding:3px 8px; }
+  #hud-walk button:hover, #hud-4d button:hover { border-color:#93c5fd; }
+  #hud-walk button.ativo, #hud-4d button.ativo { background:#059669; border-color:#059669; color:#fff; }
+  #hud-walk .hw-dica { color:#cbd5e1; font-size:11px; width:100%; border-top:1px solid rgba(255,255,255,0.12); padding-top:4px; }
+  #hud-4d { width:min(760px, calc(100% - 20px)); }
+  #hud-4d .h4-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  #hud-4d input[type="range"] { flex:1; min-width:120px; accent-color:#f59e0b; cursor:pointer; }
+  #hud-4d .h4-fase { margin-top:6px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  #hud-4d .h4-tit { font-weight:700; color:#fde68a; font-size:12.5px; }
+  #hud-4d .h4-ton { color:#93c5fd; font-size:11.5px; font-variant-numeric:tabular-nums; }
+  #hud-4d .h4-crit { margin-top:5px; padding:5px 8px; border-radius:6px; background:rgba(220,38,38,0.18); border-left:3px solid #ef4444; color:#fecaca; font-size:11.5px; line-height:1.35; }
+  #hud-4d .h4-crit.ok { background:rgba(16,185,129,0.16); border-left-color:#10b981; color:#a7f3d0; }
+  @media (max-width: 680px) {
+    body.embed #hud-walk, body.embed #hud-4d { width:calc(100% - 14px); bottom:6px; padding:6px 8px; }
+    body.embed #hud-walk .hw-dica { display:none; }
+  }
   #cena.modo-pan { cursor:grab; }
   #cena.modo-pan:active { cursor:grabbing; }
   #hover-tip {
@@ -63,7 +96,23 @@
     #barra-topo::-webkit-scrollbar { display:none; }
     #barra-topo button { font-size:11px; padding:3px 7px; }
     body.embed #esq { top:46px; width:246px; max-height:calc(100% - 54px); }
-    #dir { left:8px; right:8px; width:auto; top:auto; bottom:8px; max-height:36%; font-size:11.5px; padding:8px 10px; }
+    #dir { left:8px; top:48px; width:236px; max-height:calc(100% - 56px); font-size:11.5px; padding:8px 10px; }
+  }
+  @media (max-width: 680px) {
+    body.embed #dir {
+      left:8px; right:auto; top:auto; bottom:8px; width:auto; max-width:calc(100% - 16px);
+      max-height:54%; padding:5px 28px 5px 10px; border-radius:10px;
+    }
+    body.embed #dir h3 { font-size:12px; margin:0 4px 0 0; display:inline; }
+    body.embed #dir .dir-tog { display:inline-block; }
+    body.embed #dir .dir-resumo { display:inline; }
+    body.embed #dir .sub,
+    body.embed #dir table { display:none; }
+    body.embed #dir.expandido { width:calc(100% - 16px); padding:9px 11px; }
+    body.embed #dir.expandido .dir-resumo { display:none; }
+    body.embed #dir.expandido .sub,
+    body.embed #dir.expandido table { display:block; }
+    body.embed #dir.expandido table { display:table; }
   }
 
 </style>
@@ -74,12 +123,37 @@
 <div id="barra-topo" class="painel">
   <button id="btn-gaveta" title="Mostrar/ocultar painel de grupos e vistas">☰ Camadas</button>
   <button id="btn-pan" title="Alternar modo mãozinha (ou segure Ctrl + arrastar para mover/pan dentro do galpão)">✋ Mãozinha (Ctrl)</button>
-  <button id="btn-entrar" title="Entrar na nave do galpão para navegar por dentro">🚶 Entrar</button>
+  <button id="btn-entrar" title="Entrar no galpão em 1ª/3ª pessoa (WASD anda, Espaço pula, Espaço×2 voa, mouse inspeciona)">🚶 Andar (1ª/3ª)</button>
+  <button id="btn-pessoa" hidden title="Alternar câmera 3ª pessoa (engenheiro visível) e 1ª pessoa (tecla V)">👤 3ª Pessoa (V)</button>
+  <button id="btn-lig" class="ativo" title="Mostrar/ocultar parafusos A325/A307, chapas gusset e soldas">🔩 Ligações</button>
+  <button id="btn-montar" title="Animar aperto e montagem helicoidal dos parafusos e porcas">▶ Animar Parafusos</button>
+  <button id="btn-mont4d" title="Simular ordem construtiva 4D e cargas críticas transitórias da montagem">🏗 Montagem 4D</button>
   <button id="btn-zin" title="Aproximar">+ Zoom</button>
   <button id="btn-zout" title="Afastar">− Zoom</button>
   <button id="btn-zfit" title="Enquadrar galpão inteiro">Enquadrar</button>
   <button id="btn-cor-rapida" title="Alternar cores por subsistema ou mapa de aproveitamento Sd/Rd">Mapa Sd/Rd</button>
   <button id="btn-roda" title="Quando desligado, a roda do mouse rola a página sem prender no 3D">Roda = Zoom: OFF</button>
+</div>
+<div id="hud-walk" hidden>
+  <span class="hw-badge" id="hw-estado">Piso · Z = +0,00 m</span>
+  <button type="button" id="hw-visao" class="ativo">👤 3ª Pessoa (V)</button>
+  <button type="button" id="hw-voar">🪂 Voar (Espaço×2)</button>
+  <button type="button" id="hw-sair">✕ Sair (Esc)</button>
+  <div class="hw-dica"><b>WASD</b> andar · <b>Arrastar</b> olhar · <b>Mouse + Clique</b> inspecionar peças · <b>Espaço</b> pular (<b>×2</b> voar/chão) · <b>Shift</b> descer · <b>V</b> 1ª/3ª pessoa</div>
+</div>
+<div id="hud-4d" hidden>
+  <div class="h4-top">
+    <button type="button" id="h4-play" class="ativo">▶ Play</button>
+    <input type="range" id="sl-4d" min="0" max="8" step="0.02" value="8">
+    <button type="button" id="h4-vel">1×</button>
+    <button type="button" id="h4-cargas" class="ativo">⚡ Cargas Críticas: ON</button>
+    <button type="button" id="h4-fechar">✕ Fechar</button>
+  </div>
+  <div class="h4-fase">
+    <span class="h4-tit" id="h4-tit">Fase 8/8 — Cobertura e Fechamentos</span>
+    <span class="h4-ton" id="h4-ton">100% · 96,6 t montadas</span>
+  </div>
+  <div class="h4-crit" id="h4-crit">Ponto crítico: selecione Play ou arraste a barra para acompanhar cada etapa e suas cargas transitórias.</div>
 </div>
 <div id="hover-tip"></div>
 
@@ -175,6 +249,22 @@
     g.inicio = []; var k = 0;
     g.pecas.forEach(function (p) {
       g.inicio.push(k / 9);
+      var k0 = k, xmn = 1e9, xmx = -1e9;
+      for (var ii = 0; ii < p.v.length; ii += 3) {
+        if (p.v[ii] < xmn) xmn = p.v[ii];
+        if (p.v[ii] > xmx) xmx = p.v[ii];
+      }
+      var xMid = (xmn + xmx) * 0.5;
+      var ox = Math.max(0, Math.min(1, xMid / (X1 || 60000)));
+      var fase = 8;
+      if (g.i === 16) fase = 1;
+      else if (g.i === 0 || g.i === 1 || g.i === 14) fase = (xmx <= 7800) ? 2 : 4;
+      else if (g.i === 2 || g.i === 3 || g.i === 4 || g.i === 5 || g.i === 12 || g.i === 13) fase = (xmx <= 7800) ? 3 : 4;
+      else if (g.i === 6 || g.i === 7 || g.i === 8 || g.i === 9) fase = 5;
+      else if (g.i === 10 || g.i === 11) fase = 6;
+      else if (g.i === 15) fase = 7;
+      else fase = 8;
+      p.fase4d = fase; p.ordemX = ox; p.k0 = k0; p.kLen = p.t.length * 3;
       var c2 = corU(p.u);
       for (var i = 0; i < p.t.length; i++) {
         var a = p.t[i] * 3;
@@ -184,6 +274,7 @@
         k += 3;
       }
     });
+    g.posOrig = new Float32Array(pos);
     var geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(cg, 3));
@@ -227,7 +318,17 @@
     linhas(pn, 0x1f4f8f);
   })();
 
-  // ---------- vistas ----------
+  // ---------- vistas (todas definidas antes da inicializacao) ----------
+  var ehEmbed = par.embed === "1";
+  if (ehEmbed) {
+    document.body.classList.add("embed", "gaveta-fechada");
+    ctl.enableZoom = false;
+  } else {
+    el("btn-gaveta").classList.add("ativo");
+    el("btn-roda").textContent = "Roda = Zoom: ON";
+    el("btn-roda").classList.add("ativo");
+  }
+
   var VISTAS = {
     "persp1": { nome: "perspectiva 1", dir: [-1.0, -1.15, 0.55] },
     "persp2": { nome: "perspectiva 2", dir: [1.0, -1.15, 0.55] },
@@ -235,33 +336,77 @@
     "persp4": { nome: "por dentro", dir: [-1.0, -0.22, 0.10], dentro: true },
     "planta": { nome: "planta do telhado", dir: [0, 0, 1], orto: true, up: [0, 1, 0] },
     "elev": { nome: "elevação da fila A", dir: [0, -1, 0], orto: true },
-    "oitao": { nome: "elevação do oitão", dir: [-1, 0, 0], orto: true }
+    "oitao": { nome: "elevação do oitão", dir: [-1, 0, 0], orto: true },
+    "no": { nome: "apoio da treliça", cam: [10400, 2900, 11400], alvo: [7500, 350, 10850] },
+    "console": { nome: "console e trilho", cam: [10600, 3200, 8400], alvo: [7500, 350, 7700] },
+    "base": { nome: "base B1 engastada", cam: [1850, -1950, 1020], alvo: [0, 0, -80] },
+    "cumeeira": { nome: "cumeeira e terças", cam: [11800, 6200, 13450], alvo: [7500, 8250, 12120] },
+    "ligacao": { nome: "encontro c/ parafusos", cam: [9150, 1450, 8080], alvo: [7500, 260, 7880] }
   };
+
+  function painelEsquerdoAtivo() {
+    if (document.body.classList.contains("semui")) return false;
+    var w = cena.clientWidth || window.innerWidth || 0;
+    if (w <= 680 && ehEmbed) return false;
+    var dirVis = !el("dir").hidden;
+    var esqVis = !document.body.classList.contains("gaveta-fechada");
+    return dirVis || esqVis;
+  }
+
+  function aplicarViewOffset() {
+    var w = cena.clientWidth, h = cena.clientHeight;
+    if (w < 10 || h < 10) return;
+    if (painelEsquerdoAtivo()) {
+      var faixa = Math.min(268, w * 0.34);
+      [camP, camO].forEach(function (c) { c.setViewOffset(w, h, -faixa / 2, 0, w, h); });
+    } else {
+      [camP, camO].forEach(function (c) { c.clearViewOffset(); });
+    }
+  }
+
   function tamanho() {
     var w = cena.clientWidth, h = cena.clientHeight;
-    renderer.setSize(w, h, false); renderer.domElement.style.width = w + "px"; renderer.domElement.style.height = h + "px";
-    camP.aspect = w / h; camP.updateProjectionMatrix();
-    var m = camO.userData.meia || raio; camO.left = -m * w / h; camO.right = m * w / h; camO.top = m; camO.bottom = -m; camO.updateProjectionMatrix();
+    if (w < 10 || h < 10) return false;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + "px";
+    renderer.domElement.style.height = h + "px";
+    camP.aspect = w / h;
+    camP.updateProjectionMatrix();
+    var m = camO.userData.meia || raio;
+    camO.left = -m * w / h; camO.right = m * w / h; camO.top = m; camO.bottom = -m;
+    camO.updateProjectionMatrix();
+    return true;
   }
+
+  var pendenteInit = null;
   function vista(k) {
     var v = VISTAS[k]; if (!v) return;
-    var d = new THREE.Vector3(v.dir[0], v.dir[1], v.dir[2]).normalize();
-    var w = cena.clientWidth, h = cena.clientHeight, semui = document.body.classList.contains("semui");
-    var faixa = semui ? 0 : Math.min(316, w * 0.4), livre = (w - faixa) / w;
-    // com o painel aberto, o centro da imagem vai para o meio da area livre
-    [camP, camO].forEach(function (c) { if (faixa) c.setViewOffset(w, h, -faixa / 2, 0, w, h); else c.clearViewOffset(); });
-    cam = v.orto ? camO : camP;
-    cam.up.set(0, 0, 1); if (v.up) cam.up.set(v.up[0], v.up[1], v.up[2]);
+    var w = cena.clientWidth, h = cena.clientHeight;
+    if (w < 10 || h < 10) { pendenteInit = { vista: k }; return; }
+    var semui = document.body.classList.contains("semui");
+    var faixa = painelEsquerdoAtivo() ? Math.min(268, w * 0.34) : 0;
+    var livre = Math.max(0.45, (w - faixa) / w);
+    aplicarViewOffset();
+
     var alvo = centro.clone();
-    if (v.orto) {
-      var larg = (Math.abs(d.x) > 0.5 ? (Y1 - Y0) : (X1 - X0)) + 16000, alt = (Math.abs(d.z) > 0.5 ? (Y1 - Y0) : ZT) + 6000;
-      camO.userData.meia = Math.max(alt / 2, larg / 2 / (w / h * livre)); camO.zoom = 1;
-      cam.position.copy(alvo).addScaledVector(d, raio * 3);
-    } else if (v.dentro) {
-      alvo.set(X0 + (X1 - X0) * 0.55, (Y0 + Y1) / 2, ZT * 0.62);
-      cam.position.set(X0 + 2500, Y0 + (Y1 - Y0) * 0.30, 3200);
+    if (v.cam && v.alvo) {
+      cam = camP; cam.up.set(0, 0, 1);
+      cam.position.set(v.cam[0], v.cam[1], v.cam[2]);
+      alvo.set(v.alvo[0], v.alvo[1], v.alvo[2]);
     } else {
-      cam.position.copy(alvo).addScaledVector(d, raio * (semui ? 2.7 : 3.0) / livre);
+      var d = new THREE.Vector3(v.dir[0], v.dir[1], v.dir[2]).normalize();
+      cam = v.orto ? camO : camP;
+      cam.up.set(0, 0, 1); if (v.up) cam.up.set(v.up[0], v.up[1], v.up[2]);
+      if (v.orto) {
+        var larg = (Math.abs(d.x) > 0.5 ? (Y1 - Y0) : (X1 - X0)) + 16000, alt = (Math.abs(d.z) > 0.5 ? (Y1 - Y0) : ZT) + 6000;
+        camO.userData.meia = Math.max(alt / 2, larg / 2 / (w / h * livre)); camO.zoom = 1;
+        cam.position.copy(alvo).addScaledVector(d, raio * 3);
+      } else if (v.dentro) {
+        alvo.set(X0 + (X1 - X0) * 0.32, Y0 + (Y1 - Y0) * 0.25, 8150);
+        cam.position.set(X0 + 1800, Y0 + (Y1 - Y0) * 0.42, 6900);
+      } else {
+        cam.position.copy(alvo).addScaledVector(d, raio * (semui ? 2.7 : 2.95) / livre);
+      }
     }
     refs.children.forEach(function (s) { if (s.isSprite) s.visible = !((k === "oitao" && s.userData.marca === "eixo") || (k === "elev" && s.userData.marca === "fila") || (k === "planta" && s.userData.marca === "nivel")); });
     ctl.object = cam; ctl.target.copy(alvo); cam.lookAt(alvo);
@@ -269,8 +414,308 @@
     Array.prototype.forEach.call(el("vistas").children, function (b) { b.classList.toggle("ativo", b.dataset.k === k); });
   }
   Object.keys(VISTAS).forEach(function (k) {
+    if (["no", "console", "base", "cumeeira", "ligacao"].indexOf(k) >= 0) return;
     var b = document.createElement("button"); b.textContent = VISTAS[k].nome; b.dataset.k = k; b.onclick = function () { vista(k); }; el("vistas").appendChild(b);
   });
+
+  // ---------- ligações 3D procedurais (parafusos, porcas, arruelas, chapas gusset e soldas) ----------
+  var ligacoesGroup = new THREE.Group();
+  scene.add(ligacoesGroup);
+  var ligMeshes = [], parafusosAnim = [];
+
+  (function () {
+    var matBolt = new THREE.MeshLambertMaterial({ color: 0x334155 });
+    var matWasher = new THREE.MeshLambertMaterial({ color: 0x64748b });
+    var matPlate = new THREE.MeshLambertMaterial({ color: 0x475569 });
+    var matWeld = new THREE.MeshLambertMaterial({ color: 0xd97706 });
+    var geoHex = new THREE.CylinderGeometry(1, 1, 1, 6);
+    var geoCyl = new THREE.CylinderGeometry(1, 1, 1, 10);
+    var geoBox = new THREE.BoxGeometry(1, 1, 1);
+    var yAxis = new THREE.Vector3(0, 1, 0);
+
+    function addPart(parent, geo, mat, sx, sy, sz, px, py, pz, ligMeta) {
+      var m = new THREE.Mesh(geo, mat);
+      m.scale.set(sx, sy, sz);
+      if (px || py || pz) m.position.set(px || 0, py || 0, pz || 0);
+      m.userData.lig = ligMeta;
+      parent.add(m);
+      ligMeshes.push(m);
+      return m;
+    }
+
+    function faseDaLig(px, pz, ligMeta, ehPurlinClip) {
+      var tit = (ligMeta && ligMeta.titulo) || "";
+      if (tit.indexOf("L5") === 0) return 1;
+      if (tit.indexOf("L1") === 0) return px <= 7800 ? 2 : 4;
+      if (tit.indexOf("L2") === 0) return pz < (zCons - 15) ? (px <= 7800 ? 2 : 4) : 6;
+      if (tit.indexOf("L3") === 0) return ehPurlinClip ? 5 : (px <= 7800 ? 3 : 4);
+      if (tit.indexOf("L4") === 0) return 5;
+      return 4;
+    }
+
+    function addOrientBox(px, py, pz, dirVec, w, h, d, mat, ligMeta) {
+      var m = new THREE.Mesh(geoBox, mat);
+      m.position.set(px, py, pz);
+      m.scale.set(w, h, d);
+      if (dirVec) {
+        var dn = new THREE.Vector3(dirVec[0], dirVec[1], dirVec[2]).normalize();
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dn);
+      }
+      m.userData.lig = ligMeta;
+      m.userData.faseLig = faseDaLig(px, pz, ligMeta, h === 85);
+      ligacoesGroup.add(m);
+      ligMeshes.push(m);
+      return m;
+    }
+
+    function criarParafuso(pos, dir, diam, grip, ligMeta, tipo) {
+      var g = new THREE.Group();
+      var dNorm = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
+      g.position.set(pos[0], pos[1], pos[2]);
+      g.quaternion.setFromUnitVectors(yAxis, dNorm);
+      g.userData.faseLig = faseDaLig(pos[0], pos[2], ligMeta, diam < 15);
+      var inner = new THREE.Group();
+      g.add(inner);
+
+      var rHead = diam * 0.92, hHead = diam * 0.66, rShank = diam * 0.5, rWash = diam * 1.15;
+      if (tipo === "chumbador") {
+        addPart(inner, geoBox, matWasher, diam * 2.35, 10, diam * 2.35, 0, 5, 0, ligMeta);
+        addPart(inner, geoHex, matBolt, rHead, hHead + 6, rHead, 0, 22, 0, ligMeta);
+        addPart(inner, geoHex, matBolt, rHead, hHead + 4, rHead, 0, 48, 0, ligMeta);
+      } else {
+        var half = grip / 2;
+        addPart(inner, geoCyl, matBolt, rShank, grip + hHead * 2.2, rShank, 0, 0, 0, ligMeta);
+        addPart(inner, geoHex, matBolt, rHead, hHead, rHead, 0, -half - hHead / 2, 0, ligMeta);
+        addPart(inner, geoCyl, matWasher, rWash, 4.5, rWash, 0, half + 2.2, 0, ligMeta);
+        addPart(inner, geoHex, matBolt, rHead, hHead, rHead, 0, half + 4.5 + hHead / 2, 0, ligMeta);
+      }
+
+      ligacoesGroup.add(g);
+      parafusosAnim.push({
+        grupo: g, inner: inner, basePos: new THREE.Vector3(pos[0], pos[1], pos[2]),
+        dir: dNorm, curso: tipo === "chumbador" ? 130 : 155, faseLig: g.userData.faseLig
+      });
+    }
+
+    var zCons = (M.niveis[1] && M.niveis[1].z) || 7880;
+    var zTrilhoInf = ((M.niveis[2] && M.niveis[2].z) || 8600) - 122;
+    var zBI = (M.niveis[3] && M.niveis[3].z) || 10300;
+    var zEscoras = [zCons / 2, zCons, zBI + 500];
+
+    var META_L1 = {
+      titulo: "L1 · Nó de Contraventamento (Escora + X)",
+      sub: "ABNT NBR 8800:2024 · Vãos 1-2, 4-5 e 8-9",
+      itens: [
+        ["Chapa Gusset", "CH 9,5 × 280 × 360 mm (ASTM A36)"],
+        ["Parafusos", "3 Ø19 A325 (diag.) + 2 Ø19 A325 (escora)"],
+        ["Solda Fábrica", "Filete E70XX c = 6 mm na face do pilar"],
+        ["Aproveitamento", "Sd/Rd = 0,69 (esmagamento/corte OK)"]
+      ],
+      obs: "Dica: clique em ▶ Animar Parafusos no topo para ver a montagem helicoidal das porcas e parafusos."
+    };
+    var META_L2 = {
+      titulo: "L2 · Console Curto + VR PSA 600 + TR-37",
+      sub: "Cota +7.880 mm · Apoio Viga de Rolamento",
+      itens: [
+        ["VR → Console", "4× Ø19 mm ASTM A325 (mesa inferior)"],
+        ["Console → Pilar", "Solda E70XX c = 8 mm + enrijecedor 12,5 mm"],
+        ["Trilho TR-37", "Clipes aparafusados Ø19 a cada 1,5 m"],
+        ["Aproveitamento", "Sd/Rd = 0,58 (apoio) · V = 204,2 kN · M = 114,3 kN·m"]
+      ],
+      obs: "A VR é apoiada livremente sem restringir rotação no plano longitudinal."
+    };
+    var META_L3 = {
+      titulo: "L3 · Apoio da Treliça e Clipes de Terça",
+      sub: "Banzo 2L 76×7,94 · Terças U 152×12,2",
+      itens: [
+        ["Nó Treliça", "Chapa nó CH 6,35 mm + solda E70XX c = 5 mm"],
+        ["Suporte Terça", "Cantoneira L 76×6,35 + 2× Ø12,7 mm ASTM A307"],
+        ["Aproveitamento", "Sd/Rd = 0,78 (solda) / 0,64 (parafusos terça)"],
+        ["Contenção", "2 linhas de tirantes nos terços do vão (Lb = L/3)"]
+      ],
+      obs: "Soldas balanceadas no centro de gravidade das duplas cantoneiras."
+    };
+    var META_L4 = {
+      titulo: "L4 · Ligação Longarina U 152 × Pilar",
+      sub: "Fechamento Lateral · Eixos 1 a 9",
+      itens: [
+        ["Suporte", "Cantoneira L 76×6,35 soldada na face externa"],
+        ["Parafusos", "2× Ø12,7 mm ASTM A307 por apoio"],
+        ["Aproveitamento", "Sd/Rd = 0,48 (cisalhamento OK)"]
+      ],
+      obs: "Recebe as longarinas laterais com abas voltadas para baixo."
+    };
+    var META_L5 = {
+      titulo: "L5 · Base Engastada B1 (Errata 1:2025)",
+      sub: "18 Bases · Chapa CH 57,15 × 760 × 390 mm",
+      itens: [
+        ["Chumbadores", "6× Ø32 mm ASTM A36 (3 por lado)"],
+        ["Arruelas", "75 × 75 × 9,5 mm soldadas à placa (item 6.7.2.5)"],
+        ["Solda Pilar", "E70XX c = 12 mm (mesas) e 5 mm (alma)"],
+        ["Aproveitamento", "Sd/Rd = 0,94 (placa tp,mín = 53,6 mm)"]
+      ],
+      obs: "Graute expansivo de 60 mm sobre bloco 1.100 × 650 × 1.100 mm."
+    };
+
+    // L5 + L2 + L3 + L4 em todos os 9 eixos x 2 filas
+    var dxAnc = [-130, 0, 130], dyAnc = [-315, 315];
+    var zLongs = [2200, 4200, 6200, 8200, 10200];
+    // Extrair pares únicos (y, z) de terças no vão 1-2 do modelo
+    var tercasPos = [];
+    grupos[6].pecas.forEach(function (tp) {
+      if (tp.n.indexOf("vão 1-2") < 0) return;
+      var ys = 0, zs = 0, n = tp.v.length / 3;
+      var ymn = 1e9, ymx = -1e9, zmn = 1e9, zmx = -1e9;
+      for (var ii = 0; ii < n; ii++) {
+        var yy = tp.v[ii * 3 + 1], zz = tp.v[ii * 3 + 2];
+        if (yy < ymn) ymn = yy; if (yy > ymx) ymx = yy;
+        if (zz < zmn) zmn = zz; if (zz > zmx) zmx = zz;
+      }
+      tercasPos.push({ y: (ymn + ymx) / 2, z: zmn });
+    });
+
+    M.eixos.forEach(function (exObj, ie) {
+      var ex = exObj.x;
+      // Clipes de terça em todos os eixos
+      tercasPos.forEach(function (tp) {
+        addOrientBox(ex, tp.y, tp.z - 22, null, 110, 85, 10, matPlate, META_L3);
+        criarParafuso([ex - 28, tp.y, tp.z - 22], [0, 0, 1], 12.7, 24, META_L3, "parafuso");
+        criarParafuso([ex + 28, tp.y, tp.z - 22], [0, 0, 1], 12.7, 24, META_L3, "parafuso");
+      });
+
+      M.filas.forEach(function (flObj, ifl) {
+        var fy = flObj.y, sIn = ifl === 0 ? 1 : -1;
+
+        // L5 Base B1: 6 chumbadores Ø32 + soldas E70XX na placa
+        dxAnc.forEach(function (dx) {
+          dyAnc.forEach(function (dy) {
+            criarParafuso([ex + dx, fy + dy, 0], [0, 0, 1], 32, 0, META_L5, "chumbador");
+          });
+        });
+        addOrientBox(ex, fy + sIn * 245, 7, null, 255, 14, 14, matWeld, META_L5);
+        addOrientBox(ex, fy - sIn * 245, 7, null, 255, 14, 14, matWeld, META_L5);
+        addOrientBox(ex + 9, fy, 4, null, 10, 445, 8, matWeld, META_L5);
+        addOrientBox(ex - 9, fy, 4, null, 10, 445, 8, matWeld, META_L5);
+
+        // L2 Console + VR
+        addOrientBox(ex - 102, fy + sIn * 255, zCons - 245, null, 12, 12, 480, matWeld, META_L2);
+        addOrientBox(ex + 102, fy + sIn * 255, zCons - 245, null, 12, 12, 480, matWeld, META_L2);
+        addOrientBox(ex, fy + sIn * 255, zCons - 4, null, 210, 12, 12, matWeld, META_L2);
+        addOrientBox(ex, fy + sIn * 560, zCons - 2, null, 220, 290, 14, matPlate, META_L2);
+        [-68, 68].forEach(function (bx) {
+          [-82, 82].forEach(function (by) {
+            criarParafuso([ex + bx, fy + sIn * (560 + by), zCons], [0, 0, 1], 19, 34, META_L2, "parafuso");
+          });
+        });
+
+        // Clipes do trilho TR-37 ao longo de cada vão
+        if (ie < M.eixos.length - 1) {
+          var Lvao = M.eixos[ie + 1].x - ex;
+          for (var sxClip = 900; sxClip <= Lvao - 900; sxClip += 1900) {
+            addOrientBox(ex + sxClip, fy + sIn * (560 - 95), zTrilhoInf + 10, null, 72, 66, 16, matPlate, META_L2);
+            addOrientBox(ex + sxClip, fy + sIn * (560 + 95), zTrilhoInf + 10, null, 72, 66, 16, matPlate, META_L2);
+            criarParafuso([ex + sxClip, fy + sIn * (560 - 110), zTrilhoInf], [0, 0, 1], 19, 34, META_L2, "parafuso");
+            criarParafuso([ex + sxClip, fy + sIn * (560 + 110), zTrilhoInf], [0, 0, 1], 19, 34, META_L2, "parafuso");
+          }
+        }
+
+        // L3 Apoio da Treliça no Pilar (zBI e zBS ~11330)
+        addOrientBox(ex, fy + sIn * 380, zBI + 40, null, 10, 320, 220, matPlate, META_L3);
+        addOrientBox(ex + 9, fy + sIn * 360, zBI + 12, null, 8, 250, 10, matWeld, META_L3);
+        addOrientBox(ex - 9, fy + sIn * 360, zBI + 12, null, 8, 250, 10, matWeld, META_L3);
+        addOrientBox(ex, fy + sIn * 360, 11340, null, 10, 280, 200, matPlate, META_L3);
+        addOrientBox(ex + 9, fy + sIn * 350, 11330, null, 8, 230, 10, matWeld, META_L3);
+
+        // L4 Suportes de Longarina na face externa do pilar
+        zLongs.forEach(function (zl) {
+          addOrientBox(ex, fy - sIn * 295, zl, null, 120, 110, 10, matPlate, META_L4);
+          criarParafuso([ex - 30, fy - sIn * 310, zl], [0, 1, 0], 12.7, 26, META_L4, "parafuso");
+          criarParafuso([ex + 30, fy - sIn * 310, zl], [0, 1, 0], 12.7, 26, META_L4, "parafuso");
+        });
+      });
+    });
+
+    // L1 Vãos contraventados (1-2, 4-5 e 8-9) nas duas filas
+    [0, 3, 7].forEach(function (iv) {
+      var xA = M.eixos[iv].x, xB = M.eixos[iv + 1].x, Lvao = xB - xA;
+      M.filas.forEach(function (flObj) {
+        var fy = flObj.y;
+        // Chapas de nó nas extremidades de cada nível e parafusos nas escoras e diagonais
+        [[0, zEscoras[0]], [zEscoras[0], zEscoras[1]], [zEscoras[1], zEscoras[2]]].forEach(function (tr) {
+          var z0 = tr[0], z1 = tr[1], ang = Math.atan2(z1 - z0, Lvao);
+          var ca = Math.cos(ang), sa = Math.sin(ang);
+          // Nó central do X
+          addOrientBox((xA + xB) / 2, fy, (z0 + z1) / 2, null, 180, 12, 180, matPlate, META_L1);
+          criarParafuso([(xA + xB) / 2, fy, (z0 + z1) / 2], [0, 1, 0], 19, 32, META_L1, "parafuso");
+
+          // 4 cantos do X no vão contraventado
+          [[xA, 1, z0, 1], [xA, 1, z1, -1], [xB, -1, z0, 1], [xB, -1, z1, -1]].forEach(function (c) {
+            var px = c[0], sx = c[1], pz = c[2], sz = c[3];
+            if (pz < 100) pz = 140;
+            addOrientBox(px + sx * 210, fy, pz + sz * 115, null, 280, 12, 290, matPlate, META_L1);
+            addOrientBox(px + sx * 127, fy, pz + sz * 115, null, 12, 16, 260, matWeld, META_L1);
+            for (var k = 0; k < 3; k++) {
+              var dd = 190 + k * 75;
+              criarParafuso([px + sx * ca * dd, fy, pz + sz * sa * dd], [0, 1, 0], 19, 28, META_L1, "parafuso");
+            }
+          });
+        });
+        zEscoras.forEach(function (zn) {
+          [xA + 185, xA + 255, xB - 185, xB - 255].forEach(function (px) {
+            criarParafuso([px, fy, zn + 35], [0, 1, 0], 19, 32, META_L1, "parafuso");
+          });
+        });
+      });
+    });
+
+    if (par.lig === "0") {
+      ligacoesGroup.visible = false;
+      el("btn-lig").classList.remove("ativo");
+    }
+  })();
+
+  var animLigId = 0, animLigAtiva = false, explosaoAtual = 0;
+  function definirExplosao(t) {
+    explosaoAtual = Math.max(0, Math.min(1, t));
+    var ang = explosaoAtual * 4 * Math.PI;
+    parafusosAnim.forEach(function (b) {
+      b.grupo.position.copy(b.basePos).addScaledVector(b.dir, explosaoAtual * b.curso);
+      b.inner.rotation.y = ang;
+    });
+    desenhar();
+  }
+  function pararAnimLig() {
+    animLigAtiva = false;
+    if (animLigId) { cancelAnimationFrame(animLigId); animLigId = 0; }
+    el("btn-montar").classList.remove("ativo");
+    el("btn-montar").textContent = "▶ Animar Parafusos";
+  }
+  function iniciarAnimLig() {
+    ligacoesGroup.visible = true;
+    el("btn-lig").classList.add("ativo");
+    animLigAtiva = true;
+    el("btn-montar").classList.add("ativo");
+    el("btn-montar").textContent = "⏹ Parar Animação";
+    var t0 = performance.now();
+    function tick(ag) {
+      if (!animLigAtiva) return;
+      var phase = ((ag - t0) % 2800) / 2800;
+      var tri = phase < 0.5 ? (phase * 2) : (2 - phase * 2);
+      var ease = tri < 0.5 ? 2 * tri * tri : 1 - Math.pow(-2 * tri + 2, 2) / 2;
+      definirExplosao(ease);
+      animLigId = requestAnimationFrame(tick);
+    }
+    animLigId = requestAnimationFrame(tick);
+  }
+  el("btn-lig").onclick = function () {
+    ligacoesGroup.visible = !ligacoesGroup.visible;
+    el("btn-lig").classList.toggle("ativo", ligacoesGroup.visible);
+    if (!ligacoesGroup.visible) pararAnimLig();
+    desenhar();
+  };
+  el("btn-montar").onclick = function () {
+    if (animLigAtiva) { pararAnimLig(); definirExplosao(0); } else iniciarAnimLig();
+  };
 
   // ---------- grupos ----------
   function aplicar() {
@@ -307,59 +752,193 @@
     el("leg").appendChild(d);
   });
 
-  // ---------- clique ----------
-  var raios = new THREE.Raycaster(), destaque = null, selecionada = null;
+  // ---------- seleção com contorno vivo + opacidade baixa + tracejado oculto ----------
+  var raios = new THREE.Raycaster(), destaque = null, pulsoId = 0, selecionada = null;
   function pt(v, n) { return v === null || v === undefined ? "" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: n, maximumFractionDigits: n }); }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  function centroPeca(p) {
+    var mnX = 1e9, mxX = -1e9, mnY = 1e9, mxY = -1e9, mnZ = 1e9, mxZ = -1e9;
+    for (var i = 0; i < p.v.length; i += 3) {
+      var vx = p.v[i], vy = p.v[i + 1], vz = p.v[i + 2];
+      if (vx < mnX) mnX = vx; if (vx > mxX) mxX = vx;
+      if (vy < mnY) mnY = vy; if (vy > mxY) mxY = vy;
+      if (vz < mnZ) mnZ = vz; if (vz > mxZ) mxZ = vz;
+    }
+    return {
+      center: new THREE.Vector3((mnX + mxX) / 2, (mnY + mxY) / 2, (mnZ + mxZ) / 2),
+      span: Math.max(mxX - mnX, mxY - mnY, mxZ - mnZ)
+    };
+  }
+
+  function limparDestaque() {
+    if (pulsoId) { cancelAnimationFrame(pulsoId); pulsoId = 0; }
+    if (destaque) {
+      scene.remove(destaque);
+      destaque.traverse(function (o) {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) o.material.dispose();
+      });
+      destaque = null;
+    }
+  }
+
+  function abrirFichaHtml(titulo, sub, resumoStr, rowsHtml, idStr) {
+    var d = el("dir");
+    document.body.classList.add("gaveta-fechada");
+    el("btn-gaveta").classList.remove("ativo");
+    d.classList.remove("expandido");
+    d.innerHTML = "<button type='button' class='dir-fechar' title='Fechar ficha'>×</button>"
+      + "<h3>" + esc(titulo) + "</h3>"
+      + "<span class='dir-resumo'>" + esc(resumoStr) + "</span>"
+      + "<button type='button' class='dir-tog'>Ficha ▾</button>"
+      + "<div class='sub'>" + esc(sub) + "</div>"
+      + "<table>" + rowsHtml + "</table>";
+    d.hidden = false;
+    d.dataset.id = idStr || "";
+    d.querySelector(".dir-fechar").onclick = function () { mostrar(null); };
+    d.querySelector(".dir-tog").onclick = function () {
+      var ex = d.classList.toggle("expandido");
+      this.textContent = ex ? "Ocultar ▴" : "Ficha ▾";
+    };
+    aplicarViewOffset();
+  }
+
+  function mostrarLigacao(meta) {
+    limparDestaque();
+    selecionada = null;
+    var rows = meta.itens.map(function (it) { return "<tr><td>" + esc(it[0]) + "</td><td><b>" + esc(it[1]) + "</b></td></tr>"; }).join("");
+    if (meta.obs) rows += "<tr><td>Nota</td><td>" + esc(meta.obs) + "</td></tr>";
+    abrirFichaHtml(meta.titulo, meta.sub, meta.itens[0][1], rows, "ligacao");
+    desenhar();
+  }
+
   function mostrar(p) {
     selecionada = p;
-    if (destaque) { scene.remove(destaque); destaque.geometry.dispose(); destaque = null; }
+    limparDestaque();
     var d = el("dir");
-    if (!p) { d.hidden = true; desenhar(); return; }
+    if (!p) {
+      d.hidden = true; d.dataset.id = "";
+      aplicarViewOffset();
+      desenhar();
+      return;
+    }
     var pos = new Float32Array(p.t.length * 3);
     for (var i = 0; i < p.t.length; i++) { pos[i * 3] = p.v[p.t[i] * 3]; pos[i * 3 + 1] = p.v[p.t[i] * 3 + 1]; pos[i * 3 + 2] = p.v[p.t[i] * 3 + 2]; }
     var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    destaque = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffd400, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.85 }));
-    destaque.renderOrder = 20; scene.add(destaque);
+    var edgesGeo = new THREE.EdgesGeometry(g, 20);
+    var fillMat = new THREE.MeshBasicMaterial({
+      color: 0xffd000, side: THREE.DoubleSide, transparent: true, opacity: 0.22,
+      depthTest: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1
+    });
+    var frontEdgeMat = new THREE.LineBasicMaterial({ color: 0xffe600, transparent: true, opacity: 0.98, depthTest: true });
+    var xrayMat = new THREE.LineDashedMaterial({
+      color: 0xff8c00, dashSize: 90, gapSize: 55, transparent: true, opacity: 0.72, depthTest: false
+    });
+    var meshFill = new THREE.Mesh(g, fillMat); meshFill.renderOrder = 18;
+    var edgeFront = new THREE.LineSegments(edgesGeo, frontEdgeMat); edgeFront.renderOrder = 21;
+    var edgeXray = new THREE.LineSegments(edgesGeo.clone(), xrayMat);
+    edgeXray.computeLineDistances(); edgeXray.renderOrder = 22;
+
+    destaque = new THREE.Group();
+    destaque.add(meshFill); destaque.add(edgeFront); destaque.add(edgeXray);
+    scene.add(destaque);
+
+    var pulseT0 = performance.now();
+    function pulsar(ag) {
+      if (!destaque) return;
+      var s = 0.5 + 0.5 * Math.sin((ag - pulseT0) * 0.0052);
+      fillMat.opacity = 0.16 + 0.12 * s;
+      frontEdgeMat.color.setRGB(1.0, 0.56 + 0.36 * s, 0.02 + 0.18 * s);
+      xrayMat.opacity = 0.55 + 0.28 * s;
+      desenhar();
+      pulsoId = requestAnimationFrame(pulsar);
+    }
+    pulsoId = requestAnimationFrame(pulsar);
+
     var L = [["Perfil", "<b>" + esc(p.p) + "</b>"], ["Material", esc(p.m)], ["Grupo", esc(M.grupos[p.g].nome) + (p.s !== M.grupos[p.g].nome ? " / " + esc(p.s) : "")]];
     if (p.l) L.push(["Local", esc(p.l)]);
-    if (p.b) L.push(["Barra do modelo", esc(p.b)]);
-    if (p.no) L.push(["Nós do modelo", esc(p.no)]);
-    L.push(["Esforço de cálculo", p.e ? esc(p.e) + (p.cb ? " <span class='nota'>(" + esc(p.cb) + ")</span>" : "") : "<span class='nota'>sem esforço no cálculo</span>"]);
+    if (p.b) L.push(["Barra modelo", esc(p.b)]);
+    if (p.no) L.push(["Nós modelo", esc(p.no)]);
+    L.push(["Esforço cálc.", p.e ? esc(p.e) + (p.cb ? " <span class='nota'>(" + esc(p.cb) + ")</span>" : "") : "<span class='nota'>sem esforço no cálculo</span>"]);
     if (p.u !== null && p.u !== undefined) {
       var c = corU(p.u).map(function (x) { return Math.round(x * 255); }).join(",");
-      L.push(["Aproveitamento Sd/Rd", "<span class='u'>" + pt(p.u, 2) + "</span><div class='barra'><i style='width:" + Math.min(100, p.u * 100) + "%;background:rgb(" + c + ")'></i></div>"]);
-    } else L.push(["Aproveitamento Sd/Rd", "<span class='nota'>não verificada no cálculo</span>"]);
+      L.push(["Uso Sd/Rd", "<span class='u'>" + pt(p.u, 2) + "</span><div class='barra'><i style='width:" + Math.min(100, p.u * 100) + "%;background:rgb(" + c + ")'></i></div>"]);
+    } else L.push(["Uso Sd/Rd", "<span class='nota'>não verificada</span>"]);
     if (p.L) L.push(["Comprimento", pt(p.L, 0) + " mm"]);
-    if (p.kg) L.push(["Massa", pt(p.kg, 1) + " kg <span class='nota'>(sem ligações)</span>"]);
+    if (p.kg) L.push(["Massa", pt(p.kg, 1) + " kg <span class='nota'>(sem lig.)</span>"]);
     if (p.f) L.push(["Fonte", esc(p.f)]);
     if (p.o) L.push(["Observação", esc(p.o)]);
     L.push(["IFC", esc(p.c) + "<br><span class='nota'>" + esc(p.id) + "</span>"]);
-    d.innerHTML = "<h3>" + esc(p.n) + "</h3><div class='sub'>" + esc(p.s) + "</div><table>" + L.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>";
-    d.hidden = false; d.dataset.id = p.id;
+    var resTxt = p.p + (p.u !== null && p.u !== undefined ? " · Sd/Rd " + pt(p.u, 2) : "");
+    abrirFichaHtml(p.n, p.s, resTxt, L.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join(""), p.id);
     desenhar();
   }
-  function pecaEm(x, y) {
+
+  function itemEm(x, y) {
     var r = renderer.domElement.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return null;
     raios.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1), cam);
-    var hs = raios.intersectObjects(grupos.filter(function (g) { return g.visivel; }).map(function (g) { return g.malha; }), false);
+    var alvos = grupos.filter(function (g) { return g.visivel; }).map(function (g) { return g.malha; });
+    if (ligacoesGroup.visible) {
+      var lv = ligMeshes.filter(function (m) {
+        return m.visible && (!m.parent || m.parent.visible) && (!m.parent.parent || m.parent.parent.visible);
+      });
+      alvos = lv.concat(alvos);
+    }
+    var hs = raios.intersectObjects(alvos, false);
     if (!hs.length) return null;
-    var h = hs[0], g = h.object.userData.grupo, a = g.inicio, lo = 0, hi = a.length - 1;
+    var h = hs[0];
+    if (h.object.userData.lig) return { lig: h.object.userData.lig };
+    var g = h.object.userData.grupo, a = g.inicio, lo = 0, hi = a.length - 1;
     while (lo < hi) { var m = (lo + hi + 1) >> 1; if (a[m] <= h.faceIndex) lo = m; else hi = m - 1; }
-    return g.pecas[lo];
+    return { peca: g.pecas[lo] };
   }
-  var baixo = null;
-  renderer.domElement.addEventListener("pointerdown", function (e) { baixo = [e.clientX, e.clientY]; });
+  var baixo = null, walkDrag = false, walkDragPrev = null;
+  renderer.domElement.addEventListener("pointerdown", function (e) {
+    baixo = [e.clientX, e.clientY];
+    if (walkActive && (e.button === 0 || e.button === 2)) {
+      walkDrag = true; walkDragPrev = [e.clientX, e.clientY];
+    }
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!walkActive || !walkDrag || !walkDragPrev) return;
+    var dx = e.clientX - walkDragPrev[0], dy = e.clientY - walkDragPrev[1];
+    walkDragPrev = [e.clientX, e.clientY];
+    walkYaw -= dx * 0.0052;
+    walkPitch = Math.max(-1.22, Math.min(1.22, walkPitch - dy * 0.0046));
+    desenhar();
+  });
+  window.addEventListener("pointerup", function () { walkDrag = false; walkDragPrev = null; });
+  renderer.domElement.addEventListener("contextmenu", function (e) { if (walkActive) e.preventDefault(); });
   renderer.domElement.addEventListener("pointerup", function (e) {
     if (!baixo || Math.hypot(e.clientX - baixo[0], e.clientY - baixo[1]) > 4 || e.button !== 0) return;
-    mostrar(pecaEm(e.clientX, e.clientY));
+    var hit = itemEm(e.clientX, e.clientY);
+    if (!hit) { mostrar(null); return; }
+    if (hit.lig) mostrarLigacao(hit.lig);
+    else mostrar(hit.peca);
   });
 
-  function desenhar() { renderer.render(scene, cam); }
-  var vistaAtual = "persp1";
-  window.addEventListener("resize", function () { tamanho(); desenhar(); });
+  function desenhar() {
+    if (cena.clientWidth < 10 || cena.clientHeight < 10) return;
+    renderer.render(scene, cam);
+  }
+  window.addEventListener("resize", function () { if (tamanho()) { aplicarViewOffset(); desenhar(); } });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      if (tamanho()) {
+        if (pendenteInit) {
+          var pI = pendenteInit; pendenteInit = null;
+          irParaCena(Object.assign({}, pI, { duracao: 0 }));
+        } else {
+          aplicarViewOffset();
+          desenhar();
+        }
+      }
+    }).observe(cena);
+  }
 
-  // ---------- parametros do endereco (para as imagens e os testes) ----------
+  // ---------- parametros do endereco ----------
   if (par.ocultar) par.ocultar.split(",").forEach(function (n) { grupos.forEach(function (g) { if (g.nome === n || String(g.i) === n) g.visivel = false; }); });
   if (par.so) { var so = par.so.split(","); grupos.forEach(function (g) { g.visivel = so.indexOf(g.nome) >= 0 || so.indexOf(String(g.i)) >= 0; }); }
   if (par.ref === "0") el("ref").checked = false;
@@ -367,38 +946,21 @@
   if (par.modo === "u") definirModo("u");
   vista(VISTAS[par.vista] ? par.vista : "persp1");
   if (par.sel) M.pecas.forEach(function (p) { if (p.id === par.sel) mostrar(p); });
-  // camera livre pelo endereco: #cam=x,y,z&alvo=x,y,z (mm, eixos do modelo), para imagens de detalhe
   function cameraLivre(pos, alvo) {
-    cam = camP; cam.up.set(0, 0, 1); camP.clearViewOffset();
+    cam = camP; cam.up.set(0, 0, 1); aplicarViewOffset();
     cam.position.set(pos[0], pos[1], pos[2]);
     var a = new THREE.Vector3(alvo[0], alvo[1], alvo[2]);
     ctl.object = cam; ctl.target.copy(a); cam.lookAt(a); tamanho(); ctl.update(); desenhar();
   }
   if (par.cam && par.alvo) cameraLivre(par.cam.split(",").map(Number), par.alvo.split(",").map(Number));
 
-
-  // ---------- modo embed, mãozinha (pan + Ctrl), navegação interna (Entrar / WASD) e hover popup ----------
-  var ehEmbed = par.embed === "1";
+  // ---------- navegação mãozinha / Hover ----------
   camP.near = 45;
   camP.updateProjectionMatrix();
   ctl.screenSpacePanning = true;
   ctl.minDistance = 120;
   ctl.panSpeed = 1.25;
   ctl.enableDamping = false;
-
-  // Vistas de detalhe usadas pelos slides 36-37 e scrollytelling
-  VISTAS.no = { nome: "apoio da treliça", cam: [10100, 2700, 11500], alvo: [7500, 250, 10850] };
-  VISTAS.console = { nome: "console e trilho", cam: [9300, 2600, 8900], alvo: [7500, 350, 7950] };
-  VISTAS.base = { nome: "base B1 engastada", cam: [1650, -1850, 950], alvo: [0, 0, -120] };
-  VISTAS.cumeeira = { nome: "cumeeira e terças", cam: [11200, 6200, 13400], alvo: [7500, 8310, 12100] };
-
-  if (ehEmbed) {
-    document.body.classList.add("embed", "gaveta-fechada");
-    ctl.enableZoom = false;
-  } else {
-    el("btn-roda").textContent = "Roda = Zoom: ON";
-    el("btn-roda").classList.add("ativo");
-  }
 
   var panTravado = par.pan === "1";
   var ctrlAtivo = false;
@@ -412,13 +974,195 @@
     el("btn-pan").textContent = ctrlAtivo && !panTravado ? "✋ Pan (Ctrl ativo)" : (panTravado ? "✋ Pan: ON" : "✋ Mãozinha (Ctrl)");
   }
   atualizarModoPan();
+  el("btn-pan").onclick = function () { panTravado = !panTravado; atualizarModoPan(); };
 
-  el("btn-pan").onclick = function () {
-    panTravado = !panTravado;
-    atualizarModoPan();
-  };
+  // ---------- Modo Passeio 1ª/3ª Pessoa + Voo (Espaço x2, estilo OpenSpace) ----------
+  var avatarGroup = new THREE.Group();
+  var avPernaL, avPernaR, avBracoL, avBracoR;
+  (function () {
+    var mSkin = new THREE.MeshLambertMaterial({ color: 0xd9b596 });
+    var mPants = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+    var mShirt = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
+    var mVest = new THREE.MeshLambertMaterial({ color: 0xf97316 });
+    var mHelmet = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
+    var gLimb = new THREE.BoxGeometry(1, 1, 1);
+
+    function boxLimb(w, d, h, mat, px, py, pz) {
+      var m = new THREE.Mesh(gLimb, mat);
+      m.scale.set(w, d, h); m.position.set(px, py, pz);
+      m.raycast = function () {};
+      return m;
+    }
+    avPernaL = new THREE.Group(); avPernaL.position.set(0, 95, 820);
+    avPernaL.add(boxLimb(130, 130, 820, mPants, 0, 0, -410));
+    avPernaR = new THREE.Group(); avPernaR.position.set(0, -95, 820);
+    avPernaR.add(boxLimb(130, 130, 820, mPants, 0, 0, -410));
+
+    var torso = boxLimb(220, 380, 520, mShirt, 0, 0, 1080);
+    var vest = boxLimb(242, 396, 390, mVest, 0, 0, 1080);
+    avBracoL = new THREE.Group(); avBracoL.position.set(0, 240, 1300);
+    avBracoL.add(boxLimb(100, 100, 500, mSkin, 0, 0, -240));
+    avBracoR = new THREE.Group(); avBracoR.position.set(0, -240, 1300);
+    avBracoR.add(boxLimb(100, 100, 500, mSkin, 0, 0, -240));
+
+    var head = new THREE.Mesh(new THREE.SphereGeometry(115, 16, 12), mSkin);
+    head.position.set(0, 0, 1540); head.raycast = function () {};
+    var cap = new THREE.Mesh(new THREE.SphereGeometry(132, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.54), mHelmet);
+    cap.rotation.x = Math.PI / 2; cap.position.set(0, 0, 1555); cap.raycast = function () {};
+    var visor = boxLimb(120, 210, 26, mHelmet, 118, 0, 1575);
+
+    avatarGroup.add(avPernaL, avPernaR, torso, vest, avBracoL, avBracoR, head, cap, visor);
+    avatarGroup.visible = false;
+    scene.add(avatarGroup);
+  })();
+
+  var walkActive = false, thirdPerson = true, flyMode = false;
+  var walkPos = new THREE.Vector3(4500, (Y0 + Y1) * 0.5, 0);
+  var walkYaw = 0, walkPitch = 0.08, tpDist = 3600, vz = 0;
+  var lastSpaceTs = 0, walkPhase = 0, walkRaf = 0, walkPrevTs = 0;
+  var keysWalk = {};
+
+  function atualizarHudWalk() {
+    var zM = (walkPos.z / 1000).toFixed(2).replace(".", ",");
+    var bad = el("hw-estado");
+    bad.textContent = (flyMode ? "✈ Voando · Z = +" : (walkPos.z > 20 ? "🦘 Pulo · Z = +" : "👣 Chão · Z = +")) + zM + " m";
+    bad.classList.toggle("voo", flyMode);
+    var txtP = thirdPerson ? "👤 3ª Pessoa (V)" : "👁 1ª Pessoa (V)";
+    el("btn-pessoa").textContent = txtP; el("btn-pessoa").classList.toggle("ativo", thirdPerson);
+    el("hw-visao").textContent = txtP; el("hw-visao").classList.toggle("ativo", thirdPerson);
+    el("hw-voar").textContent = flyMode ? "🪂 Pousar no Chão (Espaço×2)" : "🪂 Voar (Espaço×2)";
+    el("hw-voar").classList.toggle("ativo", flyMode);
+  }
+
+  function posicionarCameraPasseio() {
+    cam = camP; cam.up.set(0, 0, 1); aplicarViewOffset(); ctl.object = cam;
+    var cf = Math.cos(walkYaw), sf = Math.sin(walkYaw);
+    var cp = Math.cos(walkPitch), sp = Math.sin(walkPitch);
+    var eyeZ = walkPos.z + 1630;
+    avatarGroup.position.copy(walkPos);
+    avatarGroup.rotation.z = walkYaw;
+    avatarGroup.visible = thirdPerson;
+
+    if (thirdPerson) {
+      var camX = walkPos.x - cf * tpDist * cp;
+      var camY = walkPos.y - sf * tpDist * cp;
+      var camZ = Math.max(220, walkPos.z + 1850 - sp * tpDist * 0.55);
+      cam.position.set(camX, camY, camZ);
+      var lookPt = new THREE.Vector3(walkPos.x + cf * 2200, walkPos.y + sf * 2200, Math.max(200, eyeZ + sp * 1800));
+      ctl.target.copy(lookPt); cam.lookAt(lookPt);
+    } else {
+      cam.position.set(walkPos.x, walkPos.y, eyeZ);
+      var look1 = new THREE.Vector3(walkPos.x + cf * cp * 2000, walkPos.y + sf * cp * 2000, eyeZ + sp * 2000);
+      ctl.target.copy(look1); cam.lookAt(look1);
+    }
+    cam.updateProjectionMatrix();
+  }
+
+  function walkTick(ag) {
+    if (!walkActive) return;
+    var dt = walkPrevTs ? Math.min(0.05, (ag - walkPrevTs) / 1000) : 0.016;
+    walkPrevTs = ag;
+
+    var fw = (keysWalk.KeyW || keysWalk.ArrowUp ? 1 : 0) - (keysWalk.KeyS || keysWalk.ArrowDown ? 1 : 0);
+    var st = (keysWalk.KeyD || keysWalk.ArrowRight ? 1 : 0) - (keysWalk.KeyA || keysWalk.ArrowLeft ? 1 : 0);
+    var vel = flyMode ? 8800 : 5200;
+    if (fw !== 0 || st !== 0) {
+      var mag = Math.hypot(fw, st);
+      var cf = Math.cos(walkYaw), sf = Math.sin(walkYaw);
+      var vx = (cf * (fw / mag) + sf * (st / mag)) * vel;
+      var vy = (sf * (fw / mag) - cf * (st / mag)) * vel;
+      walkPos.x = Math.max(X0 - 3500, Math.min(X1 + 3500, walkPos.x + vx * dt));
+      walkPos.y = Math.max(Y0 - 2500, Math.min(Y1 + 2500, walkPos.y + vy * dt));
+      walkPhase += dt * 11;
+      var sw = Math.sin(walkPhase) * 0.48;
+      avPernaL.rotation.y = sw; avPernaR.rotation.y = -sw;
+      avBracoL.rotation.y = -sw * 0.7; avBracoR.rotation.y = sw * 0.7;
+    } else {
+      avPernaL.rotation.y *= 0.8; avPernaR.rotation.y *= 0.8;
+      avBracoL.rotation.y *= 0.8; avBracoR.rotation.y *= 0.8;
+    }
+
+    if (flyMode) {
+      if (keysWalk.Space || keysWalk.KeyE) walkPos.z = Math.min(18000, walkPos.z + 4400 * dt);
+      if (keysWalk.ShiftLeft || keysWalk.ShiftRight || keysWalk.KeyC || keysWalk.KeyQ) walkPos.z = Math.max(0, walkPos.z - 4400 * dt);
+      vz = 0;
+    } else if (walkPos.z > 0 || vz !== 0) {
+      walkPos.z += vz * dt;
+      vz -= 9810 * dt;
+      if (walkPos.z <= 0) { walkPos.z = 0; vz = 0; }
+    }
+
+    posicionarCameraPasseio();
+    atualizarHudWalk();
+    desenhar();
+    walkRaf = requestAnimationFrame(walkTick);
+  }
+
+  function entrarPasseio(emTerceira) {
+    cancelarAnim();
+    if (emTerceira !== undefined) thirdPerson = !!emTerceira;
+    if (!walkActive) {
+      walkPos.set(X0 + 4800, (Y0 + Y1) * 0.5, 0);
+      walkYaw = 0; walkPitch = 0.08; flyMode = false; vz = 0;
+    }
+    walkActive = true;
+    ctl.enabled = false;
+    el("btn-entrar").classList.add("ativo");
+    el("btn-pessoa").hidden = false;
+    el("hud-walk").hidden = false;
+    if (modo4DAberto) el("hud-4d").style.bottom = "86px";
+    posicionarCameraPasseio();
+    atualizarHudWalk();
+    tamanho(); desenhar();
+    if (!walkRaf) { walkPrevTs = 0; walkRaf = requestAnimationFrame(walkTick); }
+  }
+
+  function sairPasseio() {
+    if (!walkActive) return;
+    walkActive = false; flyMode = false; vz = 0; walkDrag = false;
+    if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = 0; }
+    avatarGroup.visible = false;
+    ctl.enabled = true;
+    el("btn-entrar").classList.remove("ativo");
+    el("btn-pessoa").hidden = true;
+    el("hud-walk").hidden = true;
+    el("hud-4d").style.bottom = "12px";
+    ctl.update(); desenhar();
+  }
+
+  function alternarPessoa() {
+    thirdPerson = !thirdPerson;
+    if (walkActive) { posicionarCameraPasseio(); atualizarHudWalk(); desenhar(); }
+  }
+
+  el("btn-entrar").onclick = function () { if (walkActive) sairPasseio(); else entrarPasseio(true); };
+  el("btn-pessoa").onclick = alternarPessoa;
+  el("hw-visao").onclick = alternarPessoa;
+  el("hw-voar").onclick = function () { flyMode = !flyMode; vz = 0; if (flyMode && walkPos.z < 500) walkPos.z = 2400; atualizarHudWalk(); posicionarCameraPasseio(); desenhar(); };
+  el("hw-sair").onclick = sairPasseio;
+
   window.addEventListener("keydown", function (ev) {
     if (ev.key === "Control" && !ctrlAtivo) { ctrlAtivo = true; atualizarModoPan(); }
+    var code = ev.code || "";
+    keysWalk[code] = true;
+    if (walkActive) {
+      if (["KeyW", "KeyA", "KeyS", "KeyD", "Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(code) >= 0) ev.preventDefault();
+      if (code === "Space" && !ev.repeat) {
+        var now = performance.now();
+        if (now - lastSpaceTs < 340) {
+          flyMode = !flyMode; vz = 0;
+          if (flyMode && walkPos.z < 100) walkPos.z = 600;
+        } else if (!flyMode && walkPos.z <= 2) {
+          vz = 4200;
+        }
+        lastSpaceTs = now;
+        atualizarHudWalk();
+      }
+      if (code === "KeyV" && !ev.repeat) alternarPessoa();
+      if (code === "Escape") sairPasseio();
+      return;
+    }
+
     var paso = ev.shiftKey ? 1400 : 650;
     var k = (ev.key || "").toLowerCase();
     if (k === "w" || k === "s" || k === "a" || k === "d" || k === "q" || k === "e") {
@@ -433,29 +1177,233 @@
         if (k === "a") delta.addScaledVector(right, -paso);
         if (k === "e") delta.z += paso * 0.7;
         if (k === "q") delta.z -= paso * 0.7;
-        cam.position.add(delta);
-        ctl.target.add(delta);
-        ctl.update();
-        desenhar();
+        cam.position.add(delta); ctl.target.add(delta); ctl.update(); desenhar();
       }
     }
   });
   window.addEventListener("keyup", function (ev) {
+    keysWalk[ev.code || ""] = false;
     if (ev.key === "Control") { ctrlAtivo = false; atualizarModoPan(); }
   });
   window.addEventListener("blur", function () {
+    keysWalk = {};
     if (ctrlAtivo) { ctrlAtivo = false; atualizarModoPan(); }
   });
 
-  // Permite Ctrl+roda para dar zoom mesmo com Roda=OFF
   var zoomRodaManual = !ehEmbed;
   renderer.domElement.addEventListener("wheel", function (ev) {
-    if (zoomRodaManual) return;
-    if (ev.ctrlKey || ev.metaKey) {
+    if (walkActive && thirdPerson) {
       ev.preventDefault();
-      fatorZoom(ev.deltaY < 0 ? 0.86 : 1.16);
+      tpDist = Math.max(1800, Math.min(8200, tpDist * (ev.deltaY < 0 ? 0.9 : 1.1)));
+      posicionarCameraPasseio(); desenhar();
+      return;
     }
+    if (zoomRodaManual) return;
+    if (ev.ctrlKey || ev.metaKey) { ev.preventDefault(); fatorZoom(ev.deltaY < 0 ? 0.86 : 1.16); }
   }, { passive: false });
+
+  // ---------- Simulador 4D de Montagem & Cargas Críticas Transitórias ----------
+  var FASES_4D = [
+    { f: 1, tit: "Fase 1/8 — Fundações B1/B2/B3, Graute e Chumbadores", ton: "6,2 t (bases/chumb.)", crit: false,
+      msg: "Etapa civil: cura do concreto fck ≥ 75%, gabarito dos 6 chumbadores Ø32 (±3 mm) e nivelamento com graute 60 mm." },
+    { f: 2, tit: "Fase 2/8 — Núcleo Estável Inicial (Vão 1–2: Pilares + Escoras + X)", ton: "24,8 t", crit: true,
+      msg: "CARGA CRÍTICA #1: Antes de fechar o vão 1–2 com as escoras e X (Ø19), cada pilar VS 500×97 atua em BALANÇO LIVRE de 11,8 m (Ly dobrado)! Exige estaiamento provisório contra vento de montagem." },
+    { f: 3, tit: "Fase 3/8 — Içamento das Primeiras Treliças (Eixos 1–2) e Contraventamento", ton: "31,4 t", crit: true,
+      msg: "CARGA CRÍTICA #2: Içamento por guindaste 30 t c/ balancim em 2 pontos (+12 m). Sem as terças travando o banzo superior (2L 76×7,94), o banzo comprimido tem risco severo de FLAMBAGEM LATERAL e INVERSÃO de esforço nos apoios!" },
+    { f: 4, tit: "Fase 4/8 — Pórticos e Vãos Restantes (Eixos 3–9 + Vãos 4–5 e 8–9)", ton: "62,0 t", crit: false,
+      msg: "Avanço modular em sequência: os pórticos centrais são imediatamente interligados pelas escoras ao núcleo rígido 1–2 e travados nos novos módulos em X (4–5 e 8–9)." },
+    { f: 5, tit: "Fase 5/8 — Terças U 152, Longarinas e Tirantes (Lb = L/3)", ton: "77,6 t", crit: false,
+      msg: "Instalação das terças U 152×12,2 e duas linhas de correntes Ø16 nos terços do vão: reduz o comprimento destravado do banzo para Ly = 4,40 m (Sd/Rd cai para 0,93)." },
+    { f: 6, tit: "Fase 6/8 — Vigas de Rolamento PSA 600×109 e Trilhos TR-37", ton: "91,9 t", crit: true,
+      msg: "CARGA CRÍTICA #3: Viga PSA 600×109 (816 kg/vão) sem contenção lateral na mesa superior até o travamento final nos consoles (+7,88 m). Montagem assimétrica gera flexo-torção excêntrica (e = 560 mm) no console." },
+    { f: 7, tit: "Fase 7/8 — Fechamentos dos Oitões (Eixos 1 e 9)", ton: "96,6 t", crit: false,
+      msg: "Montagem dos pilares W 250×32,7 (A572 Gr.50) e verga do portão 4×4 m, fechando a caixa de rigidez das fachadas extremas." },
+    { f: 8, tit: "Fase 8/8 — Cobertura Sanduíche, Alvenaria e Vento Semi-Aberto", ton: "96,6 t (100% estrutural)", crit: true,
+      msg: "CARGA CRÍTICA #4: Com as telhas da cobertura montadas antes das paredes laterais, um vento frontal cria SOBREPRESSÃO INTERNA Cpi = +0,80 (NBR 6123), gerando a MAIOR SUCÇÃO de montagem nas terças e banzos!" }
+  ];
+
+  var cargas4DGroup = new THREE.Group();
+  cargas4DGroup.visible = false;
+  scene.add(cargas4DGroup);
+  var arrowsPorFase = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [] };
+  (function () {
+    function seta4D(fase, orig, dir, len, cor, headLen, headWid) {
+      var d = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
+      var ah = new THREE.ArrowHelper(d, new THREE.Vector3(orig[0], orig[1], orig[2]), len, cor, headLen || 650, headWid || 360);
+      ah.traverse(function (o) { if (o.raycast) o.raycast = function () {}; });
+      cargas4DGroup.add(ah);
+      arrowsPorFase[fase].push(ah);
+    }
+    // Fase 1: assentamento vertical nas bases do vão 1-2 e restantes
+    [0, 7500, 15000].forEach(function (ex) {
+      seta4D(1, [ex, 0, 1400], [0, 0, -1], 1300, 0x16a34a, 420, 260);
+      seta4D(1, [ex, 16620, 1400], [0, 0, -1], 1300, 0x16a34a, 420, 260);
+    });
+    // Fase 2: vento transversal/longitudinal em balanço livre de 11,8 m no vão 1-2
+    [0, 7500].forEach(function (ex) {
+      [5000, 8000, 11000].forEach(function (zz) {
+        seta4D(2, [ex, -2200, zz], [0, 1, 0], 1950, 0xef4444, 580, 320);
+      });
+      seta4D(2, [ex - 2000, 0, 11600], [1, 0, 0], 1800, 0xf97316, 540, 300);
+    });
+    // Fase 3: cabos de içamento do guindaste + compressão/instabilidade lateral na treliça 2
+    [7500].forEach(function (ex) {
+      seta4D(3, [ex, 4400, 11800], [0, 0, 1], 2400, 0x0284c7, 650, 350);
+      seta4D(3, [ex, 12200, 11800], [0, 0, 1], 2400, 0x0284c7, 650, 350);
+      seta4D(3, [ex - 1900, 8310, 12100], [1, 0, 0], 1750, 0xef4444, 560, 320);
+      seta4D(3, [ex + 1900, 8310, 12100], [-1, 0, 0], 1750, 0xef4444, 560, 320);
+    });
+    // Fase 4: vento longitudinal empurrando pórticos 3..9 contra os núcleos contraventados
+    [22500, 30000, 37500, 52500].forEach(function (ex) {
+      seta4D(4, [ex - 2100, 0, 9500], [1, 0, 0], 1900, 0xf97316, 560, 300);
+      seta4D(4, [ex - 2100, 16620, 9500], [1, 0, 0], 1900, 0xf97316, 560, 300);
+    });
+    // Fase 5: contenção nos terços e peso das terças
+    [11250, 26250, 41250].forEach(function (xx) {
+      seta4D(5, [xx, 4400, 13400], [0, 0, -1], 1450, 0x0284c7, 450, 260);
+      seta4D(5, [xx, 12200, 13400], [0, 0, -1], 1450, 0x0284c7, 450, 260);
+    });
+    // Fase 6: içamento da PSA 600x109 + carga excêntrica assimétrica no console
+    [3750, 11250, 18750].forEach(function (xx) {
+      seta4D(6, [xx, 560, 8550], [0, 0, 1], 1800, 0x0284c7, 500, 280);
+    });
+    [7500, 15000].forEach(function (ex) {
+      seta4D(6, [ex, 560, 9800], [0, 0, -1], 1700, 0xef4444, 520, 300);
+    });
+    // Fase 7: vento frontal nos oitões
+    [6000, 10600].forEach(function (yy) {
+      seta4D(7, [-2400, yy, 6800], [1, 0, 0], 2100, 0xf97316, 580, 320);
+      seta4D(7, [62400, yy, 6800], [-1, 0, 0], 2100, 0xf97316, 580, 320);
+    });
+    // Fase 8: sobrepressão interna Cpi = +0,80 levantando a cobertura (efeito balão / semi-aberto)
+    for (var px = 7500; px <= 52500; px += 15000) {
+      [4200, 12400].forEach(function (py) {
+        seta4D(8, [px, py, 10200], [0, 0, 1], 2100, 0xef4444, 620, 340);
+      });
+    }
+  })();
+
+  var modo4DAberto = false, play4D = false, vel4D = 1, mostrarCargas4D = true, prog4D = 8, raf4D = 0, ts4D = 0;
+
+  function aplicarProgresso4D(prog) {
+    prog4D = Math.max(0, Math.min(8, prog));
+    el("sl-4d").value = prog4D.toFixed(2);
+    var restaurar = !modo4DAberto || prog4D >= 7.99;
+
+    grupos.forEach(function (g) {
+      var posAttr = g.malha.geometry.getAttribute("position");
+      var arr = posAttr.array, orig = g.posOrig;
+      if (restaurar) {
+        arr.set(orig);
+        g.arestas.visible = g.visivel && el("arestas").checked;
+      } else {
+        g.arestas.visible = false;
+        g.pecas.forEach(function (p) {
+          var lim0 = (p.fase4d - 1) + p.ordemX * 0.62;
+          var lim1 = lim0 + 0.36;
+          var k0 = p.k0, k1 = k0 + p.kLen;
+          if (prog4D >= lim1) {
+            for (var k = k0; k < k1; k++) arr[k] = orig[k];
+          } else if (prog4D <= lim0) {
+            for (var k = k0; k < k1; k += 3) { arr[k] = orig[k0]; arr[k + 1] = orig[k0 + 1]; arr[k + 2] = -99999; }
+          } else {
+            var u = (prog4D - lim0) / (lim1 - lim0);
+            var ease = 1 - Math.pow(1 - u, 3);
+            var dz = (1 - ease) * 2600;
+            for (var k = k0; k < k1; k += 3) { arr[k] = orig[k]; arr[k + 1] = orig[k + 1]; arr[k + 2] = orig[k + 2] + dz; }
+          }
+        });
+      }
+      posAttr.needsUpdate = true;
+    });
+
+    // Sincronizar ligações + parafusos com a fase ativa
+    var faseInt = Math.max(1, Math.min(8, Math.ceil(prog4D || 0.01)));
+    ligMeshes.forEach(function (m) {
+      if (m.userData.faseLig !== undefined) m.visible = restaurar || (prog4D >= m.userData.faseLig - 0.15);
+    });
+    parafusosAnim.forEach(function (b) {
+      b.grupo.visible = restaurar || (prog4D >= b.faseLig - 0.15);
+    });
+
+    // Setas 3D de cargas transitórias críticas
+    cargas4DGroup.visible = modo4DAberto && mostrarCargas4D && prog4D > 0.02 && prog4D < 8.0;
+    Object.keys(arrowsPorFase).forEach(function (fk) {
+      var show = Number(fk) === faseInt;
+      arrowsPorFase[fk].forEach(function (ah) { ah.visible = show; });
+    });
+
+    var infoF = FASES_4D[faseInt - 1];
+    el("h4-tit").textContent = infoF.tit;
+    el("h4-ton").textContent = Math.round((prog4D / 8) * 100) + "% · " + infoF.ton;
+    el("h4-crit").textContent = infoF.msg;
+    el("h4-crit").classList.toggle("ok", !infoF.crit);
+    desenhar();
+  }
+
+  function tick4D(ag) {
+    if (!play4D) return;
+    var dt = ts4D ? Math.min(0.05, (ag - ts4D) / 1000) : 0.016;
+    ts4D = ag;
+    var nxt = prog4D + dt * 0.72 * vel4D;
+    if (nxt >= 8) {
+      aplicarProgresso4D(8);
+      play4D = false; el("h4-play").textContent = "▶ Play"; el("h4-play").classList.remove("ativo");
+      return;
+    }
+    aplicarProgresso4D(nxt);
+    raf4D = requestAnimationFrame(tick4D);
+  }
+
+  function abrirMontagem4D(faseIni, autoPlay) {
+    modo4DAberto = true;
+    el("hud-4d").hidden = false;
+    el("hud-4d").style.bottom = walkActive ? "86px" : "12px";
+    el("btn-mont4d").classList.add("ativo");
+    grupos.forEach(function (g) { g.visivel = true; });
+    aplicar();
+    var ini = faseIni !== undefined ? Math.max(0, Math.min(8, faseIni)) : 1.5;
+    aplicarProgresso4D(ini);
+    if (autoPlay) {
+      play4D = true; ts4D = 0; el("h4-play").textContent = "⏸ Pausar"; el("h4-play").classList.add("ativo");
+      if (!raf4D) raf4D = requestAnimationFrame(tick4D);
+    } else {
+      play4D = false; el("h4-play").textContent = "▶ Play"; el("h4-play").classList.remove("ativo");
+    }
+  }
+
+  function fecharMontagem4D() {
+    modo4DAberto = false; play4D = false;
+    if (raf4D) { cancelAnimationFrame(raf4D); raf4D = 0; }
+    el("hud-4d").hidden = true;
+    el("btn-mont4d").classList.remove("ativo");
+    cargas4DGroup.visible = false;
+    aplicarProgresso4D(8);
+  }
+
+  el("btn-mont4d").onclick = function () { if (modo4DAberto) fecharMontagem4D(); else abrirMontagem4D(1.5, true); };
+  el("h4-fechar").onclick = fecharMontagem4D;
+  el("sl-4d").oninput = function () {
+    play4D = false; el("h4-play").textContent = "▶ Play"; el("h4-play").classList.remove("ativo");
+    aplicarProgresso4D(Number(this.value));
+  };
+  el("h4-play").onclick = function () {
+    if (prog4D >= 7.98) prog4D = 0.05;
+    play4D = !play4D;
+    this.textContent = play4D ? "⏸ Pausar" : "▶ Play";
+    this.classList.toggle("ativo", play4D);
+    if (play4D) { ts4D = 0; raf4D = requestAnimationFrame(tick4D); }
+  };
+  el("h4-vel").onclick = function () {
+    vel4D = vel4D === 1 ? 2 : (vel4D === 2 ? 0.5 : 1);
+    this.textContent = vel4D + "×";
+  };
+  el("h4-cargas").onclick = function () {
+    mostrarCargas4D = !mostrarCargas4D;
+    this.textContent = "⚡ Cargas Críticas: " + (mostrarCargas4D ? "ON" : "OFF");
+    this.classList.toggle("ativo", mostrarCargas4D);
+    aplicarProgresso4D(prog4D);
+  };
 
   function fatorZoom(k) {
     if (cam === camO) {
@@ -466,23 +1414,18 @@
       var d = Math.max(250, Math.min(260000, v.length() * k));
       cam.position.copy(ctl.target).add(v.normalize().multiplyScalar(d));
     }
-    ctl.update();
-    desenhar();
+    ctl.update(); desenhar();
   }
 
   el("btn-gaveta").onclick = function () {
-    if (!document.body.classList.contains("embed")) document.body.classList.add("embed");
     var fechada = document.body.classList.toggle("gaveta-fechada");
     el("btn-gaveta").classList.toggle("ativo", !fechada);
-    tamanho(); desenhar();
-  };
-  el("btn-entrar").onclick = function () {
-    irParaCena({ vista: "persp4", modo: modo, ocultar: ["fechamentos"], duracao: 600 });
-    el("btn-entrar").classList.add("ativo");
+    if (!fechada) { el("dir").hidden = true; limparDestaque(); }
+    aplicarViewOffset(); tamanho(); desenhar();
   };
   el("btn-zin").onclick = function () { cancelarAnim(); fatorZoom(0.78); };
   el("btn-zout").onclick = function () { cancelarAnim(); fatorZoom(1.28); };
-  el("btn-zfit").onclick = function () { cancelarAnim(); mostrar(null); el("btn-entrar").classList.remove("ativo"); vista("persp1"); };
+  el("btn-zfit").onclick = function () { cancelarAnim(); sairPasseio(); if (modo4DAberto) fecharMontagem4D(); mostrar(null); vista("persp1"); };
   el("btn-cor-rapida").onclick = function () {
     var novo = modo === "u" ? "grupo" : "u";
     definirModo(novo);
@@ -495,22 +1438,19 @@
     el("btn-roda").classList.toggle("ativo", zoomRodaManual);
   };
 
-  // ---------- Hover popup rico em qualquer peça do gêmeo digital 3D ----------
   var DESCS_PAPEL = {
     "pilares": "Pilar principal em alma cheia (VS 500×97), engastado na base B1; resiste ao vento transversal, excentricidade da ponte e deslocabilidade 2ª ordem.",
     "consoles": "Braço curto soldado na face interna dos pilares (+7,88 m) que apoia a viga de rolamento com excentricidade de 560 mm.",
     "vigas de rolamento": "Viga monossimétrica PSA 600×109 em ASTM A36 sem contenção lateral; verificada à flexão composta oblíqua e FLT (Sd/Rd = 0,994).",
     "trilhos": "Trilho TR-37 sobre a mesa superior da viga de rolamento; distribui as cargas verticais e frenagem lateral das rodas da ponte.",
-    "trelicas": "Treliça Pratt de cobertura em duplas cantoneiras (banzos 2L 76×7,94, diag. 2L 64×6,35, mont. 2L 51×4,76) ligadas aos pilares.",
-    "tercas": "Terças U 152×12,2 apoiadas nos nós do banzo superior; recebem cobertura sanduíche e tirantes Ø16 a meio vão.",
+    "tercas": "Terças U 152×12,2 apoiadas nos nós do banzo superior; recebem cobertura sanduíche e tirantes Ø16 nos terços do vão (Lb = L/3).",
     "longarinas": "Longarinas laterais U 152×15,6 nos pilares para fixação das telhas trapezoidais e venezianas contra o vento.",
     "contraventamentos": "Barras redondas Ø19 em X e escoras 2L 102×6,35 em cruz que reduzem Ly e garantem estabilidade longitudinal.",
     "oitoes": "Fachadas extremas (eixos 1 e 9) com pilares W 250×32,7 (A572 Gr.50), verga W 250×22,3 e vão livre de portão 4×4 m.",
     "bases": "Placas de base sem nervuras (Errata 1:2025), 6 chumbadores Ø32, graute 60 mm e blocos de concreto conforme Tabela 18.",
     "fechamentos": "Alvenaria até +2,20 m, fechamento lateral sanduíche, brises de ventilação no terço superior e cobertura metálica."
   };
-  var hoverTip = el("hover-tip");
-  var arrastando = false, lastHoverTs = 0;
+  var hoverTip = el("hover-tip"), arrastando = false, lastHoverTs = 0;
   renderer.domElement.addEventListener("pointerdown", function () { arrastando = true; hoverTip.style.display = "none"; });
   window.addEventListener("pointerup", function () { arrastando = false; });
   renderer.domElement.addEventListener("pointerleave", function () { hoverTip.style.display = "none"; });
@@ -519,22 +1459,29 @@
     var now = performance.now();
     if (now - lastHoverTs < 35) return;
     lastHoverTs = now;
-    var p = pecaEm(ev.clientX, ev.clientY);
-    if (!p) { hoverTip.style.display = "none"; return; }
-    var gNome = (M.grupos[p.g] && M.grupos[p.g].nome) || p.s || "";
-    var papel = DESCS_PAPEL[gNome.toLowerCase()] || ("Componente estrutural do subsistema " + gNome + ".");
-    var uStr = (p.u !== null && p.u !== undefined)
-      ? ("Sd/Rd = <b style='color:" + (p.u >= 0.90 ? "#fbbf24" : "#86efac") + "'>" + pt(p.u, 2) + "</b>" + (p.u >= 0.90 ? " (justo)" : ""))
-      : "elemento auxiliar / fechamento";
-    hoverTip.innerHTML = "<div class='ht-tit'>" + esc(p.n) + "</div>"
-      + "<div class='ht-sub'>" + esc(p.p) + " · " + esc(p.m) + " (" + esc(gNome) + ")</div>"
-      + "<div class='ht-desc'>" + papel + "</div>"
-      + "<div class='ht-meta'>" + (p.e ? esc(p.e) + " · " : "") + uStr + "<br><i>Clique p/ fixar ficha · Ctrl ou ✋ p/ pan</i></div>";
+    var hit = itemEm(ev.clientX, ev.clientY);
+    if (!hit) { hoverTip.style.display = "none"; return; }
+    if (hit.lig) {
+      var ml = hit.lig;
+      hoverTip.innerHTML = "<div class='ht-tit'>" + esc(ml.titulo) + "</div>"
+        + "<div class='ht-sub'>" + esc(ml.sub) + "</div>"
+        + "<div class='ht-desc'>" + esc(ml.itens[0][1]) + " · " + esc(ml.itens[1][1]) + "</div>"
+        + "<div class='ht-meta'><i>Clique p/ abrir ficha normativa da ligação</i></div>";
+    } else {
+      var p = hit.peca;
+      var gNome = (M.grupos[p.g] && M.grupos[p.g].nome) || p.s || "";
+      var papel = DESCS_PAPEL[gNome.toLowerCase()] || ("Componente estrutural do subsistema " + gNome + ".");
+      var uStr = (p.u !== null && p.u !== undefined)
+        ? ("Sd/Rd = <b style='color:" + (p.u >= 0.90 ? "#fbbf24" : "#86efac") + "'>" + pt(p.u, 2) + "</b>" + (p.u >= 0.90 ? " (justo)" : ""))
+        : "elemento auxiliar / fechamento";
+      hoverTip.innerHTML = "<div class='ht-tit'>" + esc(p.n) + "</div>"
+        + "<div class='ht-sub'>" + esc(p.p) + " · " + esc(p.m) + " (" + esc(gNome) + ")</div>"
+        + "<div class='ht-desc'>" + papel + "</div>"
+        + "<div class='ht-meta'>" + (p.e ? esc(p.e) + " · " : "") + uStr + "<br><i>Clique p/ fixar ficha · " + (walkActive ? "WASD / Espaço×2 voar" : "Ctrl ou ✋ p/ pan") + "</i></div>";
+    }
     hoverTip.style.display = "block";
-    var tx = Math.min(window.innerWidth - 315, ev.clientX + 14);
-    var ty = Math.min(window.innerHeight - 135, Math.max(8, ev.clientY + 14));
-    hoverTip.style.left = tx + "px";
-    hoverTip.style.top = ty + "px";
+    hoverTip.style.left = Math.min(window.innerWidth - 315, ev.clientX + 14) + "px";
+    hoverTip.style.top = Math.min(window.innerHeight - 135, Math.max(8, ev.clientY + 14)) + "px";
   });
 
   var animId = 0;
@@ -548,38 +1495,57 @@
 
   function irParaCena(cfg) {
     if (!cfg) return;
+    if (cena.clientWidth < 10 || cena.clientHeight < 10) { pendenteInit = cfg; return; }
     cancelarAnim();
+    if (cfg.modoPasseio) {
+      if (modo4DAberto) fecharMontagem4D();
+      entrarPasseio(cfg.terceiraPessoa !== false);
+      return;
+    } else if (walkActive) {
+      sairPasseio();
+    }
+    if (cfg.montagem4D) {
+      abrirMontagem4D(cfg.fase4D !== undefined ? cfg.fase4D : 1.5, cfg.play4D !== false);
+      if (cfg.vista) vista(cfg.vista);
+      return;
+    } else if (modo4DAberto) {
+      fecharMontagem4D();
+    }
     if (Array.isArray(cfg.ocultar)) {
-      grupos.forEach(function (g) {
-        g.visivel = cfg.ocultar.indexOf(g.nome) < 0;
-      });
+      grupos.forEach(function (g) { g.visivel = cfg.ocultar.indexOf(g.nome) < 0; });
       aplicar();
     }
+    if (typeof cfg.mostrarLigacoes === "boolean") {
+      ligacoesGroup.visible = cfg.mostrarLigacoes;
+      el("btn-lig").classList.toggle("ativo", cfg.mostrarLigacoes);
+      if (!cfg.mostrarLigacoes) pararAnimLig();
+    }
+    if (cfg.animarParafusos === true) iniciarAnimLig();
+    else if (cfg.animarParafusos === false) { pararAnimLig(); definirExplosao(0); }
+
     if (cfg.modo) {
       definirModo(cfg.modo);
       el("btn-cor-rapida").classList.toggle("ativo", cfg.modo === "u");
     }
+    if (cfg.selNome) selecionarPorNome(cfg.selNome);
+    else if (cfg.limparSel) mostrar(null);
+
     if (cfg.vista && VISTAS[cfg.vista] && !cfg.cam) {
       var vv0 = VISTAS[cfg.vista];
-      if (vv0.cam && vv0.alvo) {
-        cfg = Object.assign({}, cfg, { cam: vv0.cam, alvo: vv0.alvo });
-      } else if (vv0.orto) {
-        vista(cfg.vista);
-        if (cfg.selNome) selecionarPorNome(cfg.selNome); else if (cfg.limparSel) mostrar(null);
-        return;
-      }
+      if (vv0.cam && vv0.alvo) cfg = Object.assign({}, cfg, { cam: vv0.cam, alvo: vv0.alvo });
+      else if (vv0.orto) { vista(cfg.vista); return; }
     }
-    cam = camP; cam.up.set(0, 0, 1); camP.clearViewOffset(); ctl.object = cam;
-    var p0 = cam.position.clone(), t0 = ctl.target.clone();
-    var p1, t1;
+
+    cam = camP; cam.up.set(0, 0, 1); aplicarViewOffset(); ctl.object = cam;
+    var p0 = cam.position.clone(), t0 = ctl.target.clone(), p1, t1;
     if (cfg.cam && cfg.alvo) {
       p1 = new THREE.Vector3(cfg.cam[0], cfg.cam[1], cfg.cam[2]);
       t1 = new THREE.Vector3(cfg.alvo[0], cfg.alvo[1], cfg.alvo[2]);
     } else if (cfg.vista && VISTAS[cfg.vista]) {
       var vv = VISTAS[cfg.vista];
       if (vv.dentro) {
-        t1 = new THREE.Vector3(X0 + (X1 - X0) * 0.55, (Y0 + Y1) / 2, ZT * 0.62);
-        p1 = new THREE.Vector3(X0 + 2500, Y0 + (Y1 - Y0) * 0.30, 3200);
+        t1 = new THREE.Vector3(X0 + (X1 - X0) * 0.32, Y0 + (Y1 - Y0) * 0.25, 8150);
+        p1 = new THREE.Vector3(X0 + 1800, Y0 + (Y1 - Y0) * 0.42, 6900);
       } else {
         var dd = new THREE.Vector3(vv.dir[0], vv.dir[1], vv.dir[2]).normalize();
         t1 = centro.clone();
@@ -588,22 +1554,30 @@
     } else {
       return;
     }
-    var ini = performance.now(), dur = cfg.duracao || 650;
+
+    if (cfg.selNome && cfg.centralizarSel !== false) {
+      var pSel = M.pecas.filter(function (q) { return q.n === cfg.selNome; })[0];
+      if (pSel) {
+        var infoC = centroPeca(pSel);
+        if (t1.distanceTo(infoC.center) > 1500) t1.copy(infoC.center);
+      }
+    }
+
+    var dur = cfg.duracao === 0 ? 0 : (cfg.duracao || 650);
+    if (dur === 0) {
+      cam.position.copy(p1); ctl.target.copy(t1); cam.lookAt(t1);
+      tamanho(); aplicarViewOffset(); ctl.update(); desenhar();
+      return;
+    }
+    var ini = performance.now();
     function passo(agora) {
       var u = Math.min(1, (agora - ini) / dur);
       var e = 1 - Math.pow(1 - u, 3);
       cam.position.lerpVectors(p0, p1, e);
       ctl.target.lerpVectors(t0, t1, e);
-      cam.lookAt(ctl.target);
-      ctl.update();
-      desenhar();
-      if (u < 1) {
-        animId = requestAnimationFrame(passo);
-      } else {
-        animId = 0;
-        if (cfg.selNome) selecionarPorNome(cfg.selNome);
-        else if (cfg.limparSel) mostrar(null);
-      }
+      cam.lookAt(ctl.target); ctl.update(); desenhar();
+      if (u < 1) animId = requestAnimationFrame(passo);
+      else animId = 0;
     }
     tamanho();
     animId = requestAnimationFrame(passo);
@@ -617,10 +1591,18 @@
   window.__v3d = {
     camera: cameraLivre,
     pronto: true, grupos: grupos.map(function (g) { return g.nome; }), nPecas: M.pecas.length,
+    ligacoesCount: function () { return parafusosAnim.length; },
+    animarLigacoes: function (on) { if (on) iniciarAnimLig(); else { pararAnimLig(); definirExplosao(0); } },
+    setExplosao: function (t) { pararAnimLig(); definirExplosao(t); },
+    entrarPasseio: entrarPasseio,
+    sairPasseio: sairPasseio,
+    setVoo: function (on, zMm) { flyMode = !!on; vz = 0; if (typeof zMm === "number") walkPos.z = zMm; posicionarCameraPasseio(); atualizarHudWalk(); desenhar(); },
+    abrirMontagem4D: abrirMontagem4D,
+    setProgresso4D: aplicarProgresso4D,
+    fecharMontagem4D: fecharMontagem4D,
     telaDe: function (id) {
       var p = M.pecas.filter(function (q) { return q.id === id; })[0]; if (!p) return null;
-      var c = new THREE.Vector3(), n = p.v.length / 3;
-      for (var i = 0; i < n; i++) { c.x += p.v[i * 3] / n; c.y += p.v[i * 3 + 1] / n; c.z += p.v[i * 3 + 2] / n; }
+      var c = centroPeca(p).center;
       c.project(cam); var r = renderer.domElement.getBoundingClientRect();
       return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height];
     },
