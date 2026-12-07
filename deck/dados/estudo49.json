@@ -1,0 +1,1029 @@
+{
+ "meta": {
+  "o_que_e": "Números dos quatro slides de resultado do estudo de otimização do projeto 49 (p6-s4 a p6-s7). Material de estudo: nenhuma entrega foi mudada.",
+  "gerado_por": "scripts\\gera_estudo.py",
+  "roteiro": "ROTEIRO-PARTE-6.md",
+  "base": "Todos os números são da base com a ponte com impacto de 1,10 no pórtico.",
+  "autoridade": "Vale o relatório revisado (Metalicas2-estudo\\RELATORIO.md, de 08/10/2026, e Metalicas2-estudo\\REVISAO.md). Onde um arquivo de dados divergir, vale o relatório, e a divergência fica em \"divergencias\".",
+  "forma_do_numero": "valor (número), texto (em português, é o que vai para a tela), unidade, fonte e origem (json, csv, texto ou conta)",
+  "regua": {
+   "area": {"valor": 997.2, "texto": "997,2", "unidade": "m²", "fonte": "Metalicas2-estudo\\RELATORIO.md, caixa \"Leia antes\" (60 m x 16,62 m, a planta de hoje)", "origem": "texto"},
+   "limite_do_motor": {"valor": 0.5, "texto": "0,5", "unidade": "%", "fonte": "Metalicas2-estudo\\RELATORIO.md, caixa \"Leia antes\"", "origem": "texto"},
+   "texto": "kg/m² é o aço do edifício sem os oitões sobre 997,2 m². Diferença abaixo de 0,5 % não é resultado.",
+   "legenda_curta": "kg/m²: aço do edifício sem oitões sobre 997,2 m²"
+  },
+  "limite_do_trilho": {"valor": 1.72, "texto": "1,72", "unidade": "cm", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.trilho.limite_cm (H/500)", "origem": "json"},
+  "fontes": ["Metalicas2-estudo\\RELATORIO.md","Metalicas2-estudo\\REVISAO.md","Metalicas2-estudo\\dados\\p49_resumo.json","Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv","Metalicas2-estudo\\dados\\p49_cen_margensF.csv","Metalicas2-estudo\\dados\\turma_regras.json","Metalicas2-estudo\\dados\\p49_compara_impacto.json","Metalicas2-estudo\\revisao\\opcoes.json","Metalicas2-estudo\\revisao\\cadeia_resumo.json","Metalicas2-estudo\\revisao\\massa_F.json","Metalicas2-estudo\\revisao\\confere_regras.txt"]
+ },
+ "numeros": {
+  "geometrias": {"valor": 7975, "texto": "7.975", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+  "com_solucao": {"valor": 6986, "texto": "6.986", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+  "sem_solucao": {"valor": 989, "texto": "989", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+  "sem_solucao_no_trilho": {"valor": 988, "texto": "988", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, coluna motivo", "origem": "csv"},
+  "ate_2pct": {"valor": 398, "texto": "398", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+  "hoje": {"valor": 91.57, "texto": "91,6", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+  "mais_leve": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv; edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv"},
+  "economia": {"valor": 6.749, "texto": "6,7", "unidade": "%", "fonte": "conta: (hoje menos mínimo) sobre hoje", "origem": "conta"},
+  "trilho_do_mais_leve": {"valor": 0.9998, "texto": "0,9998", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao", "origem": "csv"},
+  "com_margens": {"valor": 87.72, "texto": "87,7", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv; edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv"},
+  "economia_com_margens": {"valor": 4.205, "texto": "4,2", "unidade": "%", "fonte": "conta", "origem": "conta"},
+  "so_o_pilar": {"valor": 89.46, "texto": "89,5", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_so_pilar_x88.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+  "economia_so_o_pilar": {"valor": 2.302, "texto": "2,3", "unidade": "%", "fonte": "conta", "origem": "conta"},
+  "pilar_500": {"valor": 87.89, "texto": "87,9", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv"},
+  "pilar_550": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv"},
+  "inclinacao_menor": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv"},
+  "inclinacao_maior": {"valor": 85.99, "texto": "86,0", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv"}
+ },
+ "curvas": {
+  "slide": "p6-s4",
+  "fonte": "Metalicas2-estudo\\RELATORIO.md, item 3.1 (figura 1); recalculado de Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv e conferido com Metalicas2-estudo\\dados\\p49_resumo.json, curvas",
+  "eixo_y": {"rotulo": "aço mínimo", "unidade": "kg/m²", "menor": 85.39, "maior": 109.37, "nota": "Mesma escala vertical nos três painéis. O maior valor é o do pilar de 900 mm."},
+  "legenda": "linha: aço mínimo com as outras duas cotas otimizadas de novo · estrela: hoje · círculo: mais leve",
+  "regua": "kg/m²: aço do edifício sem os oitões sobre 997,2 m². Diferença abaixo de 0,5 % não é resultado.",
+  "hoje_kg_m2": {"valor": 91.57, "texto": "91,6", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json", "nota": "O projeto de hoje com os perfis da entrega fica acima das três curvas."},
+  "mais_leve_kg_m2": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv; edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv"},
+  "paineis": [
+   {
+    "id": "pilar",
+    "rotulo": "altura do pilar",
+    "rotulo_do_eixo": "altura da seção do pilar",
+    "unidade": "mm",
+    "casas_x": 0,
+    "coluna": "par_d",
+    "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²",
+    "pontos": [
+     {"x": 400.0, "kg_m2": null, "tem_solucao": false, "com_solucao": 0, "de": 725, "pilar": null},
+     {"x": 450.0, "kg_m2": 99.8, "tem_solucao": true, "com_solucao": 461, "de": 725, "pilar": "VS 450 x 95"},
+     {"x": 500.0, "kg_m2": 87.89, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 500 x 86"},
+     {"x": 550.0, "kg_m2": 85.39, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 550 x 75"},
+     {"x": 600.0, "kg_m2": 92.37, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 600 x 111"},
+     {"x": 650.0, "kg_m2": 93.03, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 650 x 114"},
+     {"x": 700.0, "kg_m2": 94.56, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 700 x 122"},
+     {"x": 750.0, "kg_m2": 94.78, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 750 x 125"},
+     {"x": 800.0, "kg_m2": 95.35, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 800 x 129"},
+     {"x": 850.0, "kg_m2": 101.3, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 850 x 155"},
+     {"x": 900.0, "kg_m2": 109.37, "tem_solucao": true, "com_solucao": 725, "de": 725, "pilar": "VS 900 x 191"}
+    ],
+    "hoje": {"x": 500.0, "kg_m2": 91.57, "na_curva": 87.89, "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.d_mm"},
+    "mais_leve": {"x": 550.0, "kg_m2": 85.39},
+    "sem_solucao": {
+     "x": [400.0],
+     "texto": "sem solução",
+     "parcial": [
+      {"x": 450.0, "com_solucao": 461, "de": 725, "texto": "461 de 725 com solução"}
+     ]
+    },
+    "faixa_ate_2pct": {"de": 550.0, "ate": 550.0, "texto": "só 550 mm", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, patamar.ate_2_pct.d"},
+    "valores_escritos": [
+     {"x": 500.0, "valor": 87.89, "texto": "87,9", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv", "pilar": "VS 500 x 86"},
+     {"x": 550.0, "valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv", "pilar": "VS 550 x 75"},
+     {"x": 600.0, "valor": 92.37, "texto": "92,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv", "pilar": "VS 600 x 111", "so_na_nota": true}
+    ],
+    "avisos": [
+     {"id": "limite_do_motor", "a_partir_de_x": 600.0, "onde": "no desenho", "texto": "de 600 mm para cima o degrau é em parte limite do motor", "fonte": "ROTEIRO-PARTE-6.md, p6-s4, vista 2; Metalicas2-estudo\\RELATORIO.md, item 3.1"},
+     {"id": "limite_do_motor_nota", "onde": "nota do editor", "texto": "O motor não verifica o VS 600 x 81 nem o x 95 (mesa não compacta): por isso a curva salta de 85,4 para 92,4 em 600 mm.", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 3.1; os dois valores saem de Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv"},
+     {"id": "sem_solucao", "onde": "no desenho", "texto": "Abaixo de 450 mm não há solução.", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 3.1; Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: 0 de 725 com pilar de 400 mm"}
+    ]
+   },
+   {
+    "id": "apoio",
+    "rotulo": "altura no apoio",
+    "rotulo_do_eixo": "altura da treliça no apoio",
+    "unidade": "mm",
+    "casas_x": 0,
+    "coluna": "par_h_a",
+    "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²",
+    "pontos": [
+     {"x": 600.0, "kg_m2": 89.36, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 650.0, "kg_m2": 88.07, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 700.0, "kg_m2": 87.73, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 750.0, "kg_m2": 87.85, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 800.0, "kg_m2": 87.74, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 850.0, "kg_m2": 87.57, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 900.0, "kg_m2": 87.67, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 950.0, "kg_m2": 87.79, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 1000.0, "kg_m2": 87.92, "tem_solucao": true, "com_solucao": 225, "de": 275, "pilar": "VS 550 x 88"},
+     {"x": 1050.0, "kg_m2": 88.0, "tem_solucao": true, "com_solucao": 230, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1100.0, "kg_m2": 87.57, "tem_solucao": true, "com_solucao": 238, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1150.0, "kg_m2": 87.11, "tem_solucao": true, "com_solucao": 244, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1200.0, "kg_m2": 86.67, "tem_solucao": true, "com_solucao": 249, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1250.0, "kg_m2": 86.34, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1300.0, "kg_m2": 86.25, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1350.0, "kg_m2": 86.05, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1400.0, "kg_m2": 85.87, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1450.0, "kg_m2": 85.69, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1500.0, "kg_m2": 85.39, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1550.0, "kg_m2": 85.44, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1600.0, "kg_m2": 85.57, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1650.0, "kg_m2": 85.7, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1700.0, "kg_m2": 85.84, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1750.0, "kg_m2": 85.97, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1800.0, "kg_m2": 86.1, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1850.0, "kg_m2": 86.24, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1900.0, "kg_m2": 86.37, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 1950.0, "kg_m2": 86.51, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"},
+     {"x": 2000.0, "kg_m2": 87.37, "tem_solucao": true, "com_solucao": 250, "de": 275, "pilar": "VS 550 x 75"}
+    ],
+    "hoje": {"x": 1000.0, "kg_m2": 91.57, "na_curva": 87.92, "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.h_a_mm"},
+    "mais_leve": {"x": 1500.0, "kg_m2": 85.39},
+    "sem_solucao": {
+     "x": [],
+     "texto": "sem solução",
+     "parcial": []
+    },
+    "faixa_ate_2pct": {"de": 1200.0, "ate": 1950.0, "limite_kg_m2": 87.1, "texto": "até 2 % do mínimo: 1.200 a 1.950 mm", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²"},
+    "valores_escritos": [
+     {
+      "x": 1000.0,
+      "valor": 87.92,
+      "texto": "87,9",
+      "unidade": "kg/m²",
+      "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²",
+      "origem": "csv",
+      "pilar": "VS 550 x 88",
+      "acima_do_minimo": {"valor": 2.97, "texto": "+3,0", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "conta"}
+     }
+    ],
+    "avisos": [
+     {"id": "so_sem_folga", "onde": "nota do editor", "texto": "Na altura no apoio, os +3,0 % em 1.000 mm só valem sem folga; com as margens da entrega são +0,6 %.", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 3.1; Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv e Metalicas2-estudo\\dados\\p49_cen_margensF.csv"},
+     {"id": "so_sem_folga_legenda", "onde": "legenda", "texto": "variação: contra o mínimo, sem folga; com as margens da entrega, +0,6 %", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 3.1; Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv e Metalicas2-estudo\\dados\\p49_cen_margensF.csv"}
+    ]
+   },
+   {
+    "id": "inclinacao",
+    "rotulo": "inclinação",
+    "rotulo_do_eixo": "inclinação do telhado",
+    "unidade": "%",
+    "casas_x": 1,
+    "coluna": "par_i (x 100)",
+    "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²",
+    "pontos": [
+     {"x": 3.0, "kg_m2": 85.44, "tem_solucao": true, "com_solucao": 277, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 3.5, "kg_m2": 85.46, "tem_solucao": true, "com_solucao": 278, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 4.0, "kg_m2": 85.48, "tem_solucao": true, "com_solucao": 278, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 4.5, "kg_m2": 85.5, "tem_solucao": true, "com_solucao": 278, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 5.0, "kg_m2": 85.39, "tem_solucao": true, "com_solucao": 278, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 5.5, "kg_m2": 85.41, "tem_solucao": true, "com_solucao": 278, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 6.0, "kg_m2": 85.43, "tem_solucao": true, "com_solucao": 279, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 6.5, "kg_m2": 85.45, "tem_solucao": true, "com_solucao": 279, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 7.0, "kg_m2": 85.47, "tem_solucao": true, "com_solucao": 279, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 7.5, "kg_m2": 85.5, "tem_solucao": true, "com_solucao": 279, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 8.0, "kg_m2": 85.52, "tem_solucao": true, "com_solucao": 279, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 8.5, "kg_m2": 85.54, "tem_solucao": true, "com_solucao": 279, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 9.0, "kg_m2": 85.57, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 9.5, "kg_m2": 85.59, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 10.0, "kg_m2": 85.61, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 10.5, "kg_m2": 85.64, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 11.0, "kg_m2": 85.66, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 11.5, "kg_m2": 85.68, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 12.0, "kg_m2": 85.71, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 12.5, "kg_m2": 85.73, "tem_solucao": true, "com_solucao": 280, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 13.0, "kg_m2": 85.76, "tem_solucao": true, "com_solucao": 281, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 13.5, "kg_m2": 85.78, "tem_solucao": true, "com_solucao": 281, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 14.0, "kg_m2": 85.81, "tem_solucao": true, "com_solucao": 281, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 14.5, "kg_m2": 85.97, "tem_solucao": true, "com_solucao": 281, "de": 319, "pilar": "VS 550 x 75"},
+     {"x": 15.0, "kg_m2": 85.99, "tem_solucao": true, "com_solucao": 281, "de": 319, "pilar": "VS 550 x 75"}
+    ],
+    "hoje": {"x": 9.93, "kg_m2": 91.57, "na_curva": 85.61, "nota": "9,93 % não é ponto da grade; na_curva é o valor em 10 %.", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.i_pct"},
+    "mais_leve": {"x": 5.0, "kg_m2": 85.39},
+    "sem_solucao": {
+     "x": [],
+     "texto": "sem solução",
+     "parcial": []
+    },
+    "faixa_ate_2pct": {"de": 3.0, "ate": 15.0, "texto": "até 2 % do mínimo: de 3 a 15 %, a faixa inteira", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²"},
+    "valores_escritos": [
+     {"x": 5.0, "valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv", "extremo": "menor"},
+     {"x": 15.0, "valor": 85.99, "texto": "86,0", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: para cada valor da cota, o menor m_edificio_kg entre as geometrias com solução, sobre 997,2 m²", "origem": "csv", "extremo": "maior"}
+    ],
+    "avisos": []
+   }
+  ]
+ },
+ "mapas": {
+  "slide": "p6-s5",
+  "fonte": "Metalicas2-estudo\\RELATORIO.md, itens 1, 3.2 e 3.3 (figuras 3 e 4); Metalicas2-estudo\\REVISAO.md, item 2; recalculado de Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv",
+  "contagens": {
+   "geometrias": {"valor": 7975, "texto": "7.975", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "com_solucao": {"valor": 6986, "texto": "6.986", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "sem_solucao": {"valor": 989, "texto": "989", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "sem_solucao_no_trilho": {"valor": 988, "texto": "988", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, coluna motivo: a razão que mais estoura é o trilho", "origem": "csv", "nota": "O trilho aparece no motivo das 989; em 1 delas a razão que mais estoura é a resistência do pilar."},
+   "ate_2pct": {"valor": 398, "texto": "398", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "ate_2pct_texto": "398 de 6.986",
+   "trilho_em_095_ou_mais": {"valor": 1711, "texto": "1.711", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, grade_principal.restricoes_ativas_nos_viaveis", "origem": "json"},
+   "banzos_ou_diagonais_em_095_ou_mais_sem_o_trilho": {"valor": 2609, "texto": "2.609", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, grade_principal.restricoes_ativas_nos_viaveis", "origem": "json"},
+   "nada_em_095_ou_mais": {"valor": 2666, "texto": "2.666", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, grade_principal.restricoes_ativas_nos_viaveis", "origem": "json"},
+   "com_solucao_por_pilar": {
+    "pilar_mm": [400,450,500,550,600,650,700,750,800,850,900],
+    "com_solucao": [0,461,725,725,725,725,725,725,725,725,725],
+    "de": 725,
+    "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv"
+   }
+  },
+  "patamar": {
+   "pilar": "VS 550 x 75",
+   "apoio_de": {"valor": 1200.0, "texto": "1.200", "unidade": "mm", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "apoio_ate": {"valor": 1950.0, "texto": "1.950", "unidade": "mm", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "inclinacao_de": {"valor": 3.0, "texto": "3", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "inclinacao_ate": {"valor": 15.0, "texto": "15", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "trilho": {
+    "minimo": {"valor": 0.9805, "texto": "0,98", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao nos 398 pontos", "origem": "csv"},
+    "maximo": {"valor": 1.0, "texto": "1,00", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao nos 398 pontos", "origem": "csv"},
+    "mediana": {"valor": 0.9929, "texto": "0,993", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao nos 398 pontos", "origem": "csv"},
+    "media": {"valor": 0.9919, "texto": "0,992", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao nos 398 pontos", "origem": "csv"},
+    "desvio_padrao": {"valor": 0.0061, "texto": "0,006", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao nos 398 pontos (desvio da população)", "origem": "csv"},
+    "n": 398,
+    "texto": "mediana 0,993 · média 0,992 · desvio-padrão 0,006"
+   },
+   "pilar_n_m": {
+    "mais_leve": {"valor": 0.8368, "texto": "0,84", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, pilar_razao_N + M", "origem": "csv"},
+    "hoje": {"valor": 0.6212, "texto": "0,62", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json, F (entrega final), pilar_final.governa.inferior.interacao", "origem": "json"}
+   }
+  },
+  "apoio_x_inclinacao": {
+   "vistas": ["massa","patamar","governa"],
+   "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: em cada célula, a geometria mais leve entre as 11 alturas de pilar",
+   "pilar_do_mapa_mm": 550,
+   "aviso": "Mapa com pilar de 550 mm, o melhor em todas as células. O projeto de hoje usa 500 mm: a estrela \"hoje\" só aparece na vista treliça x pilar.",
+   "eixo_x": {
+    "rotulo": "altura da treliça no apoio",
+    "unidade": "mm",
+    "valores": [600,650,700,750,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1400,1450,1500,1550,1600,1650,1700,1750,1800,1850,1900,1950,2000]
+   },
+   "eixo_y": {
+    "rotulo": "inclinação do telhado",
+    "unidade": "%",
+    "valores": [3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0]
+   },
+   "ordem": "listas de 725 valores, linha a linha: índice = j x 29 + i, com j na inclinação (eixo_y) e i na altura no apoio (eixo_x)",
+   "kg_m2": [90.28,89.34,87.95,88.08,87.74,87.88,88.01,87.79,87.92,88.06,87.79,87.53,86.93,86.66,86.33,86.05,85.99,85.7,85.57,85.44,85.57,85.7,85.84,85.97,86.1,86.24,86.37,86.51,87.37,90.3,89.35,87.96,88.1,88.23,87.9,87.67,87.81,87.94,88.07,87.81,87.55,86.95,86.51,86.35,86.07,86.01,86.15,85.59,85.46,85.59,85.72,85.86,85.99,86.13,86.26,86.4,86.53,87.39,90.1,88.87,87.98,88.11,88.25,87.91,87.69,87.82,87.96,88.09,87.83,87.57,86.82,86.54,86.37,86.09,85.87,85.79,85.62,85.48,85.61,85.74,85.88,86.01,86.15,86.28,86.42,86.55,87.42,89.93,88.78,88.0,88.13,88.27,87.57,87.71,87.84,87.97,88.11,87.85,87.26,86.77,86.56,86.39,86.11,86.06,85.81,85.64,85.5,85.63,85.77,85.9,86.03,86.17,86.3,86.44,86.58,87.44,89.72,88.8,88.01,88.15,88.29,87.59,87.72,87.86,87.99,88.12,87.87,87.29,86.75,86.34,86.25,86.13,86.08,85.69,85.39,85.52,85.65,85.79,85.92,86.06,86.19,86.33,86.46,86.6,87.46,89.63,88.62,88.03,88.17,87.95,87.61,87.74,87.87,88.01,88.14,87.57,87.31,86.77,86.37,86.28,86.15,86.1,85.72,85.41,85.54,85.68,85.81,85.94,86.08,86.21,86.35,86.49,86.62,87.48,89.65,88.49,88.05,88.19,87.96,87.62,87.76,87.89,88.02,88.16,87.59,87.11,86.67,86.39,86.3,86.17,86.12,85.74,85.43,85.56,85.7,85.83,85.97,86.1,86.24,86.37,86.51,86.65,88.64,89.67,88.4,88.07,87.85,87.98,87.64,87.77,87.91,88.04,88.05,87.61,87.13,86.69,86.41,86.33,86.2,86.14,85.77,85.45,85.59,85.72,85.85,85.99,86.12,86.26,86.4,86.53,86.67,88.67,89.4,88.3,87.73,87.87,88.0,87.66,87.79,87.93,88.06,88.05,87.64,87.15,86.71,86.43,86.35,86.22,86.35,85.79,85.47,85.61,85.74,85.88,86.01,86.15,86.28,86.42,86.56,86.69,88.69,89.36,88.33,88.11,87.89,88.02,87.68,87.81,87.95,88.08,88.08,87.66,87.18,86.74,86.45,86.38,86.24,86.19,85.82,85.5,85.63,85.77,85.9,86.04,86.17,86.31,86.45,86.58,86.72,87.58,89.38,88.35,87.77,87.9,88.04,87.7,87.83,87.96,88.1,88.11,87.61,87.2,86.76,86.47,86.4,86.26,86.21,85.84,85.52,85.66,85.79,85.93,86.06,86.2,86.33,86.47,86.6,86.74,87.6,89.4,88.37,87.79,87.92,88.05,87.71,87.85,87.98,88.12,88.14,87.63,87.23,86.79,86.5,86.43,86.29,86.23,85.87,85.54,85.68,85.81,85.95,86.08,86.22,86.36,86.49,86.63,86.77,87.63,89.42,88.09,87.81,87.94,88.07,88.21,87.87,88.0,88.14,88.17,87.65,87.25,86.81,86.48,86.46,86.31,86.44,85.89,85.57,85.7,85.84,85.97,86.11,86.24,86.38,86.52,86.65,86.79,87.65,89.44,88.23,88.19,87.96,88.09,88.22,87.88,88.02,88.16,88.2,87.67,87.28,86.84,86.5,86.48,86.33,86.46,85.92,85.59,85.72,85.86,86.0,86.13,86.27,86.4,86.54,86.68,86.81,88.81,89.46,88.07,88.21,87.97,88.11,88.24,87.9,88.04,88.17,88.22,87.7,87.3,86.86,86.53,86.51,86.35,86.49,85.94,85.61,85.75,85.88,86.02,86.15,86.29,86.43,86.56,86.7,86.84,88.83,89.48,88.09,88.23,87.99,88.13,88.26,87.92,88.06,88.19,88.0,87.72,87.33,86.89,86.55,86.54,86.38,86.51,85.97,85.64,85.77,85.91,86.04,86.18,86.31,86.45,86.59,86.72,86.86,88.86,89.5,88.11,88.25,88.01,88.15,88.28,87.94,88.08,88.21,88.03,87.74,87.35,86.91,86.58,86.56,86.4,86.53,86.0,85.66,85.79,85.93,86.07,86.2,86.34,86.47,86.61,86.75,86.89,88.88,89.52,88.13,88.27,88.41,88.16,88.3,87.96,88.1,88.23,88.05,87.77,87.38,86.94,86.6,86.59,86.42,86.56,86.02,85.68,85.82,85.95,86.09,86.23,86.36,86.5,86.64,86.77,86.91,88.91,89.54,88.15,88.29,88.43,88.18,88.32,87.98,88.12,88.25,88.08,87.87,87.4,86.96,86.63,86.62,86.45,86.58,86.05,85.71,85.84,85.98,86.11,86.25,86.39,86.52,86.66,86.8,86.94,88.93,89.56,88.17,88.31,88.45,88.2,88.34,88.0,88.14,88.27,88.11,87.89,87.43,86.99,86.66,86.65,86.47,86.61,86.08,85.73,85.87,86.0,86.14,86.28,86.41,86.55,86.69,86.82,86.96,88.96,89.59,88.19,88.33,88.47,88.22,88.36,88.02,88.16,88.29,88.27,87.92,87.46,87.02,86.68,86.67,86.5,86.63,86.1,85.76,85.89,86.03,86.16,86.3,86.44,86.57,86.71,86.85,86.99,88.99,89.61,88.22,88.36,88.5,88.64,88.38,88.04,88.18,88.31,88.3,87.94,87.48,87.05,86.71,86.7,86.52,86.66,86.13,85.78,85.92,86.05,86.19,86.33,86.46,86.6,86.74,86.87,87.01,89.01,89.63,88.24,88.38,88.52,88.66,88.4,88.06,88.2,88.34,88.33,87.96,87.51,87.07,86.74,86.73,86.55,86.68,86.16,85.81,85.94,86.08,86.21,86.35,86.49,86.62,86.76,86.9,87.04,89.04,89.65,88.26,88.4,88.54,88.68,88.42,88.08,88.22,88.36,88.35,87.99,87.54,87.1,86.76,86.76,86.57,86.7,86.19,86.18,85.97,86.1,86.24,86.37,86.51,86.65,86.79,86.92,87.06,89.06,89.67,88.28,88.42,88.56,88.7,88.44,88.1,88.24,88.38,88.38,87.97,87.57,87.13,86.79,86.79,86.59,86.73,86.21,86.21,85.99,86.13,86.26,86.4,86.54,86.67,86.81,86.95,87.09,89.88],
+   "escala": {"menor": 85.39, "maior": 90.3, "unidade": "kg/m²", "texto": "mais escuro = mais aço"},
+   "pilar_mm": 550,
+   "trilho": [0.956,0.989,0.998,0.972,0.964,0.943,0.925,0.917,0.903,0.89,0.999,0.997,1.0,0.997,0.999,0.998,0.996,0.998,0.999,0.997,0.994,0.991,0.988,0.986,0.984,0.983,0.981,0.981,0.994,0.952,0.986,0.995,0.969,0.947,0.941,0.931,0.915,0.901,0.889,0.998,0.996,0.999,1.0,0.999,0.998,0.995,0.991,0.999,0.997,0.994,0.991,0.988,0.986,0.984,0.983,0.981,0.981,0.994,0.999,0.999,0.993,0.967,0.945,0.939,0.93,0.914,0.9,0.888,0.997,0.996,0.999,0.999,0.998,0.997,1.0,1.0,0.999,0.997,0.993,0.99,0.988,0.986,0.984,0.983,0.981,0.981,0.994,1.0,0.998,0.99,0.965,0.943,0.946,0.928,0.913,0.899,0.887,0.997,1.0,1.0,0.999,0.997,0.997,0.995,0.999,0.998,0.996,0.993,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.994,0.999,0.995,0.988,0.963,0.941,0.945,0.927,0.912,0.898,0.887,0.996,0.999,1.0,1.0,1.0,0.997,0.994,1.0,1.0,0.996,0.993,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.994,0.999,0.999,0.985,0.961,0.949,0.943,0.926,0.911,0.898,0.886,1.0,0.999,0.999,0.999,1.0,0.996,0.994,0.999,1.0,0.996,0.993,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.994,0.996,0.998,0.983,0.959,0.948,0.942,0.925,0.91,0.897,0.885,0.999,1.0,1.0,0.999,0.999,0.996,0.994,0.999,0.999,0.996,0.993,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.98,0.994,1.0,0.982,0.968,0.947,0.941,0.924,0.909,0.896,1.0,0.999,0.999,1.0,0.999,0.999,0.996,0.994,0.999,0.999,0.996,0.993,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.98,0.999,1.0,0.991,0.967,0.946,0.94,0.923,0.908,0.896,1.0,0.999,0.999,0.999,0.999,0.999,0.996,0.991,0.998,0.999,0.996,0.992,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.981,1.0,0.998,0.978,0.966,0.945,0.939,0.922,0.908,0.895,1.0,0.999,0.999,0.999,0.999,0.998,0.996,0.994,0.998,0.999,0.996,0.993,0.99,0.988,0.986,0.984,0.983,0.982,0.981,0.994,0.998,0.996,0.989,0.965,0.944,0.938,0.922,0.907,0.895,0.999,1.0,0.998,0.999,0.998,0.998,0.996,0.993,0.998,0.999,0.995,0.993,0.99,0.988,0.986,0.985,0.983,0.982,0.982,0.994,0.997,0.994,0.988,0.964,0.943,0.938,0.921,0.907,0.894,0.999,1.0,0.998,0.998,0.998,0.998,0.995,0.993,0.998,0.999,0.995,0.993,0.99,0.988,0.986,0.985,0.983,0.983,0.982,0.994,0.996,0.999,0.987,0.963,0.943,0.925,0.921,0.906,0.894,0.999,1.0,0.998,0.998,1.0,0.998,0.995,0.991,0.998,0.999,0.995,0.993,0.99,0.988,0.986,0.985,0.984,0.983,0.982,0.994,0.995,0.999,0.973,0.962,0.942,0.924,0.92,0.906,0.894,0.998,1.0,0.998,0.998,1.0,0.998,0.995,0.991,0.997,0.999,0.995,0.993,0.99,0.988,0.986,0.985,0.984,0.983,0.982,0.982,0.994,0.999,0.973,0.962,0.941,0.924,0.92,0.906,0.894,0.998,1.0,0.997,0.998,0.999,0.998,0.995,0.991,0.997,0.999,0.996,0.993,0.99,0.988,0.987,0.985,0.984,0.983,0.982,0.982,0.993,0.998,0.972,0.961,0.941,0.924,0.92,0.906,0.893,1.0,1.0,0.997,0.998,0.999,0.998,0.996,0.992,0.997,0.999,0.996,0.993,0.99,0.988,0.987,0.985,0.984,0.983,0.983,0.982,0.992,0.997,0.971,0.961,0.941,0.923,0.919,0.905,0.893,1.0,1.0,0.997,0.998,0.999,0.998,0.996,0.992,0.997,0.999,0.996,0.993,0.991,0.989,0.987,0.986,0.984,0.984,0.983,0.983,0.992,0.997,0.97,0.948,0.941,0.923,0.919,0.905,0.893,1.0,1.0,0.997,0.998,0.999,0.998,0.996,0.992,0.997,0.999,0.996,0.993,0.991,0.989,0.987,0.986,0.985,0.984,0.983,0.983,0.992,0.996,0.97,0.947,0.94,0.923,0.919,0.905,0.893,1.0,0.998,0.997,0.997,0.999,0.998,0.996,0.992,0.997,0.999,0.996,0.993,0.991,0.989,0.987,0.986,0.985,0.984,0.984,0.983,0.991,0.996,0.97,0.947,0.941,0.923,0.919,0.906,0.894,1.0,0.999,0.997,0.998,0.999,0.998,0.996,0.992,0.997,0.999,0.996,0.994,0.991,0.989,0.988,0.986,0.985,0.985,0.984,0.984,0.991,0.995,0.969,0.947,0.941,0.923,0.919,0.906,0.894,0.998,0.999,0.997,0.998,0.999,0.998,0.996,0.993,0.997,1.0,0.996,0.994,0.992,0.99,0.988,0.987,0.986,0.985,0.984,0.984,0.991,0.995,0.969,0.947,0.927,0.923,0.919,0.906,0.894,0.998,0.999,0.998,0.998,0.999,0.998,0.997,0.993,0.997,1.0,0.997,0.994,0.992,0.99,0.988,0.987,0.986,0.985,0.985,0.984,0.991,0.995,0.969,0.947,0.927,0.924,0.92,0.906,0.894,0.998,0.999,0.998,0.998,0.999,0.998,0.997,0.993,0.997,1.0,0.997,0.994,0.992,0.99,0.989,0.987,0.986,0.986,0.985,0.985,0.991,0.995,0.969,0.947,0.927,0.924,0.92,0.906,0.894,0.999,1.0,0.998,0.998,1.0,0.999,0.997,0.993,0.998,0.997,0.997,0.995,0.992,0.99,0.989,0.988,0.987,0.986,0.985,0.985,0.992,0.995,0.969,0.947,0.927,0.924,0.92,0.907,0.895,0.999,0.999,0.998,0.998,1.0,0.999,0.997,0.994,0.998,0.997,0.997,0.995,0.993,0.991,0.989,0.988,0.987,0.986,0.986,0.98],
+   "governa": [1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+   "classes_de_governa": [
+    {"codigo": 1, "rotulo": "trilho em 0,95 ou mais", "celulas": 586, "marca": "a"},
+    {"codigo": 0, "rotulo": "pilar com folga (degrau da tabela)", "celulas": 139, "marca": "b"}
+   ],
+   "ate_2pct": [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0],
+   "celulas_ate_2pct": {"valor": 398, "texto": "398", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: em cada célula, a geometria mais leve entre as 11 alturas de pilar", "origem": "csv"},
+   "limite_ate_2pct_kg_m2": 87.1,
+   "mais_leve": {"i": 18, "j": 4, "x": 1500, "y": 5.0, "kg_m2": 85.39}
+  },
+  "apoio_x_pilar": {
+   "vistas": ["pilares"],
+   "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: em cada célula, a geometria mais leve entre as 25 inclinações",
+   "eixo_x": {
+    "rotulo": "altura da treliça no apoio",
+    "unidade": "mm",
+    "valores": [600,650,700,750,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1400,1450,1500,1550,1600,1650,1700,1750,1800,1850,1900,1950,2000]
+   },
+   "eixo_y": {
+    "rotulo": "altura da seção do pilar",
+    "unidade": "mm",
+    "valores": [400,450,500,550,600,650,700,750,800,850,900]
+   },
+   "ordem": "listas de 319 valores, linha a linha: índice = k x 29 + i, com k na altura do pilar (eixo_y) e i na altura no apoio (eixo_x)",
+   "kg_m2": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,104.55,102.93,101.82,101.05,100.64,100.18,99.97,99.87,99.83,99.8,99.88,100.03,100.27,100.68,101.14,101.4,101.98,102.72,103.59,106.64,93.04,91.71,90.65,90.02,90.02,89.65,89.78,89.89,90.03,90.17,89.67,89.21,88.88,88.72,88.56,88.37,88.19,87.89,87.99,88.13,88.28,88.42,88.56,88.71,88.85,89.0,89.15,88.16,90.17,89.36,88.07,87.73,87.85,87.74,87.57,87.67,87.79,87.92,88.0,87.57,87.11,86.67,86.34,86.25,86.05,85.87,85.69,85.39,85.44,85.57,85.7,85.84,85.97,86.1,86.24,86.37,86.51,87.37,92.8,92.48,92.37,92.51,92.63,92.75,92.91,93.06,93.22,93.38,93.53,92.55,92.71,92.87,93.03,93.19,93.35,93.51,93.67,93.83,94.43,94.6,94.77,94.94,95.11,95.28,94.32,94.49,96.52,93.03,93.18,93.06,93.19,93.31,93.47,93.63,93.79,93.95,94.11,93.13,93.29,93.45,93.61,93.77,93.93,94.1,94.26,94.42,94.59,94.75,95.37,95.54,95.71,95.89,96.06,95.1,95.28,97.31,94.88,95.05,94.91,95.04,95.2,95.37,95.53,94.56,94.73,94.9,95.06,95.23,95.4,95.57,95.74,95.91,96.08,96.26,96.43,96.6,96.77,97.4,97.58,97.76,97.94,96.99,97.17,97.35,99.4,95.59,95.75,95.59,95.75,94.78,94.95,95.12,95.29,95.46,95.63,95.8,95.97,96.14,96.31,96.49,96.66,96.84,97.01,97.19,97.36,97.54,97.71,98.35,98.53,97.58,97.77,97.95,98.14,100.18,96.31,96.48,96.32,95.35,95.52,95.69,95.86,96.03,96.21,96.38,96.55,96.73,96.9,97.08,97.26,97.43,97.61,97.79,97.97,98.15,98.33,98.51,99.14,97.73,98.38,98.57,98.76,98.95,101.0,102.38,101.59,101.3,101.49,101.69,101.89,102.09,102.29,102.49,102.69,102.89,103.09,103.29,103.49,103.7,103.9,102.97,103.18,103.38,103.59,103.79,104.0,104.2,104.41,105.09,105.3,105.52,105.73,107.81,109.37,109.52,109.38,109.61,109.84,110.08,110.31,110.55,110.78,109.88,110.12,110.36,110.59,110.83,111.07,111.31,111.55,111.79,112.03,112.27,112.51,112.75,112.99,113.23,113.95,114.2,114.45,114.7,116.81],
+   "sem_solucao": "null em kg_m2: nenhuma das 25 inclinações tem solução (hachura)",
+   "inclinacao_do_minimo_pct": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,15.0,14.0,13.5,11.5,8.0,8.0,6.0,4.5,5.0,4.5,3.0,3.0,3.5,3.0,3.0,3.0,3.0,3.5,3.0,3.5,10.5,10.0,10.5,9.5,5.5,4.5,4.0,3.0,3.0,3.0,8.0,7.5,6.0,10.0,3.0,5.0,4.5,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,7.5,10.0,7.0,6.5,3.0,4.5,3.5,3.0,3.0,10.5,5.5,6.0,6.0,5.0,5.0,3.0,4.0,5.0,5.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,5.5,5.0,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,5.0,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,7.5,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,6.5,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0],
+   "inclinacoes_com_solucao": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,13,19,24,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25],
+   "inclinacoes_por_celula": 25,
+   "escala": {"menor": 85.39, "maior": 116.81, "unidade": "kg/m²", "texto": "mais escuro = mais aço"},
+   "faixa_boa": {"pilar_mm": 550, "texto": "A faixa boa é a linha de 550 mm."},
+   "aviso": "Aqui cada célula é a mais leve entre as 25 inclinações. Nas vistas 1 a 3 o mapa é só do pilar de 550 mm. A estrela é o projeto de hoje, com pilar de 500 mm.",
+   "hoje": {"i": 8, "k": 2, "x": 1000, "y": 500, "kg_m2": 91.57, "kg_m2_da_celula": 90.03, "nota": "kg_m2 é o projeto de hoje com os perfis da entrega; kg_m2_da_celula é o mais leve que o motor acha nessa célula.", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F"},
+   "mais_leve": {"i": 18, "k": 3, "x": 1500, "y": 550, "kg_m2": 85.39}
+  }
+ },
+ "opcoes": {
+  "slide": "p6-s6",
+  "fonte": "Metalicas2-estudo\\RELATORIO.md, itens 1 e 6; Metalicas2-estudo\\REVISAO.md, itens 1 e 2; Metalicas2-estudo\\revisao\\opcoes.json",
+  "legenda": "barra: aço do edifício sem oitões por m² · à direita: deslocamento no trilho sobre o limite",
+  "unidade": "kg/m²",
+  "itens": [
+   {
+    "id": "hoje",
+    "letra_no_relatorio": "A",
+    "nome": "hoje",
+    "kg_m2": {"valor": 91.57, "texto": "91,6", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+    "edificio_kg": {"valor": 91311.3, "texto": "91.311", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg", "origem": "json"},
+    "trilho": {"valor": 0.9108, "texto": "0,91", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.trilho.razao", "origem": "json"},
+    "variacao": null,
+    "o_que_muda": "nada",
+    "perfis": {"pilar": "VS 500 x 97", "banzos": "2L 76 x 7,94", "diagonais": "2L 64 x 6,35", "montantes": "2L 51 x 4,76"},
+    "geometria": {"apoio_mm": 1000, "meio_mm": 1800, "inclinacao_pct": 9.93},
+    "acende_na_vista": ["todas","otimo"]
+   },
+   {
+    "id": "diagonais_e_montantes",
+    "letra_no_relatorio": "B",
+    "nome": "só diagonais e montantes mais leves",
+    "kg_m2": {"valor": 90.28, "texto": "90,3", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_livre.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+    "edificio_kg": {"valor": 90026.9, "texto": "90.027", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_livre.massa.edificio_kg", "origem": "json"},
+    "trilho": {"valor": 0.9316, "texto": "0,93", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_livre.trilho.razao", "origem": "json"},
+    "variacao": {
+     "antes": 91.5677,
+     "depois": 90.2797,
+     "direcao": "queda",
+     "triangulo": "▼",
+     "classe": "variacao variacao-queda",
+     "percentual": {"valor": -1.407, "texto": "−1,4", "unidade": "%", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "diferenca": {"valor": -1.288, "texto": "−1,3", "unidade": "kg/m²", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "textoPct": "▼ −1,4%",
+     "textoDif": "−1,3 kg/m²",
+     "texto": "▼ −1,4% (−1,3 kg/m²)"
+    },
+    "o_que_muda": "dois perfis; diagonais em 0,96 e esbeltez 172",
+    "perfis": {"pilar": "VS 500 x 97", "banzos": "2L 76 x 7,94", "diagonais": "2L 51 x 4,76", "montantes": "2L 51 x 3,18"},
+    "geometria": {"apoio_mm": 1000, "meio_mm": 1800, "inclinacao_pct": 9.93},
+    "acende_na_vista": ["todas"],
+    "fonte_do_que_muda": "Metalicas2-estudo\\RELATORIO.md, item 6, tabela (opção B)"
+   },
+   {
+    "id": "so_o_pilar",
+    "letra_no_relatorio": "C",
+    "nome": "só o pilar VS 550 x 88",
+    "kg_m2": {"valor": 89.46, "texto": "89,5", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_so_pilar_x88.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+    "edificio_kg": {"valor": 89209.3, "texto": "89.209", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_so_pilar_x88.massa.edificio_kg", "origem": "json"},
+    "trilho": {"valor": 0.873, "texto": "0,87", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_so_pilar_x88.trilho.razao", "origem": "json"},
+    "variacao": {
+     "antes": 91.5677,
+     "depois": 89.4598,
+     "direcao": "queda",
+     "triangulo": "▼",
+     "classe": "variacao variacao-queda",
+     "percentual": {"valor": -2.302, "texto": "−2,3", "unidade": "%", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "diferenca": {"valor": -2.108, "texto": "−2,1", "unidade": "kg/m²", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "textoPct": "▼ −2,3%",
+     "textoDif": "−2,1 kg/m²",
+     "texto": "▼ −2,3% (−2,1 kg/m²)"
+    },
+    "o_que_muda": "o pilar; o vão entre eixos cresce 50 mm",
+    "perfis": {"pilar": "VS 550 x 88", "banzos": "2L 76 x 7,94", "diagonais": "2L 64 x 6,35", "montantes": "2L 51 x 4,76"},
+    "geometria": {"apoio_mm": 1000, "meio_mm": 1800, "inclinacao_pct": 9.93},
+    "acende_na_vista": ["todas","pilar"],
+    "vao_entre_eixos": {
+     "hoje": {"valor": 16620, "texto": "16.620", "unidade": "mm", "fonte": "997,2 m² sobre 60 m", "origem": "conta"},
+     "com_550": {"valor": 16670.0, "texto": "16.670", "unidade": "mm", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json, opcaoC.geometria.vao_eixos", "origem": "json"},
+     "cresce": {"valor": 50, "texto": "50", "unidade": "mm", "fonte": "conta", "origem": "conta"}
+    },
+    "fonte_do_que_muda": "Metalicas2-estudo\\RELATORIO.md, item 6, tabela (opção C)"
+   },
+   {
+    "id": "pilar_e_dois_perfis",
+    "letra_no_relatorio": "C2",
+    "nome": "pilar e dois perfis da treliça",
+    "kg_m2": {"valor": 88.57, "texto": "88,6", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_livre_margens.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+    "edificio_kg": {"valor": 88323.2, "texto": "88.323", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_livre_margens.massa.edificio_kg", "origem": "json"},
+    "trilho": {"valor": 0.9113, "texto": "0,91", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, C_livre_margens.trilho.razao", "origem": "json"},
+    "variacao": {
+     "antes": 91.5677,
+     "depois": 88.5712,
+     "direcao": "queda",
+     "triangulo": "▼",
+     "classe": "variacao variacao-queda",
+     "percentual": {"valor": -3.272, "texto": "−3,3", "unidade": "%", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "diferenca": {"valor": -2.996, "texto": "−3,0", "unidade": "kg/m²", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "textoPct": "▼ −3,3%",
+     "textoDif": "−3,0 kg/m²",
+     "texto": "▼ −3,3% (−3,0 kg/m²)"
+    },
+    "o_que_muda": "o pilar e dois perfis da treliça",
+    "perfis": {"pilar": "VS 550 x 88", "banzos": "2L 76 x 7,94", "diagonais": "2L 64 x 4,76", "montantes": "2L 51 x 3,18"},
+    "geometria": {"apoio_mm": 1000, "meio_mm": 1800, "inclinacao_pct": 9.93},
+    "acende_na_vista": ["todas"],
+    "nota": "Dentro das margens da entrega.",
+    "fonte_do_que_muda": "Metalicas2-estudo\\RELATORIO.md, item 6, tabela (opção C2)"
+   },
+   {
+    "id": "mais_leve_com_margens",
+    "letra_no_relatorio": "D, com as margens",
+    "nome": "mais leve com as margens da entrega",
+    "kg_m2": {"valor": 87.72, "texto": "87,7", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv, menor m_edificio_kg (csv); edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv"},
+    "edificio_kg": {"valor": 87471.4, "texto": "87.471", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv, menor m_edificio_kg (csv)", "origem": "csv"},
+    "trilho": {"valor": 0.9691, "texto": "0,97", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv, els_trilho_cm sobre o limite de 1,72 cm", "origem": "json"},
+    "variacao": {
+     "antes": 91.5677,
+     "depois": 87.717,
+     "direcao": "queda",
+     "triangulo": "▼",
+     "classe": "variacao variacao-queda",
+     "percentual": {"valor": -4.205, "texto": "−4,2", "unidade": "%", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "diferenca": {"valor": -3.851, "texto": "−3,9", "unidade": "kg/m²", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "textoPct": "▼ −4,2%",
+     "textoDif": "−3,9 kg/m²",
+     "texto": "▼ −4,2% (−3,9 kg/m²)"
+    },
+    "o_que_muda": "outra geometria: 1.800 mm, 3 %",
+    "perfis": {"pilar": "VS 550 x 75", "banzos": "2L 102 x 6,35", "diagonais": "2L 64 x 4,76", "montantes": "2L 51 x 3,18"},
+    "geometria": {"apoio_mm": 1800, "meio_mm": 2042, "inclinacao_pct": 3.0},
+    "acende_na_vista": ["todas","margens"],
+    "nota": "O roteiro não escreve a razão do trilho desta opção. Margens: 3 % no trilho e Sd/Rd até 0,95.",
+    "margens": {
+     "folga_no_trilho": {"valor": 3.0, "texto": "3", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv, par_folga_trilho", "origem": "csv"},
+     "sd_rd_maximo": {"valor": 0.95, "texto": "0,95", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv, par_limite_u", "origem": "csv"}
+    },
+    "fonte_do_que_muda": "Metalicas2-estudo\\RELATORIO.md, item 6, tabela (opção D); ROTEIRO-PARTE-6.md, p6-s6, vista 3"
+   },
+   {
+    "id": "mais_leve",
+    "letra_no_relatorio": "D",
+    "nome": "mais leve da grade",
+    "kg_m2": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, menor m_edificio_kg (csv); edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv"},
+    "edificio_kg": {"valor": 85148.6, "texto": "85.149", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, menor m_edificio_kg (csv)", "origem": "csv"},
+    "trilho": {"valor": 0.9998, "texto": "1,00", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao", "origem": "json"},
+    "variacao": {
+     "antes": 91.5677,
+     "depois": 85.3877,
+     "direcao": "queda",
+     "triangulo": "▼",
+     "classe": "variacao variacao-queda",
+     "percentual": {"valor": -6.749, "texto": "−6,7", "unidade": "%", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "diferenca": {"valor": -6.18, "texto": "−6,2", "unidade": "kg/m²", "fonte": "conta: contra hoje (Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg)", "origem": "conta"},
+     "textoPct": "▼ −6,7%",
+     "textoDif": "−6,2 kg/m²",
+     "texto": "▼ −6,7% (−6,2 kg/m²)"
+    },
+    "o_que_muda": "toda a seção; o pilar sobe 0,5 m",
+    "perfis": {"pilar": "VS 550 x 75", "banzos": "2L 76 x 6,35", "diagonais": "2L 64 x 4,76", "montantes": "2L 51 x 3,18"},
+    "geometria": {"apoio_mm": 1500, "meio_mm": 1903, "inclinacao_pct": 5.0},
+    "acende_na_vista": ["todas","otimo"],
+    "trilho_com_quatro_casas": {"valor": 0.9998, "texto": "0,9998", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao", "origem": "csv"},
+    "fonte_do_que_muda": "Metalicas2-estudo\\RELATORIO.md, item 6, tabela (opção D)"
+   }
+  ],
+  "tabela_hoje_x_mais_leve": {
+   "fonte": "Metalicas2-estudo\\RELATORIO.md, item 1, tabela \"O ótimo do projeto 49\"; números lidos de Metalicas2-estudo\\dados\\p49_resumo.json e conferidos com Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv e Metalicas2-estudo\\revisao\\opcoes.json",
+   "colunas": [
+    {"id": "hoje", "rotulo": "Hoje (entrega)"},
+    {"id": "mais_leve", "rotulo": "Mais leve da grade"}
+   ],
+   "linhas": [
+    {
+     "rotulo": "Treliça no apoio",
+     "unidade": "mm",
+     "hoje": {"valor": 1000.0, "texto": "1.000", "unidade": "mm", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.h_a_mm", "origem": "json"},
+     "mais_leve": {"valor": 1500.0, "texto": "1.500", "unidade": "mm", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.h_a_mm", "origem": "json"}
+    },
+    {
+     "rotulo": "Treliça no meio",
+     "unidade": "mm",
+     "hoje": {"valor": 1800, "texto": "1.800", "unidade": "mm", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.h_m_mm", "origem": "json"},
+     "mais_leve": {"valor": 1903, "texto": "1.903", "unidade": "mm", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.h_m_mm", "origem": "json"}
+    },
+    {
+     "rotulo": "Inclinação",
+     "unidade": "%",
+     "hoje": {"valor": 9.93, "texto": "9,93", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.i_pct", "origem": "json"},
+     "mais_leve": {"valor": 5.0, "texto": "5", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.i_pct", "origem": "json"}
+    },
+    {
+     "rotulo": "Pilar",
+     "unidade": "",
+     "hoje": {"valor": null, "texto": "VS 500 x 97", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.pilar", "origem": "json"},
+     "mais_leve": {"valor": null, "texto": "VS 550 x 75", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.pilar", "origem": "json"}
+    },
+    {
+     "rotulo": "Banzos",
+     "unidade": "",
+     "hoje": {"valor": null, "texto": "2L 76 x 7,94", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.banzos", "origem": "json"},
+     "mais_leve": {"valor": null, "texto": "2L 76 x 6,35", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.banzos", "origem": "json"}
+    },
+    {
+     "rotulo": "Diagonais",
+     "unidade": "",
+     "hoje": {"valor": null, "texto": "2L 64 x 6,35", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.diagonais", "origem": "json"},
+     "mais_leve": {"valor": null, "texto": "2L 64 x 4,76", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.diagonais", "origem": "json"}
+    },
+    {
+     "rotulo": "Montantes",
+     "unidade": "",
+     "hoje": {"valor": null, "texto": "2L 51 x 4,76", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.montantes", "origem": "json"},
+     "mais_leve": {"valor": null, "texto": "2L 51 x 3,18", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.montantes", "origem": "json"}
+    },
+    {
+     "rotulo": "Pórtico típico",
+     "unidade": "kg",
+     "hoje": {"valor": 10922.6, "texto": "10.923", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.portico_kg", "origem": "json"},
+     "mais_leve": {"valor": 10238.9, "texto": "10.239", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.portico_kg", "origem": "json"}
+    },
+    {
+     "rotulo": "Edifício sem oitões",
+     "unidade": "kg",
+     "hoje": {"valor": 91311.3, "texto": "91.311", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.edificio_kg", "origem": "json"},
+     "mais_leve": {"valor": 85148.6, "texto": "85.149", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, otimo.edificio_kg", "origem": "json"}
+    },
+    {
+     "rotulo": "Aço por área",
+     "unidade": "kg/m²",
+     "hoje": {"valor": 91.57, "texto": "91,6", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+     "mais_leve": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv; edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv"}
+    },
+    {
+     "rotulo": "Deslocamento no trilho / limite",
+     "unidade": "",
+     "hoje": {"valor": 0.9108, "texto": "0,91", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.trilho.razao", "origem": "json"},
+     "mais_leve": {"valor": 0.9998, "texto": "1,00 (0,9998)", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, els_trilho_razao", "origem": "csv"}
+    }
+   ],
+   "linhas_do_slide": "A vista \"o mais leve\" pede as sete primeiras linhas; as outras são apoio."
+  },
+  "economia": {
+   "mais_leve": {"valor": 6.749, "texto": "6,7", "unidade": "%", "fonte": "conta: (hoje menos mínimo) sobre hoje; Metalicas2-estudo\\revisao\\opcoes.json e Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "conta"},
+   "com_margens": {"valor": 4.205, "texto": "4,2", "unidade": "%", "fonte": "conta: (hoje menos mínimo com margens) sobre hoje; Metalicas2-estudo\\revisao\\opcoes.json e Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "origem": "conta"},
+   "so_o_pilar": {"valor": 2.302, "texto": "2,3", "unidade": "%", "fonte": "conta sobre Metalicas2-estudo\\revisao\\opcoes.json", "origem": "conta"},
+   "pontos_de_trocar_diagonais_e_montantes": {"valor": 1.407, "texto": "1,4", "unidade": "ponto", "fonte": "conta sobre Metalicas2-estudo\\revisao\\opcoes.json", "origem": "conta"},
+   "pontos_da_geometria": {"valor": 5.343, "texto": "5,3", "unidade": "pontos", "fonte": "conta sobre Metalicas2-estudo\\revisao\\opcoes.json e Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "conta"},
+   "no_edificio_kg": {"valor": 6163, "texto": "6.163", "unidade": "kg", "fonte": "conta: hoje menos mínimo", "origem": "conta"},
+   "por_portico_kg": {"valor": 684, "texto": "684", "unidade": "kg", "fonte": "conta: pórtico de hoje menos o do mais leve", "origem": "conta"}
+  },
+  "pela_contagem_da_entrega": {
+   "fonte": "Metalicas2-estudo\\REVISAO.md, item 1, tabela; Metalicas2-estudo\\revisao\\massa_F.json",
+   "nota": "A mesma comparação pela contagem de material da entrega final (final_material), numa cópia da cadeia de cálculo.",
+   "hoje_kg": {"valor": 91533.0, "texto": "91.533", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json, hoje.edificio_sem_oitoes_kg", "origem": "json"},
+   "mais_leve_kg": {"valor": 85492.0, "texto": "85.492", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json, otimo.edificio_sem_oitoes_kg", "origem": "json"},
+   "com_margens_kg": {"valor": 87867.0, "texto": "87.867", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json, margens.edificio_sem_oitoes_kg", "origem": "json"},
+   "so_o_pilar_kg": {"valor": 89612.0, "texto": "89.612", "unidade": "kg", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json, opcaoC.edificio_sem_oitoes_kg", "origem": "json"},
+   "economia_mais_leve": {"valor": 6.6, "texto": "6,6", "unidade": "%", "fonte": "conta: (hoje menos caso) sobre hoje, com Metalicas2-estudo\\revisao\\massa_F.json, edificio_sem_oitoes_kg", "origem": "conta"},
+   "economia_com_margens": {"valor": 4.005, "texto": "4,0", "unidade": "%", "fonte": "conta: (hoje menos caso) sobre hoje, com Metalicas2-estudo\\revisao\\massa_F.json, edificio_sem_oitoes_kg", "origem": "conta"},
+   "economia_so_o_pilar": {"valor": 2.099, "texto": "2,1", "unidade": "%", "fonte": "conta: (hoje menos caso) sobre hoje, com Metalicas2-estudo\\revisao\\massa_F.json, edificio_sem_oitoes_kg", "origem": "conta"},
+   "trilho_do_mais_leve": {
+    "valor_cm": {"valor": 1.71959, "texto": "1,7196", "unidade": "cm", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json, otimo.els.trilho.valor_cm", "origem": "json"},
+    "limite_cm": {"valor": 1.72, "texto": "1,72", "unidade": "cm", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json, otimo.els.trilho.limite_cm", "origem": "json"}
+   }
+  },
+  "impacto_da_ponte": {
+   "fonte": "Metalicas2-estudo\\RELATORIO.md, item 8; Metalicas2-estudo\\dados\\p49_compara_impacto.json, A_limpa_so_o_impacto_muda",
+   "nota": "O mesmo motor e a mesma grade de 7.975 pontos; só o impacto de 1,10 da ponte no pórtico liga ou desliga.",
+   "sem_impacto": {"valor": 84.5, "texto": "84,5", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json, A_limpa_so_o_impacto_muda.otimo_sem.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+   "com_impacto": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json, A_limpa_so_o_impacto_muda.otimo_com.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json"},
+   "variacao": {
+    "antes": 84.4998,
+    "depois": 85.3877,
+    "direcao": "alta",
+    "triangulo": "▲",
+    "classe": "variacao variacao-alta",
+    "percentual": {"valor": 1.051, "texto": "+1,05", "unidade": "%", "fonte": "conta: com impacto contra sem impacto", "origem": "conta"},
+    "diferenca": {"valor": 0.888, "texto": "+0,9", "unidade": "kg/m²", "fonte": "conta: com impacto contra sem impacto", "origem": "conta"},
+    "textoPct": "▲ +1,05%",
+    "textoDif": "+0,9 kg/m²",
+    "texto": "▲ +1,05% (+0,9 kg/m²)"
+   },
+   "no_edificio_kg": {"valor": 885, "texto": "885", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json, A_limpa_so_o_impacto_muda.otimo_dif_kg_edificio", "origem": "json"},
+   "por_portico_kg": {"valor": 99, "texto": "99", "unidade": "kg", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json, A_limpa_so_o_impacto_muda.otimo_dif_kg_portico", "origem": "json"}
+  },
+  "aviso": "Nenhuma entrega foi mudada: é um estudo."
+ },
+ "regras": {
+  "slide": "p6-s7",
+  "fonte": "Metalicas2-estudo\\RELATORIO.md, itens 4 e 5; Metalicas2-estudo\\REVISAO.md, item 3",
+  "dentro_das_faixas": {
+   "fonte": "Metalicas2-estudo\\RELATORIO.md, item 4; Metalicas2-estudo\\REVISAO.md, item 2; recalculado de Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv",
+   "faixas_do_curso": [
+    {"cota": "inclinação", "texto": "5 a 15 %", "coluna": "rec_C4_inclinacao_5_a_15"},
+    {"cota": "altura da treliça no meio", "texto": "vão/12 a vão/8", "coluna": "rec_C5_h_meio_vao_1_12_a_1_8"},
+    {"cota": "altura da seção do pilar", "texto": "(H+D+C)/25 a /15", "coluna": "rec_C6_pilar_H_25_a_H_15"}
+   ],
+   "na_grade": {"valor": 1246, "texto": "1.246", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "origem": "csv"},
+   "com_solucao": {"valor": 1083, "texto": "1.083", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv"},
+   "valores_kg_m2": [85.39,85.41,85.43,85.45,85.47,85.52,85.54,85.56,85.59,85.65,85.68,85.69,85.7,85.72,85.74,85.77,85.79,85.79,85.82,86.08,86.1,86.12,86.13,86.14,86.15,86.17,86.19,86.2,86.21,86.22,86.24,86.25,86.26,86.28,86.29,86.3,86.31,86.33,86.34,86.35,86.35,86.37,86.38,86.39,86.4,86.41,86.43,86.43,86.45,86.46,86.47,86.48,86.48,86.5,86.5,86.53,86.67,86.69,86.71,86.74,86.75,86.76,86.77,86.79,86.81,86.84,86.86,86.89,87.11,87.13,87.15,87.18,87.2,87.23,87.25,87.28,87.29,87.3,87.31,87.33,87.35,87.38,87.57,87.59,87.61,87.61,87.63,87.64,87.65,87.66,87.66,87.67,87.68,87.7,87.7,87.71,87.72,87.74,87.77,87.77,87.79,87.81,87.81,87.83,87.85,87.87,87.87,87.87,87.87,87.88,87.89,87.9,87.9,87.91,87.92,87.92,87.93,87.93,87.94,87.94,87.95,87.95,87.96,87.96,87.96,87.97,87.97,87.98,87.98,87.99,87.99,87.99,88.0,88.0,88.0,88.01,88.01,88.02,88.02,88.02,88.02,88.02,88.03,88.04,88.04,88.04,88.04,88.04,88.05,88.05,88.05,88.05,88.06,88.06,88.06,88.07,88.07,88.07,88.08,88.08,88.08,88.08,88.08,88.09,88.09,88.1,88.1,88.1,88.11,88.11,88.11,88.11,88.12,88.12,88.12,88.12,88.13,88.13,88.14,88.14,88.14,88.14,88.14,88.15,88.15,88.16,88.16,88.16,88.16,88.16,88.17,88.17,88.17,88.18,88.18,88.19,88.19,88.19,88.2,88.2,88.2,88.21,88.21,88.21,88.22,88.22,88.22,88.22,88.22,88.22,88.23,88.23,88.23,88.24,88.24,88.24,88.24,88.25,88.25,88.26,88.26,88.26,88.27,88.27,88.27,88.28,88.28,88.28,88.29,88.29,88.29,88.3,88.31,88.31,88.32,88.33,88.34,88.34,88.36,88.36,88.36,88.37,88.37,88.38,88.38,88.38,88.38,88.4,88.4,88.41,88.42,88.42,88.42,88.43,88.44,88.44,88.45,88.47,88.5,88.51,88.52,88.54,88.56,88.64,88.64,88.66,88.66,88.68,88.68,88.7,88.71,88.72,88.73,88.75,88.77,88.79,88.8,88.82,88.82,88.83,88.84,88.84,88.87,88.88,88.9,88.9,88.9,88.91,88.92,88.92,88.92,88.94,88.94,88.94,88.95,88.96,88.96,88.97,88.99,89.01,89.01,89.03,89.03,89.07,89.09,89.21,89.24,89.26,89.28,89.29,89.31,89.31,89.32,89.33,89.34,89.36,89.36,89.38,89.41,89.46,89.48,89.5,89.52,89.54,89.56,89.59,89.61,89.63,89.65,89.67,89.67,89.69,89.71,89.74,89.74,89.76,89.76,89.78,89.79,89.79,89.79,89.79,89.81,89.81,89.82,89.83,89.84,89.85,89.86,89.86,89.87,89.88,89.88,89.9,89.92,89.94,89.96,89.97,89.97,89.99,89.99,90.01,90.01,90.02,90.02,90.03,90.04,90.05,90.05,90.06,90.06,90.07,90.07,90.08,90.09,90.09,90.09,90.1,90.1,90.11,90.11,90.11,90.12,90.12,90.13,90.13,90.13,90.13,90.14,90.14,90.15,90.15,90.15,90.16,90.16,90.17,90.17,90.18,90.18,90.19,90.19,90.2,90.2,90.21,90.21,90.22,90.23,90.23,90.24,90.24,90.24,90.24,90.25,90.26,90.26,90.26,90.26,90.28,90.28,90.28,90.28,90.28,90.3,90.3,90.3,90.31,90.31,90.32,90.32,90.32,90.33,90.33,90.34,90.34,90.34,90.34,90.35,90.36,90.36,90.36,90.37,90.37,90.38,90.38,90.38,90.39,90.4,90.4,90.4,90.41,90.42,90.44,90.46,90.48,90.5,90.52,90.56,90.58,90.58,90.6,90.65,90.68,90.7,90.72,90.73,90.75,90.75,90.77,90.8,90.8,90.82,90.84,90.84,90.87,91.71,91.73,91.75,91.77,91.79,91.79,91.81,91.82,91.84,91.84,91.86,91.98,92.61,92.62,92.63,92.64,92.75,92.77,92.78,92.79,92.8,92.8,92.81,92.82,92.83,92.84,92.85,92.86,92.87,92.88,92.89,92.89,92.9,92.91,92.91,92.92,92.93,92.94,92.94,92.95,92.96,92.96,92.97,92.97,92.98,92.99,92.99,93.0,93.01,93.01,93.02,93.03,93.03,93.04,93.04,93.05,93.05,93.05,93.06,93.06,93.07,93.07,93.07,93.08,93.08,93.09,93.09,93.09,93.1,93.1,93.11,93.11,93.11,93.11,93.12,93.12,93.12,93.13,93.13,93.13,93.13,93.13,93.13,93.14,93.15,93.15,93.15,93.16,93.16,93.16,93.17,93.17,93.17,93.18,93.18,93.19,93.19,93.19,93.19,93.2,93.21,93.21,93.21,93.21,93.21,93.22,93.23,93.23,93.23,93.23,93.24,93.24,93.25,93.25,93.25,93.26,93.26,93.26,93.26,93.27,93.27,93.27,93.27,93.28,93.29,93.29,93.29,93.29,93.29,93.3,93.31,93.31,93.31,93.31,93.32,93.33,93.33,93.33,93.33,93.33,93.34,93.34,93.35,93.35,93.35,93.35,93.36,93.36,93.37,93.37,93.37,93.37,93.38,93.38,93.39,93.39,93.39,93.39,93.4,93.4,93.41,93.41,93.41,93.41,93.41,93.42,93.42,93.43,93.43,93.43,93.43,93.44,93.44,93.45,93.45,93.45,93.45,93.46,93.46,93.46,93.47,93.47,93.47,93.47,93.47,93.48,93.48,93.49,93.49,93.49,93.49,93.5,93.5,93.51,93.51,93.52,93.52,93.52,93.52,93.53,93.53,93.53,93.54,93.54,93.54,93.54,93.55,93.55,93.55,93.55,93.55,93.55,93.56,93.57,93.57,93.57,93.57,93.58,93.58,93.58,93.59,93.59,93.59,93.59,93.6,93.6,93.6,93.6,93.61,93.61,93.61,93.61,93.62,93.62,93.62,93.63,93.63,93.64,93.64,93.64,93.64,93.65,93.65,93.65,93.66,93.66,93.66,93.67,93.67,93.67,93.68,93.68,93.68,93.69,93.69,93.69,93.7,93.7,93.7,93.71,93.71,93.71,93.71,93.72,93.72,93.72,93.73,93.73,93.73,93.73,93.73,93.74,93.74,93.75,93.75,93.75,93.75,93.75,93.75,93.75,93.76,93.76,93.77,93.77,93.77,93.77,93.77,93.78,93.78,93.79,93.79,93.79,93.8,93.8,93.8,93.81,93.81,93.81,93.81,93.82,93.82,93.83,93.83,93.83,93.83,93.84,93.84,93.84,93.85,93.85,93.85,93.85,93.86,93.86,93.87,93.87,93.87,93.87,93.87,93.87,93.88,93.89,93.89,93.89,93.89,93.89,93.9,93.9,93.91,93.91,93.91,93.91,93.91,93.92,93.92,93.92,93.93,93.93,93.93,93.94,93.94,93.94,93.95,93.95,93.95,93.95,93.96,93.96,93.96,93.97,93.97,93.97,93.97,93.98,93.98,93.99,93.99,93.99,93.99,94.0,94.0,94.0,94.01,94.01,94.01,94.01,94.02,94.02,94.02,94.02,94.03,94.04,94.04,94.04,94.04,94.04,94.05,94.05,94.06,94.06,94.06,94.06,94.07,94.07,94.08,94.08,94.08,94.08,94.08,94.09,94.1,94.1,94.1,94.1,94.11,94.12,94.12,94.12,94.12,94.13,94.13,94.14,94.14,94.14,94.15,94.15,94.16,94.16,94.16,94.17,94.17,94.17,94.18,94.18,94.18,94.19,94.19,94.19,94.2,94.2,94.2,94.21,94.21,94.22,94.22,94.23,94.23,94.23,94.23,94.24,94.24,94.25,94.25,94.25,94.25,94.26,94.26,94.27,94.27,94.27,94.27,94.27,94.28,94.28,94.28,94.29,94.29,94.29,94.3,94.3,94.3,94.31,94.32,94.32,94.32,94.32,94.33,94.33,94.34,94.34,94.35,94.35,94.35,94.35,94.36,94.37,94.37,94.37,94.37,94.38,94.39,94.39,94.39,94.39,94.4,94.41,94.41,94.41,94.41,94.42,94.42,94.43,94.44,94.44,94.44,94.45,94.46,94.46,94.46,94.46,94.48,94.5,94.5,94.52,94.52,94.52,94.54,94.54,94.54,94.56,94.56,94.58,94.58,94.6,94.6,94.63,94.65,94.67,94.69,94.69,94.71,94.73,94.74,94.88,94.9,95.0,95.03,95.11,95.13,95.15,95.18,95.28,95.3,95.33,95.45,95.48,99.8,99.83,99.84,99.87,99.87,99.88,99.91,99.92,99.93,99.96,99.96,99.97,99.97,99.98,99.98,100.0,100.0,100.01,100.02,100.04,100.05,100.05,100.07,100.07,100.08,100.1,100.12,100.12,100.14,100.18,100.2,100.23,100.24,100.24,100.26,100.28,100.29,100.31,100.4,100.51,100.56,100.61,100.64,100.65,100.7,100.7,100.75,100.76,100.77,100.8,101.13,101.19,101.28,101.33,101.35,101.39,101.4,101.44,101.45,101.46,102.2,102.23,102.29,102.3,102.39,102.42,102.48,102.5,102.5,102.53,102.55,102.68,102.98,103.06,103.18,103.32,103.47,103.5,103.51,103.75,104.08,104.43,104.81],
+   "pilar_mm": [550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,500,550,550,550,500,550,550,550,500,550,550,550,550,550,500,550,550,550,550,550,500,550,550,550,550,550,550,550,550,500,550,550,550,550,550,550,550,550,550,550,500,550,550,550,550,550,550,550,500,550,550,550,550,550,550,550,500,550,550,550,550,550,550,500,550,550,550,550,550,550,550,500,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,500,500,550,550,550,550,550,550,550,500,500,550,550,550,550,500,550,500,550,550,550,550,500,550,500,550,550,550,500,550,550,550,500,550,550,500,500,500,550,550,500,500,550,550,550,550,500,550,550,500,550,550,550,550,500,550,550,550,550,500,550,500,550,500,550,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,550,550,550,550,550,550,550,550,550,550,500,550,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,500,600,600,600,600,500,600,600,600,600,600,500,600,600,600,600,600,500,600,600,600,600,600,600,600,600,500,500,600,600,600,600,600,600,500,600,600,600,600,600,600,500,600,600,600,600,600,500,600,600,600,600,600,600,600,600,500,600,600,600,600,600,600,500,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,650,600,600,600,600,650,600,600,600,650,600,600,600,600,600,650,600,600,600,600,650,600,600,600,600,600,650,600,600,600,600,600,650,600,600,600,600,600,650,650,600,600,600,600,600,650,650,600,600,600,600,650,600,600,600,600,650,650,600,600,600,650,600,650,600,600,600,650,600,600,650,600,600,600,650,600,600,600,600,650,600,600,600,600,600,600,650,600,600,650,600,600,600,650,600,650,600,600,600,650,600,650,600,600,600,650,650,600,600,650,600,650,650,600,600,650,650,600,650,600,600,650,650,600,650,650,600,600,650,650,600,650,650,650,600,600,650,650,650,600,650,650,600,650,650,650,600,650,600,650,650,600,600,650,600,650,650,600,650,600,600,650,650,600,650,650,600,600,650,600,650,650,650,600,600,650,600,650,650,650,650,600,600,650,650,650,650,650,600,600,650,650,650,650,650,600,650,650,650,650,650,600,650,650,650,650,650,650,600,650,650,650,650,650,600,650,650,650,650,650,600,650,600,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,600,650,650,650,650,650,600,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,600,650,650,650,650,650,650,650,600,650,650,650,650,650,650,600,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,600,650,650,650,650,650,600,650,650,650,650,650,600,650,650,650,650,600,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,600,650,650,600,650,650,600,650,650,650,650,650,650,650,650,600,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,650,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450,450],
+   "ordem": "valores_kg_m2 em ordem crescente; pilar_mm é a altura do pilar do mesmo ponto",
+   "histograma": {
+    "passo": 1.0,
+    "unidade": "kg/m²",
+    "de": [85.0,86.0,87.0,88.0,89.0,90.0,91.0,92.0,93.0,94.0,95.0,96.0,97.0,98.0,99.0,100.0,101.0,102.0,103.0,104.0],
+    "contagem": [19,49,64,167,62,113,12,36,314,153,11,0,0,0,16,34,10,13,7,3],
+    "nota": "Cada barra vai de \"de\" até \"de\" mais o passo. Alternativa à fita de pontos."
+   },
+   "estatisticas": {
+    "minimo": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv"},
+    "maximo": {"valor": 104.81, "texto": "104,8", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv"},
+    "mediana": {"valor": 93.09, "texto": "93,1", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv"},
+    "media": {"valor": 92.03, "texto": "92,0", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv"},
+    "desvio_padrao": {"valor": 3.74, "texto": "3,7", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m² (desvio da população)", "origem": "csv"},
+    "texto": "mediana 93,1 · média 92,0 · desvio-padrão ± 3,7 kg/m²",
+    "asterisco": "A mediana é o caso do meio; a média pesa os extremos; o desvio diz quanto os casos se espalham."
+   },
+   "marcas": {
+    "hoje": {"valor": 91.57, "texto": "91,6", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg; edifício sem oitões (kg) sobre 997,2 m²", "origem": "json", "rotulo": "hoje"},
+    "minimo": {"valor": 85.39, "texto": "85,4", "unidade": "kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv; edifício sem oitões (kg) sobre 997,2 m²", "origem": "csv", "rotulo": "mínimo"}
+   },
+   "ate_2pct_do_minimo": {"valor": 68, "texto": "68", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv", "limite_kg_m2": 87.1, "rotulo": "68 até 2 % do mínimo"},
+   "mais_pesadas_que_hoje": {"valor": 609, "texto": "609", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv: geometrias com rec_C4, rec_C5 (altura no meio) e rec_C6 iguais a 1 e com solução; m_edificio_kg sobre 997,2 m²", "origem": "csv", "rotulo": "609 mais pesadas que o projeto de hoje"},
+   "legenda": "cada ponto é uma geometria da grade dentro das três faixas do curso"
+  },
+  "amostra": {
+   "galpoes": {"valor": 70, "texto": "70", "unidade": "", "fonte": "conta: fatorial mais turma", "origem": "conta"},
+   "fatorial": {"valor": 36, "texto": "36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, casos.T2.total", "origem": "json"},
+   "turma": {"valor": 34, "texto": "34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, casos.T1.total", "origem": "json"},
+   "texto": "70 galpões (36 de um fatorial e os 34 projetos da turma)",
+   "nota": "As relações foram ajustadas só no fatorial e testadas na turma sem reajuste."
+  },
+  "criterio": {
+   "ate_pct_do_otimo": {"valor": 3, "texto": "3", "unidade": "%", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 5 (\"Serve para decidir?\")", "origem": "texto"},
+   "em_pct_dos_casos": {"valor": 90, "texto": "90", "unidade": "%", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 5 (\"Serve para decidir?\")", "origem": "texto"},
+   "texto": "viável em todos os galpões e até 3 % do ótimo em 90 % deles",
+   "veredito": "Nenhuma regra cumpre o critério."
+  },
+  "tabela": {
+   "fonte": "Metalicas2-estudo\\RELATORIO.md, item 5, tabela das regras; números de Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir",
+   "colunas": [
+    {"id": "regra", "rotulo": "Regra"},
+    {"id": "tem_solucao", "rotulo": "Tem solução"},
+    {"id": "ate_3pct", "rotulo": "Até 3 % do ótimo"},
+    {"id": "perda", "rotulo": "Perda: mediana (média; desvio-padrão)"}
+   ],
+   "grupos": [
+    {"id": "fatorial", "rotulo": "fatorial", "casos": 36},
+    {"id": "turma", "rotulo": "turma", "casos": 34}
+   ],
+   "linhas": [
+    {
+     "id": "formula",
+     "regra": "pilar pela fórmula e treliça pelas médias",
+     "detalhe": "apoio = 0,056 do vão; 5 %",
+     "chave_no_arquivo": "pilar por potências de A, H e Q; treliça pelas médias",
+     "fatorial": {
+      "casos": 36,
+      "tem_solucao": {"valor": 36, "texto": "36 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 21, "texto": "21 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 58.3, "texto": "58", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 2.64, "texto": "2,6", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 2.775, "texto": "2,8", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 1.907, "texto": "1,9", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 36,
+       "texto": "2,6 % (2,8; 1,9)",
+       "texto_longo": "mediana 2,6 % · média 2,8 · desvio-padrão 1,9"
+      }
+     },
+     "turma": {
+      "casos": 34,
+      "tem_solucao": {"valor": 34, "texto": "34 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 21, "texto": "21 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 61.8, "texto": "62", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 2.477, "texto": "2,5", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 2.74, "texto": "2,7", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 1.949, "texto": "1,9", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 34,
+       "texto": "2,5 % (2,7; 1,9)",
+       "texto_longo": "mediana 2,5 % · média 2,7 · desvio-padrão 1,9"
+      }
+     }
+    },
+    {
+     "id": "medias",
+     "regra": "médias do fatorial",
+     "detalhe": "pilar = (H+D+C)/19",
+     "chave_no_arquivo": "médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)",
+     "fatorial": {
+      "casos": 36,
+      "tem_solucao": {"valor": 36, "texto": "36 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 16, "texto": "16 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 44.4, "texto": "44", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 3.592, "texto": "3,6", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 3.709, "texto": "3,7", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 2.576, "texto": "2,6", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 36,
+       "texto": "3,6 % (3,7; 2,6)",
+       "texto_longo": "mediana 3,6 % · média 3,7 · desvio-padrão 2,6"
+      }
+     },
+     "turma": {
+      "casos": 34,
+      "tem_solucao": {"valor": 34, "texto": "34 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 19, "texto": "19 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 55.9, "texto": "56", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 2.673, "texto": "2,7", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 3.521, "texto": "3,5", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 3.245, "texto": "3,2", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 34,
+       "texto": "2,7 % (3,5; 3,2)",
+       "texto_longo": "mediana 2,7 % · média 3,5 · desvio-padrão 3,2"
+      }
+     }
+    },
+    {
+     "id": "curso_meio",
+     "regra": "curso, meio das faixas",
+     "detalhe": "vão/10, 10 %, (H+D+C)/20",
+     "chave_no_arquivo": "curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)",
+     "fatorial": {
+      "casos": 36,
+      "tem_solucao": {"valor": 30, "texto": "30 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 15, "texto": "15 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 41.7, "texto": "42", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 2.941, "texto": "2,9", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 4.474, "texto": "4,5", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 4.755, "texto": "4,8", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 30,
+       "texto": "2,9 % (4,5; 4,8)",
+       "texto_longo": "mediana 2,9 % · média 4,5 · desvio-padrão 4,8"
+      }
+     },
+     "turma": {
+      "casos": 34,
+      "tem_solucao": {"valor": 28, "texto": "28 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 11, "texto": "11 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 32.4, "texto": "32", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 3.988, "texto": "4,0", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 4.567, "texto": "4,6", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 4.011, "texto": "4,0", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 28,
+       "texto": "4,0 % (4,6; 4,0)",
+       "texto_longo": "mediana 4,0 % · média 4,6 · desvio-padrão 4,0"
+      }
+     }
+    },
+    {
+     "id": "curso_alto",
+     "regra": "curso, pilar no alto da faixa",
+     "detalhe": "vão/10, 10 %, (H+D+C)/15",
+     "chave_no_arquivo": "curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)",
+     "fatorial": {
+      "casos": 36,
+      "tem_solucao": {"valor": 36, "texto": "36 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 0, "texto": "0 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 0.0, "texto": "0", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 12.005, "texto": "12,0", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 13.087, "texto": "13,1", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 6.03, "texto": "6,0", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 36,
+       "texto": "12,0 % (13,1; 6,0)",
+       "texto_longo": "mediana 12,0 % · média 13,1 · desvio-padrão 6,0"
+      }
+     },
+     "turma": {
+      "casos": 34,
+      "tem_solucao": {"valor": 34, "texto": "34 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1.viaveis", "origem": "json"},
+      "ate_3pct": {"valor": 0, "texto": "0 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1.ate_3_pct", "origem": "json"},
+      "fracao_ate_3pct": {"valor": 0.0, "texto": "0", "unidade": "%", "fonte": "conta", "origem": "conta"},
+      "perda": {
+       "mediana": {"valor": 11.595, "texto": "11,6", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1.perda_pct.mediana", "origem": "json"},
+       "media": {"valor": 12.176, "texto": "12,2", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1.perda_pct.media", "origem": "json"},
+       "desvio_padrao": {"valor": 5.57, "texto": "5,6", "unidade": "%", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1.perda_pct.desvio_padrao", "origem": "json"},
+       "n": 34,
+       "texto": "11,6 % (12,2; 5,6)",
+       "texto_longo": "mediana 11,6 % · média 12,2 · desvio-padrão 5,6"
+      }
+     }
+    }
+   ],
+   "melhor": {
+    "id": "formula",
+    "na_turma": {"valor": 21, "texto": "21 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1.ate_3_pct", "origem": "json"},
+    "no_fatorial": {"valor": 21, "texto": "21 de 36", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2.ate_3_pct", "origem": "json"}
+   },
+   "asterisco": "Perda: aço a mais que o ótimo, onde a regra tem solução. A mediana é o caso do meio; a média pesa os extremos; o desvio diz quanto os casos se espalham."
+  },
+  "usar": {
+   "fonte": "ROTEIRO-PARTE-6.md, p6-s7, vista 3; Metalicas2-estudo\\RELATORIO.md, item 5 (\"O que pode ser usado\")",
+   "rotulo": "o que dá para usar",
+   "frase_do_slide": "comece pelo pilar e pelo deslocamento no trilho",
+   "itens": [
+    {
+     "texto": "começar em 550 mm e subir se o trilho não passar",
+     "detalhe": "nos 34 da turma, 550 mm acerta a altura em 22 e não tem solução em 7, os mais altos e de ponte maior",
+     "numeros": {
+      "acerta": {"valor": 22, "texto": "22 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, d_otimo.T1.550", "origem": "json"},
+      "sem_solucao": {"valor": 7, "texto": "7 de 34", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\confere_regras.txt, seção 3 (T1, d = 550 mm sempre: viável 27 de 34)", "origem": "texto"}
+     }
+    },
+    {"texto": "a inclinação não é variável de economia", "detalhe": null},
+    {"texto": "a treliça tem patamar largo", "detalhe": null}
+   ],
+   "apoio": {
+    "trilho_governa_no_otimo": {"valor": 61, "texto": "61 de 70", "unidade": "", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, ativas_no_otimo (chaves com trilho)", "origem": "conta"}
+   }
+  },
+  "indicio": {
+   "fonte": "ROTEIRO-PARTE-6.md, p6-s7, vista 3; Metalicas2-estudo\\RELATORIO.md, item 5 (\"O que é só indício\")",
+   "rotulo": "só indício",
+   "itens": [
+    {"texto": "os expoentes das fórmulas", "detalhe": null},
+    {"texto": "a fórmula do kg/m²", "detalhe": null},
+    {
+     "texto": "tudo com vão acima de 20 m",
+     "detalhe": "12 projetos da turma extrapolam o catálogo da ponte",
+     "numeros": {
+      "extrapolam": {"valor": 12, "texto": "12", "unidade": "", "fonte": "Metalicas2-estudo\\revisao\\confere_regras.txt, cabeçalho (extrapolam o catalogo)", "origem": "texto"}
+     }
+    }
+   ]
+  }
+ },
+ "divergencias": [
+  {"chave": "pilar N + M hoje", "relatorio": 0.62, "arquivo_de_dados": 0.63, "gravado": 0.6212, "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json, hoje_com_os_perfis_de_F.razoes.pilar N+M contra Metalicas2-estudo\\RELATORIO.md, item 3.2, e Metalicas2-estudo\\revisao\\cadeia_resumo.json, F (entrega final)", "nota": "O resumo das varreduras traz 0,63 (motor, com o peso das peças calculado). O relatório revisado e a cadeia da entrega final trazem 0,62. Vale o relatório."}
+ ],
+ "conferencias": [
+  {"chave": "eixos da grade", "valor": "29 alturas no apoio x 25 inclinações x 11 alturas de pilar", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "geometrias na grade", "valor": "7.975 (relatório 7.975)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "geometrias com solução", "valor": "6.986 (relatório 6.986)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "geometrias sem solução", "valor": "989 (relatório 989)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "grade no resumo", "valor": "7975.0 = 7975.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "viáveis no resumo", "valor": "6986.0 = 6986.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "sem solução: falham no trilho (a razão que mais estoura)", "valor": "988 (relatório 988)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, coluna motivo", "ok": true},
+  {"chave": "sem solução no trilho, no resumo", "valor": "988.0 = 988.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "sem solução: trilho aparece no motivo (dado de apoio)", "valor": "989 de 989", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv, coluna motivo", "ok": true},
+  {"chave": "patamar até 2 %", "valor": "398 (relatório 398)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "patamar no resumo", "valor": "398.0 = 398.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "patamar: só VS 550 x 75", "valor": "VS 550 x 75", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "patamar: apoio mínimo", "valor": "1.200 (relatório 1.200)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "patamar: apoio máximo", "valor": "1.950 (relatório 1.950)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "patamar: inclinação mínima", "valor": "3,0 (relatório 3,0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "patamar: inclinação máxima", "valor": "15,0 (relatório 15,0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "trilho no patamar: mínimo", "valor": "0,98 (relatório 0,98)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "trilho no patamar: máximo", "valor": "1,00 (relatório 1,00)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "trilho no patamar: mediana", "valor": "0,993 (relatório 0,993)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "trilho no patamar: média", "valor": "0,992 (relatório 0,992)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "trilho no patamar: desvio-padrão", "valor": "0,006 (relatório 0,006)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mais leve da grade, kg/m²", "valor": "85,4 (relatório 85,4)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "hoje, kg/m²", "valor": "91,6 (relatório 91,6)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json, hoje_F.massa.edificio_kg sobre 997,2", "ok": true},
+  {"chave": "mínimo: CSV e resumo", "valor": "85148.6 = 85148.6 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "hoje: opcoes.json e resumo", "valor": "91311.346048 = 91311.3 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "economia do mais leve", "valor": "6,7 (relatório 6,7)", "fonte": "conta: (hoje menos mínimo) sobre hoje", "ok": true},
+  {"chave": "o mais leve é 1.500 mm, 5 %, 550 mm", "valor": "1500; 5.0; 550", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "trilho do mais leve", "valor": "0,9998 (relatório 0,9998)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "curva de par_d: CSV contra p49_resumo.json, curvas.par_d.envelope_kg_m2", "valor": "maior diferença 0.000 kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "curva de par_h_a: CSV contra p49_resumo.json, curvas.par_h_a.envelope_kg_m2", "valor": "maior diferença 0.000 kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "curva de par_i: CSV contra p49_resumo.json, curvas.par_i.envelope_kg_m2", "valor": "maior diferença 0.000 kg/m²", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "pilar de 500 mm: mínimo", "valor": "87,9 (relatório 87,9)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "pilar de 550 mm: mínimo", "valor": "85,4 (relatório 85,4)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "pilar de 600 mm: mínimo", "valor": "92,4 (relatório 92,4)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "pilar de 400 mm: sem solução", "valor": "0 de 725", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "pilar de 450 mm: geometrias com solução", "valor": "461 (relatório 461)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "pilar de 600 mm: o mais leve é o VS 600 x 111", "valor": "VS 600 x 111", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "inclinação: menor valor da curva", "valor": "85,4 (relatório 85,4)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "inclinação: maior valor da curva", "valor": "86,0 (relatório 86,0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "altura no apoio: começo da faixa até 2 %", "valor": "1.200 (relatório 1.200)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "altura no apoio: fim da faixa até 2 %", "valor": "1.950 (relatório 1.950)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "altura no apoio: a faixa até 2 % é contínua", "valor": "16 pontos de 50 em 50 mm", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "altura no apoio de 1.000 mm: mínimo", "valor": "87,9 (relatório 87,9)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "altura no apoio de 1.000 mm: acima do mínimo", "valor": "3,0 (relatório 3,0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "com as margens: mínimo", "valor": "87,7 (relatório 87,7)", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "ok": true},
+  {"chave": "com as margens: economia", "valor": "4,2 (relatório 4,2)", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "ok": true},
+  {"chave": "com as margens: o mínimo é 1.800 mm, 3 %, VS 550 x 75", "valor": "1800; 3.0; VS 550 x 75", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "ok": true},
+  {"chave": "com as margens: 1.000 mm no apoio", "valor": "88,2 (relatório 88,2)", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "ok": true},
+  {"chave": "com as margens: 1.000 mm acima do mínimo", "valor": "0,6 (relatório 0,6)", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "ok": true},
+  {"chave": "inclinação: toda a curva fica até 2 % do mínimo", "valor": "maior 85.99 contra 87.10", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mapa apoio x inclinação: 725 células, todas com solução", "valor": "725 células; 725 com solução", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mapa apoio x inclinação: melhor pilar é 550 mm em todas", "valor": "{550: 725}", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mapa: células com o trilho em 0,95 ou mais", "valor": "586.0 = 586.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "mapa: células com o pilar com folga", "valor": "139.0 = 139.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "mapa: quem segura é sempre o trilho, nunca o topo", "valor": "trilho em 0,95 ou mais nas mesmas células", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mapa: células até 2 % do mínimo", "valor": "398 (relatório 398)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "com solução no pilar de 400 mm", "valor": "0.0 = 0.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 450 mm", "valor": "461.0 = 461.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 500 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 550 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 600 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 650 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 700 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 750 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 800 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 850 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "com solução no pilar de 900 mm", "valor": "725.0 = 725.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "mapa treliça x pilar: 400 mm inteiro sem solução", "valor": "29 de 29 alturas no apoio", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mapa treliça x pilar: parte de 450 mm sem solução", "valor": "9 de 29 alturas no apoio sem nenhuma inclinação viável", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "mapa treliça x pilar: só essas células ficam sem solução", "valor": "38 de 319", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "viáveis com o trilho em 0,95 ou mais", "valor": "1.711 (relatório 1.711)", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "viáveis com banzos ou diagonais em 0,95 ou mais, sem o trilho", "valor": "2.609 (relatório 2.609)", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "viáveis sem nada em 0,95 ou mais", "valor": "2.666 (relatório 2.666)", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "trilho em 0,95 ou mais: CSV e resumo", "valor": "1711.0 = 1711.0 (tolerância 0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "pilar N + M no mais leve", "valor": "0,84 (relatório 0,84)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "pilar N + M hoje", "valor": "0,62 (relatório 0,62)", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json, F (entrega final)", "ok": true},
+  {"chave": "opção só o pilar: perfis da treliça iguais aos de hoje", "valor": "{'pilar': 'VS 550 x 88', 'banzos': '2L 76 x 7,94', 'montantes': '2L 51 x 4,76', 'diagonais': '2L 64 x 6,35', 'terca': 'U 152 x 12,2', 'longarina': 'U 152 x 15,6'}", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "opção pilar e dois perfis: diagonais 2L 64 x 4,76 e montantes 2L 51 x 3,18", "valor": "{'pilar': 'VS 550 x 88', 'banzos': '2L 76 x 7,94', 'montantes': '2L 51 x 3,18', 'diagonais': '2L 64 x 4,76', 'terca': 'U 152 x 12,2', 'longarina': 'U 152 x 15,6'}", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "opção só diagonais e montantes: pilar e banzos de hoje", "valor": "{'pilar': 'VS 500 x 97', 'banzos': '2L 76 x 7,94', 'montantes': '2L 51 x 3,18', 'diagonais': '2L 51 x 4,76', 'terca': 'U 152 x 12,2', 'longarina': 'U 152 x 15,6'}", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "só diagonais e montantes: opcoes.json e resumo", "valor": "90026.926741 = 90026.9 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "mais leve: opcoes.json e CSV", "valor": "85148.579291 = 85148.6 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json | Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "só o pilar: kg/m²", "valor": "89,5 (relatório 89,5)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "só o pilar: economia", "valor": "2,3 (relatório 2,3)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "pilar e dois perfis: kg/m²", "valor": "88,6 (relatório 88,6)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "pilar e dois perfis: economia", "valor": "3,3 (relatório 3,3)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "só diagonais e montantes: kg/m²", "valor": "90,3 (relatório 90,3)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "só diagonais e montantes: economia", "valor": "1,4 (relatório 1,4)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "pontos que vêm da geometria", "valor": "5,3 (relatório 5,3)", "fonte": "conta: (só perfis menos mínimo) sobre hoje", "ok": true},
+  {"chave": "com as margens: trilho sobre o limite, motor e cadeia", "valor": "0.969128 = 0.969128 (tolerância 0.002)", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv, els_trilho_cm sobre 1,72 | Metalicas2-estudo\\revisao\\cadeia_resumo.json, margens", "ok": true},
+  {"chave": "trilho hoje", "valor": "0,91 (relatório 0,91)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "trilho, só diagonais e montantes", "valor": "0,93 (relatório 0,93)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "trilho, só o pilar", "valor": "0,87 (relatório 0,87)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "trilho, pilar e dois perfis", "valor": "0,91 (relatório 0,91)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "trilho, mais leve", "valor": "1,00 (relatório 1,00)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "trilho, com as margens", "valor": "0,97 (relatório 0,97)", "fonte": "Metalicas2-estudo\\dados\\p49_cen_margensF.csv", "ok": true},
+  {"chave": "vão entre eixos cresce com o pilar de 550 mm", "valor": "50 (relatório 50)", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json, opcaoC.geometria.vao_eixos; hoje: 997,2 m² sobre 60 m", "ok": true},
+  {"chave": "opções em ordem do mais pesado para o mais leve", "valor": "91,6 > 90,3 > 89,5 > 88,6 > 87,7 > 85,4", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "pórtico hoje", "valor": "10922.578932 = 10922.6 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "pórtico do mais leve", "valor": "10238.9 = 10238.9 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "pórtico hoje, kg", "valor": "10.923 (relatório 10.923)", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "pórtico do mais leve, kg", "valor": "10.239 (relatório 10.239)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "edifício hoje, kg", "valor": "91.311 (relatório 91.311)", "fonte": "Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "edifício do mais leve, kg", "valor": "85.149 (relatório 85.149)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "treliça no meio, mais leve", "valor": "1.903 (relatório 1.903)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "perfil de hoje (pilar): resumo e opcoes.json", "valor": "VS 500 x 97", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json | Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "perfil do mais leve (pilar): CSV e resumo", "valor": "VS 550 x 75", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "perfil de hoje (banzos): resumo e opcoes.json", "valor": "2L 76 x 7,94", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json | Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "perfil do mais leve (banzos): CSV e resumo", "valor": "2L 76 x 6,35", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "perfil de hoje (diagonais): resumo e opcoes.json", "valor": "2L 64 x 6,35", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json | Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "perfil do mais leve (diagonais): CSV e resumo", "valor": "2L 64 x 4,76", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "perfil de hoje (montantes): resumo e opcoes.json", "valor": "2L 51 x 4,76", "fonte": "Metalicas2-estudo\\dados\\p49_resumo.json | Metalicas2-estudo\\revisao\\opcoes.json", "ok": true},
+  {"chave": "perfil do mais leve (montantes): CSV e resumo", "valor": "2L 51 x 3,18", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv | Metalicas2-estudo\\dados\\p49_resumo.json", "ok": true},
+  {"chave": "perfis de hoje como no relatório, item 1", "valor": "VS 500 x 97 | 2L 76 x 7,94 | 2L 64 x 6,35 | 2L 51 x 4,76", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 1", "ok": true},
+  {"chave": "perfis do mais leve como no relatório, item 1", "valor": "VS 550 x 75 | 2L 76 x 6,35 | 2L 64 x 4,76 | 2L 51 x 3,18", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 1", "ok": true},
+  {"chave": "contagem da entrega: hoje, kg", "valor": "91.533 (relatório 91.533)", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json", "ok": true},
+  {"chave": "contagem da entrega: mais leve, kg", "valor": "85.492 (relatório 85.492)", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json", "ok": true},
+  {"chave": "contagem da entrega: economia do mais leve", "valor": "6,6 (relatório 6,6)", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json", "ok": true},
+  {"chave": "contagem da entrega: economia com as margens", "valor": "4,0 (relatório 4,0)", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json", "ok": true},
+  {"chave": "contagem da entrega: economia só com o pilar", "valor": "2,1 (relatório 2,1)", "fonte": "Metalicas2-estudo\\revisao\\massa_F.json", "ok": true},
+  {"chave": "trilho do mais leve na cadeia, cm", "valor": "1,7196 (relatório 1,7196)", "fonte": "Metalicas2-estudo\\revisao\\cadeia_resumo.json", "ok": true},
+  {"chave": "sem impacto: mínimo", "valor": "84,5 (relatório 84,5)", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json", "ok": true},
+  {"chave": "com impacto: mínimo", "valor": "85,4 (relatório 85,4)", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json", "ok": true},
+  {"chave": "custo do impacto no mínimo", "valor": "1,05 (relatório 1,05)", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json", "ok": true},
+  {"chave": "custo do impacto: conta e JSON", "valor": "1.05 = 1.05 (tolerância 0.005)", "fonte": "conta | Metalicas2-estudo\\dados\\p49_compara_impacto.json, otimo_dif_pct", "ok": true},
+  {"chave": "mínimo com impacto: comparação e grade", "valor": "85148.6 = 85148.6 (tolerância 0.06)", "fonte": "Metalicas2-estudo\\dados\\p49_compara_impacto.json | Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "economia no edifício, kg", "valor": "6.163 (relatório 6.163)", "fonte": "Metalicas2-estudo\\REVISAO.md, item 2", "ok": true},
+  {"chave": "economia por pórtico, kg", "valor": "684 (relatório 684)", "fonte": "Metalicas2-estudo\\RELATORIO.md, item 1", "ok": true},
+  {"chave": "geometrias dentro das três faixas", "valor": "1.246 (relatório 1.246)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das três faixas, com solução", "valor": "1.083 (relatório 1.083)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: mínimo", "valor": "85,4 (relatório 85,4)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: máximo", "valor": "104,8 (relatório 104,8)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: mediana", "valor": "93,1 (relatório 93,1)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: média", "valor": "92,0 (relatório 92,0)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: desvio-padrão", "valor": "3,7 (relatório 3,7)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: até 2 % do mínimo", "valor": "68 (relatório 68)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: mais pesadas que hoje", "valor": "609 (relatório 609)", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "dentro das faixas: o mais leve é o mais leve da grade", "valor": "85.388 = 85.388", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "histograma soma as 1.083 soluções", "valor": "1083", "fonte": "Metalicas2-estudo\\dados\\p49_v3_fina_n4_P0_Ta.csv", "ok": true},
+  {"chave": "regra formula, fatorial: casos", "valor": "36 (esperado 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2", "ok": true},
+  {"chave": "regra formula, fatorial: tem solução", "valor": "36 (relatório 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2", "ok": true},
+  {"chave": "regra formula, fatorial: até 3 % do ótimo", "valor": "21 (relatório 21)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2", "ok": true},
+  {"chave": "regra formula, fatorial: perda mediana", "valor": "2,6 (relatório 2,6)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2", "ok": true},
+  {"chave": "regra formula, fatorial: perda média", "valor": "2,8 (relatório 2,8)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2", "ok": true},
+  {"chave": "regra formula, fatorial: desvio-padrão da perda", "valor": "1,9 (relatório 1,9)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T2", "ok": true},
+  {"chave": "regra formula, turma: casos", "valor": "34 (esperado 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1", "ok": true},
+  {"chave": "regra formula, turma: tem solução", "valor": "34 (relatório 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1", "ok": true},
+  {"chave": "regra formula, turma: até 3 % do ótimo", "valor": "21 (relatório 21)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1", "ok": true},
+  {"chave": "regra formula, turma: perda mediana", "valor": "2,5 (relatório 2,5)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1", "ok": true},
+  {"chave": "regra formula, turma: perda média", "valor": "2,7 (relatório 2,7)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1", "ok": true},
+  {"chave": "regra formula, turma: desvio-padrão da perda", "valor": "1,9 (relatório 1,9)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[pilar por potências de A, H e Q; treliça pelas médias].T1", "ok": true},
+  {"chave": "regra medias, fatorial: casos", "valor": "36 (esperado 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2", "ok": true},
+  {"chave": "regra medias, fatorial: tem solução", "valor": "36 (relatório 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2", "ok": true},
+  {"chave": "regra medias, fatorial: até 3 % do ótimo", "valor": "16 (relatório 16)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2", "ok": true},
+  {"chave": "regra medias, fatorial: perda mediana", "valor": "3,6 (relatório 3,6)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2", "ok": true},
+  {"chave": "regra medias, fatorial: perda média", "valor": "3,7 (relatório 3,7)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2", "ok": true},
+  {"chave": "regra medias, fatorial: desvio-padrão da perda", "valor": "2,6 (relatório 2,6)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T2", "ok": true},
+  {"chave": "regra medias, turma: casos", "valor": "34 (esperado 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1", "ok": true},
+  {"chave": "regra medias, turma: tem solução", "valor": "34 (relatório 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1", "ok": true},
+  {"chave": "regra medias, turma: até 3 % do ótimo", "valor": "19 (relatório 19)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1", "ok": true},
+  {"chave": "regra medias, turma: perda mediana", "valor": "2,7 (relatório 2,7)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1", "ok": true},
+  {"chave": "regra medias, turma: perda média", "valor": "3,5 (relatório 3,5)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1", "ok": true},
+  {"chave": "regra medias, turma: desvio-padrão da perda", "valor": "3,2 (relatório 3,2)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[médias do fatorial (h apoio = vão x 0.056, i = 5.1 %, d = (H+D+C)/19.0)].T1", "ok": true},
+  {"chave": "regra curso_meio, fatorial: casos", "valor": "36 (esperado 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2", "ok": true},
+  {"chave": "regra curso_meio, fatorial: tem solução", "valor": "30 (relatório 30)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2", "ok": true},
+  {"chave": "regra curso_meio, fatorial: até 3 % do ótimo", "valor": "15 (relatório 15)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2", "ok": true},
+  {"chave": "regra curso_meio, fatorial: perda mediana", "valor": "2,9 (relatório 2,9)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2", "ok": true},
+  {"chave": "regra curso_meio, fatorial: perda média", "valor": "4,5 (relatório 4,5)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2", "ok": true},
+  {"chave": "regra curso_meio, fatorial: desvio-padrão da perda", "valor": "4,8 (relatório 4,8)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T2", "ok": true},
+  {"chave": "regra curso_meio, turma: casos", "valor": "34 (esperado 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1", "ok": true},
+  {"chave": "regra curso_meio, turma: tem solução", "valor": "28 (relatório 28)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1", "ok": true},
+  {"chave": "regra curso_meio, turma: até 3 % do ótimo", "valor": "11 (relatório 11)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1", "ok": true},
+  {"chave": "regra curso_meio, turma: perda mediana", "valor": "4,0 (relatório 4,0)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1", "ok": true},
+  {"chave": "regra curso_meio, turma: perda média", "valor": "4,6 (relatório 4,6)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1", "ok": true},
+  {"chave": "regra curso_meio, turma: desvio-padrão da perda", "valor": "4,0 (relatório 4,0)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, meio das faixas (vão/10, 10 %, (H+D+C)/20)].T1", "ok": true},
+  {"chave": "regra curso_alto, fatorial: casos", "valor": "36 (esperado 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2", "ok": true},
+  {"chave": "regra curso_alto, fatorial: tem solução", "valor": "36 (relatório 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2", "ok": true},
+  {"chave": "regra curso_alto, fatorial: até 3 % do ótimo", "valor": "0 (relatório 0)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2", "ok": true},
+  {"chave": "regra curso_alto, fatorial: perda mediana", "valor": "12,0 (relatório 12,0)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2", "ok": true},
+  {"chave": "regra curso_alto, fatorial: perda média", "valor": "13,1 (relatório 13,1)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2", "ok": true},
+  {"chave": "regra curso_alto, fatorial: desvio-padrão da perda", "valor": "6,0 (relatório 6,0)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T2", "ok": true},
+  {"chave": "regra curso_alto, turma: casos", "valor": "34 (esperado 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1", "ok": true},
+  {"chave": "regra curso_alto, turma: tem solução", "valor": "34 (relatório 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1", "ok": true},
+  {"chave": "regra curso_alto, turma: até 3 % do ótimo", "valor": "0 (relatório 0)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1", "ok": true},
+  {"chave": "regra curso_alto, turma: perda mediana", "valor": "11,6 (relatório 11,6)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1", "ok": true},
+  {"chave": "regra curso_alto, turma: perda média", "valor": "12,2 (relatório 12,2)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1", "ok": true},
+  {"chave": "regra curso_alto, turma: desvio-padrão da perda", "valor": "5,6 (relatório 5,6)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, teste_decidir[curso, pilar no alto da faixa (vão/10, 10 %, (H+D+C)/15)].T1", "ok": true},
+  {"chave": "tabela das regras: quatro linhas", "valor": "4", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "melhor regra: até 3 % no fatorial (21 de 36)", "valor": "21 (relatório 21)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "melhor regra: até 3 % na turma (21 de 34)", "valor": "21 (relatório 21)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "nenhuma regra fica até 3 % em 90 % dos casos", "valor": "formula: 21 de 36 e 21 de 34; medias: 16 de 36 e 19 de 34; curso_meio: 15 de 36 e 11 de 34; curso_alto: 0 de 36 e 0 de 34", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "a melhor na turma é a primeira linha", "valor": "[21, 19, 11, 0]", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "galpões no fatorial", "valor": "36 (relatório 36)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "projetos da turma", "valor": "34 (relatório 34)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json", "ok": true},
+  {"chave": "550 mm acerta a altura na turma (22 de 34)", "valor": "22 (relatório 22)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, d_otimo.T1.550", "ok": true},
+  {"chave": "550 mm é o ótimo no fatorial (20 de 36)", "valor": "20 (relatório 20)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, d_otimo.T2.550", "ok": true},
+  {"chave": "550 mm fixo sem solução na turma", "valor": "7 (relatório 7)", "fonte": "Metalicas2-estudo\\revisao\\confere_regras.txt, seção 3", "ok": true},
+  {"chave": "550 mm fixo sem solução no fatorial", "valor": "9 (relatório 9)", "fonte": "Metalicas2-estudo\\revisao\\confere_regras.txt, seção 3", "ok": true},
+  {"chave": "550 mm fixo: perda mediana na turma", "valor": "1,4 (relatório 1,4)", "fonte": "Metalicas2-estudo\\revisao\\confere_regras.txt, seção 3", "ok": true},
+  {"chave": "projetos da turma que extrapolam o catálogo da ponte", "valor": "12 (relatório 12)", "fonte": "Metalicas2-estudo\\revisao\\confere_regras.txt", "ok": true},
+  {"chave": "trilho em 0,95 ou mais no ótimo, fatorial", "valor": "31 (relatório 31)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, ativas_no_otimo.T2", "ok": true},
+  {"chave": "trilho em 0,95 ou mais no ótimo, turma", "valor": "30 (relatório 30)", "fonte": "Metalicas2-estudo\\dados\\turma_regras.json, ativas_no_otimo.T1", "ok": true}
+ ]
+}
