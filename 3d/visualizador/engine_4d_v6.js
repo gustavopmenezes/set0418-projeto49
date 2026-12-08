@@ -66,19 +66,22 @@
       master.gain.value = 0.6;
       var dry = ctx.createGain(); dry.gain.value = 1.0;
       var wetSend = ctx.createGain(); wetSend.gain.value = 0.10;
-      var wetLP = ctx.createBiquadFilter(); wetLP.type = "lowpass"; wetLP.frequency.value = 2400;
+      var wetLP = ctx.createBiquadFilter(); wetLP.type = "lowpass"; wetLP.frequency.value = 2400; wetLP.Q.value = -3;
 
-      // 3 linhas paralelas de atraso (31, 47, 71 ms) simulando galpao metalico
+      // 3 linhas paralelas de atraso (31, 47, 71 ms) simulando galpao metalico (3 x 0.24 = 0.72 < 1)
       [0.031, 0.047, 0.071].forEach(function (dt) {
         var dly = ctx.createDelay(0.2); dly.delayTime.value = dt;
-        var fb = ctx.createGain(); fb.gain.value = 0.34;
+        var fb = ctx.createGain(); fb.gain.value = 0.24;
         wetSend.connect(dly); dly.connect(fb); fb.connect(wetLP); wetLP.connect(dly);
         dly.connect(comp);
       });
       dry.connect(comp);
       var duck = ctx.createGain(); duck.gain.value = 1.0; // ducking da narracao (-9 dB)
-      comp.connect(duck); duck.connect(master);
+      var scrubBus = ctx.createGain(); scrubBus.gain.value = 1.0;
+      comp.connect(duck); duck.connect(scrubBus); scrubBus.connect(master);
       master.connect(ctx.destination);
+      var analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+      master.connect(analyser);
       var amb = ctx.createGain(); amb.gain.value = 0.55; amb.connect(dry); amb.connect(wetSend);
       var vox = ctx.createGain(); vox.gain.value = 0.90; vox.connect(dry); vox.connect(wetSend);
 
@@ -98,7 +101,9 @@
 
       this.ctx = ctx; this.comp = comp; this.masterGain = master;
       this.dryBus = dry; this.wetSend = wetSend;
-      this.duck = duck; this.ambGain = amb; this.voxGain = vox;
+      this.duck = duck; this.scrubBus = scrubBus; this._scrubMuted = false;
+      this.analyser = analyser; this._rmsBuf = new Float32Array(analyser.fftSize);
+      this.ambGain = amb; this.voxGain = vox;
       this.noiseBuf = nb; this.brownBuf = bb;
       return ctx;
     },
@@ -152,6 +157,25 @@
       var t = this.ctx.currentTime;
       this.duck.gain.setTargetAtTime(on ? 0.355 : 1.0, t, on ? 0.08 : 0.35);
       if (this.voxGain) this.voxGain.gain.setTargetAtTime(on ? 0.45 : 0.90, t, on ? 0.08 : 0.35);
+    },
+
+    setScrubMute: function (m) {
+      m = !!m;
+      if (!this.ctx || !this.scrubBus || m === this._scrubMuted) return;
+      this._scrubMuted = m;
+      this.scrubBus.gain.setTargetAtTime(m ? 0.0001 : 1.0, this.ctx.currentTime, 0.02);
+    },
+
+    measureRms: function () {
+      if (!this.ctx || !this.analyser || !this._rmsBuf) return null;
+      this.analyser.getFloatTimeDomainData(this._rmsBuf);
+      var sum = 0, hasNaN = false;
+      for (var i = 0; i < this._rmsBuf.length; i++) {
+        var v = this._rmsBuf[i];
+        if (!Number.isFinite(v)) { hasNaN = true; break; }
+        sum += v * v;
+      }
+      return { rms: hasNaN ? NaN : Math.sqrt(sum / this._rmsBuf.length), hasNaN: hasNaN };
     },
 
     _canSpawn: function (name, bypass, isAmb, src) {
@@ -517,7 +541,7 @@
       allPieces.forEach(function (r) {
         var dx = r.x1 - r.x0, dy = r.y1 - r.y0, dz = r.z1 - r.z0;
         r.axis = dx >= dy ? "x" : "y";
-        r.noSeat = (/fechament/i.test(r.g.nome || "")) || dz >= 2500 || Math.min(dx, dy) >= 700 || Math.max(dx, dy) < 900;
+        r.noSeat = (/fechament/i.test(r.g.nome || "")) || r.p.g === 3 || r.p.g === 4 || r.p.g === 5 || dz >= 2500 || Math.min(dx, dy) >= 700 || Math.max(dx, dy) < 900;
       });
       function seatZ(r, y) {
         if (r.axis === "x") return r.z1;
@@ -1038,12 +1062,20 @@
         workersV6Group.add(wkNew.grp);
         whiteWorkers.push(wkNew);
       }
-      var lanyardPos = new Float32Array(8 * 6);
-      var lanyardGeo = new THREE.BufferGeometry();
-      lanyardGeo.setAttribute("position", new THREE.BufferAttribute(lanyardPos, 3));
-      var lanyardLines = new THREE.LineSegments(lanyardGeo, new THREE.LineBasicMaterial({ color: 0xfde047 }));
-      lanyardLines.frustumCulled = false; lanyardLines.raycast = noRay;
-      workersV6Group.add(lanyardLines);
+      var _uz = new THREE.Vector3(0, 0, 1);
+      var _lMid = new THREE.Vector3(), _lDir = new THREE.Vector3(), _lMidPt = new THREE.Vector3(), _la = new THREE.Vector3();
+      var gLanUnit = new THREE.BoxGeometry(1, 1, 1), gMsq = new THREE.BoxGeometry(70, 70, 110);
+      var mLanOrange = new THREE.MeshLambertMaterial({ color: 0xf97316 }), mMsq = new THREE.MeshLambertMaterial({ color: 0x334155 });
+      var lanyardMeshes = [];
+      for (var li = 0; li < 8; li++) {
+        var lGrp = new THREE.Group(); lGrp.visible = false;
+        var seg1 = new THREE.Mesh(gLanUnit, mLanOrange); seg1.raycast = noRay;
+        var seg2 = new THREE.Mesh(gLanUnit, mLanOrange); seg2.raycast = noRay;
+        var msq = new THREE.Mesh(gMsq, mMsq); msq.raycast = noRay;
+        lGrp.add(seg1, seg2, msq);
+        workersV6Group.add(lGrp);
+        lanyardMeshes.push({ grp: lGrp, s1: seg1, s2: seg2, msq: msq });
+      }
 
       var officePeople = [];
       var mEngShirt = new THREE.MeshLambertMaterial({ color: 0xe5e7eb });
@@ -1062,8 +1094,13 @@
       function animateWorker(wk, t) {
         var ps = wk.pose; if (!ps) return;
         var ph = wk.phase, s1 = Math.sin(t * 3.46 + ph), s2 = Math.sin(t * 3.46 + ph + 2.67);
-        var L = wk.legL, R = wk.legR, sit = ps.mode === "sela" || ps.mode === "banco";
-        if (sit) {
+        var L = wk.legL, R = wk.legR, sit = ps.mode === "sela" || ps.mode === "banco" || ps.mode === "telha";
+        if (ps.mode === "telha") {
+          L.yaw.rotation.z = 0.14; R.yaw.rotation.z = -0.14;
+          L.th.rotation.y = -1.42; R.th.rotation.y = -1.42;
+          L.sn.rotation.y = 0.08 + 0.04 * s1; R.sn.rotation.y = 0.08 + 0.04 * s2;
+          wk.upper.rotation.y = 0.18 + 0.03 * Math.sin(t * 1.3 + ph);
+        } else if (sit) {
           var sp = ps.mode === "sela" ? 0.55 : 0.10, th = ps.mode === "sela" ? -1.48 : -1.50, am = ps.mode === "sela" ? 0.36 : 0.42;
           L.yaw.rotation.z = sp; R.yaw.rotation.z = -sp;
           L.th.rotation.y = th; R.th.rotation.y = th;
@@ -1129,11 +1166,17 @@
           var xs = 3750 + 7500 * Math.floor(u * 8);
           bs(xs, 7400); bs(xs, 9200); bs(xs + 7500, 4379); bs(xs + 7500, 12241); bs(xs - 7500, 2489); bs(xs - 7500, 14131);
         }
-        T.nMax = SEAT_MAX[f] || 0; T.lift = (f === 7 && P >= 7.2987) ? 75 : 0;
+        T.nMax = SEAT_MAX[f] || 0; T.lift = 0;
+        if (f === 7 && P >= 7.36) {
+          T.nMax = 0;
+        } else if (f === 7 && P >= 7.09) {
+          for (var ti = 0; ti < T.length; ti++) T[ti].mode = "telha";
+          T.lift = 85;
+        }
         return T;
       }
       function resolveSeats(P, sub) {
-        var key = (sub ? sub.id : "-") + "|" + Math.floor(P * 40);
+        var key = (sub ? sub.id : "-") + "|" + Math.floor(P * 40) + "|" + (P >= 7.36 ? 2 : (P >= 7.09 ? 1 : 0));
         if (key === _seatKey) return _seatCache;
         _seatKey = key;
         var T = seatTargets(P, sub), out = [], used = {};
@@ -1191,19 +1234,35 @@
         return { x: fx + curOff[0], y: fy + curOff[1], yaw: Math.atan2(-curOff[1], -curOff[0]), task: curOff[2] };
       }
       var _lv = new THREE.Vector3();
+      function orientSeg(seg, pA, pB) {
+        _lDir.subVectors(pB, pA);
+        var len = _lDir.length();
+        if (len < 2) { seg.visible = false; return; }
+        seg.visible = true;
+        _lMidPt.addVectors(pA, pB).multiplyScalar(0.5);
+        seg.position.copy(_lMidPt);
+        seg.quaternion.setFromUnitVectors(_uz, _lDir.multiplyScalar(1 / len));
+        seg.scale.set(24, 24, len);
+      }
       function updateLanyards() {
         workersV6Group.updateMatrixWorld(true);
         for (var i = 0; i < whiteWorkers.length; i++) {
-          var wk = whiteWorkers[i], a = wk.pose && wk.pose.anchor, k = i * 6;
+          var wk = whiteWorkers[i], lm = lanyardMeshes[i], a = wk.pose && wk.pose.anchor;
           if (!a || wk.grp.position.z + WK_HIP_Z * WK_SCALE < 2000) {
-            lanyardPos[k] = lanyardPos[k + 3] = 0; lanyardPos[k + 1] = lanyardPos[k + 4] = 0; lanyardPos[k + 2] = lanyardPos[k + 5] = -99999;
+            if (lm) lm.grp.visible = false;
             continue;
           }
           wk.dring.getWorldPosition(_lv); workersV6Group.worldToLocal(_lv);
-          lanyardPos[k] = _lv.x; lanyardPos[k + 1] = _lv.y; lanyardPos[k + 2] = _lv.z;
-          lanyardPos[k + 3] = a[0]; lanyardPos[k + 4] = a[1]; lanyardPos[k + 5] = a[2];
+          _la.set(a[0], a[1], a[2]);
+          _lMid.addVectors(_lv, _la).multiplyScalar(0.5);
+          _lMid.z -= 140;
+          if (lm) {
+            lm.grp.visible = true;
+            orientSeg(lm.s1, _lv, _lMid);
+            orientSeg(lm.s2, _lMid, _la);
+            lm.msq.position.copy(_la);
+          }
         }
-        lanyardGeo.getAttribute("position").needsUpdate = true;
       }
 
       var blueInspectorGroup = new THREE.Group();
@@ -1782,7 +1841,18 @@
       var _lastActiveSub = null;
       var _lastPhaseForRain = -1;
       var _animTimeSec = 0;
-      var _wkTime = 0, _ambTokens = 0, _lastScrubTs = -1e9, _lastInteractTs = -1e9, _voxAcc = 0;
+      var _wkTime = 0, _ambTokens = 0, _lastScrubTs = -1e9, _scrubHold = false, _lastInteractTs = -1e9, _voxAcc = 0;
+      document.addEventListener("pointerdown", function (ev) {
+        if (ev.target && ev.target.id === "sl-4d") { _scrubHold = true; _lastScrubTs = performance.now(); SfxEngine.setScrubMute(true); }
+      }, { capture: true, passive: true });
+      ["pointerup", "pointercancel"].forEach(function (n) {
+        document.addEventListener(n, function () {
+          if (_scrubHold) {
+            _scrubHold = false; _lastScrubTs = performance.now();
+            setTimeout(function () { if (!_scrubHold && (performance.now() - _lastScrubTs) >= 880) SfxEngine.setScrubMute(false); }, 920);
+          }
+        }, { capture: true, passive: true });
+      });
       var _bipQueue = [], _bipBusyUntil = 0, _gravelAt = 0;
       var _prevMixIdx = -1, _prevMunckX = -1e9, _prevCraneKey = "", _prevArrived = {};
       var AUTOMACAO = !!navigator.webdriver && !(ctx.forceAmbient && ctx.forceAmbient());
@@ -2558,6 +2628,8 @@
 
       // Tick de animacao continua (particulas, chuva, agua, betoneira, operarios, audio e Simlish)
       function tickDynamic(dt) {
+        if (_scrubHold) _lastScrubTs = performance.now();
+        SfxEngine.setScrubMute(_scrubHold || (performance.now() - _lastScrubTs) < 900);
         dt = clamp(dt || 0.016, 0.001, 0.06);
         stepParticles(dt);
         if (mixerGroup.visible) mixerDrumPivot.rotation.x += 1.47 * dt;
@@ -2618,7 +2690,8 @@
           return {
             enabled: SfxEngine.enabled, hasCtx: !!SfxEngine.ctx, firedCount: SfxEngine.firedCount,
             userMuted: SfxEngine.userMuted, primed: SfxEngine.primed, ambFired: SfxEngine.ambFired,
-            voxPhrases: Vox.phrases, duckGain: SfxEngine.duck ? SfxEngine.duck.gain.value : 1.0
+            voxPhrases: Vox.phrases, duckGain: SfxEngine.duck ? SfxEngine.duck.gain.value : 1.0,
+            scrubMuted: !!SfxEngine._scrubMuted, rms: SfxEngine.measureRms()
           };
         },
         workerInspect: function () {
@@ -2634,7 +2707,7 @@
             whiteHats: hats,
             blueHats: blueInspectorGroup.visible ? bs : [],
             workers: whiteWorkers.map(function (w) {
-              var sit = w.pose && (w.pose.mode === "sela" || w.pose.mode === "banco");
+              var sit = w.pose && (w.pose.mode === "sela" || w.pose.mode === "banco" || w.pose.mode === "telha");
               var sup = sit ? (topPieceAt(w.grp.position.x, w.grp.position.y, 7000, 13500) || pilarAt(w.grp.position.x, w.grp.position.y)) : null;
               return {
                 idx: w.idx, mode: w.pose && w.pose.mode, task: w.pose && w.pose.task,
@@ -2642,6 +2715,8 @@
                 hasSupport: !sit || !!sup
               };
             }),
+            lanyardColor: "#f97316",
+            activeLanyards: lanyardMeshes.filter(function (l) { return l.grp.visible; }).length,
             nr18: {
               lifelines: lifelinesGroup.visible,
               safetyNet: safetyNetGroup.visible,

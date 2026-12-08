@@ -3956,7 +3956,7 @@
        callouts:[
          { p:[15000,4379,11700], tone:"cost", badge:"FASE 5/8 · 77,6 t (80%)", tit:"80 Terças + 96 Longarinas + 352 Tirantes Ø16 + L6 (540×)", sub:"Lote completo = R$ 394.210 (16,6% Esc.2) · reduz Ly das treliças para 4,40 m" }
        ] },
-    { k:"m4d-6", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 6/8: Vigas de Rolamento PSA 600 & Trilhos TR-37", short:"4D Fase 6 · VR+TR37", is4D:true, fase4d:6, cam:[1600,3800,8950], alvo:[22500,850,8250], dMax:22500, fit:[9000,250,7500,30000,1300,9000],
+    { k:"m4d-6", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 6/8: Vigas de Rolamento PSA 600 & Trilhos TR-37", short:"4D Fase 6 · VR+TR37", is4D:true, fase4d:6, cam:[1600,3800,8950], alvo:[22500,850,8250], dMax:26000, fit:[9000,250,7500,30000,1300,9000],
        callouts:[
          { p:[15000,560,8450], tone:"warn", badge:"⚠ CARGA CRÍTICA #3", tit:"PSA 600×109 (816 kg/vão) sem contenção lat. antes do aperto L3!", sub:"Flexo-torção excêntrica (e = 560 mm) nos consoles; 4× Ø19 A325 + clipes TR-37" },
          { p:[11250,560,7950], tone:"cost", badge:"FASE 6/8 · 91,9 t (95%)", tit:"16 Vãos VR + Trilhos TR-37 = R$ 481.643 (20,3% Esc.2)", sub:"Fadiga Δσ = 16,4 ≤ 16,5 kN/cm² · ponte rolante 160 kN" }
@@ -7246,6 +7246,16 @@
     v6DynRafActive: function () { return !!v6DynRaf; },
     workerInspect: function () { return v6Engine && v6Engine.workerInspect ? v6Engine.workerInspect() : null; },
     soundState: function () { return v6Engine && v6Engine.soundState ? v6Engine.soundState() : null; },
+    caixaNaTela: function (fit, ins) {
+      var w = cena.clientWidth, h = cena.clientHeight, r = [1e9, 1e9, -1e9, -1e9], atras = 0;
+      for (var i = 0; i < 8; i++) {
+        var p = new THREE.Vector3(fit[(i & 1) ? 3 : 0], fit[(i & 2) ? 4 : 1], fit[(i & 4) ? 5 : 2]).project(cam);
+        if (p.z > 1 || p.z < -1) { atras++; continue; }
+        var x = (p.x * 0.5 + 0.5) * w, y = (-p.y * 0.5 + 0.5) * h;
+        r = [Math.min(r[0], x), Math.min(r[1], y), Math.max(r[2], x), Math.max(r[3], y)];
+      }
+      return { px: r.map(Math.round), atras: atras, dentro: atras === 0 && r[0] >= ins.l - 1 && r[1] >= ins.t - 1 && r[2] <= w - ins.r + 1 && r[3] <= h - ins.b + 1 };
+    },
     camState: function () { return { fov: camP.fov, camKAspect: camKAspect, pos: cam.position.toArray(), target: ctl.target.toArray() }; }
   };
   window.__p49App = window.__v3d;
