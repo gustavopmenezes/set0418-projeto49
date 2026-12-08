@@ -1,0 +1,92 @@
+
+.qg-wrap[data-v-429b9b8a] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--sans);
+}
+.qg-ctrls[data-v-429b9b8a] {
+  background: var(--papel);
+  border: 1px solid var(--fio);
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qg-row[data-v-429b9b8a] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.qg-lbl[data-v-429b9b8a] { font-size: 12px; font-weight: 700; color: var(--tinta);
+}
+.qg-pills[data-v-429b9b8a] { display: flex; flex-wrap: wrap; gap: 4px;
+}
+.qg-pill[data-v-429b9b8a], .qg-mini[data-v-429b9b8a] {
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--cinza2);
+  background: #fff;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.qg-pill.ativo[data-v-429b9b8a], .qg-mini.ativo[data-v-429b9b8a] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+}
+.qg-sliders[data-v-429b9b8a] {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 8px 10px;
+  align-items: center;
+}
+.qg-sl[data-v-429b9b8a] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  color: var(--tinta);
+}
+.qg-sl small[data-v-429b9b8a] { color: var(--tinta2); font-weight: 400;
+}
+.qg-sl input[type="range"][data-v-429b9b8a] { width: 100%; accent-color: var(--cor-a); cursor: pointer; margin: 0;
+}
+.qg-selgrp[data-v-429b9b8a] { display: flex; align-items: center; gap: 3px; font-size: 11.5px;
+}
+.qg-svgbox[data-v-429b9b8a] {
+  flex: 1 1 0;
+  min-height: 180px;
+  background: var(--papel);
+  border: 1px solid var(--fio);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.qg-kpis[data-v-429b9b8a] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.qg-kpi[data-v-429b9b8a] {
+  background: var(--papel);
+  border: 1px solid var(--fio);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.qg-kpi .kl[data-v-429b9b8a] { font-size: 11px; font-weight: 600; color: var(--tinta2); text-transform: uppercase; letter-spacing: 0.04em;
+}
+.qg-kpi .kv[data-v-429b9b8a] { font-size: 16.5px; font-weight: 700; color: var(--tinta); font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+.qg-kpi .kd[data-v-429b9b8a] { font-size: 11.5px; font-weight: 600; color: var(--tinta2); font-variant-numeric: tabular-nums;
+}
+.qg-kpi .kd.pos[data-v-429b9b8a] { color: #15803d;
+}
+.qg-kpi .kd.neg[data-v-429b9b8a] { color: #b91c1c;
+}

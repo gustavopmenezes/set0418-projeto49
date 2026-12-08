@@ -1575,7 +1575,11 @@
           ? "Obra completa · 100% do Escopo 3"
           : (phPv > 0 ? (fmtPct1(phPct) + " desta etapa no Escopo 3 (" + fmtBrlInt(phPv) + ")") : "R$ 0 · fora do Escopo 3");
         [ctx.el("orc-pct-obra"), ctx.el("sorc-pct-obra")].forEach(function (elm) {
-          if (elm) elm.textContent = lblEtapa;
+          if (elm && elm._pt !== lblEtapa) {
+            elm._pt = lblEtapa;
+            elm.textContent = lblEtapa;
+            if (window.__trEl) window.__trEl(elm);
+          }
         });
         [ctx.el("orc-seta-i"), ctx.el("sorc-seta-i")].forEach(function (elm) {
           if (elm) elm.style.width = isFullObra ? "100%" : (clamp(phPct * 2.2, phPv > 0 ? 4 : 0, 100).toFixed(1) + "%");
@@ -1588,7 +1592,11 @@
           + "<i style='width:" + pi.bdi + "%;background:#059669' data-tip='BDI " + pi.bdi + "%'></i>"
         ) : "<i style='width:100%;background:#cbd5e1'></i>";
         [ctx.el("orc-split"), ctx.el("sorc-split")].forEach(function (spEl) {
-          if (spEl) spEl.innerHTML = splitHtml;
+          if (spEl && spEl._pt !== splitHtml) {
+            spEl._pt = splitHtml;
+            spEl.innerHTML = splitHtml;
+            if (window.__trEl) window.__trEl(spEl);
+          }
         });
 
         // Percentual ou totais nos 4 baldes
@@ -1597,10 +1605,13 @@
           : (phPv > 0
             ? ["Mat " + Math.round(pi.materiais) + "%", "MO " + Math.round(pi.mao_de_obra) + "%", "Equip. " + Math.round(pi.equipamentos) + "%", "BDI " + Math.round(pi.bdi) + "%"]
             : ["Mat —", "MO —", "Equip. —", "BDI —"]);
+        var bkKey = bkTxt.join("|");
         [ctx.el("orc-moedas"), ctx.el("sorc-moedas")].forEach(function (mEl) {
-          if (!mEl) return;
+          if (!mEl || mEl._pt === bkKey) return;
+          mEl._pt = bkKey;
           var bks = mEl.querySelectorAll(".bk");
           for (var bi = 0; bi < 4 && bi < bks.length; bi++) bks[bi].textContent = bkTxt[bi];
+          if (window.__trEl) window.__trEl(mEl);
         });
 
         if (triggerSubCoins && triggerSubCoins.custo && triggerSubCoins.custo.total > 0) {
@@ -1645,10 +1656,11 @@
           if (fd.fase === -1 || fd.fase === 0) {
             var actRow = document.createElement("div");
             actRow.className = "cron-mode-row";
+            var _uBtn = window.uiBtnHtml || function (n, l) { return "<span class='ui-lbl'>" + l + "</span>"; };
             if (fd.fase === -1) {
-              actRow.innerHTML = "<button type='button' class='cron-mode-btn' data-open-mode='escritorio'>🏢 Abrir escritório (16 vs 14 sem.)</button>";
+              actRow.innerHTML = "<button type='button' class='cron-mode-btn has-ico' data-open-mode='escritorio'>" + _uBtn("building-2", "Abrir escritório (16 vs 14 sem.)") + "</button>";
             } else {
-              actRow.innerHTML = "<button type='button' class='cron-mode-btn' data-open-mode='mapa'>🗺 Abrir mapa logístico SP (offline)</button>";
+              actRow.innerHTML = "<button type='button' class='cron-mode-btn has-ico' data-open-mode='mapa'>" + _uBtn("map", "Abrir mapa logístico SP (offline)") + "</button>";
             }
             actRow.querySelector("button").onclick = function () {
               openSidebarMode(this.getAttribute("data-open-mode"));
@@ -1704,7 +1716,7 @@
           var uT = clamp((P - 0.12) / 0.38, 0, 1);
           var tx = (1 - uT) * (1 - uT) * pA[0] + 2 * (1 - uT) * uT * cx + uT * uT * pB[0];
           var ty = (1 - uT) * (1 - uT) * pA[1] + 2 * (1 - uT) * uT * cy + uT * uT * pB[1];
-          trucksHtml += "<g transform='translate(" + tx.toFixed(1) + "," + ty.toFixed(1) + ")'><rect x='-9' y='-6' width='18' height='12' rx='3' fill='#0284c7' stroke='#fff' stroke-width='1.5'/><text x='0' y='3' font-size='8' text-anchor='middle' fill='#fff' font-weight='700'>🚛</text></g>";
+          trucksHtml += "<g transform='translate(" + tx.toFixed(1) + "," + ty.toFixed(1) + ")'><rect x='-9' y='-6' width='18' height='12' rx='3' fill='#0284c7' stroke='#fff' stroke-width='1.5'/><path d='M-5 -1h6v4h-6zm6 1h3l1 2v1h-4z' fill='#fff'/></g>";
         });
         nos.forEach(function (n) {
           if (n.id === "SCA-U") return;
@@ -1733,16 +1745,19 @@
           var cards = (SCHED.logistica.nos || []).filter(function (n) { return n.id !== "SCA-U"; }).map(function (n) {
             return "<div class='mp-card'><b>" + ctx.esc(n.nome) + "</b> <span>(" + ctx.esc(n.ref || (n.real ? "real" : "hip.")) + ")</span><div>" + ctx.esc(n.papel) + "</div></div>";
           }).join("");
-          return "<div class='mode-head'><strong>🗺 Origens SP → São Carlos (EESC-USP)</strong>"
-            + "<div class='mode-acts'><button type='button' id='mp-zin'>+</button><button type='button' id='mp-zout'>−</button><button type='button' id='mp-min'>Minimizar</button></div></div>"
-            + "<div class='mp-canvas'>" + renderSpMapSvg(P) + "<div class='mp-stamp'>" + (P >= 0.1 ? "✔ PEDIDOS LIBERADOS · EM ROTA" : "AGUARDANDO PEDIDO") + "</div></div>"
+          var _uIco = window.uiIco || function () { return ""; };
+          var _uBtn2 = window.uiBtnHtml || function (n, l) { return "<span class='ui-lbl'>" + l + "</span>"; };
+          return "<div class='mode-head'><strong class='has-ico'>" + _uBtn2("map", "Origens SP → São Carlos (EESC-USP)") + "</strong>"
+            + "<div class='mode-acts'><button type='button' id='mp-zin' aria-label='Aumentar zoom'>" + _uIco("plus") + "</button><button type='button' id='mp-zout' aria-label='Reduzir zoom'>" + _uIco("minus") + "</button><button type='button' id='mp-min'><span class='ui-lbl'>Minimizar</span></button></div></div>"
+            + "<div class='mp-canvas'>" + renderSpMapSvg(P) + "<div class='mp-stamp" + (P >= 0.1 ? " has-ico" : "") + "'>" + (P >= 0.1 ? _uBtn2("check", "PEDIDOS LIBERADOS · EM ROTA") : "<span class='ui-lbl'>AGUARDANDO PEDIDO</span>") + "</div></div>"
             + "<div class='mp-note'><b>Aviso:</b> Origens e distâncias rodoviárias estimadas (ref. hipotética). Frete e logística <b>fora do Escopo 3</b> (R$ 3.056.056). Mapa 100% offline.</div>"
             + "<div class='mp-list'>" + cards + "</div>";
         }
         if (mode === "escritorio") {
           var feSubs = subList.filter(function (s) { return s.fase === -1; });
           var doneCount = feSubs.filter(function (s) { return P >= s.progresso.p1; }).length;
-          return "<div class='mode-head'><strong>🏢 Escritório de Engenharia (Fase −1)</strong>"
+          var _uBtn3 = window.uiBtnHtml || function (n, l) { return "<span class='ui-lbl'>" + l + "</span>"; };
+          return "<div class='mode-head'><strong class='has-ico'>" + _uBtn3("building-2", "Escritório de Engenharia (Fase −1)") + "</strong>"
             + "<div class='mode-acts'><button type='button' id='of-cam'>Ver 3D</button><button type='button' id='of-min'>Minimizar</button></div></div>"
             + "<div class='of-scene'>"
             + "  <div class='of-avatar'><span class='of-hat'></span><span class='of-vest'></span></div>"
@@ -2568,7 +2583,8 @@
           var showM = P >= 9.0;
           mBadge.hidden = !showM;
           if (showM && activeSub) {
-            mBadge.textContent = "🗓 Pós-Obra · " + activeSub.nome;
+            if (window.setBtn) window.setBtn(mBadge, "calendar-days", "Pós-Obra · " + activeSub.nome);
+            else mBadge.textContent = "Pós-Obra · " + activeSub.nome;
           }
         }
 
