@@ -344,13 +344,15 @@
     position:absolute; top:50%; transform:translateY(-50%); z-index:17;
     width:44px; height:44px; border-radius:50%; padding:0;
     background:rgba(255,255,255,.94); border:2px solid #184980; color:#184980;
-    font-size:24px; font-weight:700; line-height:1; display:flex; align-items:center; justify-content:center;
+    font-size:0; line-height:0; display:grid; place-items:center; cursor:pointer;
     box-shadow:0 6px 18px rgba(15,23,42,.22); transition:opacity .2s, background .15s;
   }
-  .nav-circle span { display:inline-block; }
+  .nav-circle svg, .nav-circle span { display:block; pointer-events:none; }
   #nav-prev, #deck-prev { left:14px; }
+  #nav-prev:not(.inativo) svg, #deck-prev:not(.inativo) svg,
   #nav-prev:not(.inativo) span, #deck-prev:not(.inativo) span { animation:bobLeft 2.0s ease-in-out infinite; }
   #nav-next, #deck-next { right:14px; }
+  #nav-next:not(.inativo) svg, #deck-next:not(.inativo) svg,
   #nav-next:not(.inativo) span, #deck-next:not(.inativo) span { animation:bobRight 2.0s ease-in-out infinite; }
   .nav-circle:hover:not(.inativo) { background:#184980; color:#fff; }
   .nav-circle.inativo { opacity:.32; border-color:#94a3b8; color:#64748b; cursor:default; pointer-events:none; }
@@ -857,11 +859,12 @@
     max-width:calc(100vw - 24px); text-align:center; pointer-events:none;
   }
   #cinema-subs {
-    position:fixed; left:0; right:0; bottom:var(--ctrl-h, 64px); width:100vw; max-width:none;
-    transform:none; z-index:167; margin:0; border-radius:0;
-    background:rgba(0,0,0,.88); color:#f8fafc; border:0;
-    padding:12px 20px 14px; font-size:clamp(18px, 2.5vw, 28px); line-height:1.35; font-weight:750;
-    text-align:center; pointer-events:none; box-shadow:none;
+    position:fixed; left:50%; right:auto; bottom:calc(var(--ctrl-h, 64px) + 8px); width:auto; max-width:min(860px, 92vw);
+    transform:translateX(-50%); z-index:167; margin:0; border-radius:10px;
+    background:rgba(15,23,42,.90); color:#f8fafc; border:1px solid rgba(148,163,184,.28);
+    padding:7px 16px; font-size:clamp(14px, 1.45vw, 17px); line-height:1.38; font-weight:600;
+    text-align:center; pointer-events:none; box-shadow:0 10px 28px rgba(0,0,0,.38);
+    backdrop-filter:blur(8px); max-height:3.25em; overflow:hidden;
   }
   #cinema-ctrl {
     position:fixed; left:0; right:0; bottom:0; width:100vw; max-width:none; transform:none;
@@ -878,8 +881,8 @@
   }
   #cin-prog-bar { width:0%; height:100%; background:#f8fafc; transition:width .12s linear; }
   body.yt-idle #cinema-ctrl { opacity:.45; pointer-events:auto; }
-  body.ctrl-on .deck-stage,
-  body.subs-on .deck-stage { padding-bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px)); box-sizing:border-box; }
+  body.ctrl-on .deck-stage { padding-bottom:var(--ctrl-h, 64px); box-sizing:border-box; }
+  body.ctrl-on.subs-on .deck-stage { padding-bottom:calc(var(--ctrl-h, 64px) + min(var(--subs-h, 0px), 56px) + 12px); }
   body.subs-on .ap-box { padding-bottom:0; }
   body.subs-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
   body.subs-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 52px) !important; }
@@ -990,7 +993,7 @@
   body.is-mobile #cad-detail-card { width:min(220px, 42vw); right:52px; top:46px; }
   body.is-mobile #pinned-callout { width:240px; max-height:152px; font-size:10.5px; }
   body.is-mobile { --ctrl-h: 56px; }
-  body.is-mobile #cinema-subs { bottom:var(--ctrl-h, 56px); font-size:clamp(16px, 4.2vw, 22px); padding:10px 14px 12px; }
+  body.is-mobile #cinema-subs { left:50%; right:auto; bottom:calc(var(--ctrl-h, 56px) + 6px); max-width:calc(100vw - 16px); font-size:clamp(13px, 3.6vw, 15.5px); padding:6px 12px; max-height:3.25em; overflow:hidden; }
   body.is-mobile #cinema-ctrl { bottom:0; height:var(--ctrl-h, 56px); padding:4px 8px; gap:4px; }
   body.is-mobile #cinema-ctrl button { min-height:44px; min-width:44px; padding:4px 8px; font-size:11.5px; display:inline-flex; align-items:center; justify-content:center; }
   body.is-mobile #hud-walk { display:none !important; }
@@ -1317,8 +1320,8 @@
       </div>
     </div>
 
-    <button type="button" id="nav-prev" class="nav-circle" aria-label="Vista anterior" data-tip="Etapa anterior (← / PageUp)" data-tip-cat="NAVEGAÇÃO"><span>‹</span></button>
-    <button type="button" id="nav-next" class="nav-circle" aria-label="Próxima vista" data-tip="Próxima etapa (→ / PageDown)" data-tip-cat="NAVEGAÇÃO"><span>›</span></button>
+    <button type="button" id="nav-prev" class="nav-circle" aria-label="Vista anterior" data-tip="Etapa anterior (← / PageUp)" data-tip-cat="NAVEGAÇÃO"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"/></svg></button>
+    <button type="button" id="nav-next" class="nav-circle" aria-label="Próxima vista" data-tip="Próxima etapa (→ / PageDown)" data-tip-cat="NAVEGAÇÃO"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"/></svg></button>
 
     <div id="viewcube" aria-label="Cubo de fachadas e navegação CAD">
       <div id="vcRing">
@@ -1494,8 +1497,8 @@
       <div class="ap-pane active" data-mpane="1" id="pane-slides">
         <div class="deck-stage">
           <iframe id="deck-iframe" data-src="deck/index.html#/1" aria-label="Slides interativos Projeto 49" allow="fullscreen"></iframe>
-          <button type="button" id="deck-prev" class="nav-circle deck-arrow inativo" aria-label="Slide ou vista anterior" data-tip="Slide ou vista anterior (← / PageUp)" data-tip-cat="SLIDES"><span>‹</span></button>
-          <button type="button" id="deck-next" class="nav-circle deck-arrow" aria-label="Próximo slide ou vista" data-tip="Avançar slide ou vista (→ / PageDown)" data-tip-cat="SLIDES"><span>›</span></button>
+          <button type="button" id="deck-prev" class="nav-circle deck-arrow inativo" aria-label="Slide ou vista anterior" data-tip="Slide ou vista anterior (← / PageUp)" data-tip-cat="SLIDES"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"/></svg></button>
+          <button type="button" id="deck-next" class="nav-circle deck-arrow" aria-label="Próximo slide ou vista" data-tip="Avançar slide ou vista (→ / PageDown)" data-tip-cat="SLIDES"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"/></svg></button>
           <div id="deck-first-hint" class="deck-hint-pill">Avançar slides →</div>
           <div id="deck-end-contact" hidden>
             <span>🎓 <b>Fim dos slides!</b></span>
@@ -2068,6 +2071,7 @@
     return o;
   }
   var par = lerHash();
+  var isIntroRoute = par.intro === "1" || par.hook === "1" || par.gate === "1";
   var ehEmbed = par.embed === "1";
   var suppressHist = false;
   var state = {
@@ -2093,6 +2097,7 @@
 
   function construirHash() {
     var parts = ["vista=" + encodeURIComponent(state.vista)];
+    if (isIntroRoute && !sessionStorage.getItem("p49_h00")) parts.push("intro=1");
     if (state.modo !== "grupo") parts.push("modo=" + state.modo);
     if (state.lig === "0") parts.push("lig=0");
     if (state.env !== "meia") parts.push("env=" + encodeURIComponent(state.env));
@@ -6415,6 +6420,7 @@
   var SPEEDS = [1, 1.25, 1.5, 0.85];
   var cinemaStarted = false, hasPlayGateRoute = false;
   var cinemaManualSubVisible = false, cinemaCurKey = "", cinemaEndTimer = 0, cinemaRaf = 0, cinemaTimerT0 = 0, cinemaToastTimer = 0;
+  var cinemaPlaySeq = 0, cinemaCurU = 0;
   var _ptSnapDone = false, _ptVistas = {}, _ptCats = {}, _ptFases = [], _ptGrupos = [];
   function snapshotPtOriginals() {
     if (_ptSnapDone) return;
@@ -6781,10 +6787,12 @@
     return "v_" + (state.vista || "dentro");
   }
   function stopCinemaTimersAndAudio() {
+    cinemaPlaySeq++;
+    cinemaCurU = 0;
     if (cinemaEndTimer) { clearTimeout(cinemaEndTimer); cinemaEndTimer = 0; }
     if (cinemaRaf) { cancelAnimationFrame(cinemaRaf); cinemaRaf = 0; }
     if (cinAudio) {
-      try { cinAudio.pause(); cinAudio.removeAttribute("src"); cinAudio.load(); } catch (e) {}
+      try { cinAudio.ontimeupdate = null; cinAudio.onended = null; cinAudio.onerror = null; cinAudio.pause(); cinAudio.removeAttribute("src"); cinAudio.load(); } catch (e) {}
     }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     if (el("cin-prog-bar")) el("cin-prog-bar").style.width = "0%";
@@ -6825,6 +6833,8 @@
       var gateLocked = hasPlayGateRoute && !cinemaStarted && !cinemaManualSubVisible;
       if (hideForWelcome || gateLocked || ehEmbed || document.body.classList.contains("semui")) {
         el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = true;
+      } else if (!isHook && !cinemaStarted && !cinemaManualSubVisible) {
+        el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = false;
       } else if (walkActive && !cinemaPlaying && !isHook) {
         el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = false;
       } else {
@@ -6839,7 +6849,17 @@
     if (key.indexOf("v_") === 0 && vObj) return vObj.tit || vObj.short;
     return "";
   }
-  function renderCinemaSubtitles(key) {
+  function pickSubtitleCue(txt, u) {
+    if (!txt) return "";
+    var P = (typeof hookPartes === "function") ? hookPartes(txt) : [];
+    if (!P.length) return txt;
+    var uv = Math.max(0, Math.min(1, Number(u || 0)));
+    for (var i = 0; i < P.length; i++) {
+      if (uv <= P[i].u1 || i === P.length - 1) return P[i].txt;
+    }
+    return P[0].txt;
+  }
+  function renderCinemaSubtitles(key, uOpt) {
     var subEl = el("cinema-subs"); if (!subEl) return;
     var hideForWelcome = !!(el("cinema-welcome") && !el("cinema-welcome").hidden);
     if (ehEmbed || document.body.classList.contains("semui") || hideForWelcome || !cinemaCC || walkChoiceOpen || !cinemaStarted) {
@@ -6851,9 +6871,10 @@
     if (walkActive && !cinemaPlaying && !cinemaStarted) { subEl.hidden = true; syncSubsH(); return; }
     var txt = getSubtitleForKey(key);
     if (!txt) { subEl.hidden = true; syncSubsH(); return; }
-    subEl.textContent = txt;
-    subEl.hidden = false;
-    syncSubsH();
+    if (uOpt !== undefined) cinemaCurU = uOpt;
+    var segTxt = pickSubtitleCue(txt, cinemaCurU);
+    if (!segTxt) { subEl.hidden = true; syncSubsH(); return; }
+    if (subEl.hidden || subEl.textContent !== segTxt) { subEl.textContent = segTxt; subEl.hidden = false; syncSubsH(); }
   }
   function cinemaAdvanceNext() {
     if (typeof hookAtivo !== "undefined" && hookAtivo && typeof hookFim === "function") { hookFim("pular"); return; }
@@ -6894,13 +6915,15 @@
     }
   }
   function runReadingTimer(msTotal) {
+    var seq = cinemaPlaySeq;
     cinemaTimerT0 = performance.now();
     _lastNarProgTs = 0;
     var subTxt = getSubtitleForKey(cinemaCurKey);
     function tickT(ag) {
-      if (!cinemaPlaying) return;
+      if (!cinemaPlaying || seq !== cinemaPlaySeq) return;
       var u = Math.min(1, (ag - cinemaTimerT0) / msTotal);
       if (el("cin-prog-bar")) el("cin-prog-bar").style.width = (u * 100).toFixed(1) + "%";
+      renderCinemaSubtitles(cinemaCurKey, u);
       emitNarrationProgress(u, subTxt);
       if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1" && deckState.clicksTotal > 0 && window.deckSetClick) {
         var tgtClick = Math.min(deckState.clicksTotal, Math.floor(u * (deckState.clicksTotal + 1)));
@@ -6908,7 +6931,7 @@
       }
       if (u >= 1) {
         cinemaRaf = 0;
-        cinemaEndTimer = setTimeout(function () { if (cinemaPlaying) cinemaAdvanceNext(); }, 650);
+        cinemaEndTimer = setTimeout(function () { if (cinemaPlaying && seq === cinemaPlaySeq) cinemaAdvanceNext(); }, 650);
         return;
       }
       cinemaRaf = requestAnimationFrame(tickT);
@@ -6916,41 +6939,18 @@
     cinemaRaf = requestAnimationFrame(tickT);
   }
   function playFallbackSpeech(txt) {
-    if (navigator.webdriver || !(findLangInfo(state.lang) || {}).ready) return false;
-    try {
-      if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === "function" && txt) {
-        var tgt = findLangInfo(state.lang).ttsLocale || "pt-BR";
-        var pref = tgt.split("-")[0].toLowerCase();
-        var vozes = window.speechSynthesis.getVoices() || [];
-        var vozCompat = null;
-        for (var vi = 0; vi < vozes.length; vi++) {
-          if (vozes[vi] && vozes[vi].lang && vozes[vi].lang.toLowerCase().indexOf(pref) === 0) {
-            vozCompat = vozes[vi];
-            break;
-          }
-        }
-        if (!vozCompat) return false;
-        var ut = new SpeechSynthesisUtterance(txt);
-        ut.lang = tgt;
-        ut.voice = vozCompat;
-        ut.rate = SPEEDS[cinemaSpeedIdx];
-        var doneSpeech = false;
-        ut.onend = function () { if (doneSpeech || !cinemaPlaying) return; doneSpeech = true; cinemaEndTimer = setTimeout(function () { if (cinemaPlaying) cinemaAdvanceNext(); }, 900); };
-        ut.onerror = function () { if (!doneSpeech && cinemaPlaying) { doneSpeech = true; runReadingTimer(7000 / SPEEDS[cinemaSpeedIdx]); } };
-        window.speechSynthesis.speak(ut);
-        return true;
-      }
-    } catch (e) {}
     return false;
   }
   function syncCinemaStep(forceReplay) {
     var key = getCurrentCinemaKey();
     var changed = key !== cinemaCurKey;
     cinemaCurKey = key;
+    if (changed || forceReplay) cinemaCurU = 0;
     updateCinemaControlsUI();
-    renderCinemaSubtitles(key);
+    renderCinemaSubtitles(key, changed || forceReplay ? 0 : undefined);
     if (!cinemaPlaying || (!changed && !forceReplay)) return;
     stopCinemaTimersAndAudio();
+    var seq = ++cinemaPlaySeq;
     _lastNarProgTs = 0;
     var subTxt = getSubtitleForKey(key);
     var spd = SPEEDS[cinemaSpeedIdx] || 1;
@@ -6961,9 +6961,10 @@
       cinAudio.src = mp3Url;
       cinAudio.playbackRate = spd;
       cinAudio.ontimeupdate = function () {
-        if (!cinemaPlaying || !cinAudio.duration) return;
+        if (!cinemaPlaying || seq !== cinemaPlaySeq || !cinAudio.duration) return;
         var u = Math.max(0, Math.min(1, cinAudio.currentTime / cinAudio.duration));
         if (el("cin-prog-bar")) el("cin-prog-bar").style.width = (u * 100).toFixed(1) + "%";
+        renderCinemaSubtitles(key, u);
         emitNarrationProgress(u, subTxt);
         if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1" && deckState.clicksTotal > 0 && window.deckSetClick) {
           var tgtClick = Math.min(deckState.clicksTotal, Math.floor(u * (deckState.clicksTotal + 1)));
@@ -6971,21 +6972,21 @@
         }
       };
       cinAudio.onended = function () {
-        if (!cinemaPlaying) return;
+        if (!cinemaPlaying || seq !== cinemaPlaySeq) return;
         if (el("cin-prog-bar")) el("cin-prog-bar").style.width = "100%";
         if (window.deckCmd) window.deckCmd("narration-stop");
-        cinemaEndTimer = setTimeout(function () { if (cinemaPlaying) cinemaAdvanceNext(); }, 900);
+        cinemaEndTimer = setTimeout(function () { if (cinemaPlaying && seq === cinemaPlaySeq) cinemaAdvanceNext(); }, 900);
       };
       cinAudio.onerror = function () {
-        if (handledErr || !cinemaPlaying) return;
+        if (handledErr || !cinemaPlaying || seq !== cinemaPlaySeq) return;
         handledErr = true;
-        if (!playFallbackSpeech(subTxt)) runReadingTimer(7200 / spd);
+        runReadingTimer(7200 / spd);
       };
       var pm = cinAudio.play();
-      if (pm && pm.catch) pm.catch(function () {
-        if (handledErr || !cinemaPlaying) return;
+      if (pm && pm.catch) pm.catch(function (err) {
+        if (handledErr || !cinemaPlaying || seq !== cinemaPlaySeq || (err && err.name === "AbortError")) return;
         handledErr = true;
-        if (!playFallbackSpeech(subTxt)) runReadingTimer(7200 / spd);
+        runReadingTimer(7200 / spd);
       });
     } else {
       runReadingTimer(7500 / spd);
@@ -7449,7 +7450,8 @@
     if (ehEmbed || !v6Engine || hookAtivo) return false;
     if (par.hook === "0") return false;
     if (par.hook === "1") return true;
-    if (navigator.webdriver) return false;                              // os testes automáticos seguem o caminho de antes
+    if (!isIntroRoute) return false;                                   // / abre direto pro app; video intro so em /intro/ (#intro=1)
+    if (navigator.webdriver) return false;
     try { if (sessionStorage.getItem("p49_h00") === "1") return false; } catch (e) {}
     return true;
   }
@@ -7509,15 +7511,16 @@
     hook.fonte = "relogio";
     if (!cinemaVoice || !cinAudio || hook.manual) return;
     try {
+      var seq = ++cinemaPlaySeq;
       cinAudio.muted = false;
       cinAudio.ontimeupdate = null;
-      cinAudio.onended = function () { hook.falaFim = true; };
-      cinAudio.onerror = function () { hook.falaErro = true; };
+      cinAudio.onended = function () { if (seq === cinemaPlaySeq) hook.falaFim = true; };
+      cinAudio.onerror = function () { if (seq === cinemaPlaySeq) hook.falaErro = true; };
       var audioLangH = (findLangInfo(state.lang) || {}).ready ? state.lang : "pt";
       cinAudio.src = (window.__PATH_AUDIO || "audio/") + audioLangH + "/h00.mp3";
       cinAudio.playbackRate = SPEEDS[cinemaSpeedIdx] || 1;
       var pm = cinAudio.play();
-      if (pm && pm.catch) pm.catch(function () { hook.falaErro = true; });
+      if (pm && pm.catch) pm.catch(function (err) { if (seq === cinemaPlaySeq && !(err && err.name === "AbortError")) hook.falaErro = true; });
       hook.fonte = "fala";
     } catch (e) { hook.falaErro = true; }
   }
@@ -7728,16 +7731,17 @@
 
   applyCwCopy(state.lang || "pt");
 
-  // Auto-abertura do Modal (apenas deep-links) + Cortina Zero-Flash + Play Gate Obrigatório
+  // Auto-abertura do Modal (/ = direto no app silencioso; /intro/ ou #intro=1 = Play Gate + Hook 4D)
   if (window.__IS_ROOT && !ehEmbed) {
     if (par.fase !== undefined && par.fase !== "") abrirMontagem4D(Number(par.fase) + 0.5, false, true);
     else if (par.fase4d) abrirMontagem4D(Math.max(0.05, Number(par.fase4d) - 0.05), false, true);
     if (par.passeio === "1") iniciarPasseioModo(true, true);
     var hasFaseLink = (par.fase !== undefined && par.fase !== "") || !!par.fase4d;
-    var abrirAuto = (par.modal === "1") && !par.prancha && !hasFaseLink && !par.passeio;
-    var skipWlc = par.modal === "0" || par.modal === "1" || par.passeio === "1" || !!par.prancha || hasFaseLink || par.skipwelcome === "1" || (par.vista && par.vista !== "dentro");
-    hasPlayGateRoute = !skipWlc;
-    if (skipWlc) {
+    var semExplicitVista = !par.vista || par.vista === "dentro";
+    var wantIntroGate = isIntroRoute && par.skipwelcome !== "1" && par.modal !== "0" && par.passeio !== "1" && !par.prancha && !hasFaseLink && semExplicitVista;
+    var abrirAuto = !wantIntroGate && !par.prancha && !hasFaseLink && !par.passeio && (par.modal === "1" || (par.modal !== "0" && semExplicitVista));
+    hasPlayGateRoute = wantIntroGate;
+    if (!wantIntroGate) {
       if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
       var finishSkipBoot = function () {
         applyCwCopy(state.lang || "pt");
