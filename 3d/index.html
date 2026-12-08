@@ -2,8 +2,63 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<style id="boot-css">
+  html, body { background:#000 !important; }
+  #boot-curtain {
+    position:fixed; inset:0; z-index:400; background:#000; color:#e8eef8;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #boot-curtain.boot-out { opacity:0; transition:opacity .18s linear; }
+  .boot-ring {
+    width:28px; height:28px; border-radius:50%;
+    border:2px solid rgba(232,238,248,.25); border-top-color:#e8eef8;
+    animation:bootspin .7s linear infinite;
+  }
+  @keyframes bootspin { to { transform:rotate(360deg); } }
+</style>
+<script>
+(function () {
+  var html = document.documentElement;
+  html.classList.add("boot-on");
+  var bag = {};
+  (location.hash || "").replace(/^#/, "").split("&").forEach(function (p) {
+    var i = p.indexOf("=");
+    if (i > 0) bag[decodeURIComponent(p.slice(0, i))] = decodeURIComponent(p.slice(i + 1));
+  });
+  if (bag.embed === "1") html.classList.add("is-embed");
+  var parts = location.pathname.toLowerCase().split("/").filter(Boolean);
+  var last = parts[parts.length - 1] || "";
+  if (last === "index.html") last = parts[parts.length - 2] || "";
+  var fromPath = (last === "ru" || last === "en") ? last : "";
+  var explicit = (bag.lang || fromPath || "").toLowerCase();
+  var showLangs = bag.langs === "1" || explicit === "en";
+  if ((!explicit || explicit === "pt") && bag.langs !== "1") {
+    html.classList.add("boot-root");
+  } else {
+    html.classList.add("boot-lang");
+    html.dataset.bootLang = explicit || "en";
+    if (showLangs) html.classList.add("show-langs");
+  }
+  window.__BOOT = { embed: bag.embed === "1", explicit: explicit, showLangs: showLangs, root: html.classList.contains("boot-root") };
+  setTimeout(function () { if (window.__bootReady) window.__bootReady(); }, 6000);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SET0418 · Projeto 49 — Modelo BIM 3D Interativo (EESC-USP)</title>
+<meta name="description" content="Edifício Industrial metálico (60 × 16,6 m) com Ponte Rolante 160 kN · 44 slides narrados, montagem física 4D, cálculo NBR 8800, orçamento SINAPI/BDI e pranchas F01–F04.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SET0418 · Projeto nº 49 (EESC-USP)">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://gustavopmenezes.github.io/set0418-projeto49/3d/">
+<meta property="og:title" content="SET0418 · Projeto 49 — Modelo BIM 3D Interativo (EESC-USP)">
+<meta property="og:description" content="44 slides interativos + tour BIM 3D/4D + orçamento vivo SINAPI/BDI e pranchas F01–F04.">
+<meta property="og:image" content="https://gustavopmenezes.github.io/set0418-projeto49/img/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SET0418 · Projeto 49 — Modelo BIM 3D Interativo (EESC-USP)">
+<meta name="twitter:description" content="44 slides interativos + tour BIM 3D/4D + orçamento vivo SINAPI/BDI e pranchas F01–F04.">
+<meta name="twitter:image" content="https://gustavopmenezes.github.io/set0418-projeto49/img/og-pt.jpg">
 <style>
   :root { --fundo:#f3f4f6; --painel:#ffffff; --tinta:#1b1f24; --fraco:#5b6470; --linha:#d7dbe0; --marca:#184980; }
   * { box-sizing: border-box; }
@@ -104,6 +159,33 @@
   #dir { display:none; position:absolute; left:10px; top:54px; width:268px; max-height:calc(100% - 66px); overflow:auto; padding:10px 12px; z-index:17; font-size:12px; background:#fff; border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
   body.embed #dir:not([hidden]) { display:block; }
   body.semui .painel, body.semui #esq, body.semui #vista-dock, body.semui #nav-prev, body.semui #nav-next, body.semui #hud-orc, body.semui #esq-rail, body.semui #stage-minis, body.semui #hud-4d-rail, body.semui #h4-rail-fab, body.semui #viz-pop, body.semui #sheet-mapa, body.semui #sheet-escritorio, body.semui #sheet-orc, body.semui #v6-hydro-hud, body.semui #v6-maint-badge, body.embed #cinema-ctrl, body.semui #cinema-ctrl, body.embed #cinema-subs, body.semui #cinema-subs, body.embed #cinema-welcome, body.semui #cinema-welcome, body.embed #cinema-fab, body.semui #cinema-fab, body.embed #hud-4d-rail, body.embed #h4-rail-fab { display:none !important; }
+  html.is-embed #esq,
+  html.is-embed #barra-topo,
+  html.is-embed #btn-gaveta,
+  html.is-embed #hud-orc,
+  html.is-embed #vista-dock,
+  html.is-embed #viewcube,
+  html.is-embed #esq-rail,
+  html.is-embed #stage-minis,
+  html.is-embed #hud-4d-rail,
+  html.is-embed #h4-rail-fab,
+  html.is-embed #cinema-welcome,
+  html.is-embed #cinema-ctrl,
+  html.is-embed #cinema-subs,
+  html.is-embed #cinema-toast,
+  html.is-embed #cinema-fab,
+  html.is-embed #cinema-countdown,
+  html.is-embed #rotate-tip,
+  html.is-embed #nav-prev,
+  html.is-embed #nav-next,
+  html.is-embed #dir,
+  html.is-embed #ajuda,
+  html.is-embed #viz-pop,
+  html.is-embed #pinned-callout,
+  html.is-embed #cad-detail-card { display:none !important; }
+  html.is-embed #stage-col,
+  html.is-embed #cena { background:#05070d; }
+  html.is-embed #boot-curtain { background:#05070d; }
 
   /* ---------- Controles no Palco 3D (#stage-col · V6 UI Limpa) ---------- */
   .painel { position:absolute; background:var(--painel); border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
@@ -113,6 +195,7 @@
   body.gaveta-fechada.orc-recolhido #barra-topo { max-width:calc(100% - 264px); }
   body.embed #barra-topo, body.semui #barra-topo { left:8px; max-width:calc(100% - 20px); }
   #barra-topo button { font-size:11.8px; padding:4px 8px; font-weight:600; white-space:nowrap; height:30px; display:inline-flex; align-items:center; gap:4px; }
+  #barra-topo button[hidden], #viz-pop button[hidden] { display:none !important; }
   #btn-pan.ativo { background:#b45309; border-color:#b45309; color:#fff; }
   #btn-entrar.ativo { background:#047857; border-color:#047857; color:#fff; }
   #btn-pessoa { background:#0f766e; border-color:#14b8a6; color:#fff; font-weight:700; }
@@ -149,9 +232,8 @@
   #esq-rail:hover { background:#184980; border-color:#60a5fa; }
 
   #stage-minis {
-    position:absolute; left:8px; bottom:72px; z-index:22; display:none; flex-direction:column; gap:6px;
+    position:absolute; left:8px; top:148px; bottom:auto; z-index:22; display:flex; flex-direction:column; gap:6px;
   }
-  body.gaveta-fechada #stage-minis { display:flex; }
   body.embed #stage-minis { display:none !important; }
   #stage-minis[hidden] { display:none !important; }
   #stage-minis button {
@@ -564,9 +646,23 @@
     display:flex; align-items:center; justify-content:center; padding:18px;
   }
   .wc-box {
-    width:min(760px, 100%); max-height:92vh; overflow-y:auto; background:#0f172a; color:#f8fafc; border:1px solid rgba(148,163,184,.42);
+    width:min(760px, 100%); background:#0f172a; color:#f8fafc; border:1px solid rgba(148,163,184,.42);
     border-radius:14px; padding:16px 18px; box-shadow:0 24px 60px rgba(0,0,0,.5); position:relative;
   }
+  .wc-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .wc-head h3 { margin:0; font-size:17px; color:#fff; }
+  .wc-head p { margin:4px 0 0; font-size:12.5px; color:#cbd5e1; }
+  .wc-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .wc-card {
+    background:#1e293b; border:2px solid #334155; border-radius:11px; padding:11px; cursor:pointer;
+    display:flex; flex-direction:column; gap:8px; text-align:left; color:#f8fafc; transition:border-color .15s, transform .12s;
+  }
+  .wc-card:hover { border-color:#38bdf8; transform:translateY(-2px); background:#233146; }
+  .wc-card img.wc-gif { width:100%; height:auto; aspect-ratio:340/190; object-fit:cover; border-radius:7px; border:1px solid rgba(148,163,184,.35); background:#e2e8f0; display:block; }
+  .wc-card .wc-tit { font-size:14.5px; font-weight:700; color:#fde68a; }
+  .wc-card .wc-desc { font-size:12px; color:#cbd5e1; line-height:1.38; }
+  .wc-card .wc-cta { margin-top:auto; align-self:flex-start; background:#0284c7; color:#fff; font-weight:700; font-size:12px; padding:5px 11px; border-radius:999px; }
+  .wc-card#wc-pick-3p .wc-cta { background:#059669; }
   .wc-close-contact {
     margin-top:13px; padding-top:11px; border-top:1px solid rgba(148,163,184,.28);
     display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px;
@@ -591,20 +687,20 @@
     font-size:10px; padding:1px 6px; border-radius:4px; border:1px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700;
   }
   .esq-contact .esq-pdf-lnk { margin-left:auto; }
-  .wc-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
-  .wc-head h3 { margin:0; font-size:17px; color:#fff; }
-  .wc-head p { margin:4px 0 0; font-size:12.5px; color:#cbd5e1; }
-  .wc-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .wc-card {
-    background:#1e293b; border:2px solid #334155; border-radius:11px; padding:11px; cursor:pointer;
-    display:flex; flex-direction:column; gap:8px; text-align:left; color:#f8fafc; transition:border-color .15s, transform .12s;
+  #deck-end-contact {
+    position:absolute; top:12px; right:16px; z-index:26; max-width:calc(100% - 32px);
+    background:rgba(15,23,42,.95); color:#f8fafc; border:1.5px solid #38bdf8; border-radius:12px;
+    padding:7px 11px; display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+    box-shadow:0 12px 30px rgba(0,0,0,.38); font-size:11.8px;
   }
-  .wc-card:hover { border-color:#38bdf8; transform:translateY(-2px); background:#233146; }
-  .wc-card img.wc-gif { width:100%; height:auto; aspect-ratio:340/190; object-fit:cover; border-radius:7px; border:1px solid rgba(148,163,184,.35); background:#e2e8f0; display:block; }
-  .wc-card .wc-tit { font-size:14.5px; font-weight:700; color:#fde68a; }
-  .wc-card .wc-desc { font-size:12px; color:#cbd5e1; line-height:1.38; }
-  .wc-card .wc-cta { margin-top:auto; align-self:flex-start; background:#0284c7; color:#fff; font-weight:700; font-size:12px; padding:5px 11px; border-radius:999px; }
-  .wc-card#wc-pick-3p .wc-cta { background:#059669; }
+  #deck-end-contact[hidden] { display:none !important; }
+  #deck-end-contact button, #deck-end-contact a {
+    font-size:11.2px; font-weight:700; padding:4px 9px; border-radius:999px; text-decoration:none; cursor:pointer;
+    border:1px solid #475569; background:#1e293b; color:#f8fafc; white-space:nowrap;
+  }
+  #deck-end-contact .dec-3d { background:#059669; border-color:#34d399; color:#fff; }
+  #deck-end-contact .dec-mail { background:#184980; border-color:#60a5fa; color:#fff; }
+  #deck-end-contact .dec-x { padding:2px 7px; border-radius:50%; background:transparent; border-color:#64748b; color:#cbd5e1; }
 
   /* ---------- Tooltip Customizado Global (Substitui text_alt/title nativo) ---------- */
   #ui-tooltip {
@@ -643,7 +739,7 @@
   .ap-brand { display:flex; align-items:center; gap:8px; font-size:13.5px; flex-wrap:wrap; }
   .read-time-pill { background:rgba(37,99,235,.22); border:1px solid rgba(96,165,250,.45); color:#bfdbfe; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .read-time-pill .rtp-sub { color:#93c5fd; font-weight:400; }
-  .ap-tag { background:#2563eb; color:#fff; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; letter-spacing:.04em; }
+  .ap-tag { background:#2563eb; color:#fff; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; letter-spacing:.04em; white-space:nowrap; flex:none; }
   .ap-tabs { display:flex; gap:5px; flex-wrap:wrap; }
   .ap-tab { background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:12px; font-weight:700; padding:5.5px 11px; border-radius:7px; }
   .ap-tab.active { background:#2563eb; color:#fff; border-color:#60a5fa; }
@@ -662,19 +758,35 @@
   .ap-body, .pm-body { flex:1; min-height:0; overflow:auto; background:#f3f5f8; display:flex; flex-direction:column; }
   .ap-pane { display:none; flex:1; min-height:0; overflow:auto; }
   .ap-pane.active { display:flex; flex-direction:column; }
-  .deck-stage { position:relative; flex:1; min-height:220px; background:#faf9f6; }
-  .deck-stage iframe { width:100%; height:100%; border:0; display:block; }
+  .deck-stage { position:relative; flex:1; min-height:220px; background:#05070d; }
+  .deck-stage iframe { width:100%; height:100%; border:0; display:block; background:#05070d; }
 
-  /* ---------- Cinema Player, Legendas, Boas-Vindas 1-Toque & Rotação Mobile ---------- */
+  /* ---------- Cinema Player, Legendas YouTube, Boas-Vindas 1-Toque & Contagem ---------- */
+  :root { --subs-h: 0px; }
   #cinema-welcome {
-    position:fixed; inset:0; z-index:210; background:rgba(10,18,32,.90); backdrop-filter:blur(8px);
+    position:fixed; inset:0; z-index:210; background:#000;
     display:flex; align-items:center; justify-content:center; padding:14px; overflow:auto;
   }
-  #cinema-welcome[hidden], #rotate-tip[hidden], #cinema-subs[hidden], #cinema-toast[hidden], #cinema-ctrl[hidden], #cin-lang-pop[hidden], #mc-touch-hud[hidden], #cinema-fab[hidden] { display:none !important; }
+  #cinema-welcome[hidden], #cinema-countdown[hidden], #rotate-tip[hidden], #cinema-subs[hidden], #cinema-toast[hidden], #cinema-ctrl[hidden], #cin-lang-pop[hidden], #mc-touch-hud[hidden], #cinema-fab[hidden] { display:none !important; }
   .cw-box {
-    width:min(760px, 100%); background:linear-gradient(155deg, #0f172a 0%, #172554 100%); color:#f8fafc;
-    border:1.5px solid rgba(96,165,250,.45); border-radius:16px; padding:18px 20px;
-    box-shadow:0 28px 70px rgba(0,0,0,.62); display:flex; flex-direction:column; gap:11px;
+    width:min(560px, 100%); background:#05070d; color:#f8fafc;
+    border:1px solid rgba(232,238,248,.18); border-radius:16px; padding:18px 20px;
+    box-shadow:none; display:flex; flex-direction:column; gap:11px;
+  }
+  html.show-langs .cw-box { width:min(760px, 100%); }
+  html.boot-root #cinema-welcome,
+  html.boot-root #cw-langs,
+  html.boot-root #btn-lang-top,
+  html.boot-root #btn-ap-lang,
+  html.boot-root #cin-lang-btn,
+  html.boot-root #cin-lang-pop { display:none !important; }
+  html.boot-lang:not(.show-langs) #cw-langs,
+  html.boot-lang:not(.show-langs) #btn-ap-lang,
+  html.boot-lang:not(.show-langs) #cin-lang-btn { display:none !important; }
+  html:not(.show-langs) #cin-lang-btn { display:none !important; }
+  html.show-langs .cw-flag[data-lang-code="ru"]:not(.ativo) {
+    border-color:#f59e0b;
+    box-shadow:0 0 0 1px rgba(245,158,11,.55);
   }
   .cw-eyebrow { font-size:11px; font-weight:800; letter-spacing:.08em; color:#93c5fd; text-transform:uppercase; }
   .cw-box h2 { margin:0; font-size:clamp(17px, 2.6vw, 23px); color:#fff; text-transform:none; letter-spacing:0; line-height:1.22; }
@@ -697,37 +809,76 @@
   #cw-direct-3d { margin-left:auto; background:transparent; border:1px solid #475569; color:#cbd5e1; font-weight:700; font-size:12px; padding:7.5px 12px; border-radius:999px; cursor:pointer; }
   #cw-direct-3d:hover { border-color:#f59e0b; color:#fde68a; }
   .cw-foot { font-size:11.2px; color:#93c5fd; }
+  #cinema-countdown {
+    position:fixed; inset:0; z-index:240; background:rgba(0,0,0,.90);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    color:#f8fafc; text-align:center; padding:24px; cursor:pointer;
+  }
+  .cd-num { font-size:92px; font-weight:750; line-height:1; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+  .cd-hand { color:#f8fafc; }
+  #cd-phrase { max-width:34em; margin:0; font-size:15px; line-height:1.35; color:#e8eef8; }
+  .onda { fill:none; stroke:currentColor; stroke-width:1.4; transform-origin:24px 20px; animation:onda 1.6s ease-out infinite; }
+  .onda2 { animation-delay:.4s; }
+  @keyframes onda { 0% { opacity:.75; transform:scale(.55); } 100% { opacity:0; transform:scale(2.2); } }
+  #cw-finger, .finger-hint {
+    display:flex; align-items:center; gap:6px; color:#dbe4f0; font-size:12px; font-weight:650;
+  }
+  .finger-hint {
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:calc(var(--subs-h, 0px) + 46px); z-index:5; pointer-events:none; white-space:nowrap;
+    background:rgba(5,7,13,.86); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:3px 10px;
+  }
+  html.is-embed .finger-hint,
+  body.countdown-on .finger-hint,
+  body.countdown-on .deck-hint-pill,
+  body.finger-off .finger-hint { display:none !important; }
 
   #rotate-tip {
-    position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:225;
-    background:#1e3a8a; color:#fff; border:1.5px solid #60a5fa; border-radius:999px;
-    padding:5px 12px; font-size:11.5px; font-weight:700; display:flex; align-items:center; gap:8px;
-    box-shadow:0 8px 24px rgba(0,0,0,.45); max-width:calc(100vw - 16px);
+    position:fixed; top:auto; left:8px; bottom:calc(var(--subs-h, 0px) + 52px);
+    transform:none; z-index:40; max-width:220px;
+    background:rgba(15,23,42,.92); color:#f8fafc; border:1px solid rgba(255,255,255,.2);
+    border-radius:8px; padding:4px 8px; font-size:11px; font-weight:650;
+    display:flex; align-items:center; gap:6px; box-shadow:0 6px 18px rgba(0,0,0,.35);
   }
   #rotate-tip button { background:#0f172a; color:#fff; border:1px solid #60a5fa; border-radius:999px; padding:2px 7px; font-size:11px; }
+  html:has(#cinema-welcome:not([hidden])) #rotate-tip,
+  html.boot-on #rotate-tip,
+  body.countdown-on #rotate-tip { display:none !important; }
 
   #cinema-toast {
-    position:fixed; bottom:96px; left:50%; transform:translateX(-50%); z-index:168;
+    position:fixed; bottom:calc(var(--subs-h, 0px) + 52px); left:50%; transform:translateX(-50%); z-index:168;
     background:rgba(30,58,138,.95); color:#eff6ff; border:1px solid #60a5fa; border-radius:999px;
     padding:5px 14px; font-size:11.8px; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.38);
     max-width:calc(100vw - 24px); text-align:center; pointer-events:none;
   }
   #cinema-subs {
-    position:fixed; bottom:52px; left:50%; transform:translateX(-50%); z-index:165;
-    background:rgba(15,23,42,.90); color:#f8fafc; border:1px solid rgba(148,163,184,.42);
-    border-radius:10px; padding:6px 14px; font-size:13.5px; line-height:1.38; font-weight:600;
-    max-width:min(820px, calc(100vw - 24px)); text-align:center; pointer-events:none;
-    box-shadow:0 8px 24px rgba(0,0,0,.40); text-shadow:0 1px 2px rgba(0,0,0,.85);
+    position:fixed; left:0; right:0; bottom:0; width:100vw; max-width:none;
+    transform:none; z-index:165; margin:0; border-radius:0;
+    background:rgba(0,0,0,.78); color:#f8fafc; border:0;
+    padding:8px 16px 10px; font-size:15px; line-height:1.35; font-weight:600;
+    text-align:center; pointer-events:none; box-shadow:none;
   }
   #cinema-ctrl {
-    position:fixed; bottom:8px; left:50%; transform:translateX(-50%); z-index:166;
-    background:rgba(15,23,42,.94); color:#f8fafc; border:1px solid rgba(96,165,250,.45);
-    border-radius:999px; padding:4px 10px 3px; display:flex; align-items:center; gap:5px;
-    box-shadow:0 10px 28px rgba(0,0,0,.44); backdrop-filter:blur(6px); max-width:calc(100vw - 16px);
-    overflow:visible;
+    position:fixed; left:50%; transform:translateX(-50%);
+    bottom:calc(var(--subs-h, 0px) + 6px); z-index:166;
+    background:rgba(15,23,42,.92); color:#f8fafc;
+    border:1px solid rgba(255,255,255,.16); border-radius:12px;
+    padding:6px 8px 5px; display:flex; align-items:center; gap:4px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35); max-width:calc(100vw - 12px);
+    overflow:visible; transition:opacity .28s ease;
   }
-  #cin-prog-wrap { position:absolute; left:14px; right:14px; top:0; height:2.5px; background:rgba(148,163,184,.25); border-radius:999px; overflow:hidden; }
-  #cin-prog-bar { width:0%; height:100%; background:#10b981; transition:width .12s linear; }
+  #cin-prog-wrap {
+    position:absolute; left:8px; right:8px; top:0; height:2px;
+    background:rgba(255,255,255,.2); border-radius:2px; overflow:hidden;
+  }
+  #cin-prog-bar { width:0%; height:100%; background:#f8fafc; transition:width .12s linear; }
+  body.yt-idle #cinema-ctrl { opacity:0; pointer-events:none; }
+  body.subs-on .deck-stage { padding-bottom:var(--subs-h, 0px); box-sizing:border-box; }
+  body.subs-on .ap-box { padding-bottom:0; }
+  body.subs-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + 52px) !important; }
+  body.subs-on #viewcube { bottom:calc(var(--subs-h, 0px) + 64px) !important; }
+  body.is-mobile.subs-on #stage-minis { bottom:calc(var(--subs-h, 0px) + 56px) !important; }
+  body.subs-on #h4-rail-fab { bottom:calc(var(--subs-h, 0px) + 56px) !important; }
   #cinema-ctrl button {
     background:#1e293b; color:#f8fafc; border:1px solid #475569; border-radius:999px;
     padding:3px 8px; font-size:11.2px; font-weight:700; white-space:nowrap;
@@ -746,6 +897,12 @@
     display:grid; grid-template-columns:repeat(2, minmax(136px, 1fr)); gap:5px;
     box-shadow:0 18px 46px rgba(0,0,0,.55); max-width:calc(100vw - 20px);
   }
+  #h4-rail-som { min-width:34px; font-size:15px; }
+  #h4-rail-som.ativo { background:#059669; border-color:#34d399; }
+  #h4-rail-som.pulso { animation:somPulso 1.4s ease-out 4; }
+  @keyframes somPulso { 0% { box-shadow:0 0 0 0 rgba(52,211,153,.75); } 100% { box-shadow:0 0 0 12px rgba(52,211,153,0); } }
+  body.is-mobile #h4-rail-som { min-width:32px; height:28px; padding:0; }
+  #cdc-pill { display:none; }
 
   /* ---------- Controles Minecraft Mobile Touch (#mc-touch-hud) ---------- */
   #mc-touch-hud { position:absolute; inset:0; z-index:24; pointer-events:none; user-select:none; touch-action:none; }
@@ -813,15 +970,15 @@
   body.is-mobile #nav-prev, body.is-mobile #deck-prev { left:6px; }
   body.is-mobile #nav-next, body.is-mobile #deck-next { right:6px; }
   body.is-mobile .deck-hint-pill { right:46px; font-size:10px; padding:2.5px 8px; }
-  body.is-mobile #stage-minis { left:8px; bottom:44px; }
+  body.is-mobile #stage-minis { left:8px; top:auto; bottom:44px; }
   body.is-mobile #stage-minis button { width:36px; height:36px; font-size:16px; }
   body.is-mobile #hud-4d-rail { left:8px; right:8px; bottom:40px; height:32px; }
   body.is-mobile #h4-rail-fab { left:8px; bottom:44px; }
   body.is-mobile.walk-ativa #h4-rail-fab { left:140px; bottom:44px; }
-  body.is-mobile #cad-detail-card { width:min(190px, 38vw); right:8px; top:82px; }
+  body.is-mobile #cad-detail-card { width:min(220px, 42vw); right:52px; top:46px; }
   body.is-mobile #pinned-callout { width:240px; max-height:152px; font-size:10.5px; }
-  body.is-mobile #cinema-subs { bottom:46px; font-size:11.8px; padding:4px 10px; }
-  body.is-mobile #cinema-ctrl { bottom:5px; padding:3px 7px; gap:3px; height:32px; }
+  body.is-mobile #cinema-subs { bottom:0; font-size:12.5px; padding:6px 12px 8px; }
+  body.is-mobile #cinema-ctrl { bottom:calc(var(--subs-h, 0px) + 5px); padding:3px 7px; gap:3px; height:32px; }
   body.is-mobile #cinema-ctrl button { padding:2px 6px; font-size:10px; }
   body.is-mobile #hud-walk { display:none !important; }
   body.is-mobile .wc-grid { grid-template-columns:1fr 1fr; gap:8px; }
@@ -832,11 +989,40 @@
   @media (max-width: 1100px), (max-height: 520px) {
     #ajuda { display:none; }
   }
+  @media (max-width: 430px), (max-height: 430px) {
+    body.is-mobile #h4-rail-tit { display:none; }
+    .co-card { max-width:min(200px, 34vw); font-size:10.5px; line-height:1.28; padding:5px 7px; }
+    html body #cad-detail-card.is-collapsed {
+      width:auto; max-height:none; top:46px; right:52px;
+      background:transparent; border:0; box-shadow:none; border-radius:999px;
+    }
+    html body #cad-detail-card.is-collapsed .cdc-body,
+    html body #cad-detail-card.is-collapsed .cdc-foot,
+    html body #cad-detail-card.is-collapsed .cdc-head > span { display:none; }
+    html body #cad-detail-card.is-collapsed .cdc-head { padding:0; background:transparent; }
+    html body #cad-detail-card.is-collapsed #cdc-fechar { display:none; }
+    html body #cad-detail-card.is-collapsed #cdc-pill {
+      display:inline-flex; align-items:center; gap:4px;
+      background:#0f172a; color:#f8fafc; border:1px solid #38bdf8;
+      border-radius:999px; padding:4px 10px; font-size:12px; font-weight:750;
+    }
+    html body #cad-detail-card:not(.is-collapsed) {
+      width:min(220px, 42vw); max-height:min(220px, 46vh);
+      right:52px; top:46px;
+    }
+    html body .ap-tag { font-size:9.5px; padding:2px 5px; }
+    html body #cinema-ctrl #cin-play { font-size:0; padding:3px 9px; min-width:30px; }
+    html body #cinema-ctrl #cin-play::before { content:"▶"; font-size:13px; line-height:1; }
+    html body #cinema-ctrl #cin-play.playing::before { content:"⏸"; }
+  }
   
+  html.boot-on, html.boot-on body { background:#000 !important; }
+  html.is-embed, html.is-embed body { background:#05070d !important; }
 </style>
 <script src="../telemetry.js" defer></script>
 </head>
 <body>
+<div id="boot-curtain" role="presentation"><div class="boot-ring" aria-hidden="true"></div></div>
 <div id="app-shell">
   <aside id="esq" aria-label="Painel lateral BIM">
     <header>
@@ -846,8 +1032,8 @@
       </div>
       <div class="sub">SET0418 · EESC-USP · Gustavo P. Menezes (10311771) · <span id="gerado"></span></div>
       <div class="esq-contact">
-        <a href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="3d_sidebar">✉️ gustavopmenezes@usp.br</a>
-        <button type="button" data-p49-copy-email data-p49-source="3d_sidebar" title="Copiar e-mail">📋</button>
+        <a href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="sidebar">✉️ gustavopmenezes@usp.br</a>
+        <button type="button" data-p49-copy-email data-p49-source="sidebar" data-tip="Copiar e-mail" data-tip-cat="CONTATO" aria-label="Copiar e-mail">📋</button>
         <a class="esq-pdf-lnk" href="../pdf/" target="_blank" rel="noopener">📄 PDF TCC</a>
       </div>
     </header>
@@ -1050,6 +1236,7 @@
     <div id="cad-detail-card" hidden>
       <div class="cdc-head">
         <span>📐 Prancha F04 · Base B1 &amp; Chumbadores Ø32</span>
+        <button type="button" id="cdc-pill" aria-label="Abrir detalhe da prancha F04" data-tip="Abrir detalhe da prancha F04" data-tip-cat="PRANCHA">📐 CAD</button>
         <button type="button" id="cdc-fechar" class="ap-close-circle" style="width:22px;height:22px;font-size:14px" aria-label="Fechar detalhe CAD" data-tip="Fechar detalhe CAD">×</button>
       </div>
       <div class="cdc-body">
@@ -1094,8 +1281,8 @@
         <div class="wc-close-contact">
           <div class="wc-cc-txt"><b>Obrigado por explorar o Projeto nº 49!</b><br>Gustavo Paixão Menezes · Engenharia Civil EESC-USP (SET0418)</div>
           <div class="wc-cc-acts">
-            <a class="wc-cc-btn pri" href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="3d_walk_modal">✉️ gustavopmenezes@usp.br</a>
-            <button type="button" class="wc-cc-btn" data-p49-copy-email data-p49-source="3d_walk_modal">📋 Copiar e-mail</button>
+            <a class="wc-cc-btn pri" href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="walk_modal">✉️ gustavopmenezes@usp.br</a>
+            <button type="button" class="wc-cc-btn" data-p49-copy-email data-p49-source="walk_modal">📋 Copiar e-mail</button>
             <a class="wc-cc-btn" href="../pdf/" target="_blank" rel="noopener">📄 PDF TCC Completo</a>
           </div>
         </div>
@@ -1130,6 +1317,7 @@
         <button type="button" class="mc-btn" id="mc-dn" aria-label="Descer voando" hidden>▼</button>
         <button type="button" class="mc-btn" id="mc-4d-p" aria-label="Fase 4D anterior">◀4D</button>
         <button type="button" class="mc-btn" id="mc-4d-n" aria-label="Próxima fase 4D">4D▶</button>
+        <button type="button" class="mc-btn" id="mc-som" aria-label="Som da obra">🔇</button>
         <button type="button" class="mc-btn warn" id="mc-exit" aria-label="Sair do passeio">✕</button>
       </div>
     </div>
@@ -1141,6 +1329,7 @@
       <button type="button" id="h4-rail-prev" aria-label="Fase anterior">◀</button>
       <button type="button" id="h4-rail-play" aria-label="Reproduzir 4D">▶</button>
       <button type="button" id="h4-rail-next" aria-label="Próxima fase">▶</button>
+      <button type="button" id="h4-rail-som" aria-label="Som da obra" aria-pressed="false" data-tip="Som da obra: martelo, parafusadeira, vozes da equipe" data-tip-cat="ÁUDIO">🔇</button>
       <button type="button" id="h4-rail-min" aria-label="Recolher trilho">⟨</button>
     </div>
     <button type="button" id="h4-rail-fab" hidden aria-label="Mostrar trilho 4D">4D</button>
@@ -1192,10 +1381,19 @@
 
 
 <div id="rotate-tip" hidden>
-  <span id="rt-txt">↻ Gire o aparelho na horizontal para acompanhar melhor os slides e o 3D.</span>
+  <span id="rt-txt">↻ Melhor na horizontal</span>
   <button type="button" id="rt-ok">OK</button>
 </div>
 <div id="cinema-toast" hidden></div>
+<div id="cinema-countdown" hidden>
+  <div class="cd-num" id="cd-num">3</div>
+  <svg class="cd-hand" viewBox="0 0 48 48" width="72" height="72" aria-hidden="true">
+    <circle class="onda" cx="24" cy="20" r="6" />
+    <circle class="onda onda2" cx="24" cy="20" r="6" />
+    <path fill="currentColor" d="M23 8c-1.4 0-2.5 1.1-2.5 2.5V20h-1.2c-.9 0-1.6.7-1.6 1.6v.3l-2.2 4.6a6 6 0 0 0 5.4 8.5H32a5 5 0 0 0 5-4.6l.6-6.2a2.4 2.4 0 0 0-2.4-2.6H33V14.5A2.5 2.5 0 0 0 30.5 12 2.5 2.5 0 0 0 28 14.5V20h-1.2V10.5A2.5 2.5 0 0 0 24.3 8H23z"/>
+  </svg>
+  <p id="cd-phrase">Todos os slides e o 3D são 100% interativos — toque com o dedo em qualquer parte da tela!</p>
+</div>
 <div id="cinema-subs" hidden></div>
 <div id="cinema-ctrl" hidden>
   <div id="cin-prog-wrap"><div id="cin-prog-bar"></div></div>
@@ -1207,7 +1405,6 @@
   <button type="button" id="cin-cc" class="ativo" data-tip="Mostrar/ocultar legendas estilo vídeo" data-tip-cat="CINEMA">CC</button>
   <button type="button" id="cin-voice" class="ativo" data-tip="Ligar/desligar voz IA em cada idioma" data-tip-cat="CINEMA">🔊</button>
   <button type="button" id="cin-lang-btn" data-tip="Selecionar idioma (10 línguas)" data-tip-cat="IDIOMA">🌐 PT</button>
-  <button type="button" id="cin-min" data-tip="Recolher barra de cinema" data-tip-cat="CINEMA">✕</button>
 </div>
 <div id="cin-lang-pop" hidden></div>
 <button type="button" id="cinema-fab" hidden data-tip="Abrir player Cinema (Voz IA + Legendas + Idiomas)" data-tip-cat="CINEMA">🎬 Cinema</button>
@@ -1250,7 +1447,13 @@
     fase: par.fase !== undefined ? par.fase : "",
     fase4d: par.fase4d || "",
     passeio: par.passeio || "",
-    lang: par.lang || (function () { try { return localStorage.getItem("p49_lang") || "pt"; } catch (e) { return "pt"; } })()
+    lang: (function () {
+      var b = window.__BOOT || {};
+      if (b.root) return "pt";
+      var code = (b.explicit || (b.showLangs ? "en" : "pt")).toLowerCase();
+      if (code !== "pt" && code !== "ru" && code !== "en") return "pt";
+      return code;
+    })()
   };
 
   function construirHash() {
@@ -1283,9 +1486,13 @@
     return mob;
   }
   var _rotateDismissed = false;
+  try { _rotateDismissed = sessionStorage.getItem("p49_rotate_ok") === "1"; } catch (e) {}
   function atualizarRotateTip() {
     var rt = el("rotate-tip");
     if (!rt) return;
+    if (document.documentElement.classList.contains("boot-on")) { rt.hidden = true; return; }
+    if (el("cinema-welcome") && !el("cinema-welcome").hidden) { rt.hidden = true; return; }
+    if (el("cinema-countdown") && !el("cinema-countdown").hidden) { rt.hidden = true; return; }
     var show = !ehEmbed && isMobileUI() && !_rotateDismissed && ((window.innerHeight || 0) > (window.innerWidth || 0) + 40);
     rt.hidden = !show;
   }
@@ -1457,6 +1664,7 @@
   var ctl = new T3.OrbitControls(cam, renderer.domElement);
   ctl.enableDamping = false; ctl.target.copy(centro);
   ctl.addEventListener("change", desenhar);
+  ctl.addEventListener("start", function () { camCanonica = false; });
 
   function corU(u) {
     if (u === null || u === undefined) return [0.78, 0.80, 0.83];
@@ -2811,7 +3019,16 @@
       posAttr.needsUpdate = true;
     }
     cutawayL1Group.visible = l1CutAtivo;
-    if (el("cad-detail-card")) el("cad-detail-card").hidden = !(l1CutAtivo && !ehEmbed);
+    var cdcCard = el("cad-detail-card");
+    if (cdcCard) {
+      cdcCard.hidden = !(l1CutAtivo && !ehEmbed);
+      if (!cdcCard.hidden) {
+        var curtoCad = window.matchMedia && window.matchMedia("(max-width: 430px), (max-height: 430px)").matches;
+        cdcCard.classList.toggle("is-collapsed", !!curtoCad);
+      } else {
+        cdcCard.classList.remove("is-collapsed");
+      }
+    }
     if (el("cdc-toggle-corte")) {
       el("cdc-toggle-corte").textContent = l1CutAtivo ? "✂ Corte 3D: ON" : "✂ Corte 3D: OFF";
       el("cdc-toggle-corte").classList.toggle("ativo", l1CutAtivo);
@@ -2825,9 +3042,23 @@
     pisoSpaceXGroup.visible = chk && !ocultarPorVista;
   }
   if (el("chk-piso")) el("chk-piso").onchange = function () { atualizarVisibilidadePiso(); desenhar(); };
-  if (el("cdc-toggle-corte")) el("cdc-toggle-corte").onclick = function () { ativarCorteL1(!l1CutAtivo); desenhar(); };
+  if (el("cdc-toggle-corte")) el("cdc-toggle-corte").onclick = function () { ativarCorteL1(!l1CutAtivo); if (typeof reenquadrar === "function") reenquadrar(); else desenhar(); };
   if (el("cdc-open-f04")) el("cdc-open-f04").onclick = function () { if (window.abrirPranchaPopup) window.abrirPranchaPopup("F04"); };
-  if (el("cdc-fechar")) el("cdc-fechar").onclick = function () { ativarCorteL1(false); desenhar(); };
+  if (el("cdc-pill")) el("cdc-pill").onclick = function (ev) {
+    ev.stopPropagation();
+    if (el("cad-detail-card")) el("cad-detail-card").classList.remove("is-collapsed");
+    if (typeof reenquadrar === "function") reenquadrar(); else desenhar();
+  };
+  if (el("cdc-fechar")) el("cdc-fechar").onclick = function () {
+    var curtoCad = window.matchMedia && window.matchMedia("(max-width: 430px), (max-height: 430px)").matches;
+    if (curtoCad && el("cad-detail-card") && !el("cad-detail-card").classList.contains("is-collapsed")) {
+      el("cad-detail-card").classList.add("is-collapsed");
+      if (typeof reenquadrar === "function") reenquadrar(); else desenhar();
+      return;
+    }
+    ativarCorteL1(false);
+    if (typeof reenquadrar === "function") reenquadrar(); else desenhar();
+  };
 
   // ---------- Ponte Rolante Biapoiada (A = 15,5 m · Q = 160 kN) + Carro-Trole Animado sobre Trilhos TR-37 ----------
   var craneGroup = new THREE.Group();
@@ -2971,31 +3202,32 @@
     m4d:    { nome:"MONTAGEM 4D", cor:"#7c3aed", first:"m4d-eng" },
     walk:   { nome:"3D LIVRE", cor:"#0d9488" }
   };
+  var FIT_GALPAO = [-300, -300, 0, 60300, 16920, 12500];
   var VISTAS_TOUR = [
-    { k:"dentro", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Por Dentro · Perspectiva Interna (Meia-Telha · Eixo 1→9)", short:"por dentro", dir:[-1,-0.22,0.10], dentro:true,
+    { k:"dentro", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Por Dentro · Perspectiva Interna (Meia-Telha · Eixo 1→9)", short:"por dentro", cam:[1800,6980,6900], alvo:[19200,4155,8150], dMax:19000, r:{ cam:[57500,8310,5200], alvo:[11250,8310,6600], fit:[9300,0,0,13200,16620,12100], dMax:48000 },
        callouts:[
          { p:[15000,560,8180], tone:"info", badge:"VIGA ROLAM.", tit:"PSA 600×109 + TR-37 (+8,60 m)", sub:"Sd/Rd = 0,994 · 16 vãos = R$ 481,6 mil (20,3% Esc.2)" },
          { p:[30500,8310,12220], tone:"cost", badge:"MEIA-TELHA 50%", tit:"Frente aberta (Eixos 1–5) · Posterior c/ TR-40/PU", sub:"Obra completa Escopo 3: R$ 3.056.056 (100% · R$ 3.065/m²)" }
        ] },
-    { k:"ponte", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Ponte Rolante 160 kN & Carro-Trole sobre Trilhos TR-37 (+8,60 m)", short:"ponte rolante 3D", cam:[21200,4800,10350], alvo:[11250,3100,8250],
+    { k:"ponte", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Ponte Rolante 160 kN & Carro-Trole sobre Trilhos TR-37 (+8,60 m)", short:"ponte rolante 3D", cam:[34500,14900,6300], alvo:[11250,8500,8800], fit:[7900,300,6700,14600,16320,10150], r:{ cam:[46000,12800,6400], alvo:[11250,8310,8600] },
        callouts:[
          { p:[11250,2600,9750], tone:"warn", badge:"CARRO-TROLE · Q = 160 kN", tit:"Carro-Trole (4 rodas · 3,40 m) junto à Fila A", sub:"R_máx = 204,16 kN + momento excêntrico M = 114,33 kN·m (e = 560 mm)" },
          { p:[11250,8310,9250], tone:"info", badge:"PONTE A = 15,5 m", tit:"Dupla viga-ponte amarela nos trilhos TR-37 (+8,60 m)", sub:"Altura útil do gancho H = 7,00 m · PSA 600×109 (16 vãos = R$ 481,6 mil)" }
        ] },
-    { k:"persp1", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Perspectiva 1 · Vista Nordeste (Metade Sem Telha + Metade Fechada)", short:"perspectiva 1 (50%)", dir:[-1.0,-1.15,0.55],
+    { k:"persp1", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Perspectiva 1 · Vista Nordeste (Metade Sem Telha + Metade Fechada)", short:"perspectiva 1 (50%)", dir:[-1.0,-1.15,0.55], fit:FIT_GALPAO, r:{ dir:[-1.0,-0.36,0.40] },
        callouts:[
          { p:[7500,0,6000], tone:"info", badge:"EIXOS 1–5 ABERTOS", tit:"Estrutura 100% visível na metade frontal", sub:"18 pilares VS 500×97 (26,7% Esc.2) · 9 treliças (11,3%)" },
          { p:[45000,4000,11900], tone:"cost", badge:"EIXOS 5–9 FECHADOS", tit:"Telha sanduíche TR-40/PU 30 mm + Calhas nº 24", sub:"Envoltória = R$ 678,6 mil (22,2% Esc.3) · Onda Alta Ø5,5 EPDM" }
        ] },
-    { k:"persp2", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Perspectiva 2 · Fachada Sul e Cobertura", short:"perspectiva 2", dir:[1.0,-1.15,0.55],
+    { k:"persp2", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Perspectiva 2 · Fachada Sul e Cobertura", short:"perspectiva 2", dir:[1.0,-1.15,0.55], fit:FIT_GALPAO, r:{ dir:[1.0,-0.36,0.40] },
        callouts:[
          { p:[45000,0,5900], tone:"cost", badge:"SÍNTESE FINANCEIRA", tit:"Escopo 1: R$ 2,324M (97,8% E2) · Esc.2: R$ 2,378M", sub:"Escopo 3 c/ telhas/alvenaria/calhas: R$ 3.056.056 (100% E3)" }
        ] },
-    { k:"persp3", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Perspectiva 3 · Corte Posterior e Estrutura Interna", short:"perspectiva 3", dir:[1.0,1.15,0.55],
+    { k:"persp3", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Perspectiva 3 · Corte Posterior e Estrutura Interna", short:"perspectiva 3", dir:[1.0,1.15,0.55], fit:FIT_GALPAO, r:{ dir:[1.0,0.36,0.40] },
        callouts:[
          { p:[45000,16620,8600], tone:"info", badge:"CORTES 50% LIBERADOS", tit:"Vista traseira revela os dois lados do galpão", sub:"Vigas rolamento 20,3% · Terças/Long. 16,6% · Contrav. 14,4%" }
        ] },
-    { k:"planta", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Planta do Telhado · Terças e Contraventamento em X", short:"planta do telhado", dir:[0,0,1], orto:true, up:[0,1,0],
+    { k:"planta", cat:"VISTAS GERAIS", catKey:"gerais", tit:"Planta do Telhado · Terças e Contraventamento em X", short:"planta do telhado", dir:[0,0,1], orto:true, up:[0,1,0], r:{ up:[1,0,0], giro90:true },
        callouts:[
          { p:[15000,4400,11500], tone:"info", badge:"CONTRAVENT. COBERTURA", tit:"X no telhado (vãos 1-2, 4-5 e 8-9) · Tirantes Ø19", sub:"Terças + Contrav. = R$ 736,2 mil (31,0% Esc.2)" }
        ] },
@@ -3067,52 +3299,52 @@
          { p:[7500,8135,12160], tone:"cost", badge:"LIGAÇÃO L6 (540× · 0,24%)", tit:"Clipe L 76×6,35 + 2× Ø12,7 A307 dos dois lados (Ø14,5)", sub:"Sd/Rd = 0,64 · R$ 10,38/conj. · Verba total L1–L6 = 8,11% Esc.2 · Próx: Montagem 4D!" }
        ] },
 
-    { k:"m4d-eng", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase −1: Escritório de Engenharia & BIM (16 sem. > 14 sem. obra)", short:"4D F−1 · Escritório", is4D:true, fase4d:-0.45, cam:[-46000,-12500,8200], alvo:[-34000,2000,1400],
+    { k:"m4d-eng", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase −1: Escritório de Engenharia & BIM (16 sem. > 14 sem. obra)", short:"4D F−1 · Escritório", is4D:true, fase4d:-0.45, cam:[-46000,-12500,8200], alvo:[-34000,2000,1400], fit:[-38600,-1100,0,-29400,5100,4400],
        callouts:[
          { p:[-34000,2000,3200], tone:"info", badge:"FASE −1 · 16 SEM.", tit:"Projeto + Detalhamento (16 sem.) > Obra (14 sem.)", sub:"R$ 0 · fora do Escopo 3 · Compatibilização BIM antes da mobilização" }
        ] },
-    { k:"m4d-1", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 1/8: Fundações B1/B2/B3, Graute & Chumbadores Ø32", short:"4D Fase 1 · Bases", is4D:true, fase4d:1, cam:[14500,-6200,3900], alvo:[7500,3200,450],
+    { k:"m4d-1", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 1/8: Fundações B1/B2/B3, Graute & Chumbadores Ø32", short:"4D Fase 1 · Bases", is4D:true, fase4d:1, cam:[14500,-6200,3900], alvo:[7500,3200,450], fit:[3000,-700,-200,12000,7000,900], r:{ cam:[-9000,-2600,5200], alvo:[7500,0,300], fit:[-600,-700,-200,15600,700,900] },
        callouts:[
          { p:[7500,0,320], tone:"cost", badge:"FASE 1/8 · 6,2 t (6%)", tit:"18 Blocos B1 + 8 Blocos B2/B3 + Graute 60 mm + 108 Ø32", sub:"Escopo 2 Fundações = R$ 53.465 (2,25% Esc.2) · Gabarito chumbadores ±3 mm" },
          { p:[7500,16620,100], tone:"warn", badge:"⚠ FALTA SPT", tit:"Blocos rasos executados; verificar estacas/piso conforme SPT", sub:"Cura fck ≥ 75% antes do içamento dos primeiros pilares VS 500×97" }
        ] },
-    { k:"m4d-2", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 2/8: Núcleo Estável Inicial (Vão 1–2 c/ X)", short:"4D Fase 2 · Núcleo 1-2", is4D:true, fase4d:2, cam:[16800,-12500,7200], alvo:[3750,5500,5600],
+    { k:"m4d-2", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 2/8: Núcleo Estável Inicial (Vão 1–2 c/ X)", short:"4D Fase 2 · Núcleo 1-2", is4D:true, fase4d:2, cam:[16800,-12500,7200], alvo:[3750,5500,5600], fit:[-300,-300,0,7800,16920,12000], r:{ cam:[9000,-20000,8200], alvo:[3750,8310,5800] },
        callouts:[
          { p:[7500,0,8200], tone:"warn", badge:"⚠ CARGA CRÍTICA #1", tit:"Pilar VS 500×97 em balanço livre de 11,8 m!", sub:"Antes de parafusar escoras e X no vão 1–2, exige estaiamento contra vento" },
          { p:[3750,0,5800], tone:"cost", badge:"FASE 2/8 · 24,8 t (26%)", tit:"Pilares Eixos 1–2 + Consoles + Escoras + X verticais (L5)", sub:"Estabiliza longitudinalmente toda a sequência de montagem" }
        ] },
-    { k:"m4d-3", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 3/8: Içamento das Primeiras Treliças (Eixos 1–2)", short:"4D Fase 3 · Treliças 1-2", is4D:true, fase4d:3, cam:[18200,-8600,13800], alvo:[3750,8310,11100],
+    { k:"m4d-3", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 3/8: Içamento das Primeiras Treliças (Eixos 1–2)", short:"4D Fase 3 · Treliças 1-2", is4D:true, fase4d:3, cam:[18200,-8600,13800], alvo:[3750,8310,11100], fit:[-300,-300,7600,7800,16920,12400], r:{ cam:[9500,-16000,14500], alvo:[3750,8310,10600] },
        callouts:[
          { p:[7500,8310,11900], tone:"warn", badge:"⚠ CARGA CRÍTICA #2", tit:"Banzo superior comprimido SEM terças U 152 travando!", sub:"Içamento c/ guindaste 30 t e balancim 2 pontos; risco de flambagem fora do plano" },
          { p:[7500,2489,10350], tone:"cost", badge:"FASE 3/8 · 31,4 t (33%)", tit:"Módulos pré-soldados Pratt 2L + X de cobertura vão 1–2", sub:"Cada treliça montada = ~R$ 29,8 mil (1,25% Esc.2/treliça)" }
        ] },
-    { k:"m4d-4", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 4/8: Pórticos Restantes (Eixos 3–9 + X 4-5 & 8-9)", short:"4D Fase 4 · Eixos 3-9", is4D:true, fase4d:4, cam:[-18000,-24000,16500], alvo:[30000,8310,6000],
+    { k:"m4d-4", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 4/8: Pórticos Restantes (Eixos 3–9 + X 4-5 & 8-9)", short:"4D Fase 4 · Eixos 3-9", is4D:true, fase4d:4, cam:[-18000,-24000,16500], alvo:[30000,8310,6000], fit:FIT_GALPAO, r:{ cam:[-30000,-14000,24000], alvo:[30000,8310,6000] },
        callouts:[
          { p:[30000,8310,11800], tone:"cost", badge:"FASE 4/8 · 62,0 t (64%)", tit:"Avanço dos 7 pórticos centrais + contraventamentos X 4-5/8-9", sub:"Ligados em sequência ao núcleo rígido 1–2 · ~64% do aço da obra erguido" }
        ] },
-    { k:"m4d-5", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 5/8: Terças U 152, Longarinas & Tirantes (Lb = L/3)", short:"4D Fase 5 · Terças", is4D:true, fase4d:5, cam:[18500,-11500,18500], alvo:[24000,8310,11500],
+    { k:"m4d-5", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 5/8: Terças U 152, Longarinas & Tirantes (Lb = L/3)", short:"4D Fase 5 · Terças", is4D:true, fase4d:5, cam:[18500,-11500,18500], alvo:[24000,8310,11500], fit:[16500,0,10300,31500,16620,12400], r:{ cam:[4000,2500,22000], alvo:[24000,8310,11500] },
        callouts:[
          { p:[15000,4379,11700], tone:"cost", badge:"FASE 5/8 · 77,6 t (80%)", tit:"80 Terças + 96 Longarinas + 352 Tirantes Ø16 + L6 (540×)", sub:"Lote completo = R$ 394.210 (16,6% Esc.2) · reduz Ly das treliças para 4,40 m" }
        ] },
-    { k:"m4d-6", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 6/8: Vigas de Rolamento PSA 600 & Trilhos TR-37", short:"4D Fase 6 · VR+TR37", is4D:true, fase4d:6, cam:[1600,3800,8950], alvo:[22500,850,8250],
+    { k:"m4d-6", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 6/8: Vigas de Rolamento PSA 600 & Trilhos TR-37", short:"4D Fase 6 · VR+TR37", is4D:true, fase4d:6, cam:[1600,3800,8950], alvo:[22500,850,8250], dMax:22500, fit:[9000,250,7500,30000,1300,9000],
        callouts:[
          { p:[15000,560,8450], tone:"warn", badge:"⚠ CARGA CRÍTICA #3", tit:"PSA 600×109 (816 kg/vão) sem contenção lat. antes do aperto L3!", sub:"Flexo-torção excêntrica (e = 560 mm) nos consoles; 4× Ø19 A325 + clipes TR-37" },
          { p:[11250,560,7950], tone:"cost", badge:"FASE 6/8 · 91,9 t (95%)", tit:"16 Vãos VR + Trilhos TR-37 = R$ 481.643 (20,3% Esc.2)", sub:"Fadiga Δσ = 16,4 ≤ 16,5 kN/cm² · ponte rolante 160 kN" }
        ] },
-    { k:"m4d-7", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 7/8: Oitões Eixos 1 e 9 (W A572 Gr.50 + Portão 4×4)", short:"4D Fase 7 · Oitões", is4D:true, fase4d:7, cam:[-16500,1500,7400], alvo:[0,8310,5600],
+    { k:"m4d-7", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 7/8: Oitões Eixos 1 e 9 (W A572 Gr.50 + Portão 4×4)", short:"4D Fase 7 · Oitões", is4D:true, fase4d:7, cam:[-16500,1500,7400], alvo:[0,8310,5600], fit:[-200,-300,0,200,16920,12300],
        callouts:[
          { p:[0,4379,5600], tone:"cost", badge:"FASE 7/8 · 96,6 t (100%)", tit:"Pilares W 250×32,7 + Mãos-francesas + Verga portão 4×4 m", sub:"2 Oitões fecham a rigidez das empenas = R$ 117,4 mil (4,9% Esc.2)" }
        ] },
-    { k:"m4d-8", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8/8: Telhas TR-40/PU & Vento Semi-Aberto Cpi=+0,80", short:"4D Fase 8 · Telhas", is4D:true, fase4d:8, cam:[-16000,-21000,15800], alvo:[30000,8310,6800],
+    { k:"m4d-8", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8/8: Telhas TR-40/PU & Vento Semi-Aberto Cpi=+0,80", short:"4D Fase 8 · Telhas", is4D:true, fase4d:8, cam:[-16000,-21000,15800], alvo:[30000,8310,6800], fit:FIT_GALPAO, r:{ cam:[-30000,-14000,24000], alvo:[30000,8310,6000] },
        callouts:[
          { p:[37500,6200,12100], tone:"warn", badge:"⚠ CARGA CRÍTICA #4", tit:"Cobertura fechada antes das paredes → Sobrepressão Cpi = +0,80!", sub:"Gera a maior sucção nas terças U 152 (NBR 6123) antes da conclusão lateral" },
          { p:[45000,8310,12250], tone:"cost", badge:"FASE 8/8 · 100% ESC.3", tit:"Obra Completa Escopo 3 = R$ 3.056.056 (R$ 3.065/m²)", sub:"Próx. passo (→): Inspeção de Chuva (Fase 8) e Manutenção (Fase 9)" }
        ] },
-    { k:"m4d-chuva", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8: Teste de Chuva, Calhas & Engenheiro de Goteiras", short:"4D F8 · Chuva & Calhas", is4D:true, fase4d:8.55, cam:[-11500,-16500,13800], alvo:[18000,8310,6800],
+    { k:"m4d-chuva", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8: Teste de Chuva, Calhas & Engenheiro de Goteiras", short:"4D F8 · Chuva & Calhas", is4D:true, fase4d:8.55, cam:[-11500,-16500,13800], alvo:[18000,8310,6800], fit:[-300,-300,0,30300,16920,12600], r:{ cam:[-22000,-6000,17000], alvo:[15000,8310,6000] },
        callouts:[
          { p:[15000,385,11350], tone:"info", badge:"CHUVA · 178 mm/h (PREMISSA)", tit:"Engenheiro de Calhas e Goteiras (único capacete azul #1d4ed8)", sub:"Calha galv. nº 24 + 10 descidas PVC DN150 · R$ 0 · fora do Escopo 3" }
        ] },
-    { k:"m4d-manut", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 9: Plano de Manutenção Pós-Entrega (6m a 10 anos)", short:"4D F9 · Manutenção", is4D:true, fase4d:9.35, cam:[-16000,-21000,15800], alvo:[30000,8310,6800],
+    { k:"m4d-manut", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 9: Plano de Manutenção Pós-Entrega (6m a 10 anos)", short:"4D F9 · Manutenção", is4D:true, fase4d:9.35, cam:[-16000,-21000,15800], alvo:[30000,8310,6800], fit:FIT_GALPAO, r:{ cam:[-30000,-14000,24000], alvo:[30000,8310,6000] },
        callouts:[
          { p:[30000,8310,11800], tone:"info", badge:"FASE 9 · PÓS-ENTREGA", tit:"5 Ciclos Recorrentes: 6m, 1 ano, 2 anos, 5–7 anos, 10 anos", sub:"Limpeza calhas, torque L3/L5, repintura + auditoria · R$ 0 · fora do Escopo 3" }
        ] }
@@ -3134,15 +3366,133 @@
     if (w <= 680) return false;
     return (!el("dir").hidden) || (!document.body.classList.contains("gaveta-fechada"));
   }
-  function aplicarViewOffset() {
+  // ---------- Enquadramento adaptativo V6.1 ----------
+  var CAM_T0 = Math.tan(35 * Math.PI / 360);                       // 0,31530
+  var CAM_A_REF = 1.20, CAM_MARGEM = 1.04;
+  var CAM_TREF = CAM_T0 * 0.75, CAM_RHO0 = CAM_TREF / Math.sqrt(1 + CAM_TREF * CAM_TREF);   // 0,23013
+  var CAM_UPZ = new THREE.Vector3(0, 0, 1);
+  var camCanonica = false, ultimoEnquadre = null, camKAspect = 1;
+
+  function layoutCompacto() { return ehEmbed || isMobileUI(); }
+
+  function fovTan(w, h) {
+    if (!layoutCompacto()) return CAM_T0;
+    var a = w / h;
+    var tMax = Math.max(CAM_T0, Math.min(Math.tan(Math.PI / 6), Math.tan(37.5 * Math.PI / 180) / a));
+    return Math.max(CAM_T0, Math.min(CAM_T0 * CAM_A_REF / a, tMax));
+  }
+
+  var _saProbe = null;
+  function safeAreaEnv() {
+    if (!_saProbe) {
+      _saProbe = document.createElement("div");
+      _saProbe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;"
+        + "padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+      document.body.appendChild(_saProbe);
+    }
+    var cs = getComputedStyle(_saProbe);
+    return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+  }
+
+  function safeInsets() {
+    var w = cena.clientWidth, h = cena.clientHeight, cr = cena.getBoundingClientRect();
+    var ins = { l: 0, t: 0, r: 0, b: 0 };
+    if (walkActive) return ins;                                   // mira do passeio fica no centro real da tela
+    if (painelEsquerdoAtivo()) ins.l = Math.min(268, w * 0.34);
+    if (!layoutCompacto() || document.body.classList.contains("semui")) return ins;
+    function ret(id) {
+      var e = el(id); if (!e || e.hidden) return null;
+      var r = e.getBoundingClientRect(); return (r.width > 2 && r.height > 2) ? r : null;
+    }
+    var sa = safeAreaEnv(), G = 6;
+    ins.t = sa.t; ins.b = sa.b; ins.l = Math.max(ins.l, sa.l); ins.r = sa.r;
+    ["barra-topo", "vista-dock"].forEach(function (id) { var r = ret(id); if (r) ins.t = Math.max(ins.t, r.bottom - cr.top + G); });
+    var piso = cr.bottom;
+    ["cinema-ctrl", "hud-4d-rail"].forEach(function (id) { var r = ret(id); if (r) piso = Math.min(piso, r.top); });
+    var subs = ret("cinema-subs");
+    if (subs) piso = Math.min(piso, subs.top);
+    else if (!ehEmbed && cinemaCC && cinemaPlaying) piso -= (h <= 520 ? 58 : 64);   // reserva de 2 linhas de legenda
+    ins.b = Math.max(ins.b, cr.bottom - piso + G);
+    if (ehEmbed) ins.b = Math.max(ins.b, 24);                     // pílula "Tela cheia" que o deck desenha sobre o iframe
+    var card = ret("cad-detail-card");
+    if (card) {
+      if (h > w) ins.t = Math.max(ins.t, card.bottom - cr.top + G);   // retrato: assunto vai para baixo do cartão
+      else ins.r = Math.max(ins.r, cr.right - card.left + G);        // paisagem: assunto vai para a esquerda do cartão
+    }
+    // a área útil nunca fica menor que 45% da largura e 40% da altura
+    if (ins.l + ins.r > w * 0.55) { var kw = (w * 0.55) / (ins.l + ins.r); ins.l *= kw; ins.r *= kw; }
+    if (ins.t + ins.b > h * 0.60) { var kh = (h * 0.60) / (ins.t + ins.b); ins.t *= kh; ins.b *= kh; }
+    return ins;
+  }
+
+  function aplicarViewOffset(insOpt) {
     var w = cena.clientWidth, h = cena.clientHeight;
     if (w < 10 || h < 10) return;
-    if (painelEsquerdoAtivo()) {
-      var faixa = Math.min(268, w * 0.34);
-      [camP, camO].forEach(function (c) { c.setViewOffset(w, h, -faixa / 2, 0, w, h); });
-    } else {
-      [camP, camO].forEach(function (c) { c.clearViewOffset(); });
+    var ins = insOpt || safeInsets();
+    var ox = (ins.l - ins.r) / 2, oy = (ins.t - ins.b) / 2;
+    if (Math.abs(ox) < 0.5 && Math.abs(oy) < 0.5) [camP, camO].forEach(function (c) { c.clearViewOffset(); });
+    else [camP, camO].forEach(function (c) { c.setViewOffset(w, h, -ox, -oy, w, h); });
+  }
+
+  function dFitCaixa(fit, alvo, n, th, tv) {
+    var f = n.clone().negate(), r = new THREE.Vector3().crossVectors(f, CAM_UPZ).normalize(), u = new THREE.Vector3().crossVectors(r, f);
+    var d = 0, q = new THREE.Vector3();
+    for (var i = 0; i < 8; i++) {
+      q.set(fit[(i & 1) ? 3 : 0], fit[(i & 2) ? 4 : 1], fit[(i & 4) ? 5 : 2]).sub(alvo);
+      var x = q.dot(r), y = q.dot(u), z = q.dot(f);
+      d = Math.max(d, Math.abs(x) / th - z, Math.abs(y) / tv - z);
     }
+    return d;
+  }
+
+  function recentrarAlvo(fit, alvo, n, d) {
+    var f = n.clone().negate(), r = new THREE.Vector3().crossVectors(f, CAM_UPZ).normalize(), u = new THREE.Vector3().crossVectors(r, f);
+    var camPos = alvo.clone().addScaledVector(n, d), q = new THREE.Vector3();
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (var i = 0; i < 8; i++) {
+      q.set(fit[(i & 1) ? 3 : 0], fit[(i & 2) ? 4 : 1], fit[(i & 4) ? 5 : 2]).sub(camPos);
+      var zc = Math.max(1, q.dot(f)), tx = q.dot(r) / zc, ty = q.dot(u) / zc;
+      if (tx < x0) x0 = tx; if (tx > x1) x1 = tx; if (ty < y0) y0 = ty; if (ty > y1) y1 = ty;
+    }
+    alvo.addScaledVector(r, (x0 + x1) * 0.5 * d).addScaledVector(u, (y0 + y1) * 0.5 * d);
+  }
+
+  function enquadrar(v, camPos, alvo) {
+    var w = cena.clientWidth, h = cena.clientHeight, ins = safeInsets();
+    var ws = w - ins.l - ins.r, hs = h - ins.t - ins.b;
+    var Tv = fovTan(w, h), th = Tv * ws / h, tv = Tv * hs / h, t = Math.min(th, tv);
+    camP.fov = 2 * Math.atan(Tv) * 180 / Math.PI; camP.updateProjectionMatrix();
+    var n = camPos.clone().sub(alvo), d0 = n.length(); n.divideScalar(d0);
+    var d = d0;
+    if (layoutCompacto()) {
+      if (v && v.fit) {
+        for (var it = 0; it < 3; it++) {
+          d = Math.max(d0, dFitCaixa(v.fit, alvo, n, th, tv) * CAM_MARGEM);
+          recentrarAlvo(v.fit, alvo, n, d);
+        }
+        d = Math.max(d0, dFitCaixa(v.fit, alvo, n, th, tv) * CAM_MARGEM);
+      } else {
+        d = d0 * Math.max(1, CAM_RHO0 * Math.sqrt(1 + t * t) / t);
+      }
+      if (v && v.dMax) d = Math.min(d, v.dMax);
+    }
+    camKAspect = d / d0;
+    camP.position.copy(alvo).addScaledVector(n, d);
+    aplicarViewOffset(ins);
+    return d;
+  }
+
+  function vistaEfetiva(v) {
+    if (!v || !v.r || !layoutCompacto()) return v;
+    var ins = safeInsets();
+    var aS = (cena.clientWidth - ins.l - ins.r) / Math.max(1, cena.clientHeight - ins.t - ins.b);
+    return aS < 0.80 ? Object.assign({}, v, v.r) : v;
+  }
+
+  function reenquadrar() {
+    if (camCanonica && !walkActive && ultimoEnquadre) { ultimoEnquadre(); camCanonica = true; }
+    else aplicarViewOffset();
+    desenhar();
   }
   function posicionarDockTopo() {
     var dock = el("vista-dock"), bar = el("barra-topo"), st = el("stage-col");
@@ -3162,6 +3512,7 @@
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = w + "px";
     renderer.domElement.style.height = h + "px";
+    camP.fov = 2 * Math.atan(fovTan(w, h)) * 180 / Math.PI;
     camP.aspect = w / h; camP.updateProjectionMatrix();
     var m = camO.userData.meia || raio;
     camO.left = -m * w / h; camO.right = m * w / h; camO.top = m; camO.bottom = -m;
@@ -3257,33 +3608,35 @@
     if (typeof atualizarVisibilidadePonte === "function") atualizarVisibilidadePonte();
 
     var semui = document.body.classList.contains("semui");
-    var faixa = painelEsquerdoAtivo() ? Math.min(268, w * 0.34) : 0;
-    var livre = Math.max(0.45, (w - faixa) / w);
-    aplicarViewOffset();
-
-    var alvo = centro.clone();
-    if (v.cam && v.alvo) {
-      cam = camP; cam.up.set(0, 0, 1);
-      cam.position.set(v.cam[0], v.cam[1], v.cam[2]);
-      alvo.set(v.alvo[0], v.alvo[1], v.alvo[2]);
-    } else {
-      var d = new THREE.Vector3(v.dir[0], v.dir[1], v.dir[2]).normalize();
-      cam = v.orto ? camO : camP;
-      cam.up.set(0, 0, 1); if (v.up) cam.up.set(v.up[0], v.up[1], v.up[2]);
-      if (v.orto) {
-        var larg = (Math.abs(d.x) > 0.5 ? (Y1 - Y0) : (X1 - X0)) + 16000, alt = (Math.abs(d.z) > 0.5 ? (Y1 - Y0) : ZT) + 6000;
-        camO.userData.meia = Math.max(alt / 2, larg / 2 / (w / h * livre)); camO.zoom = 1;
-        cam.position.copy(alvo).addScaledVector(d, raio * 3);
-      } else if (v.dentro) {
-        alvo.set(X0 + (X1 - X0) * 0.32, Y0 + (Y1 - Y0) * 0.25, 8150);
-        cam.position.set(X0 + 1800, Y0 + (Y1 - Y0) * 0.42, 6900);
+    function posicionarCamera() {
+      var ve = vistaEfetiva(v), wC = cena.clientWidth, hC = cena.clientHeight;
+      var alvo = centro.clone();
+      if (ve.cam && ve.alvo) {
+        cam = camP; cam.up.set(0, 0, 1);
+        alvo.set(ve.alvo[0], ve.alvo[1], ve.alvo[2]);
+        enquadrar(ve, new THREE.Vector3(ve.cam[0], ve.cam[1], ve.cam[2]), alvo);
       } else {
-        cam.position.copy(alvo).addScaledVector(d, raio * (semui ? 2.7 : 2.95) / livre);
+        var d = new THREE.Vector3(ve.dir[0], ve.dir[1], ve.dir[2]).normalize();
+        cam = ve.orto ? camO : camP;
+        cam.up.set(0, 0, 1); if (ve.up) cam.up.set(ve.up[0], ve.up[1], ve.up[2]);
+        if (ve.orto) {
+          var ins = safeInsets(), ws = wC - ins.l - ins.r, hs = hC - ins.t - ins.b;
+          var larg = (Math.abs(d.x) > 0.5 ? (Y1 - Y0) : (X1 - X0)) + 16000, alt = (Math.abs(d.z) > 0.5 ? (Y1 - Y0) : ZT) + 6000;
+          if (ve.giro90) { var tmp = larg; larg = alt; alt = tmp; }
+          camO.userData.meia = Math.max(alt * hC / (2 * hs), larg * hC / (2 * ws)); camO.zoom = 1;
+          cam.position.copy(alvo).addScaledVector(d, raio * 3);
+          aplicarViewOffset(ins);
+        } else {
+          enquadrar(ve, alvo.clone().addScaledVector(d, raio * (semui ? 2.7 : 2.95)), alvo);
+        }
       }
+      ctl.object = cam; ctl.target.copy(alvo); cam.lookAt(alvo);
+      tamanho(); ctl.update();
     }
+    posicionarCamera();
+    ultimoEnquadre = posicionarCamera; camCanonica = true;
     refs.children.forEach(function (s) { if (s.isSprite) s.visible = !((k === "oitao" && s.userData.marca === "eixo") || (k === "elev" && s.userData.marca === "fila") || (k === "planta" && s.userData.marca === "nivel")); });
-    ctl.object = cam; ctl.target.copy(alvo); cam.lookAt(alvo);
-    tamanho(); ctl.update(); desenhar();
+    desenhar();
     atualizarNavTour(k);
     if (window.__syncCinemaStep) window.__syncCinemaStep();
     if (!fromPop) syncUrl(true);
@@ -3308,7 +3661,7 @@
     b.onclick = function () { vista(v.k); };
     if (v.isLig) el("vistas-lig").appendChild(b);
     else if (v.isElem && el("vistas-elem")) el("vistas-elem").appendChild(b);
-    else if (v.is4D && el("vistas-4d")) el("vistas-4d").appendChild(b);
+    else if (v.is4D) { /* gerenciado na aba Cronograma e trilho 4D */ }
     else el("vistas").appendChild(b);
 
     var dot = document.createElement("button");
@@ -3712,20 +4065,24 @@
     var dockEl2 = el("vista-dock"), stEl2 = el("stage-col");
     var topFloor2 = (dockEl2 && !dockEl2.hidden && stEl2) ? Math.max(112, Math.round(dockEl2.getBoundingClientRect().bottom - stEl2.getBoundingClientRect().top + 8)) : 112;
     var vObj = VISTAS[state.vista];
-    var cos = (vObj && vObj.callouts) ? vObj.callouts.slice(0, 2) : [];
+    var shortStage = h <= 430 || w <= 430;
+    var cos = (vObj && vObj.callouts) ? vObj.callouts.slice(0, shortStage ? 1 : 2) : [];
     if (!cos.length) { svg.innerHTML = ""; host.innerHTML = ""; return; }
     var placed = [];
     cos.forEach(function (co, idx) {
       var p3 = new THREE.Vector3(co.p[0], co.p[1], co.p[2]);
       var p2 = proj(p3);
       if (!p2 || p2.x < 10 || p2.x > w - 10 || p2.y < 10 || p2.y > h - 10) return;
-      var cw = 246, ch = 76;
-      var optsC = [
-        { x: p2.x + 26, y: p2.y - 38 + (idx % 2 ? 56 : -14) },
-        { x: p2.x - cw - 26, y: p2.y - 38 + (idx % 2 ? 56 : -14) },
-        { x: 18, y: topFloor2 + 6 + idx * (ch + 12) },
-        { x: 18, y: h - ch - 62 - idx * (ch + 12) }
-      ];
+      var cw = shortStage ? Math.min(200, Math.round(w * 0.34)) : 246;
+      var ch = shortStage ? 62 : 76;
+      var optsC = shortStage
+        ? [ { x: 52, y: topFloor2 + 8 }, { x: w - cw - 52, y: topFloor2 + 8 } ]
+        : [
+            { x: p2.x + 26, y: p2.y - 38 + (idx % 2 ? 56 : -14) },
+            { x: p2.x - cw - 26, y: p2.y - 38 + (idx % 2 ? 56 : -14) },
+            { x: 18, y: topFloor2 + 6 + idx * (ch + 12) },
+            { x: 18, y: h - ch - 62 - idx * (ch + 12) }
+          ];
       var bestC = optsC[0], bestS = -1e12;
       optsC.forEach(function (oc) {
         var cx = Math.max(14, Math.min(w - cw - 14, oc.x));
@@ -4196,12 +4553,12 @@
   };
 
   function desenhar() { if (cena.clientWidth < 10 || cena.clientHeight < 10) return; updateNiveisCamera(); renderer.render(scene, cam); atualizarCallouts3D(); updateViewCube(); }
-  window.addEventListener("resize", function () { if (tamanho()) { aplicarViewOffset(); desenhar(); } });
+  window.addEventListener("resize", function () { if (tamanho()) reenquadrar(); });
   if ("ResizeObserver" in window) {
     new ResizeObserver(function () {
       if (tamanho()) {
         if (pendenteInit) { var pI = pendenteInit; pendenteInit = null; irParaCena(Object.assign({}, pI, { duracao: 0 })); }
-        else { aplicarViewOffset(); desenhar(); }
+        else reenquadrar();
       }
     }).observe(cena);
   }
@@ -4424,8 +4781,8 @@
     window.addEventListener("pointerup", clearStick);
     window.addEventListener("pointercancel", clearStick);
   }
-  window.addEventListener("resize", function () { updateMobileBodyClass(); atualizarRotateTip(); if (walkActive) atualizarHudWalk(); if (tamanho()) { aplicarViewOffset(); desenhar(); } });
-  if (el("rt-ok")) el("rt-ok").onclick = function () { _rotateDismissed = true; atualizarRotateTip(); };
+  window.addEventListener("resize", function () { updateMobileBodyClass(); atualizarRotateTip(); if (walkActive) atualizarHudWalk(); if (tamanho()) reenquadrar(); });
+  if (el("rt-ok")) el("rt-ok").onclick = function () { _rotateDismissed = true; try { sessionStorage.setItem("p49_rotate_ok", "1"); } catch (e) {} atualizarRotateTip(); };
   function toggleFullScreenAny() {
     try {
       if (!document.fullscreenElement) {
@@ -4531,7 +4888,7 @@
       }
       if (key === "PageUp") {
         ev.preventDefault();
-        if (modo4DAberto && (prog4D > -0.95)) { if (el("hw-4d-prev")) el("hw-4d-prev").click(); }
+        if (modo4DAberto && (prog4D >= 0)) { if (el("hw-4d-prev")) el("hw-4d-prev").click(); }
         else { limparTeclasWalk(); sairPasseio(true); vista("m4d-manut"); }
         return;
       }
@@ -4558,7 +4915,7 @@
     if (ev.key === "Control") { ctrlAtivo = false; atualizarModoPan(); }
   });
   window.addEventListener("blur", function () { limparTeclasWalk(); ctrlAtivo = false; atualizarModoPan(); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) limparTeclasWalk(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) limparTeclasWalk(); else if (typeof ensureV6DynLoop === "function") ensureV6DynLoop(); });
 
   // ---------- Gaveta Recolhível, Popover ⚙ Visualização, Orçamento Vivo & Motor 4D V6 ----------
   function toggleVizPop(forceOpen) {
@@ -4590,16 +4947,16 @@
     if (el("btn-gaveta")) el("btn-gaveta").classList.toggle("ativo", !fc);
     if (!fc && el("dir")) el("dir").hidden = true;
     toggleVizPop(false);
-    aplicarViewOffset(); tamanho(); desenhar();
+    tamanho(); reenquadrar();
   }
   window.setGaveta = setGaveta;
-  window.__v6Resize = function () { aplicarViewOffset(); tamanho(); desenhar(); };
+  window.__v6Resize = function () { tamanho(); reenquadrar(); };
   if (el("btn-recolher")) el("btn-recolher").onclick = function () { setGaveta(true); };
   if (el("esq-rail")) el("esq-rail").onclick = function () { setGaveta(false); };
   if (el("btn-gaveta")) el("btn-gaveta").onclick = function () { setGaveta(!document.body.classList.contains("gaveta-fechada")); };
   if (el("esq")) el("esq").addEventListener("transitionend", function (ev) {
     if (ev.target === el("esq") && (ev.propertyName === "flex-basis" || ev.propertyName === "transform" || ev.propertyName === "width")) {
-      aplicarViewOffset(); tamanho(); desenhar();
+      tamanho(); reenquadrar();
     }
   });
 
@@ -4617,15 +4974,25 @@
     if (el("sheet-orc")) el("sheet-orc").hidden = true;
   };
 
+  var _v6Ear = new THREE.Vector3();
   var v6Engine = (window.Engine4DV6 && window.Engine4DV6.init) ? window.Engine4DV6.init({
     THREE: THREE, scene: scene, renderer: renderer, grupos: grupos, M: M,
     X0: X0, X1: X1, Y0: Y0, Y1: Y1, ZT: ZT,
     craneGroup: craneGroup, trolleyGroup: trolleyGroup, pisoSpaceXGroup: pisoSpaceXGroup,
     envTelhasGroup: envTelhasGroup, envCalhasGroup: envCalhasGroup, envCantGroup: envCantGroup, envParafGroup: envParafGroup,
     getCam: function () { return cam; },
+    getCameraPos: function () { return walkActive ? _v6Ear.set(walkPos.x, walkPos.y, walkPos.z + 1650) : cam.position; },
+    getAudioK: function () { return walkActive ? 1 : camKAspect; },
     isMobile: isMobileUI,
     isWalkActive: function () { return walkActive; },
     isModo4D: function () { return modo4DAberto; },
+    isPlay4D: function () { return play4D; },
+    isEmbed: function () { return ehEmbed; },
+    isNarrating: function () {
+      return !!(cinemaPlaying && cinemaVoice && ((cinAudio && !cinAudio.paused && !cinAudio.ended) || (window.speechSynthesis && window.speechSynthesis.speaking)));
+    },
+    autoSomOff: function () { return par.sfx === "0"; },
+    forceAmbient: function () { return par.sfx === "1"; },
     getModo: function () { return modo; },
     vista: vista,
     desenhar: desenhar,
@@ -4730,6 +5097,7 @@
     if (el("h4-speed")) el("h4-speed").textContent = SPEEDS_4D[speed4DIdx] + "×";
   }
 
+  var v6DynFrame = 0;
   function ensureV6DynLoop() {
     if (!modo4DAberto) {
       if (v6DynRaf) { cancelAnimationFrame(v6DynRaf); v6DynRaf = 0; }
@@ -4740,22 +5108,28 @@
     v6DynPrevTs = 0;
     var step = function (ag) {
       if (!modo4DAberto) { v6DynRaf = 0; v6DynPrevTs = 0; return; }
+      var lvl = v6Engine ? Number(v6Engine.needsDynamicTick()) : 0;
+      if (!play4D && lvl === 0) { v6DynRaf = 0; v6DynPrevTs = 0; return; }
       var modalAb = (el("apresentacao-modal") && !el("apresentacao-modal").hidden) || (el("prancha-modal") && !el("prancha-modal").hidden);
-      var dt = v6DynPrevTs ? Math.min(0.05, (ag - v6DynPrevTs) / 1000) : 0.016;
-      v6DynPrevTs = ag;
-      if (!modalAb && !document.hidden) {
-        if (play4D) {
-          var nxt = prog4D + dt * 0.16 * SPEEDS_4D[speed4DIdx];
-          if (nxt >= 10) {
-            aplicarProgresso4D(10, { isScrub: false });
-            play4D = false;
-            updatePlayButtonsUI();
-          } else {
-            aplicarProgresso4D(nxt, { isScrub: false });
+      v6DynFrame++;
+      var pular = !play4D && lvl === 1 && (v6DynFrame & 1);
+      if (!pular) {
+        var dt = v6DynPrevTs ? Math.min(0.05, (ag - v6DynPrevTs) / 1000) : 0.016;
+        v6DynPrevTs = ag;
+        if (!modalAb && !document.hidden) {
+          if (play4D) {
+            var nxt = prog4D + dt * 0.16 * SPEEDS_4D[speed4DIdx];
+            if (nxt >= 10) {
+              aplicarProgresso4D(10, { isScrub: false });
+              play4D = false;
+              updatePlayButtonsUI();
+            } else {
+              aplicarProgresso4D(nxt, { isScrub: false });
+            }
           }
+          if (v6Engine) v6Engine.tickDynamic(dt);
+          if (!walkActive && !play4D && !(animLigAtiva && ligacoesGroup.visible)) desenhar();
         }
-        if (v6Engine) v6Engine.tickDynamic(dt);
-        if (!walkActive && !play4D && !(animLigAtiva && ligacoesGroup.visible)) desenhar();
       }
       v6DynRaf = requestAnimationFrame(step);
     };
@@ -4778,12 +5152,15 @@
     var subNow = v6Engine ? v6Engine.findSubAt(prog4D) : null;
     var faseObj = FASES_4D.filter(function (f) { return f.fase === activePhase; })[0] || FASES_4D[0];
     if (el("h4-crit") && subNow) {
-      var critTxt = (subNow.id || "") + " · " + (subNow.descricao || subNow.nome || "");
+      var rawCrit = subNow.descricao || subNow.nome || "";
+      var trCrit = window.__trStr ? window.__trStr(rawCrit) : rawCrit;
+      var critTxt = (subNow.id || "") + " · " + trCrit;
       el("h4-crit").textContent = critTxt;
       var isWarn = (subNow.alerta || "").toLowerCase().indexOf("crit") >= 0 || (subNow.id || "").indexOf("G") >= 0;
       el("h4-crit").classList.toggle("ok", !isWarn);
     } else if (el("h4-crit") && faseObj) {
-      el("h4-crit").textContent = faseObj.nome || "";
+      var fNome = faseObj.nome || "";
+      el("h4-crit").textContent = window.__trStr ? window.__trStr(fNome) : fNome;
       el("h4-crit").classList.toggle("ok", true);
     }
     [el("h4-prev"), el("h4-rail-prev")].forEach(function (b) { if (b) b.disabled = (activePhase <= -1 && prog4D <= -0.95); });
@@ -4818,6 +5195,7 @@
     play4D = !!autoPlay;
     updatePlayButtonsUI();
     ensureV6DynLoop();
+    if (typeof armarSomObra === "function") armarSomObra();
     if (!fromPop) syncUrl(true);
   }
   function fecharMontagem4D(fromPop) {
@@ -4876,16 +5254,35 @@
     if (prog4D >= 9.95) prog4D = -0.98;
     play4D = !play4D;
     updatePlayButtonsUI();
-    if (play4D) ensureV6DynLoop();
+    if (play4D) { ensureV6DynLoop(); armarSomObra(); }
   }
+  var _somToastDado = false;
   function syncSomButtons() {
     if (!v6Engine) return;
     var on = v6Engine.soundState().enabled;
-    [el("h4-som"), el("hw-4d-som")].forEach(function (b) {
+    [el("h4-som"), el("hw-4d-som"), el("h4-rail-som"), el("mc-som")].forEach(function (b) {
       if (!b) return;
       b.classList.toggle("ativo", on);
-      b.textContent = (b.id === "h4-som") ? (on ? "🔊" : "🔇") : (on ? "🔊 Som: ON" : "🔇 Som");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = (b.id === "hw-4d-som") ? (on ? "🔊 Som: ON" : "🔇 Som") : (on ? "🔊" : "🔇");
     });
+  }
+  function alternarSom() {
+    if (!v6Engine) return;
+    v6Engine.toggleSound();
+    v6Engine.noteInteraction();
+    syncSomButtons(); ensureV6DynLoop();
+  }
+  function armarSomObra() {
+    if (!v6Engine || !modo4DAberto) return;
+    if (v6Engine.armSound()) {
+      syncSomButtons(); ensureV6DynLoop();
+      if (!_somToastDado) {
+        _somToastDado = true;
+        if (el("h4-rail-som")) el("h4-rail-som").classList.add("pulso");
+        if (typeof showCinemaToast === "function") showCinemaToast("🔊 Som da obra ligado. Toque em 🔊 no trilho para silenciar.", 4200);
+      }
+    }
   }
 
   if (el("btn-mont4d")) el("btn-mont4d").onclick = function () {
@@ -4899,11 +5296,12 @@
       abrirMontagem4D(-0.5, false);
     }
   };
-  if (el("h4-rail-open")) el("h4-rail-open").onclick = function () { setGaveta(false); window.abaSidebar("cron", true); this.blur(); };
-  if (el("h4-rail-min")) el("h4-rail-min").onclick = function () { rail4DMinimized = true; syncHud4DRailVis(); this.blur(); };
+  if (el("h4-rail-open")) el("h4-rail-open").onclick = function () { setGaveta(false); window.abaSidebar("cron", true); if (typeof reenquadrar === "function") reenquadrar(); this.blur(); };
+  if (el("h4-rail-min")) el("h4-rail-min").onclick = function () { rail4DMinimized = true; syncHud4DRailVis(); if (typeof reenquadrar === "function") reenquadrar(); this.blur(); };
   if (el("h4-rail-fab")) el("h4-rail-fab").onclick = function () {
     if (walkActive) { setGaveta(false); window.abaSidebar("cron", true); }
     else { rail4DMinimized = false; syncHud4DRailVis(); }
+    if (typeof reenquadrar === "function") reenquadrar();
     this.blur();
   };
   if (el("h4-prev")) el("h4-prev").onclick = function () { stepPhase4D(-1); this.blur(); };
@@ -4917,8 +5315,22 @@
     updatePlayButtonsUI();
     this.blur();
   };
-  if (el("h4-som")) el("h4-som").onclick = function () { if (v6Engine) v6Engine.toggleSound(); syncSomButtons(); this.blur(); };
-  if (el("hw-4d-som")) el("hw-4d-som").onclick = function () { if (v6Engine) v6Engine.toggleSound(); syncSomButtons(); this.blur(); };
+  ["h4-som", "hw-4d-som", "h4-rail-som", "mc-som"].forEach(function (id) {
+    if (el(id)) el(id).onclick = function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); alternarSom(); this.blur(); };
+  });
+  ["click", "pointerup", "touchend", "keyup"].forEach(function (evn) {
+    document.addEventListener(evn, function (ev) {
+      if (!v6Engine || !modo4DAberto) return;
+      v6Engine.noteInteraction();
+      var tg = ev.target;
+      var noSlider = !!(tg && (tg.id === "sl-4d" || (tg.closest && tg.closest("#h4-rail-som, #h4-som, #hw-4d-som, #mc-som"))));
+      if (!noSlider) v6Engine.primeAudio(armarSomObra);
+      ensureV6DynLoop();
+    }, { passive: true });
+  });
+  ["pointerdown", "wheel", "keydown"].forEach(function (evn) {
+    document.addEventListener(evn, function () { if (v6Engine && modo4DAberto) { v6Engine.noteInteraction(); ensureV6DynLoop(); } }, { capture: true, passive: true });
+  });
   if (el("h4-cargas")) el("h4-cargas").onclick = function () {
     mostrarCargas4D = !mostrarCargas4D;
     this.classList.toggle("ativo", mostrarCargas4D);
@@ -5212,6 +5624,9 @@
     if (!d) return;
     if (d.tipo === "deck-state") {
       deckState = { page: Number(d.page || 1), total: Number(d.total || 44), clicks: Number(d.clicks || 0), clicksTotal: Number(d.clicksTotal || 0), vista3d: d.vista3d || "", vista3dLabel: d.vista3dLabel || "", sumarioAberto: !!d.sumarioAberto };
+      if (state.lang && state.lang !== "pt" && (findLangInfo(state.lang) || {}).ready && d.lang && d.lang !== state.lang) {
+        window.deckCmd("set-lang", { lang: state.lang });
+      }
       atualizarSetasDeckUI();
       if (d.vista3d && VISTAS[d.vista3d] && el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1" && !walkActive) {
         vista(d.vista3d, true);
@@ -5248,6 +5663,9 @@
       fecharModal();
       if (d.target === "walk") abrirWalkChoiceModal();
       else if (d.target && VISTAS[d.target]) vista(d.target);
+    } else if (d.tipo === "deck-wake") {
+      if (typeof bumpCinemaChrome === "function") bumpCinemaChrome();
+      document.body.classList.add("finger-off");
     } else if (d.tipo === "v3d-lang" && d.lang) {
       if (window.__applyLang) window.__applyLang(String(d.lang), true);
     }
@@ -5453,24 +5871,79 @@
     if (!node || !activeUiDict || !activeUiDict.dom || state.lang === "pt") return;
     trDomTree(node, activeUiDict.dom, state.lang);
   };
+  window.__trStr = function (s) {
+    if (!s || !activeUiDict || !activeUiDict.dom || state.lang === "pt") return s;
+    var cDom = compileDomDict(activeUiDict.dom)._compiled;
+    var r = trStrWithDom(s, cDom);
+    return r !== null ? r : s;
+  };
 
   function findLangInfo(code) {
     for (var i = 0; i < LANGS_LIST.length; i++) if (LANGS_LIST[i].code === code) return LANGS_LIST[i];
     return LANGS_LIST[0];
   }
+  var CW_COPY = {
+    pt: {
+      tit: "Edifício Industrial com Ponte Rolante (60 × 16,6 m)",
+      desc: "Slides em perspectiva, tour BIM 3D/4D e exploração livre, com voz e legendas.",
+      play: "▶ Assistir com Voz IA + Legendas",
+      manual: "📖 Ler no Meu Ritmo (Manual)",
+      direct: "🧊 Ir direto ao Modelo 3D",
+      foot: "💡 Dica: pause (Espaço), acelere (1× / 1.25× / 1.5×) ou toque a tela.",
+      cd: "Todos os slides e o 3D são 100% interativos — toque com o dedo em qualquer parte da tela!",
+      finger: "Toque e arraste",
+      rt: "↻ Melhor na horizontal"
+    },
+    ru: {
+      tit: "Промышленный цех с мостовым краном (60 × 16,6 м)",
+      desc: "Слайды, тур 3D/4D и свободный осмотр. Язык уже русский.",
+      play: "▶ Смотреть с озвучкой ИИ и субтитрами",
+      manual: "📖 Читать в своём темпе",
+      direct: "🧊 Сразу к 3D-модели",
+      foot: "💡 Пауза (Пробел), скорость (1× / 1.25× / 1.5×) или касание экрана.",
+      cd: "Все слайды и 3D полностью интерактивны — коснитесь пальцем любой части экрана!",
+      finger: "Коснитесь и ведите",
+      rt: "↻ Лучше горизонтально"
+    },
+    en: {
+      tit: "Industrial building with an overhead crane (60 × 16.6 m)",
+      desc: "Pick a language, then watch the slides, the guided 3D/4D tour, or walk the model.",
+      play: "▶ Play with AI voice + captions",
+      manual: "📖 Read at my own pace",
+      direct: "🧊 Open the 3D model",
+      foot: "💡 Pause (Space), change speed (1× / 1.25× / 1.5×), or tap the screen.",
+      cd: "Every slide and the 3D model is fully interactive — tap anywhere on the screen!",
+      finger: "Touch and drag",
+      rt: "↻ Best in landscape"
+    }
+  };
+  function applyCwCopy(lang) {
+    var c = CW_COPY[lang] || CW_COPY.pt;
+    if (el("cw-tit")) el("cw-tit").textContent = c.tit;
+    if (el("cw-desc")) el("cw-desc").textContent = c.desc;
+    if (el("cw-play")) el("cw-play").textContent = c.play;
+    if (el("cw-manual")) el("cw-manual").textContent = c.manual;
+    if (el("cw-direct-3d")) el("cw-direct-3d").textContent = c.direct;
+    if (el("cw-foot")) el("cw-foot").textContent = c.foot;
+    document.querySelectorAll("[data-finger-label]").forEach(function (n) { n.textContent = c.finger; });
+    var cd = el("cd-phrase"); if (cd) cd.textContent = c.cd;
+    var rtTxt = el("rt-txt"); if (rtTxt && c.rt) rtTxt.textContent = c.rt;
+  }
   function renderLangPickers() {
+    var showLangs = document.documentElement.classList.contains("show-langs");
     [el("cw-langs"), el("cin-lang-pop")].forEach(function (host) {
       if (!host) return;
       host.innerHTML = "";
       LANGS_LIST.forEach(function (lg) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "cw-flag" + (state.lang === lg.code ? " ativo" : "") + (lg.ready ? "" : " soon");
+        var destaque = (showLangs && lg.code === "ru" && state.lang !== "ru") ? " destaque" : "";
+        b.className = "cw-flag" + (state.lang === lg.code ? " ativo" : "") + (lg.ready ? "" : " soon") + destaque;
         b.dataset.langCode = lg.code;
         b.innerHTML = "<span>" + lg.flag + "</span><span>" + esc(lg.name) + "</span><span class='cw-badge'>" + (lg.ready ? lg.short : "Batch 2") + "</span>";
         b.onclick = function () {
           if (!lg.ready) {
-            showCinemaToast(state.lang === "ru" ? "Скоро (Пакет 2): сейчас полностью готовы 🇷🇺 Русский и 🇧🇷 Português!" : "Em breve (Lote 2): 🇧🇷 Português e 🇷🇺 Русский já estão 100% completos!", 2800);
+            showCinemaToast(state.lang === "ru" ? "Скоро (Пакет 2): сейчас полностью готовы 🇷🇺 Русский и 🇧🇷 Português!" : (state.lang === "en" ? "Coming soon (Batch 2): Portuguese and Russian are 100% ready!" : "Em breve (Lote 2): 🇧🇷 Português e 🇷🇺 Русский já estão 100% completos!"), 2800);
             return;
           }
           if (el("cin-lang-pop")) el("cin-lang-pop").hidden = true;
@@ -5507,16 +5980,21 @@
     snapshotPtOriginals();
     var lang = String(langCode || "pt").trim().toLowerCase();
     var info = findLangInfo(lang);
-    if (!info || !info.ready) lang = "pt";
+    var keepUnready = (lang === "en");
+    if ((!info || !info.ready) && !keepUnready) lang = "pt";
     var seq = ++_langSeq;
     state.lang = lang;
     document.documentElement.lang = lang === "pt" ? "pt-BR" : (lang === "zh" ? "zh-CN" : lang);
-    try { localStorage.setItem("p49_lang", lang); } catch (e) {}
+    if (!document.documentElement.classList.contains("boot-root")) {
+      try { localStorage.setItem("p49_lang", lang); } catch (e) {}
+    }
+    applyCwCopy(lang);
     renderLangPickers();
     window.deckCmd && window.deckCmd("set-lang", { lang: lang });
 
-    var pUi = (lang === "pt") ? Promise.resolve(null) : (uiDictCache[lang] ? Promise.resolve(uiDictCache[lang]) : fetchI18nJson("ui-" + lang + ".json").then(function (d) { uiDictCache[lang] = d; return d; }).catch(function () { return null; }));
-    var pSc = scriptCache[lang] ? Promise.resolve(scriptCache[lang]) : fetchI18nJson("script-" + lang + ".json").then(function (d) { scriptCache[lang] = d; return d; }).catch(function () { return null; });
+    var canFetch = !!(info && info.ready);
+    var pUi = (lang === "pt" || !canFetch) ? Promise.resolve(null) : (uiDictCache[lang] ? Promise.resolve(uiDictCache[lang]) : fetchI18nJson("ui-" + lang + ".json").then(function (d) { uiDictCache[lang] = d; return d; }).catch(function () { return null; }));
+    var pSc = scriptCache[lang] ? Promise.resolve(scriptCache[lang]) : (canFetch ? fetchI18nJson("script-" + lang + ".json").then(function (d) { scriptCache[lang] = d; return d; }).catch(function () { return null; }) : Promise.resolve(null));
 
     return Promise.all([pUi, pSc]).then(function (res) {
       if (seq !== _langSeq) return;
@@ -5644,6 +6122,16 @@
     }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     if (el("cin-prog-bar")) el("cin-prog-bar").style.width = "0%";
+    if (window.deckCmd) window.deckCmd("narration-stop");
+  }
+  function syncSubsH() {
+    var s = el("cinema-subs");
+    var h = (s && !s.hidden) ? Math.ceil(s.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--subs-h", h + "px");
+    document.body.classList.toggle("subs-on", h > 0);
+  }
+  if (typeof ResizeObserver !== "undefined" && el("cinema-subs")) {
+    new ResizeObserver(syncSubsH).observe(el("cinema-subs"));
   }
   function updateCinemaControlsUI() {
     var cDict = (activeUiDict && activeUiDict.cin) || {};
@@ -5670,8 +6158,6 @@
         el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = true;
       } else if (walkActive && !cinemaPlaying) {
         el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = false;
-      } else if (el("cinema-ctrl").dataset.minimized === "1") {
-        el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = false;
       } else {
         el("cinema-ctrl").hidden = false; el("cinema-fab").hidden = true;
       }
@@ -5687,15 +6173,14 @@
     var subEl = el("cinema-subs"); if (!subEl) return;
     var hideForWelcome = !!(el("cinema-welcome") && !el("cinema-welcome").hidden);
     if (ehEmbed || document.body.classList.contains("semui") || hideForWelcome || !cinemaCC || walkChoiceOpen || (!cinemaPlaying && !cinemaManualSubVisible)) {
-      subEl.hidden = true; return;
+      subEl.hidden = true; syncSubsH(); return;
     }
-    if (walkActive && !cinemaPlaying) { subEl.hidden = true; return; }
+    if (walkActive && !cinemaPlaying) { subEl.hidden = true; syncSubsH(); return; }
     var txt = getSubtitleForKey(key);
-    if (!txt) { subEl.hidden = true; return; }
-    var h4Vis = !!(el("hud-4d-rail") && !el("hud-4d-rail").hidden && el("apresentacao-modal") && el("apresentacao-modal").hidden);
-    subEl.style.bottom = h4Vis ? "54px" : "";
+    if (!txt) { subEl.hidden = true; syncSubsH(); return; }
     subEl.textContent = txt;
     subEl.hidden = false;
+    syncSubsH();
   }
   function cinemaAdvanceNext() {
     if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1") {
@@ -5725,12 +6210,24 @@
     voltarTour();
     syncCinemaStep(true);
   }
+  var _lastNarProgTs = 0;
+  function emitNarrationProgress(u, subTxt) {
+    var now = performance.now();
+    if (u > 0.02 && (now - _lastNarProgTs) < 220) return;
+    _lastNarProgTs = now;
+    if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1" && window.deckCmd) {
+      window.deckCmd("narration-progress", { page: Number(deckState.page || 1), u: u, text: subTxt || "", lang: state.lang });
+    }
+  }
   function runReadingTimer(msTotal) {
     cinemaTimerT0 = performance.now();
+    _lastNarProgTs = 0;
+    var subTxt = getSubtitleForKey(cinemaCurKey);
     function tickT(ag) {
       if (!cinemaPlaying) return;
       var u = Math.min(1, (ag - cinemaTimerT0) / msTotal);
       if (el("cin-prog-bar")) el("cin-prog-bar").style.width = (u * 100).toFixed(1) + "%";
+      emitNarrationProgress(u, subTxt);
       if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1" && deckState.clicksTotal > 0 && window.deckSetClick) {
         var tgtClick = Math.min(deckState.clicksTotal, Math.floor(u * (deckState.clicksTotal + 1)));
         if (tgtClick > deckState.clicks) window.deckSetClick(tgtClick);
@@ -5767,6 +6264,7 @@
     renderCinemaSubtitles(key);
     if (!cinemaPlaying || (!changed && !forceReplay)) return;
     stopCinemaTimersAndAudio();
+    _lastNarProgTs = 0;
     var subTxt = getSubtitleForKey(key);
     var spd = SPEEDS[cinemaSpeedIdx] || 1;
     if (cinemaVoice && cinAudio) {
@@ -5778,6 +6276,7 @@
         if (!cinemaPlaying || !cinAudio.duration) return;
         var u = Math.max(0, Math.min(1, cinAudio.currentTime / cinAudio.duration));
         if (el("cin-prog-bar")) el("cin-prog-bar").style.width = (u * 100).toFixed(1) + "%";
+        emitNarrationProgress(u, subTxt);
         if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1" && deckState.clicksTotal > 0 && window.deckSetClick) {
           var tgtClick = Math.min(deckState.clicksTotal, Math.floor(u * (deckState.clicksTotal + 1)));
           if (tgtClick > deckState.clicks) window.deckSetClick(tgtClick);
@@ -5786,6 +6285,7 @@
       cinAudio.onended = function () {
         if (!cinemaPlaying) return;
         if (el("cin-prog-bar")) el("cin-prog-bar").style.width = "100%";
+        if (window.deckCmd) window.deckCmd("narration-stop");
         cinemaEndTimer = setTimeout(function () { if (cinemaPlaying) cinemaAdvanceNext(); }, 900);
       };
       cinAudio.onerror = function () {
@@ -5807,11 +6307,64 @@
   window.__onDeckFinishedCinema = function () {
     if (cinemaPlaying) setTimeout(function () { syncCinemaStep(true); }, 120);
   };
+  var ytTimer = 0;
+  function bumpCinemaChrome() {
+    document.body.classList.remove("yt-idle");
+    if (ytTimer) clearTimeout(ytTimer);
+    if (!cinemaPlaying) return;
+    ytTimer = setTimeout(function () {
+      if (cinemaPlaying) document.body.classList.add("yt-idle");
+    }, 2500);
+  }
+  document.addEventListener("pointerdown", function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("#cinema-countdown")) return;
+    document.body.classList.add("finger-off");
+  }, { once: true });
+  document.addEventListener("pointerdown", function (ev) {
+    var was = document.body.classList.contains("yt-idle");
+    bumpCinemaChrome();
+    if (was && ev.target && ev.target.closest && !ev.target.closest("#cena, canvas, #cinema-ctrl, #hud-4d-rail, #mc-touch-hud, #viewcube, #vista-dock, #barra-topo, #hud-orc, #cad-detail-card, a, button, input, textarea, select")) {
+      ev.stopPropagation();
+      ev.preventDefault();
+    }
+  }, true);
+  var countdownSeen = false;
+  try { countdownSeen = sessionStorage.getItem("p49_cd_seen") === "1"; } catch (e) {}
+  var cdTimer = 0;
+  function finishCountdown(thenPlay) {
+    if (cdTimer) { clearTimeout(cdTimer); cdTimer = 0; }
+    var box = el("cinema-countdown");
+    if (box) box.hidden = true;
+    document.body.classList.remove("countdown-on");
+    atualizarRotateTip();
+    countdownSeen = true;
+    try { sessionStorage.setItem("p49_cd_seen", "1"); } catch (e) {}
+    if (thenPlay) cinemaPlay(true);
+  }
+  function startCountdown(thenPlay) {
+    if (countdownSeen || ehEmbed) { if (thenPlay) cinemaPlay(true); return; }
+    applyCwCopy(state.lang || "pt");
+    var box = el("cinema-countdown"); if (!box) { if (thenPlay) cinemaPlay(true); return; }
+    var n = 3;
+    box.hidden = false;
+    document.body.classList.add("countdown-on");
+    atualizarRotateTip();
+    el("cd-num").textContent = "3";
+    function tickCd() {
+      n -= 1;
+      if (n <= 0) { finishCountdown(thenPlay); return; }
+      el("cd-num").textContent = String(n);
+      cdTimer = setTimeout(tickCd, 800);
+    }
+    cdTimer = setTimeout(tickCd, 800);
+    box.onclick = function () { finishCountdown(thenPlay); };
+  }
   function cinemaPlay(withToast) {
     cinemaPlaying = true; cinemaManualSubVisible = true;
-    if (el("cinema-ctrl")) el("cinema-ctrl").dataset.minimized = "0";
     if (cinAudio) try { cinAudio.muted = false; } catch (e) {}
     syncCinemaStep(true);
+    bumpCinemaChrome();
+    if (typeof reenquadrar === "function") reenquadrar();
     if (withToast) {
       var hintTxt = (activeUiDict && activeUiDict.cin && activeUiDict.cin.toast) || "Dica: Pause (Espaço), acelere (1.25×) ou clique/deslize para ler no seu ritmo.";
       showCinemaToast(hintTxt, 5000);
@@ -5819,11 +6372,14 @@
   }
   function cinemaPause() {
     cinemaPlaying = false;
+    if (ytTimer) { clearTimeout(ytTimer); ytTimer = 0; }
+    document.body.classList.remove("yt-idle");
     stopCinemaTimersAndAudio();
     updateCinemaControlsUI();
     renderCinemaSubtitles(cinemaCurKey);
+    if (typeof reenquadrar === "function") reenquadrar();
   }
-  window.__cinemaTogglePlay = function () { if (cinemaPlaying) cinemaPause(); else cinemaPlay(false); };
+  window.__cinemaTogglePlay = function () { if (cinemaPlaying) cinemaPause(); else startCountdown(true); };
 
   if (el("cin-play")) el("cin-play").onclick = window.__cinemaTogglePlay;
   if (el("cin-prev")) el("cin-prev").onclick = function () { if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1") window.deckCmd("prev"); else cinemaStepPrev(); };
@@ -5833,21 +6389,17 @@
     if (cinAudio) cinAudio.playbackRate = SPEEDS[cinemaSpeedIdx];
     updateCinemaControlsUI();
   };
-  if (el("cin-cc")) el("cin-cc").onclick = function () { cinemaCC = !cinemaCC; updateCinemaControlsUI(); renderCinemaSubtitles(cinemaCurKey); };
+  if (el("cin-cc")) el("cin-cc").onclick = function () { cinemaCC = !cinemaCC; updateCinemaControlsUI(); renderCinemaSubtitles(cinemaCurKey); if (typeof reenquadrar === "function") reenquadrar(); };
   if (el("cin-voice")) el("cin-voice").onclick = function () {
     cinemaVoice = !cinemaVoice;
     updateCinemaControlsUI();
     if (cinemaPlaying) syncCinemaStep(true);
   };
-  if (el("cin-min")) el("cin-min").onclick = function () {
-    if (el("cinema-ctrl")) el("cinema-ctrl").dataset.minimized = "1";
-    updateCinemaControlsUI();
-  };
   function openCinemaBar() {
-    if (el("cinema-ctrl")) el("cinema-ctrl").dataset.minimized = "0";
     cinemaManualSubVisible = true;
     updateCinemaControlsUI();
     renderCinemaSubtitles(getCurrentCinemaKey());
+    bumpCinemaChrome();
   }
   if (el("cinema-fab")) el("cinema-fab").onclick = openCinemaBar;
   if (el("btn-cinema")) el("btn-cinema").onclick = openCinemaBar;
@@ -5857,12 +6409,13 @@
     cinemaManualSubVisible = false;
     updateCinemaControlsUI();
     renderCinemaSubtitles(getCurrentCinemaKey());
+    atualizarRotateTip();
   };
   if (el("cw-play")) el("cw-play").onclick = function () {
     enterMobileFullscreenLandscape();
     if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
     cinemaVoice = true; cinemaCC = true;
-    cinemaPlay(true);
+    startCountdown(true);
   };
   if (el("cw-manual")) el("cw-manual").onclick = function () {
     enterMobileFullscreenLandscape();
@@ -5882,24 +6435,36 @@
   // ---------- Inicialização ----------
   var animId = 0; function cancelarAnim() { if (animId) { cancelAnimationFrame(animId); animId = 0; } }
   renderer.domElement.addEventListener("pointerdown", cancelarAnim);
+  function notificarReadyEmbed() {
+    if (ehEmbed && window.parent && window.parent !== window) {
+      requestAnimationFrame(function () {
+        try { window.parent.postMessage({ tipo: "v3d-ready" }, "*"); } catch (e) {}
+      });
+    }
+  }
   function irParaCena(cfg) {
     if (!cfg) return;
     if (cena.clientWidth < 10 || cena.clientHeight < 10) { pendenteInit = cfg; return; }
     cancelarAnim();
-    if (cfg.modoPasseio) { entrarPasseio(cfg.terceiraPessoa !== false, true); return; }
-    if (cfg.montagem4D) { abrirMontagem4D(cfg.fase4D !== undefined ? cfg.fase4D : 1, false, true); if (cfg.vista) vista(cfg.vista, true); return; }
+    if (cfg.modoPasseio) { entrarPasseio(cfg.terceiraPessoa !== false, true); notificarReadyEmbed(); return; }
+    if (cfg.montagem4D) { abrirMontagem4D(cfg.fase4D !== undefined ? cfg.fase4D : 1, false, true); if (cfg.vista) vista(cfg.vista, true); notificarReadyEmbed(); return; }
     if (cfg.env && ["meia","opaco","transp","off"].indexOf(cfg.env) >= 0) { envMode = cfg.env; state.env = cfg.env; }
     if (Array.isArray(cfg.ocultar)) { grupos.forEach(function (g) { g.visivel = cfg.ocultar.indexOf(g.nome) < 0; }); if (cfg.ocultar.indexOf("fechamentos") >= 0 && !cfg.env) { envMode = "off"; state.env = "off"; } aplicar(); }
     if (cfg.modo) definirModo(cfg.modo, true);
     if (cfg.selNome) { var pS = M.pecas.filter(function (q) { return q.n === cfg.selNome; })[0]; mostrar(pS || null, true); }
     if (cfg.cam && cfg.alvo) {
-      cam = camP; cam.up.set(0, 0, 1); cam.position.set(cfg.cam[0], cfg.cam[1], cfg.cam[2]);
-      var al = new THREE.Vector3(cfg.alvo[0], cfg.alvo[1], cfg.alvo[2]);
-      if (cfg.selNome) { var pC = M.pecas.filter(function (q) { return q.n === cfg.selNome; })[0]; if (pC) al.copy(centroPeca(pC).center); }
-      ctl.object = cam; ctl.target.copy(al); cam.lookAt(al); tamanho();
+      var aplicarCamCfg = function () {
+        cam = camP; cam.up.set(0, 0, 1);
+        var al = new THREE.Vector3(cfg.alvo[0], cfg.alvo[1], cfg.alvo[2]);
+        if (cfg.selNome) { var pC = M.pecas.filter(function (q) { return q.n === cfg.selNome; })[0]; if (pC) al.copy(centroPeca(pC).center); }
+        enquadrar({ fit: cfg.fit || null, dMax: cfg.dMax || 0 }, new THREE.Vector3(cfg.cam[0], cfg.cam[1], cfg.cam[2]), al);
+        ctl.object = cam; ctl.target.copy(al); cam.lookAt(al); tamanho(); ctl.update();
+      };
+      aplicarCamCfg(); ultimoEnquadre = aplicarCamCfg; camCanonica = true;
       aplicarEnvoltoria(!!(VISTAS[state.vista] && VISTAS[state.vista].isLig));
-      ctl.update(); desenhar();
+      desenhar();
     } else if (cfg.vista) vista(cfg.vista, true);
+    notificarReadyEmbed();
   }
   window.addEventListener("message", function (ev) {
     if (!ev.data) return;
@@ -5920,13 +6485,30 @@
   }
   if (par.cam && par.alvo) {
     var cp = par.cam.split(",").map(Number), ca = par.alvo.split(",").map(Number);
-    cam = camP; cam.position.set(cp[0], cp[1], cp[2]); ctl.object = cam; ctl.target.set(ca[0], ca[1], ca[2]); cam.lookAt(ctl.target); ctl.update(); desenhar();
+    irParaCena({ cam: cp, alvo: ca });
   }
 
-  if (state.lang && state.lang !== "pt") applyLanguage(state.lang, true);
-  else fetchI18nJson("script-pt.json").then(function (sc) { scriptCache.pt = sc; activeScript = sc; renderCinemaSubtitles(getCurrentCinemaKey()); }).catch(function () {});
+  window.__bootReady = function () {
+    var c = document.getElementById("boot-curtain");
+    if (!c || c.dataset.gone === "1") return;
+    c.dataset.gone = "1";
+    if (ehEmbed) {
+      if (c.parentNode) c.parentNode.removeChild(c);
+      document.documentElement.classList.remove("boot-on");
+      return;
+    }
+    c.classList.add("boot-out");
+    setTimeout(function () {
+      if (c.parentNode) c.parentNode.removeChild(c);
+      document.documentElement.classList.remove("boot-on");
+      if (typeof atualizarRotateTip === "function") atualizarRotateTip();
+    }, 200);
+  };
+  window.__p49BootReady = window.__bootReady;
 
-  // Auto-abertura do Modal Startup + Tela de Boas-Vindas 1-Toque (Mobile Fullscreen/Rotação + Voz IA)
+  applyCwCopy(state.lang || "pt");
+
+  // Auto-abertura do Modal Startup + Cortina Zero-Flash & Roteamento Estrito de Idioma
   if (window.__IS_ROOT && !ehEmbed) {
     if (par.fase !== undefined && par.fase !== "") abrirMontagem4D(Number(par.fase) + 0.5, false, true);
     else if (par.fase4d) abrirMontagem4D(Math.max(0.05, Number(par.fase4d) - 0.05), false, true);
@@ -5934,13 +6516,48 @@
     var semExplicitVista = !par.vista || par.vista === "dentro";
     var hasFaseLink = (par.fase !== undefined && par.fase !== "") || !!par.fase4d;
     var abrirAuto = par.modal !== "0" && !par.prancha && !hasFaseLink && !par.passeio && (par.modal === "1" || semExplicitVista);
-    if (abrirAuto) abrirModal(state.tab || "1", true);
-    else if (par.prancha && PDF_DOCS[par.prancha]) window.abrirPranchaPopup(par.prancha, true);
     var skipWlc = par.modal === "0" || par.passeio === "1" || !!par.prancha || hasFaseLink || par.skipwelcome === "1" || (par.vista && par.vista !== "dentro");
-    if (!skipWlc && el("cinema-welcome")) el("cinema-welcome").hidden = false;
+    var boot = window.__BOOT || {};
+    var rootDireto = boot.root || state.lang === "pt";
+    if (rootDireto || skipWlc) {
+      if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
+      if (state.lang && state.lang !== "pt") {
+        applyLanguage(state.lang, true).then(function () {
+          applyCwCopy(state.lang);
+          renderLangPickers();
+          if (abrirAuto) abrirModal(state.tab || "1", true);
+          else if (par.prancha && PDF_DOCS[par.prancha]) window.abrirPranchaPopup(par.prancha, true);
+          updateCinemaControlsUI();
+          window.__bootReady();
+        });
+      } else {
+        fetchI18nJson("script-pt.json").then(function (sc) { scriptCache.pt = sc; activeScript = sc; renderCinemaSubtitles(getCurrentCinemaKey()); }).catch(function () {});
+        if (abrirAuto) abrirModal(state.tab || "1", true);
+        else if (par.prancha && PDF_DOCS[par.prancha]) window.abrirPranchaPopup(par.prancha, true);
+        updateCinemaControlsUI();
+        window.__bootReady();
+      }
+    } else {
+      if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
+      applyLanguage(state.lang, true).then(function () {
+        if (abrirAuto) abrirModal(state.tab || "1", true);
+        applyCwCopy(state.lang);
+        renderLangPickers();
+        if (!skipWlc && el("cinema-welcome")) el("cinema-welcome").hidden = false;
+        updateCinemaControlsUI();
+        window.__bootReady();
+      });
+    }
     atualizarRotateTip();
-    updateCinemaControlsUI();
     syncUrl(false);
+  } else if (ehEmbed) {
+    if (state.lang && state.lang !== "pt") applyLanguage(state.lang, true);
+  } else {
+    if (state.lang && state.lang !== "pt") {
+      applyLanguage(state.lang, true).then(function () { window.__bootReady(); });
+    } else {
+      window.__bootReady();
+    }
   }
 
   window.__v3d = {
@@ -5995,8 +6612,24 @@
     idPorNome: function (n) { var p = M.pecas.filter(function (q) { return q.n === n; })[0]; return p ? p.id : null; },
     selecionada: function () { return selecionada ? selecionada.id : null; },
     setPinnedCallout: setPinnedCallout,
-    irParaCena: irParaCena
+    irParaCena: irParaCena,
+    v6DynRafActive: function () { return !!v6DynRaf; },
+    workerInspect: function () { return v6Engine && v6Engine.workerInspect ? v6Engine.workerInspect() : null; },
+    soundState: function () { return v6Engine && v6Engine.soundState ? v6Engine.soundState() : null; },
+    camState: function () { return { fov: camP.fov, camKAspect: camKAspect, pos: cam.position.toArray(), target: ctl.target.toArray() }; }
   };
+  window.__p49App = window.__v3d;
+  if (ehEmbed && window.__bootReady) window.__bootReady();
+  if (ehEmbed && window.parent && window.parent !== window) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        try { window.parent.postMessage({ tipo: "v3d-ready" }, "*"); } catch (e) {}
+        if (window.__bootReady) window.__bootReady();
+      });
+    });
+  } else if (ehEmbed) {
+    requestAnimationFrame(function () { if (window.__bootReady) window.__bootReady(); });
+  }
 })();
 </script>
 

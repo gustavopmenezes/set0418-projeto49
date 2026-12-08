@@ -23,7 +23,7 @@
     return Number(v || 0).toFixed(1).replace(".", ",") + "%";
   }
 
-  // ---------- 1. Motor Procedural Web Audio (23 Presets, Opt-In, Zero Externos) ----------
+  // ---------- 1. Motor Procedural Web Audio (Timbres de Obra V6.1, Opt-In, Zero Externos) ----------
   var SfxEngine = {
     enabled: false,
     ctx: null,
@@ -39,6 +39,17 @@
     firedCount: 0,
     lastKeyTs: {},
     rainNodes: null,
+    userMuted: false,
+    primed: false,
+    duck: null,
+    ambGain: null,
+    voxGain: null,
+    loops: {},
+    ambVoices: 0,
+    maxAmbVoices: 5,
+    ambFired: 0,
+    _duckOn: false,
+    _onStop: null,
 
     ensureCtx: function () {
       if (this.ctx) {
@@ -65,8 +76,11 @@
         dly.connect(comp);
       });
       dry.connect(comp);
-      comp.connect(master);
+      var duck = ctx.createGain(); duck.gain.value = 1.0; // ducking da narracao (-9 dB)
+      comp.connect(duck); duck.connect(master);
       master.connect(ctx.destination);
+      var amb = ctx.createGain(); amb.gain.value = 0.55; amb.connect(dry); amb.connect(wetSend);
+      var vox = ctx.createGain(); vox.gain.value = 0.90; vox.connect(dry); vox.connect(wetSend);
 
       // Buffers de ruido gerados por Math.random
       var sr = ctx.sampleRate || 44100;
@@ -84,6 +98,7 @@
 
       this.ctx = ctx; this.comp = comp; this.masterGain = master;
       this.dryBus = dry; this.wetSend = wetSend;
+      this.duck = duck; this.ambGain = amb; this.voxGain = vox;
       this.noiseBuf = nb; this.brownBuf = bb;
       return ctx;
     },
@@ -94,32 +109,70 @@
       }
     },
 
-    toggle: function (forceState) {
+    prime: function () {
+      if (this.userMuted) return false;
+      this.primed = !!this.ensureCtx();
+      return this.primed;
+    },
+
+    toggle: function (forceState, opts) {
+      opts = opts || {};
       this.enabled = forceState !== undefined ? !!forceState : !this.enabled;
+      if (!opts.auto) {
+        this.userMuted = !this.enabled;
+        try { localStorage.setItem("p49_sfx", this.enabled ? "1" : "0"); } catch (e) {}
+      }
       if (this.enabled) {
         try {
-          if (this.ensureCtx()) this.play("sino_marco", { massaKg: 250, bypassThrottle: true });
+          if (this.ensureCtx()) {
+            if (opts.auto) {
+              var t0 = this.ctx.currentTime;
+              this.masterGain.gain.cancelScheduledValues(t0);
+              this.masterGain.gain.setValueAtTime(0.0001, t0);
+              this.masterGain.gain.linearRampToValueAtTime(0.6, t0 + 1.2);
+            } else {
+              this.play("sino_marco", { massaKg: 250, bypassThrottle: true });
+            }
+          } else {
+            this.enabled = false;
+          }
         } catch (e) { this.enabled = false; }
       } else {
         this.stopRain();
+        this.stopLoops();
+        if (typeof this._onStop === "function") this._onStop();
       }
       return this.enabled;
     },
 
-    _canSpawn: function (name, bypass) {
+    setDuck: function (on) {
+      on = !!on;
+      if (!this.ctx || !this.duck || on === this._duckOn) return;
+      this._duckOn = on;
+      var t = this.ctx.currentTime;
+      this.duck.gain.setTargetAtTime(on ? 0.355 : 1.0, t, on ? 0.08 : 0.35);
+      if (this.voxGain) this.voxGain.gain.setTargetAtTime(on ? 0.45 : 0.90, t, on ? 0.08 : 0.35);
+    },
+
+    _canSpawn: function (name, bypass, isAmb, src) {
       if (!this.enabled || !this.ctx) return false;
       if (this.voices >= this.maxVoices) return false;
-      var now = performance.now();
+      if (isAmb && (this.voices >= this.maxVoices - 2 || this.ambVoices >= this.maxAmbVoices)) return false;
+      var now = performance.now(), key = name + (src ? ":" + src : "");
       var minGap = bypass ? 0 : 90;
-      if (this.lastKeyTs[name] && now - this.lastKeyTs[name] < minGap) return false;
-      this.lastKeyTs[name] = now;
+      if (!bypass && this.lastKeyTs[key] && now - this.lastKeyTs[key] < minGap) return false;
+      this.lastKeyTs[key] = now;
       return true;
     },
 
-    _voiceGuard: function (dur) {
+    _voiceGuard: function (dur, isAmb) {
       var self = this;
       self.voices++;
-      setTimeout(function () { if (self.voices > 0) self.voices--; }, Math.ceil((dur + 0.05) * 1000));
+      if (isAmb) self.ambVoices++;
+      setTimeout(function () {
+        if (self.voices > 0) self.voices--;
+        if (isAmb && self.ambVoices > 0) self.ambVoices--;
+      }, Math.ceil((dur + 0.05) * 1000));
     },
 
     play: function (name, opts) {
@@ -127,29 +180,44 @@
       if (!this.enabled) return;
       var ctx = this.ctx;
       if (!ctx) return;
-      if (!this._canSpawn(name, opts.bypassThrottle)) return;
-      var t = ctx.currentTime;
+      var isAmb = opts.bus === "amb";
+      if (!this._canSpawn(name, opts.bypassThrottle, isAmb, opts.src)) return;
+      var t = ctx.currentTime + (opts.when || 0);
       var mKg = Number(opts.massaKg || 400);
-      var gainMul = clamp(0.35 + 0.25 * Math.log10(1 + mKg / 50), 0.30, 1.00) * (opts.gainMul || 1.0);
+      var gainMul = clamp(0.35 + 0.25 * Math.log10(1 + mKg / 50), 0.30, 1.00) * (opts.gainMul || 1.0)
+                  * (opts.distGain !== undefined ? opts.distGain : 1.0);
       var lenM = Number(opts.lengthM || 7.5);
       this.firedCount++;
+      if (isAmb) this.ambFired++;
 
       var out = ctx.createGain();
       out.gain.value = gainMul * 0.45;
-      out.connect(this.dryBus);
-      out.connect(this.wetSend);
+      var dest = out;
+      if (opts.pan && ctx.createStereoPanner) {
+        var pn = ctx.createStereoPanner();
+        pn.pan.value = clamp(opts.pan, -1, 1);
+        out.connect(pn);
+        dest = pn;
+      }
+      if (isAmb && this.ambGain) {
+        dest.connect(this.ambGain);
+      } else {
+        dest.connect(this.dryBus);
+        dest.connect(this.wetSend);
+      }
 
       var self = this;
-      function oscLayer(type, f0, f1, rampDur, atk, peak, dec) {
+      function oscLayer(type, f0, f1, rampDur, atk, peak, dec, startOff) {
         var o = ctx.createOscillator(), g = ctx.createGain();
+        var st = t + (startOff || 0);
         o.type = type;
-        o.frequency.setValueAtTime(Math.max(20, f0), t);
-        if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + (rampDur || dec));
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(peak, t + (atk || 0.004));
-        g.gain.exponentialRampToValueAtTime(0.0001, t + (atk || 0.004) + dec);
+        o.frequency.setValueAtTime(Math.max(20, f0), st);
+        if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), st + (rampDur || dec));
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.linearRampToValueAtTime(peak, st + (atk || 0.004));
+        g.gain.exponentialRampToValueAtTime(0.0001, st + (atk || 0.004) + dec);
         o.connect(g); g.connect(out);
-        o.start(t); o.stop(t + (atk || 0.004) + dec + 0.03);
+        o.start(st); o.stop(st + (atk || 0.004) + dec + 0.03);
       }
       function noiseLayer(brown, filterType, f0, f1, qVal, atk, peak, dec, startOff) {
         var s = ctx.createBufferSource();
@@ -170,7 +238,7 @@
       }
 
       if (name === "estrondo_pesado") {
-        this._voiceGuard(1.0);
+        this._voiceGuard(1.0, isAmb);
         oscLayer("sine", 85, 38, 0.28, 0.004, 0.85, 0.45);
         oscLayer("triangle", 190, 70, 0.18, 0.002, 0.42, 0.22);
         noiseLayer(false, "lowpass", 1800, 220, 0.7, 0.001, 0.48, 0.35);
@@ -178,14 +246,14 @@
         var rts = [1.0, 2.756, 5.404, 8.933], gs = [0.24, 0.12, 0.06, 0.03], ds = [0.85, 0.55, 0.35, 0.22];
         for (var i = 0; i < 4; i++) oscLayer("sine", fBase * rts[i], fBase * rts[i], 0.01, 0.002, gs[i], ds[i]);
       } else if (name === "estrondo_medio") {
-        this._voiceGuard(0.7);
+        this._voiceGuard(0.7, isAmb);
         oscLayer("sine", 110, 50, 0.20, 0.004, 0.68, 0.32);
         noiseLayer(false, "lowpass", 2200, 300, 0.8, 0.001, 0.40, 0.25);
         var fm = 150 * (7.5 / clamp(lenM, 2, 16));
         oscLayer("sine", fm, fm, 0.01, 0.002, 0.20, 0.50);
         oscLayer("sine", fm * 2.756, fm * 2.756, 0.01, 0.002, 0.09, 0.32);
       } else if (name === "clang_leve") {
-        this._voiceGuard(0.42);
+        this._voiceGuard(0.42, isAmb);
         var j = 0.94 + Math.random() * 0.12;
         var fc = 310 * j;
         [1.0, 2.756, 5.404, 8.933].forEach(function (r, idx) {
@@ -193,73 +261,189 @@
         });
         noiseLayer(false, "bandpass", 3200 * j, 2800, 1.2, 0.001, 0.20, 0.05);
       } else if (name === "clang_trilho") {
-        this._voiceGuard(0.85);
+        this._voiceGuard(0.85, isAmb);
         oscLayer("sine", 120, 60, 0.15, 0.003, 0.35, 0.20);
         [1.0, 2.756, 5.404, 8.933].forEach(function (r, idx) {
           oscLayer("sine", 420 * r, 420 * r, 0.01, 0.001, 0.26 * Math.pow(0.66, idx), 0.85 - idx * 0.16);
         });
-      } else if (name === "chave_impacto") {
-        this._voiceGuard(0.45);
-        for (var k = 0; k < 5; k++) {
-          noiseLayer(false, "bandpass", 1800, 1600, 2.0, 0.002, 0.30, 0.045, k * 0.07);
-          oscLayer("triangle", 260, 180, 0.03, 0.002, 0.14, 0.04);
+      } else if (name === "martelo_aco") {
+        this._voiceGuard(0.62, isAmb);
+        var jm = 0.94 + Math.random() * 0.12, fr = (opts.ringHz || 640) * jm;
+        noiseLayer(false, "bandpass", 4200, 3000, 1.4, 0.0005, 0.55, 0.028);
+        oscLayer("triangle", 900, 520, 0.03, 0.001, 0.25, 0.03);
+        [1.0, 2.756, 5.404, 8.933, 13.34].forEach(function (r, idx) {
+          oscLayer("sine", fr * r, fr * r, 0.01, 0.001, [0.30, 0.22, 0.13, 0.07, 0.04][idx], [0.55, 0.42, 0.28, 0.18, 0.12][idx]);
+        });
+        oscLayer("sine", fr * 1.007, fr * 1.007, 0.01, 0.001, 0.16, 0.50);
+      } else if (name === "chave_pneumatica" || name === "chave_impacto") {
+        var nT = opts.n || (3 + Math.floor(Math.random() * 3));
+        this._voiceGuard(0.34 + nT * 0.085, isAmb);
+        noiseLayer(false, "highpass", 5200, 5200, 0.7, 0.01, 0.05, 0.20);
+        for (var b9 = 0; b9 < 9; b9++) noiseLayer(false, "bandpass", 1700, 1700, 2.2, 0.001, 0.16, 0.014, b9 * 0.022);
+        for (var k9 = 0; k9 < nT; k9++) {
+          var o9 = 0.24 + k9 * 0.085;
+          noiseLayer(false, "bandpass", 2300, 1700, 2.5, 0.001, 0.34, 0.035, o9);
+          oscLayer("triangle", 310, 200, 0.035, 0.001, 0.18, 0.04, o9);
+          oscLayer("sine", 2850, 2850, 0.01, 0.001, 0.06, 0.06, o9);
         }
       } else if (name === "catraca") {
-        this._voiceGuard(0.25);
+        this._voiceGuard(0.25, isAmb);
         for (var q = 0; q < 3; q++) noiseLayer(false, "highpass", 2400, 2400, 1.0, 0.001, 0.22, 0.03, q * 0.06);
-      } else if (name === "parafusadeira") {
-        this._voiceGuard(0.28);
-        oscLayer("sawtooth", 440, 620, 0.18, 0.01, 0.14, 0.20);
-        noiseLayer(false, "bandpass", 2600, 3200, 1.8, 0.005, 0.14, 0.18);
+      } else if (name === "furadeira_telha" || name === "parafusadeira") {
+        this._voiceGuard(0.78, isAmb);
+        (function () {
+          var o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+          var lfo = ctx.createOscillator(), lg = ctx.createGain(), g2 = ctx.createGain();
+          var f = 1450 * (0.92 + Math.random() * 0.16);
+          o.type = "sawtooth"; o2.type = "sine"; lp.type = "lowpass"; lp.frequency.value = 3800; g2.gain.value = 0.3;
+          [[o, 1], [o2, 2.02]].forEach(function (p) {
+            p[0].frequency.setValueAtTime(380 * p[1], t);
+            p[0].frequency.exponentialRampToValueAtTime(f * p[1], t + 0.16);
+            p[0].frequency.setValueAtTime(f * p[1], t + 0.54);
+            p[0].frequency.exponentialRampToValueAtTime(500 * p[1], t + 0.64);
+          });
+          lfo.frequency.value = 31; lg.gain.value = 18; lfo.connect(lg); lg.connect(o.frequency);
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.11, t + 0.03);
+          g.gain.setValueAtTime(0.11, t + 0.56); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.66);
+          o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(out);
+          [o, o2, lfo].forEach(function (nd) { nd.start(t); nd.stop(t + 0.70); });
+        })();
+        noiseLayer(false, "bandpass", 3400, 3000, 3.0, 0.02, 0.09, 0.30, 0.20);
+        for (var q9 = 0; q9 < 3; q9++) noiseLayer(false, "highpass", 2600, 2600, 1.0, 0.001, 0.16, 0.022, 0.60 + q9 * 0.045);
+      } else if (name === "martelete") {
+        this._voiceGuard(1.0, isAmb);
+        for (var m9 = 0; m9 < 18; m9++) noiseLayer(false, "lowpass", 1100, 500, 0.8, 0.001, 0.22, 0.024, m9 * 0.05);
+        oscLayer("square", 27, 27, 0.01, 0.02, 0.07, 0.86);
+      } else if (name === "solda_arco") {
+        var dA = opts.dur || 1.0;
+        this._voiceGuard(dA + 0.1, isAmb);
+        for (var s9 = 0; s9 < 12; s9++) {
+          noiseLayer(false, "bandpass", 3800 + Math.random() * 2600, 3200, 1.2, 0.001, 0.10 + Math.random() * 0.08, 0.03 + Math.random() * 0.05, Math.random() * dA);
+        }
+        oscLayer("sawtooth", 120, 120, 0.01, 0.02, 0.035, dA);
+      } else if (name === "cascalho") {
+        this._voiceGuard(0.25, isAmb);
+        noiseLayer(true, "bandpass", 700, 1500, 1.2, 0.002, 0.30, 0.05);
+        for (var c9 = 0; c9 < 4; c9++) noiseLayer(false, "highpass", 2500, 2500, 1.0, 0.001, 0.10, 0.012, 0.02 + Math.random() * 0.16);
       } else if (name === "motor_diesel") {
-        this._voiceGuard(0.45);
+        this._voiceGuard(0.45, isAmb);
         oscLayer("sawtooth", 58, 74, 0.25, 0.03, 0.18, 0.34);
         noiseLayer(true, "lowpass", 280, 180, 0.9, 0.03, 0.20, 0.36);
       } else if (name === "betoneira_tambor") {
-        this._voiceGuard(0.42);
+        this._voiceGuard(0.42, isAmb);
         noiseLayer(true, "bandpass", 220, 160, 1.1, 0.04, 0.28, 0.35);
       } else if (name === "concreto_lancamento") {
-        this._voiceGuard(0.40);
+        this._voiceGuard(0.40, isAmb);
         noiseLayer(true, "lowpass", 650, 240, 0.8, 0.02, 0.34, 0.32);
       } else if (name === "vibrador") {
-        this._voiceGuard(0.32);
+        this._voiceGuard(0.32, isAmb);
         oscLayer("sawtooth", 145, 142, 0.25, 0.01, 0.16, 0.26);
       } else if (name === "re_bip") {
-        this._voiceGuard(0.24);
-        oscLayer("square", 1240, 1240, 0.01, 0.005, 0.11, 0.14);
+        var nB = Math.max(1, opts.n || 1), ON = 0.32, OFF = 0.36, durB = nB * (ON + OFF);
+        this._voiceGuard(durB, isAmb);
+        (function () {
+          var oq = ctx.createOscillator(), os = ctx.createOscillator(), gq = ctx.createGain(), gs = ctx.createGain();
+          var bp = ctx.createBiquadFilter(), g = ctx.createGain();
+          oq.type = "square"; os.type = "sine"; oq.frequency.value = 1050; os.frequency.value = 1050;
+          gq.gain.value = 0.4; gs.gain.value = 0.6;
+          bp.type = "bandpass"; bp.frequency.value = 1050; bp.Q.value = 6;
+          oq.connect(gq); gq.connect(bp); os.connect(gs); gs.connect(bp); bp.connect(g); g.connect(out);
+          g.gain.setValueAtTime(0.0001, t);
+          for (var ib = 0; ib < nB; ib++) {
+            var a = t + ib * (ON + OFF);
+            g.gain.setValueAtTime(0.0001, a);
+            g.gain.linearRampToValueAtTime(0.16, a + 0.008);
+            g.gain.setValueAtTime(0.16, a + ON - 0.025);
+            g.gain.linearRampToValueAtTime(0.0001, a + ON);
+          }
+          oq.start(t); os.start(t); oq.stop(t + durB + 0.02); os.stop(t + durB + 0.02);
+        })();
       } else if (name === "motor_eletrico") {
-        this._voiceGuard(0.45);
+        this._voiceGuard(0.45, isAmb);
         oscLayer("sine", 320, 480, 0.35, 0.02, 0.14, 0.35);
       } else if (name === "encaixe_pvc") {
-        this._voiceGuard(0.22);
+        this._voiceGuard(0.22, isAmb);
         oscLayer("sine", 240, 110, 0.12, 0.002, 0.30, 0.14);
       } else if (name === "colher_pedreiro") {
-        this._voiceGuard(0.20);
+        this._voiceGuard(0.20, isAmb);
         noiseLayer(false, "bandpass", 1950, 1500, 1.5, 0.002, 0.20, 0.08);
       } else if (name === "teclado_mouse") {
-        this._voiceGuard(0.12);
+        this._voiceGuard(0.12, isAmb);
         noiseLayer(false, "highpass", 3400, 3400, 1.2, 0.001, 0.18, 0.03);
       } else if (name === "carimbo") {
-        this._voiceGuard(0.22);
+        this._voiceGuard(0.22, isAmb);
         oscLayer("sine", 140, 55, 0.09, 0.002, 0.42, 0.12);
         noiseLayer(false, "bandpass", 1200, 500, 1.0, 0.002, 0.22, 0.09);
       } else if (name === "sino_marco") {
-        this._voiceGuard(0.95);
+        this._voiceGuard(0.95, isAmb);
         [660, 1188, 1716].forEach(function (fh, idx) {
           oscLayer("sine", fh, fh, 0.01, 0.004, 0.22 * Math.pow(0.45, idx), 0.75 - idx * 0.18);
         });
       } else if (name === "moeda") {
         // Duas parciais simultaneas sem melodia protegida
-        this._voiceGuard(0.22);
+        this._voiceGuard(0.22, isAmb);
         oscLayer("sine", 2093, 2093, 0.01, 0.003, 0.16, 0.16);
         oscLayer("sine", 3410, 3410, 0.01, 0.003, 0.08, 0.12);
       } else if (name === "trovao_distante") {
-        this._voiceGuard(2.4);
+        this._voiceGuard(2.4, isAmb);
         noiseLayer(true, "lowpass", 220, 70, 0.9, 0.12, 0.55, 2.2);
       } else {
-        this._voiceGuard(0.25);
+        this._voiceGuard(0.25, isAmb);
         oscLayer("triangle", 280, 110, 0.12, 0.003, 0.24, 0.15);
       }
+    },
+
+    setLoop: function (name, on, level) {
+      var ctx = this.ctx; if (!ctx) return;
+      if (!this.enabled) on = false;
+      var L = this.loops[name];
+      if (!on) {
+        if (L) {
+          try { L.g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.15); L.nodes.forEach(function (nd) { nd.stop(ctx.currentTime + 0.7); }); } catch (e) {}
+          delete this.loops[name];
+        }
+        return;
+      }
+      if (!L) {
+        var self = this, g = ctx.createGain(), nodes = [];
+        g.gain.value = 0.0001;
+        g.connect(this.ambGain || this.dryBus);
+        var src = function () { var s = ctx.createBufferSource(); s.buffer = self.brownBuf; s.loop = true; nodes.push(s); return s; };
+        var osc = function (type, f) { var o = ctx.createOscillator(); o.type = type; o.frequency.value = f; nodes.push(o); return o; };
+        var flt = function (type, f, q) { var b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
+        var am = function (rate, depth, base) {
+          var v = ctx.createGain(); v.gain.value = base;
+          var l = osc("sine", rate), lg = ctx.createGain(); lg.gain.value = depth; l.connect(lg); lg.connect(v.gain);
+          return v;
+        };
+        var mixTo = function (node, gainV, dest) { var gg = ctx.createGain(); gg.gain.value = gainV; node.connect(gg); gg.connect(dest); };
+        if (name === "betoneira") {
+          var v1 = am(0.47, 0.42, 0.58);
+          var f1 = flt("lowpass", 190, 0.8); src().connect(f1); f1.connect(v1);
+          var f2 = flt("bandpass", 420, 0.8); src().connect(f2); mixTo(f2, 0.35, v1);
+          var fd = flt("lowpass", 140); osc("sawtooth", 31).connect(fd); mixTo(fd, 0.30, g);
+          v1.connect(g);
+        } else if (name === "perfuratriz") {
+          var v2 = am(3.1, 0.45, 0.55);
+          var fa = flt("lowpass", 220, 0.9); osc("sawtooth", 46).connect(fa); mixTo(osc("square", 23), 0.5, fa); fa.connect(v2);
+          var f3 = flt("bandpass", 900, 0.9); src().connect(f3); mixTo(f3, 0.5, v2);
+          v2.connect(g);
+        } else {
+          var v3 = am(11, 0.25, 0.75);
+          var f4 = flt("lowpass", 160); osc("sawtooth", 34).connect(f4); f4.connect(v3);
+          var f5 = flt("lowpass", 240); src().connect(f5); mixTo(f5, 0.4, v3);
+          v3.connect(g);
+        }
+        nodes.forEach(function (nd) { nd.start(ctx.currentTime); });
+        L = this.loops[name] = { g: g, nodes: nodes, last: -1 };
+      }
+      var lv = clamp(level, 0, 0.5);
+      if (Math.abs(lv - L.last) > 0.01) { L.last = lv; L.g.gain.setTargetAtTime(lv, ctx.currentTime, 0.25); }
+    },
+
+    stopLoops: function () {
+      var self = this;
+      Object.keys(this.loops).forEach(function (k) { self.setLoop(k, false); });
     },
 
     updateRain: function (active, intensityMmH) {
@@ -301,6 +485,7 @@
       var X0 = ctx.X0, X1 = ctx.X1, Y0 = ctx.Y0, Y1 = ctx.Y1;
       var Y_MID = (Y0 + Y1) * 0.5;
       var isMob = !!ctx.isMobile();
+      SfxEngine.maxAmbVoices = isMob ? 3 : 5;
 
       // Lookup rapido de grupos e pecas do MODELO (1.369 pecas em bijection 1-a-1)
       var pieceMetaById = {};
@@ -328,6 +513,37 @@
           allPieces.push(rec);
         });
       });
+
+      allPieces.forEach(function (r) {
+        var dx = r.x1 - r.x0, dy = r.y1 - r.y0, dz = r.z1 - r.z0;
+        r.axis = dx >= dy ? "x" : "y";
+        r.noSeat = (/fechament/i.test(r.g.nome || "")) || dz >= 2500 || Math.min(dx, dy) >= 700 || Math.max(dx, dy) < 900;
+      });
+      function seatZ(r, y) {
+        if (r.axis === "x") return r.z1;
+        var dy = Math.max(1, r.y1 - r.y0), sec = clamp((r.z1 - r.z0) - 0.09917 * dy, 50, 220);
+        var u = clamp(r.cy < Y_MID ? (y - r.y0) / dy : (r.y1 - y) / dy, 0, 1);
+        return r.z0 + sec + (r.z1 - r.z0 - sec) * u;
+      }
+      function topPieceAt(x, y, zMin, zMax) {
+        var best = null, bz = -1e9;
+        for (var i = 0; i < allPieces.length; i++) {
+          var r = allPieces[i];
+          if (r.lastState !== 2 || r.noSeat) continue;
+          if (x < r.x0 - 150 || x > r.x1 + 150 || y < r.y0 - 150 || y > r.y1 + 150) continue;
+          var z = seatZ(r, y);
+          if (z < zMin || z > zMax) continue;
+          if (z > bz) { bz = z; best = r; }
+        }
+        return best;
+      }
+      function pilarAt(x, y) {
+        for (var i = 0; i < allPieces.length; i++) {
+          var r = allPieces[i];
+          if (r.p.g === 0 && r.lastState === 2 && Math.abs(r.cx - x) < 450 && Math.abs(r.cy - y) < 450) return r;
+        }
+        return null;
+      }
 
       var bayById = {};
       ((SCHED.canteiro && SCHED.canteiro.baias) || []).forEach(function (b) { bayById[b.id] = b; });
@@ -643,7 +859,9 @@
       v6Root.add(craneCable);
       var craneHook = mkBox(v6Root, 340, 240, 340, 0, 0, 4000, mCraneYel);
 
-      // Caminhao Munck (patio -> guindaste) + 2 Plataformas Elevatorias NR-35
+      function noRay() {}
+
+      // Caminhao Munck (patio -> guindaste) + 2 PEMTs NBR 16776 / NR-18 (guarda-corpo duplo + rodape + ancoragem)
       var munckGroup = new THREE.Group(); munckGroup.visible = false; v6Root.add(munckGroup);
       mkBox(munckGroup, 6200, 2200, 420, 0, 0, 820, mTruckDk);
       mkBox(munckGroup, 1800, 2150, 1750, 2100, 0, 1620, mCont1);
@@ -656,54 +874,337 @@
         mkBox(lg, 2200, 1180, 520, 0, 0, 280, mTruckDk);
         var mast = mkBox(lg, 360, 360, 4000, 0, 0, 2200, mCraneYel);
         var cage = new THREE.Group(); cage.position.set(0, 0, 4200);
-        mkBox(cage, 2100, 1100, 120, 0, 0, 0, mTruckDk);
-        mkBox(cage, 2100, 60, 1050, 0, 520, 525, mCraneYel);
-        mkBox(cage, 2100, 60, 1050, 0, -520, 525, mCraneYel);
+        mkBox(cage, 2100, 1100, 120, 0, 0, 0, mTruckDk);              // piso antiderrapante
+        mkBox(cage, 2100, 45, 150, 0, 525, 120, mCraneYel);            // rodape NR-18 150 mm
+        mkBox(cage, 2100, 45, 150, 0, -525, 120, mCraneYel);
+        mkBox(cage, 45, 1100, 150, 1025, 0, 120, mCraneYel);
+        mkBox(cage, 45, 1100, 150, -1025, 0, 120, mCraneYel);
+        mkBox(cage, 2100, 55, 55, 0, 525, 550, mCraneYel);             // travessao intermediario
+        mkBox(cage, 2100, 55, 55, 0, -525, 550, mCraneYel);
+        mkBox(cage, 2100, 65, 65, 0, 525, 1100, mCraneYel);            // guarda-corpo superior 1,10 m
+        mkBox(cage, 2100, 65, 65, 0, -525, 1100, mCraneYel);
+        mkBox(cage, 65, 1100, 65, 1025, 0, 1100, mCraneYel);
+        mkBox(cage, 65, 1100, 65, -1025, 0, 1100, mCraneYel);
+        [[-1025, -525], [-1025, 525], [1025, -525], [1025, 525]].forEach(function (cp) {
+          mkBox(cage, 55, 55, 1100, cp[0], cp[1], 560, mCraneYel);
+        });
         lg.add(cage);
         liftsGroup.add(lg);
         liftPlatforms.push({ grp: lg, mast: mast, cage: cage });
+      }
+
+      // Perfuratriz de fundacao (F0.03)
+      var augerGroup = new THREE.Group(); augerGroup.visible = false; v6Root.add(augerGroup);
+      mkBox(augerGroup, 2600, 1500, 700, -1900, 0, 650, mTruckDk);
+      mkBox(augerGroup, 1300, 1300, 1300, -2100, 0, 1650, mCraneYel);
+      mkBox(augerGroup, 260, 260, 5200, -500, 0, 2900, mCraneYel);
+      var augerBit = new THREE.Mesh(gCyl, mTruckDk);
+      augerBit.scale.set(170, 2600, 170); augerBit.rotation.x = Math.PI / 2; augerBit.position.set(0, 0, 700); augerBit.raycast = noRay;
+      augerGroup.add(augerBit);
+      [-0.3, 0, 0.3].forEach(function (yy) { var fl = mkBox(augerBit, 2.2, 0.03, 0.5, 0, yy, 0, mCraneYel); fl.rotation.y = yy * 3; });
+
+      // Sistemas de Seguranca NR-18 / NR-35 / NR-17 / NR-11: Linha de vida, Rede de protecao, Andaime acesso, Passarelas e Cones
+      var lifelinesGroup = new THREE.Group(); lifelinesGroup.visible = false; v6Root.add(lifelinesGroup);
+      var mSteelLine = new THREE.LineBasicMaterial({ color: 0xfde047 });
+      var llPts = [0, 560, 9750, 60000, 560, 9750, 0, Y1 - 560, 9750, 60000, Y1 - 560, 9750];
+      var llGeo = new THREE.BufferGeometry(); llGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(llPts), 3));
+      var llSeg = new THREE.LineSegments(llGeo, mSteelLine); llSeg.raycast = noRay; lifelinesGroup.add(llSeg);
+      var ridgeLineGroup = new THREE.Group(); ridgeLineGroup.visible = false; lifelinesGroup.add(ridgeLineGroup);
+      var rPts = [0, Y_MID, 13200, 60000, Y_MID, 13200];
+      var rGeo = new THREE.BufferGeometry(); rGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(rPts), 3));
+      var rSeg = new THREE.LineSegments(rGeo, mSteelLine); rSeg.raycast = noRay; ridgeLineGroup.add(rSeg);
+      for (var xi = 0; xi <= 60000; xi += 7500) {
+        mkBox(lifelinesGroup, 75, 75, 1150, xi, 560, 9180, mCraneYel);
+        mkBox(lifelinesGroup, 75, 75, 1150, xi, Y1 - 560, 9180, mCraneYel);
+        mkBox(ridgeLineGroup, 75, 75, 1100, xi, Y_MID, 12650, mCraneYel);
+      }
+
+      var safetyNetGroup = new THREE.Group(); safetyNetGroup.visible = false; v6Root.add(safetyNetGroup);
+      var mSafetyNet = new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.25, depthWrite: false });
+      var safetyNetMesh = mkBox(safetyNetGroup, 15000, Y1 - 1200, 20, 7500, Y_MID, 9650, mSafetyNet);
+
+      var scaffoldGroup = new THREE.Group(); scaffoldGroup.visible = false; v6Root.add(scaffoldGroup);
+      var mScafSteel = new THREE.MeshLambertMaterial({ color: 0x64748b });
+      [[-1100, -1100], [1100, -1100], [-1100, 1100], [1100, 1100]].forEach(function (sp) {
+        mkBox(scaffoldGroup, 95, 95, 10400, sp[0], sp[1], 5200, mScafSteel);
+      });
+      for (var shz = 2000; shz <= 10000; shz += 2000) {
+        mkBox(scaffoldGroup, 2240, 2240, 65, 0, 0, shz, mTruckDk);
+        mkBox(scaffoldGroup, 2240, 60, 60, 0, 1100, shz + 550, mCraneYel);
+        mkBox(scaffoldGroup, 2240, 60, 60, 0, -1100, shz + 550, mCraneYel);
+        mkBox(scaffoldGroup, 2240, 60, 150, 0, -1100, shz + 100, mCraneYel);
+      }
+
+      var crawlBoardsGroup = new THREE.Group(); crawlBoardsGroup.visible = false; v6Root.add(crawlBoardsGroup);
+      var mAlumWalk = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+      var cbL = mkBox(crawlBoardsGroup, 650, 7600, 55, 0, 4340, 11640, mAlumWalk); cbL.rotation.x = +0.0989;
+      var cbR = mkBox(crawlBoardsGroup, 650, 7600, 55, 0, 12280, 11640, mAlumWalk); cbR.rotation.x = -0.0989;
+
+      var conesGroup = new THREE.Group(); conesGroup.visible = false; v6Root.add(conesGroup);
+      var mConeOrg = new THREE.MeshLambertMaterial({ color: 0xea580c });
+      for (var ci = 0; ci < 8; ci++) {
+        var angC = (ci / 8) * Math.PI * 2;
+        mkBox(conesGroup, 320, 320, 680, Math.cos(angC) * 4800, Math.sin(angC) * 4800, 340, mConeOrg);
       }
 
       // 3E. Estais provisorios (laranja) + Laser alinhamento F5.ALINHA + Gabarito ponte
       var guysGroup = new THREE.Group(); guysGroup.visible = false; v6Root.add(guysGroup);
       var guysGeo = new THREE.BufferGeometry();
       var guyLines = new THREE.LineSegments(guysGeo, new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 }));
-      guyLines.raycast = function () {};
+      guyLines.raycast = noRay;
       guysGroup.add(guyLines);
 
       var laserGroup = new THREE.Group(); laserGroup.visible = false; v6Root.add(laserGroup);
       var mLaser = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
       mkBox(laserGroup, 60600, 16620, 14, 30000, 8310, 8605, mLaser);
 
-      // 3F. Equipe 8 Operarios (CAPACETE BRANCO #f8fafc) + 1 Engenheiro de Calhas e Goteiras (CAPACETE AZUL #1d4ed8)
+      // 3F. Equipe 8 operarios articulados (CAPACETE BRANCO #f8fafc) + Engenheiros escritorio + Talabartes NR-35
       var workersV6Group = new THREE.Group(); workersV6Group.visible = false; v6Root.add(workersV6Group);
       var whiteWorkers = [];
-      (function () {
-        var gHd = new THREE.SphereGeometry(110, 10, 8);
-        var gHl = new THREE.SphereGeometry(132, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55);
-        var mSkin = new THREE.MeshLambertMaterial({ color: 0xd9b596 });
-        var mShirt = new THREE.MeshLambertMaterial({ color: 0x475569 });
-        var mPants = new THREE.MeshLambertMaterial({ color: 0x1e293b });
-        var mVest = new THREE.MeshLambertMaterial({ color: 0xf97316 });
-        var mReflect = new THREE.MeshLambertMaterial({ color: 0xe5e7eb });
-        var mHatWhite = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
-        for (var wi = 0; wi < 8; wi++) {
-          var wg = new THREE.Group();
-          mkBox(wg, 115, 115, 760, 0, 85, 380, mPants);
-          mkBox(wg, 115, 115, 760, 0, -85, 380, mPants);
-          mkBox(wg, 215, 340, 520, 0, 0, 1020, mShirt);
-          mkBox(wg, 230, 352, 340, 0, 0, 1020, mVest);
-          mkBox(wg, 236, 358, 45, 0, 0, 960, mReflect);
-          var lArm = new THREE.Group(); lArm.position.set(0, 215, 1240); lArm.add(mkBox(lArm, 95, 95, 450, 0, 0, -210, mShirt)); wg.add(lArm);
-          var rArm = new THREE.Group(); rArm.position.set(0, -215, 1240); rArm.add(mkBox(rArm, 95, 95, 450, 0, 0, -210, mShirt)); wg.add(rArm);
-          var hd = new THREE.Mesh(gHd, mSkin); hd.position.set(0, 0, 1460); hd.raycast = function () {};
-          var hl = new THREE.Mesh(gHl, mHatWhite); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0, 1490); hl.raycast = function () {};
-          hl.userData.hatColorHex = "#f8fafc";
-          wg.add(hd, hl);
-          workersV6Group.add(wg);
-          whiteWorkers.push({ grp: wg, lArm: lArm, rArm: rArm, phase: wi * 0.92, hatHex: "#f8fafc" });
+      var WK_HIP_Z = 800, WK_THIGH = 400, WK_SHIN = 400, WK_SCALE = isMob ? 1.25 : 1.0;
+      var WK_SEAT_DROP = (WK_HIP_Z - 70) * WK_SCALE;
+      var wkMats = {
+        skin: new THREE.MeshLambertMaterial({ color: 0xd9b596 }), shirt: new THREE.MeshLambertMaterial({ color: 0x475569 }),
+        pants: new THREE.MeshLambertMaterial({ color: 0x1e293b }), vest: new THREE.MeshLambertMaterial({ color: 0xf97316 }),
+        reflect: new THREE.MeshLambertMaterial({ color: 0xe5e7eb }), hatWhite: new THREE.MeshLambertMaterial({ color: 0xf8fafc }),
+        harness: new THREE.MeshLambertMaterial({ color: 0xfacc15 }), steel: new THREE.MeshLambertMaterial({ color: 0x94a3b8 }),
+        steelDk: new THREE.MeshLambertMaterial({ color: 0x475569 }), wood: new THREE.MeshLambertMaterial({ color: 0x92400e }),
+        toolYel: new THREE.MeshLambertMaterial({ color: 0xf59e0b }), boot: new THREE.MeshLambertMaterial({ color: 0x111827 }),
+        glove: new THREE.MeshLambertMaterial({ color: 0xfbbf24 }), visor: new THREE.MeshLambertMaterial({ color: 0x0f172a }),
+        tip: new THREE.MeshBasicMaterial({ color: 0xfef9c3 })
+      };
+      var wkHeadGeo = new THREE.SphereGeometry(110, 10, 8);
+      var wkHatGeo = new THREE.SphereGeometry(132, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55);
+
+      function buildWorker(wi, mats, semCapacete) {
+        var wg = new THREE.Group();
+        var upper = new THREE.Group(); upper.position.set(0, 0, WK_HIP_Z); wg.add(upper);
+        mkBox(upper, 215, 340, 520, 0, 0, 220, mats.shirt);
+        mkBox(upper, 230, 352, 340, 0, 0, 220, mats.vest);
+        if (!isMob) mkBox(upper, 236, 358, 45, 0, 0, 160, mats.reflect);
+        if (!semCapacete) {
+          mkBox(upper, 240, 362, 60, 0, 0, 30, mats.harness);
+          if (!isMob) {
+            mkBox(upper, 30, 40, 470, 119, 95, 235, mats.harness);
+            mkBox(upper, 30, 40, 470, 119, -95, 235, mats.harness);
+            mkBox(upper, 30, 300, 40, -119, 0, 330, mats.harness);
+          }
         }
-      })();
+        var dring = mkBox(upper, 40, 60, 60, -135, 0, 400, mats.steel);
+        var hd = new THREE.Mesh(wkHeadGeo, mats.skin); hd.position.set(0, 0, 660); hd.raycast = noRay; upper.add(hd);
+        if (!semCapacete) {
+          var hl = new THREE.Mesh(wkHatGeo, mats.hatWhite); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0, 690); hl.raycast = noRay;
+          hl.userData.hatColorHex = "#f8fafc";
+          upper.add(hl);
+        }
+        var visor = mkBox(upper, 60, 230, 200, 135, 0, 650, mats.visor); visor.visible = false;
+        function arm(s) {
+          var sh = new THREE.Group(); sh.position.set(0, 215 * s, 440); upper.add(sh);
+          mkBox(sh, 95, 95, 260, 0, 0, -130, mats.shirt);
+          var el = new THREE.Group(); el.position.set(0, 0, -260); sh.add(el);
+          mkBox(el, 85, 85, 240, 0, 0, -120, mats.shirt);
+          mkBox(el, 92, 92, 80, 0, 0, -270, mats.glove);
+          return { sh: sh, el: el };
+        }
+        function leg(s) {
+          var yaw = new THREE.Group(); yaw.position.set(0, 85 * s, WK_HIP_Z); wg.add(yaw);
+          var th = new THREE.Group(); yaw.add(th);
+          mkBox(th, 120, 120, WK_THIGH, 0, 0, -WK_THIGH / 2, mats.pants);
+          var sn = new THREE.Group(); sn.position.set(0, 0, -WK_THIGH); th.add(sn);
+          mkBox(sn, 105, 105, WK_SHIN - 60, 0, 0, -(WK_SHIN - 60) / 2, mats.pants);
+          mkBox(sn, 240, 120, 90, 55, 0, -WK_SHIN + 45, mats.boot);
+          return { yaw: yaw, th: th, sn: sn };
+        }
+        var aL = arm(1), aR = arm(-1), lL = leg(1), lR = leg(-1);
+        var hand = new THREE.Group(); hand.position.set(0, 0, -300); aR.el.add(hand);
+        function tool(build) { var g = new THREE.Group(); build(g); g.visible = false; hand.add(g); return g; }
+        var tools = {
+          chave: tool(function (g) { mkBox(g, 300, 40, 28, 150, 0, 0, mats.steel); mkBox(g, 70, 90, 28, 320, 0, 0, mats.steel); }),
+          martelo: tool(function (g) { mkBox(g, 320, 32, 32, 160, 0, 0, mats.wood); mkBox(g, 56, 56, 120, 320, 0, 0, mats.steelDk); }),
+          tocha: tool(function (g) { mkBox(g, 220, 36, 36, 110, 0, 0, mats.steelDk); mkBox(g, 60, 24, 24, 250, 0, 0, mats.tip); }),
+          parafusadeira: tool(function (g) { mkBox(g, 200, 60, 70, 100, 0, 30, mats.toolYel); mkBox(g, 60, 55, 150, 20, 0, -60, mats.steelDk); mkBox(g, 90, 14, 14, 245, 0, 30, mats.steel); }),
+          martelete: tool(function (g) { mkBox(g, 140, 140, 520, 0, 0, -260, mats.toolYel); mkBox(g, 40, 40, 380, 0, 0, -700, mats.steel); })
+        };
+        wg.scale.setScalar(WK_SCALE);
+        return {
+          idx: wi, grp: wg, upper: upper, lArm: aL.sh, rArm: aR.sh, lEl: aL.el, rEl: aR.el, legL: lL, legR: lR,
+          hand: hand, tools: tools, visor: visor, dring: dring,
+          phase: wi * 0.92, hatHex: semCapacete ? null : "#f8fafc",
+          pose: null, nextEvt: 0, strikeT0: -9, strikesLeft: 0, arcUntil: 0, sparkAt: null
+        };
+      }
+      for (var wi = 0; wi < 8; wi++) {
+        var wkNew = buildWorker(wi, wkMats, false);
+        workersV6Group.add(wkNew.grp);
+        whiteWorkers.push(wkNew);
+      }
+      var lanyardPos = new Float32Array(8 * 6);
+      var lanyardGeo = new THREE.BufferGeometry();
+      lanyardGeo.setAttribute("position", new THREE.BufferAttribute(lanyardPos, 3));
+      var lanyardLines = new THREE.LineSegments(lanyardGeo, new THREE.LineBasicMaterial({ color: 0xfde047 }));
+      lanyardLines.frustumCulled = false; lanyardLines.raycast = noRay;
+      workersV6Group.add(lanyardLines);
+
+      var officePeople = [];
+      var mEngShirt = new THREE.MeshLambertMaterial({ color: 0xe5e7eb });
+      [-2600, 0, 2600].forEach(function (dx, i) {
+        var engMats = {}; Object.keys(wkMats).forEach(function (k) { engMats[k] = wkMats[k]; });
+        engMats.shirt = mEngShirt; engMats.vest = mEngShirt; engMats.reflect = mEngShirt;
+        var eg = buildWorker(100 + i, engMats, true);
+        mkBox(officeGroup, 450, 450, 450, dx, 1250, 285, mDesk);
+        eg.grp.position.set(dx, 1250, 120 + 450 - WK_SEAT_DROP);
+        eg.grp.rotation.z = Math.PI / 2;
+        eg.pose = { mode: "banco", task: "teclado" };
+        officeGroup.add(eg.grp);
+        officePeople.push(eg);
+      });
+
+      function animateWorker(wk, t) {
+        var ps = wk.pose; if (!ps) return;
+        var ph = wk.phase, s1 = Math.sin(t * 3.46 + ph), s2 = Math.sin(t * 3.46 + ph + 2.67);
+        var L = wk.legL, R = wk.legR, sit = ps.mode === "sela" || ps.mode === "banco";
+        if (sit) {
+          var sp = ps.mode === "sela" ? 0.55 : 0.10, th = ps.mode === "sela" ? -1.48 : -1.50, am = ps.mode === "sela" ? 0.36 : 0.42;
+          L.yaw.rotation.z = sp; R.yaw.rotation.z = -sp;
+          L.th.rotation.y = th; R.th.rotation.y = th;
+          L.sn.rotation.y = -th + am * s1; R.sn.rotation.y = -th + am * s2;
+          wk.upper.rotation.y = ps.mode === "sela" ? 0.16 + 0.03 * Math.sin(t * 1.3 + ph) : 0.12;
+        } else if (ps.mode === "andar") {
+          var w = Math.sin(t * 7.5 + ph);
+          L.yaw.rotation.z = 0; R.yaw.rotation.z = 0;
+          L.th.rotation.y = 0.55 * w; R.th.rotation.y = -0.55 * w;
+          L.sn.rotation.y = 0.9 * Math.max(0, -w); R.sn.rotation.y = 0.9 * Math.max(0, w);
+          wk.upper.rotation.y = 0.05;
+        } else {
+          L.yaw.rotation.z = 0; R.yaw.rotation.z = 0; L.th.rotation.y = 0; R.th.rotation.y = 0; L.sn.rotation.y = 0; R.sn.rotation.y = 0;
+          wk.upper.rotation.y = ps.task === "martelete" ? 0.22 : 0.04;
+        }
+        var k = t - wk.strikeT0, task = ps.task, sh = 0, el = 0, shL = sit ? -0.40 : 0, elL = sit ? -0.60 : 0;
+        if (task === "chave") { sh = -0.55; el = -0.90 + (k < 0.67 ? 0.06 * Math.sin(k * 280) * (k < 0.24 ? 0.4 : 1) : 0); }
+        else if (task === "martelo") {
+          var u = clamp(k / 0.42, 0, 1);
+          if (u < 0.55) { var e1 = smoothstep(u / 0.55); sh = lerp(-0.50, -2.10, e1); el = lerp(-0.90, -1.50, e1); }
+          else if (u < 0.65) { var e2 = (u - 0.55) / 0.10; sh = lerp(-2.10, -0.45, e2); el = lerp(-1.50, -0.50, e2); }
+          else { var e3 = smoothstep((u - 0.65) / 0.35); sh = lerp(-0.45, -0.50, e3); el = lerp(-0.50, -0.90, e3); }
+        }
+        else if (task === "tocha") { sh = -0.75 + 0.02 * Math.sin(t * 40); el = -0.70; }
+        else if (task === "parafusadeira") { sh = -0.90 + (k < 0.7 ? 0.12 * Math.sin(Math.PI * k / 0.7) : 0); el = -0.60; }
+        else if (task === "martelete") { sh = -0.50; el = -0.30; shL = sh; elL = el; }
+        else if (task === "sinal") { sh = -2.60 + 0.35 * Math.sin(t * 2.2); el = -0.30; }
+        else if (task === "cabo") { sh = -1.30; el = -0.40 + 0.10 * Math.sin(t * 1.7 + ph); shL = sh; elL = el; }
+        else if (task === "teclado") { sh = -0.90; el = -0.90 + 0.05 * Math.sin(t * 11 + ph); shL = sh; elL = -0.90 + 0.05 * Math.sin(t * 11 + ph + 1.6); }
+        wk.rArm.rotation.y = sh; wk.rEl.rotation.y = el; wk.lArm.rotation.y = shL; wk.lEl.rotation.y = elL;
+        for (var tk in wk.tools) wk.tools[tk].visible = (tk === task);
+        wk.visor.visible = task === "tocha";
+        if (ps.base !== undefined) wk.grp.position.z = ps.base + ((task === "martelete" && k < 0.9) ? 6 * Math.sin(k * 170) : 0);
+      }
+
+      var SEAT_ORDER = [0, 2, 3, 4, 6, 7], SEAT_TASK = ["chave", "tocha", "martelo", "chave", "martelo", "parafusadeira"];
+      var SEAT_MAX = { 1: 4, 2: 5, 3: 5, 4: 5, 5: 5, 6: 4, 7: 6 };
+      var _seatKey = "", _seatCache = [];
+
+      function eixoAtivo(sub) {
+        var pr = (sub && sub.params) || {};
+        if (pr.eixo) return pr.eixo;
+        if (pr.vao) return Number(String(pr.vao).split("-")[1]) || 2;
+        if (pr.guindaste) return clamp(Math.round(pr.guindaste[0] / 7500) + 1, 1, 9);
+        return 2;
+      }
+      function seatTargets(P, sub) {
+        var f = Math.floor(P), T = [], e = eixoAtivo(sub), xe = (e - 1) * 7500, xi = Math.max(0, xe - 7500), xm = (xi + xe) / 2;
+        function bs(x, y) { T.push({ x: clamp(x, 0, 60000), y: y, zMin: 9800, zMax: 13200, mode: "sela" }); }
+        function vr(x, y) { T.push({ x: clamp(x, 300, 59700), y: y, zMin: 7600, zMax: 9000, mode: "sela" }); }
+        function pil(x, y) { T.push({ x: x, y: y, pilar: true, mode: "banco" }); }
+        if (f === 1) { pil(0, 0); pil(7500, 0); pil(0, Y1); pil(7500, Y1); }
+        else if (f === 2) { bs(0, 4379); bs(0, 12241); bs(7500, 6270); bs(7500, 10350); pil(0, 0); pil(7500, Y1); pil(7500, 0); pil(0, Y1); }
+        else if (f === 3) { bs(xi, 4379); bs(xi, 12241); bs(xe, 6270); bs(xe, 10350); pil(xe, 0); pil(xe, Y1); bs(xi, 7400); pil(xi, 0); }
+        else if (f === 4) { bs(xm, 4379); bs(xm, 12241); bs(xi, 6270); bs(xe, 10350); bs(xm, 2489); bs(xm, 14131); bs(xi, 12241); bs(xe, 4379); }
+        else if (f === 5) {
+          if (sub && sub.id === "F5.PONTE") xm = 48750;
+          vr(xm - 1500, 560); vr(xm + 1500, Y1 - 560); vr(xm - 7500, 560); vr(xm - 7500, Y1 - 560); bs(xi, 4379); bs(xe, 12241);
+        }
+        else if (f === 6) { var xg = P < 6.5 ? 0 : 60000; bs(xg, 4379); bs(xg, 12241); pil(xg, 0); pil(xg, Y1); bs(xg, 7400); }
+        else if (f === 7) {
+          var u = sub ? clamp((P - sub.progresso.p0) / Math.max(1e-4, sub.progresso.p1 - sub.progresso.p0), 0, 0.999) : 0;
+          var xs = 3750 + 7500 * Math.floor(u * 8);
+          bs(xs, 7400); bs(xs, 9200); bs(xs + 7500, 4379); bs(xs + 7500, 12241); bs(xs - 7500, 2489); bs(xs - 7500, 14131);
+        }
+        T.nMax = SEAT_MAX[f] || 0; T.lift = (f === 7 && P >= 7.2987) ? 75 : 0;
+        return T;
+      }
+      function resolveSeats(P, sub) {
+        var key = (sub ? sub.id : "-") + "|" + Math.floor(P * 40);
+        if (key === _seatKey) return _seatCache;
+        _seatKey = key;
+        var T = seatTargets(P, sub), out = [], used = {};
+        for (var i = 0; i < T.length && out.length < T.nMax; i++) {
+          var tg = T[i], r = tg.pilar ? pilarAt(tg.x, tg.y) : topPieceAt(tg.x, tg.y, tg.zMin, tg.zMax);
+          var uk = Math.round(tg.x / 600) + ":" + Math.round(tg.y / 600);
+          if (!r || used[uk]) continue;
+          used[uk] = 1;
+          var z = (tg.pilar ? r.z1 : seatZ(r, tg.y)) + T.lift, ax = tg.pilar ? "p" : r.axis;
+          var yaw = ax === "x" ? ((out.length % 2) ? Math.PI : 0) : ((tg.y < Y_MID ? 1 : -1) * Math.PI / 2);
+          out.push({ x: tg.x, y: tg.y, z: z, yaw: yaw, mode: tg.mode, ringHz: tg.pilar ? 520 : (z < 9200 ? 420 : (ax === "x" ? 980 : 760)) });
+        }
+        _seatCache = out; return out;
+      }
+      function resolveSeats9() {
+        var pts = [[9750, 560], [12750, 560]], out = [null, null];
+        for (var i = 0; i < 2; i++) {
+          var r = topPieceAt(pts[i][0], pts[i][1], 7600, 9000);
+          if (r) out[i] = { x: pts[i][0], y: pts[i][1], z: seatZ(r, pts[i][1]), yaw: i ? Math.PI : 0, mode: "sela", ringHz: 420 };
+        }
+        return out;
+      }
+      function f0Slot(wi, P, sub) {
+        var uSub = sub ? clamp((P - sub.progresso.p0) / Math.max(1e-4, sub.progresso.p1 - sub.progresso.p0), 0, 0.999) : 0;
+        var bIdx = allFoundBlocks.length ? Math.min(allFoundBlocks.length - 1, Math.floor(uSub * allFoundBlocks.length)) : 0;
+        var F = allFoundBlocks[bIdx] || { cx: 7500, cy: 0 };
+        var fx = F.cx, fy = F.cy, bayX = (sub && sub._bayX) || 8000;
+        if (wi === 1) return { x: clamp(fx - 3200, 500, 56000), y: -3400, yaw: Math.PI * 0.5, task: "parado" };
+        if (wi === 5) return { x: clamp(fx - 2600, 500, 56000), y: clamp(fy - 2600, -1800, 18000), yaw: Math.atan2(fy - clamp(fy - 2600, -1800, 18000), 2600), task: "parado" };
+        if (wi === 6) return { x: clamp(bayX - 1800, -12000, 56000), y: -11000, yaw: -Math.PI * 0.5, task: (P >= 0.50 && P < 0.95) ? "cabo" : "parado" };
+        if (wi === 7) return { x: clamp(bayX + 2500, -10000, 58000), y: -7500, yaw: Math.PI * 0.5, task: "sinal" };
+        if (P < 0.20) {
+          var sx = 2400 + wi * 1100;
+          return { x: sx, y: -2600, yaw: Math.PI * 0.5, task: wi === 3 ? "cabo" : "parado" };
+        }
+        if (P < 0.30) {
+          if (wi === 0) return { x: fx + 1500, y: fy - 900, yaw: Math.atan2(900, -1500), task: "martelete" };
+          if (wi === 2) return { x: fx - 1300, y: fy + 700, yaw: Math.atan2(-700, 1300), task: "sinal" };
+          if (wi === 3) return { x: fx + 900, y: fy + 1100, yaw: Math.atan2(-1100, -900), task: "martelo" };
+          return { x: fx - 2100, y: fy - 1200, yaw: Math.atan2(1200, 2100), task: "parado" };
+        }
+        if (P < 0.56) {
+          var offs = { 0: [950, -650, "martelo"], 2: [-950, 650, "chave"], 3: [950, 750, "martelo"], 4: [-1050, -650, "parafusadeira"] }[wi] || [1400, 0, "parado"];
+          return { x: fx + offs[0], y: fy + offs[1], yaw: Math.atan2(-offs[1], -offs[0]), task: offs[2] };
+        }
+        if (P < 0.83) {
+          var mx = mixerGroup.visible ? mixerGroup.position.x : fx + 4600;
+          var my = mixerGroup.visible ? mixerGroup.position.y : fy + (fy > 8000 ? 3200 : -3200);
+          if (wi === 0) return { x: fx + 900, y: fy + 600, yaw: Math.atan2(-600, -900), task: "martelete" };
+          if (wi === 2) return { x: fx - 950, y: fy + 600, yaw: Math.atan2(-600, 950), task: "martelo" };
+          if (wi === 3) return { x: mx - 4200, y: my, yaw: 0, task: "sinal" };
+          return { x: mx - 3500, y: my + 900, yaw: -Math.PI * 0.5, task: "cabo" };
+        }
+        var curOff = { 0: [900, -600, "martelo"], 2: [-900, 600, "martelo"], 3: [900, 700, "martelo"], 4: [-1400, -600, "parado"] }[wi] || [1200, 0, "parado"];
+        return { x: fx + curOff[0], y: fy + curOff[1], yaw: Math.atan2(-curOff[1], -curOff[0]), task: curOff[2] };
+      }
+      var _lv = new THREE.Vector3();
+      function updateLanyards() {
+        workersV6Group.updateMatrixWorld(true);
+        for (var i = 0; i < whiteWorkers.length; i++) {
+          var wk = whiteWorkers[i], a = wk.pose && wk.pose.anchor, k = i * 6;
+          if (!a || wk.grp.position.z + WK_HIP_Z * WK_SCALE < 2000) {
+            lanyardPos[k] = lanyardPos[k + 3] = 0; lanyardPos[k + 1] = lanyardPos[k + 4] = 0; lanyardPos[k + 2] = lanyardPos[k + 5] = -99999;
+            continue;
+          }
+          wk.dring.getWorldPosition(_lv); workersV6Group.worldToLocal(_lv);
+          lanyardPos[k] = _lv.x; lanyardPos[k + 1] = _lv.y; lanyardPos[k + 2] = _lv.z;
+          lanyardPos[k + 3] = a[0]; lanyardPos[k + 4] = a[1]; lanyardPos[k + 5] = a[2];
+        }
+        lanyardGeo.getAttribute("position").needsUpdate = true;
+      }
 
       var blueInspectorGroup = new THREE.Group();
       blueInspectorGroup.visible = false;
@@ -1002,20 +1503,23 @@
         if (ctx.el("orc-pill-bar")) ctx.el("orc-pill-bar").style.width = pctG.toFixed(2) + "%";
         if (ctx.el("sorc-bar-i")) ctx.el("sorc-bar-i").style.width = pctG.toFixed(2) + "%";
 
+        var isFullObra = !ctx.isModo4D();
         var ph = bud.activePhase || {};
-        var phCost = (ph.custo && ph.custo.total) ? ph.custo : (bud.activeSub && bud.activeSub.custo ? bud.activeSub.custo : null);
+        var phCost = isFullObra
+          ? { total: ES3_TOTAL, pct_interno: { materiais: 56.9, mao_de_obra: 21.1, equipamentos: 3.9, bdi: 18.1 } }
+          : ((ph.custo && ph.custo.total) ? ph.custo : (bud.activeSub && bud.activeSub.custo ? bud.activeSub.custo : null));
         var phPv = phCost ? Number(phCost.total || 0) : 0;
         var phPct = (phPv / ES3_TOTAL) * 100;
         var pi = (phCost && phCost.pct_interno) || (bud.activeSub && bud.activeSub.custo && bud.activeSub.custo.pct_interno) || { materiais: 0, mao_de_obra: 0, equipamentos: 0, bdi: 0 };
 
-        var lblEtapa = phPv > 0
-          ? (fmtPct1(phPct) + " desta etapa no Escopo 3 (" + fmtBrlInt(phPv) + ")")
-          : "R$ 0 · fora do Escopo 3";
+        var lblEtapa = isFullObra
+          ? "Obra completa · 100% do Escopo 3"
+          : (phPv > 0 ? (fmtPct1(phPct) + " desta etapa no Escopo 3 (" + fmtBrlInt(phPv) + ")") : "R$ 0 · fora do Escopo 3");
         [ctx.el("orc-pct-obra"), ctx.el("sorc-pct-obra")].forEach(function (elm) {
           if (elm) elm.textContent = lblEtapa;
         });
         [ctx.el("orc-seta-i"), ctx.el("sorc-seta-i")].forEach(function (elm) {
-          if (elm) elm.style.width = clamp(phPct * 2.2, phPv > 0 ? 4 : 0, 100).toFixed(1) + "%";
+          if (elm) elm.style.width = isFullObra ? "100%" : (clamp(phPct * 2.2, phPv > 0 ? 4 : 0, 100).toFixed(1) + "%");
         });
 
         var splitHtml = phPv > 0 ? (
@@ -1028,10 +1532,12 @@
           if (spEl) spEl.innerHTML = splitHtml;
         });
 
-        // Percentual nos 4 baldes
-        var bkTxt = phPv > 0
-          ? ["Mat " + Math.round(pi.materiais) + "%", "MO " + Math.round(pi.mao_de_obra) + "%", "Equip. " + Math.round(pi.equipamentos) + "%", "BDI " + Math.round(pi.bdi) + "%"]
-          : ["Mat —", "MO —", "Equip. —", "BDI —"];
+        // Percentual ou totais nos 4 baldes
+        var bkTxt = isFullObra
+          ? ["Mat " + fmtMi(bud.mat), "MO " + fmtMi(bud.mo), "Equip. " + fmtMi(bud.eq), "BDI " + fmtMi(bud.bdi)]
+          : (phPv > 0
+            ? ["Mat " + Math.round(pi.materiais) + "%", "MO " + Math.round(pi.mao_de_obra) + "%", "Equip. " + Math.round(pi.equipamentos) + "%", "BDI " + Math.round(pi.bdi) + "%"]
+            : ["Mat —", "MO —", "Equip. —", "BDI —"]);
         [ctx.el("orc-moedas"), ctx.el("sorc-moedas")].forEach(function (mEl) {
           if (!mEl) return;
           var bks = mEl.querySelectorAll(".bk");
@@ -1276,6 +1782,230 @@
       var _lastActiveSub = null;
       var _lastPhaseForRain = -1;
       var _animTimeSec = 0;
+      var _wkTime = 0, _ambTokens = 0, _lastScrubTs = -1e9, _lastInteractTs = -1e9, _voxAcc = 0;
+      var _bipQueue = [], _bipBusyUntil = 0, _gravelAt = 0;
+      var _prevMixIdx = -1, _prevMunckX = -1e9, _prevCraneKey = "", _prevArrived = {};
+      var AUTOMACAO = !!navigator.webdriver && !(ctx.forceAmbient && ctx.forceAmbient());
+      var AUTO_SOM = !(ctx.isEmbed && ctx.isEmbed()) && !(ctx.autoSomOff && ctx.autoSomOff()) && !AUTOMACAO;
+      try { SfxEngine.userMuted = localStorage.getItem("p49_sfx") === "0"; } catch (e) {}
+      var _tv = new THREE.Vector3(), _rv = new THREE.Vector3();
+
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function listenerPos() { return ctx.getCameraPos ? ctx.getCameraPos() : ctx.getCam().position; }
+      function distScale() { var k = ctx.getAudioK ? ctx.getAudioK() : 1; return 1 / Math.max(1, k); }
+      function sfxDistGain(dM) { return Math.max(0.04, 1 / (1 + (dM / 14) * (dM / 14))); }
+      function panOf(p) {
+        var cam = ctx.getCam();
+        if (!cam || !cam.matrixWorld) return 0;
+        _rv.setFromMatrixColumn(cam.matrixWorld, 0);
+        return clamp(_tv.copy(p).sub(cam.position).normalize().dot(_rv) * 0.8, -0.8, 0.8);
+      }
+      function _narrando() { return !!(ctx.isNarrating && ctx.isNarrating()); }
+      function _tocando() { return !!(ctx.isPlay4D && ctx.isPlay4D()); }
+      function _dynAlive() {
+        if (AUTOMACAO || document.hidden) return false;
+        if (_tocando() || (ctx.isWalkActive && ctx.isWalkActive())) return true;
+        return (performance.now() - _lastInteractTs) < (SfxEngine.enabled ? 45000 : 20000);
+      }
+
+      var TASK_CFG = {
+        martelo:       { sfx: "martelo_aco",      lead: 0.27, gap: 0.42, burst: [3, 5], rest: [1.6, 3.2], spark: 6,  kg: 300 },
+        chave:         { sfx: "chave_pneumatica", lead: 0.24, gap: 0,    burst: [1, 1], rest: [2.4, 4.0], spark: 14, kg: 200 },
+        tocha:         { sfx: "solda_arco",       lead: 0,    gap: 0,    burst: [1, 1], rest: [3.0, 5.0], spark: 0,  kg: 120, arc: [0.8, 1.6] },
+        parafusadeira: { sfx: "furadeira_telha",  lead: 0.20, gap: 0,    burst: [1, 1], rest: [1.6, 2.6], spark: 4,  kg: 150 },
+        martelete:     { sfx: "martelete",        lead: 0,    gap: 0,    burst: [1, 1], rest: [2.2, 3.5], spark: 0,  kg: 500 }
+      };
+
+      function voxGainDist(d) {
+        if (d <= 6) return 1;
+        if (d <= 18) return 1 - 0.58 * smoothstep((d - 6) / 12);
+        if (d <= 38) { var q = 1 - smoothstep((d - 18) / 20); return 0.03 + 0.39 * q * q; }
+        if (d <= 46) return 0.03 * (1 - smoothstep((d - 38) / 8));
+        return 0;
+      }
+      var _voxPts = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      function headOf(obj, out) { return obj.getWorldPosition(out).setZ(out.z + 1450 * WK_SCALE); }
+      function voxGroup(P) {
+        var pts = [], lp = listenerPos(), i;
+        if (P < 0.15) { for (i = 0; i < 3; i++) pts.push(headOf(officePeople[i].grp, _voxPts[i])); return pts; }
+        if (!workersV6Group.visible) return pts;
+        var ord = whiteWorkers.slice().sort(function (a, b) { return a.grp.position.distanceToSquared(lp) - b.grp.position.distanceToSquared(lp); });
+        var k = 0;
+        if (blueInspectorGroup.visible) pts.push(headOf(blueInspectorGroup, _voxPts[k++]));
+        for (i = 0; i < ord.length && k < 3; i++) pts.push(headOf(ord[i].grp, _voxPts[k++]));
+        return pts;
+      }
+
+      var Vox = {
+        chains: [], nextAt: 0, turn: 0, phrases: 0,
+        VOG: { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [270, 2290, 3010], o: [570, 840, 2410], u: [300, 870, 2240], E: [610, 1900, 2500], O: [590, 920, 2400] },
+        KEYS: ["a", "e", "i", "o", "u", "E", "O"],
+        TIMBRES: [{ f0: 112, k: 0.94, syl: [0.14, 0.19] }, { f0: 148, k: 1.00, syl: [0.12, 0.17] }, { f0: 205, k: 1.10, syl: [0.11, 0.15] }],
+
+        ensure: function () {
+          var S = SfxEngine, ac = S.ctx; if (!ac || this.chains.length) return;
+          var n = isMob ? 2 : 3;
+          for (var i = 0; i < n; i++) {
+            var tb = this.TIMBRES[i];
+            var osc = ac.createOscillator(); osc.type = "sawtooth"; osc.frequency.value = tb.f0;
+            var pre = ac.createBiquadFilter(); pre.type = "lowpass"; pre.frequency.value = 3200;
+            var vca = ac.createGain(); vca.gain.value = 0.0001;
+            var sum = ac.createGain(), bps = [];
+            [[9, 1.0], [11, 0.63], [13, 0.28]].forEach(function (q) {
+              var b = ac.createBiquadFilter(); b.type = "bandpass"; b.Q.value = q[0]; b.frequency.value = 500;
+              var g = ac.createGain(); g.gain.value = q[1];
+              vca.connect(b); b.connect(g); g.connect(sum); bps.push(b);
+            });
+            var air = ac.createBiquadFilter(); air.type = "lowpass"; air.frequency.value = 6500;
+            var dist = ac.createGain(); dist.gain.value = 0;
+            var pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
+            osc.connect(pre); pre.connect(vca); sum.connect(air); air.connect(dist);
+            if (pan) { dist.connect(pan); pan.connect(S.voxGain); } else dist.connect(S.voxGain);
+            osc.start();
+            this.chains.push({ osc: osc, vca: vca, bps: bps, air: air, dist: dist, pan: pan, tb: tb, busyUntil: 0 });
+          }
+        },
+
+        consoante: function (ch, t) {
+          var ac = SfxEngine.ctx, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+          var d = 0.015 + Math.random() * 0.012, t0 = Math.max(ac.currentTime, t - d);
+          s.buffer = SfxEngine.noiseBuf; f.type = "bandpass"; f.frequency.value = 1800 + Math.random() * 3400; f.Q.value = 1.4;
+          g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.09, t0 + d * 0.6); g.gain.linearRampToValueAtTime(0.0001, t + 0.006);
+          s.connect(f); f.connect(g); g.connect(ch.dist);
+          s.start(t0, Math.random()); s.stop(t + 0.02);
+        },
+
+        phrase: function (ch, t0, kind) {
+          var tb = ch.tb, riso = kind === "riso";
+          var n = riso ? 3 + ((Math.random() * 2) | 0) : 3 + ((Math.random() * 6) | 0);
+          var t = t0, f0 = tb.f0 * (0.94 + Math.random() * 0.14);
+          for (var s = 0; s < n; s++) {
+            var u = n > 1 ? s / (n - 1) : 1, last = s === n - 1;
+            var dur = riso ? 0.09 : tb.syl[0] + Math.random() * (tb.syl[1] - tb.syl[0]);
+            if (last && !riso) dur *= 1.35;
+            var vg = riso ? this.VOG.a : this.VOG[this.KEYS[(Math.random() * this.KEYS.length) | 0]];
+            var fc = f0 * (1.12 - 0.20 * u) * (0.94 + Math.random() * 0.12), fe = fc;
+            if (last) fe = fc * (kind === "pergunta" ? 1.26 : 0.82);
+            if (riso) { fc = f0 * (1.45 - 0.11 * s); fe = fc * 0.93; }
+            fc = clamp(fc, 105, 230); fe = clamp(fe, 105, 230);
+            ch.osc.frequency.setValueAtTime(fc, t);
+            ch.osc.frequency.linearRampToValueAtTime(fe, t + dur);
+            for (var b = 0; b < 3; b++) ch.bps[b].frequency.setTargetAtTime(vg[b] * tb.k, t, 0.018);
+            var pk = 0.22 * (0.8 + Math.random() * 0.4) * (s === 0 ? 1.15 : 1);
+            ch.vca.gain.setValueAtTime(0.0001, t);
+            ch.vca.gain.linearRampToValueAtTime(pk, t + 0.012);
+            ch.vca.gain.setValueAtTime(pk * 0.85, t + dur - 0.03);
+            ch.vca.gain.linearRampToValueAtTime(0.0001, t + dur);
+            if (!riso && Math.random() < 0.6) this.consoante(ch, t);
+            t += dur + (riso ? 0.05 : (Math.random() < 0.18 ? 0.07 : 0.012));
+          }
+          ch.busyUntil = t; this.phrases++;
+          return t;
+        },
+
+        tick: function (pts, lp, alive) {
+          var S = SfxEngine, ac = S.ctx;
+          if (!S.enabled || !ac) return;
+          this.ensure();
+          var now = ac.currentTime, aud = false, narr = _narrando();
+          for (var i = 0; i < this.chains.length; i++) {
+            var ch = this.chains[i], p = pts && pts.length ? pts[i % pts.length] : null, g = 0, d = 99;
+            if (p && alive) { d = p.distanceTo(lp) / 1000 * distScale(); g = voxGainDist(d); }
+            ch.dist.gain.setTargetAtTime(g * 0.9, now, 0.12);
+            ch.air.frequency.setTargetAtTime(clamp(6500 - 130 * d, 1400, 6500), now, 0.2);
+            if (ch.pan && p) ch.pan.pan.setTargetAtTime(panOf(p), now, 0.1);
+            ch.aud = g > 0.004; if (ch.aud) aud = true;
+          }
+          if (!aud || now < this.nextAt) return;
+          var c2 = this.chains[this.turn % this.chains.length];
+          if (!c2.aud) { this.turn++; return; }
+          if (now < c2.busyUntil) return;
+          var r = Math.random(), kind = r < 0.06 ? "riso" : (r < 0.42 ? "pergunta" : "fala");
+          var tEnd = this.phrase(c2, now + 0.06, kind);
+          var gap = (Math.random() < 0.7 ? 0.18 + Math.random() * 0.27 : 0.6 + Math.random() * 1.4) * (narr ? 2.2 : 1);
+          if (Math.random() < 0.7) this.turn += 1 + ((Math.random() * (this.chains.length - 1)) | 0);
+          this.nextAt = tEnd + gap;
+        },
+
+        silence: function () {
+          var ac = SfxEngine.ctx; if (!ac) return;
+          this.chains.forEach(function (ch) {
+            ch.vca.gain.cancelScheduledValues(ac.currentTime); ch.vca.gain.setValueAtTime(0.0001, ac.currentTime);
+            ch.dist.gain.setTargetAtTime(0, ac.currentTime, 0.05);
+          });
+          this.nextAt = 0;
+        }
+      };
+      SfxEngine._onStop = function () { Vox.silence(); };
+
+      function toolTip(wk) { return wk.hand.localToWorld(_tv.set(300, 0, 0)).clone(); }
+
+      function fireWorkerEvent(wk, lp) {
+        var c = TASK_CFG[wk.pose.task];
+        if (wk.strikesLeft <= 0) wk.strikesLeft = c.burst[0] + Math.floor(Math.random() * (c.burst[1] - c.burst[0] + 1));
+        wk.strikesLeft--;
+        wk.strikeT0 = _wkTime;
+        var tip = toolTip(wk), dM = tip.distanceTo(lp) / 1000 * distScale();
+        var arcDur = c.arc ? rnd(c.arc[0], c.arc[1]) : 0;
+        if (arcDur) wk.arcUntil = _wkTime + arcDur;
+        if (c.spark) wk.sparkAt = { t: _wkTime + c.lead, n: c.spark };
+        if (SfxEngine.enabled && dM < 60) {
+          SfxEngine.play(c.sfx, { bus: "amb", when: c.lead, massaKg: c.kg, distGain: sfxDistGain(dM), pan: panOf(tip),
+                                  src: "w" + wk.idx, dur: arcDur, ringHz: wk.pose.ringHz });
+        }
+        wk.nextEvt = _wkTime + (wk.strikesLeft > 0 ? c.gap : rnd(c.rest[0], c.rest[1]) + arcDur);
+      }
+
+      function tickWorkers(dt) {
+        _wkTime += dt;
+        var i, wk, alive = _dynAlive(), scrubHold = (performance.now() - _lastScrubTs) < 900;
+        var rate = (isMob ? 2.0 : 3.2) * (_narrando() ? 0.5 : 1) * (_tocando() ? 1 : 0.35);
+        _ambTokens = Math.min(3, _ambTokens + dt * rate);
+        var lp = listenerPos();
+        if (officeGroup.visible) for (i = 0; i < officePeople.length; i++) animateWorker(officePeople[i], _wkTime);
+        if (!workersV6Group.visible) return;
+        for (i = 0; i < whiteWorkers.length; i++) {
+          wk = whiteWorkers[i];
+          animateWorker(wk, _wkTime);
+          var ps = wk.pose;
+          if (!ps || !TASK_CFG[ps.task] || !alive) continue;
+          if (wk.sparkAt && _wkTime >= wk.sparkAt.t) {
+            var tp = toolTip(wk); spawnDustBurst(tp.x, tp.y, tp.z, "faiscas_torque", wk.sparkAt.n * 10); wk.sparkAt = null;
+          }
+          if (_wkTime < wk.arcUntil && Math.floor(_wkTime / 0.12) !== Math.floor((_wkTime - dt) / 0.12)) {
+            var ta = toolTip(wk); spawnDustBurst(ta.x, ta.y, ta.z, "faiscas_torque", 40);
+          }
+          if (_wkTime < wk.nextEvt) continue;
+          if (scrubHold || _ambTokens < 1) { wk.nextEvt = _wkTime + 0.15; continue; }
+          _ambTokens -= 1;
+          fireWorkerEvent(wk, lp);
+        }
+        updateLanyards();
+      }
+
+      function queueBip(x, y, n) { if (_bipQueue.length < 2) _bipQueue.push({ x: x, y: y, n: n }); }
+
+      function tickSiteAmbience() {
+        var S = SfxEngine; if (!S.ctx) return;
+        var on = S.enabled && _dynAlive() && (performance.now() - _lastScrubTs) >= 900;
+        var lp = listenerPos();
+        function lvl(o, base) { return base * sfxDistGain(Math.hypot(lp.x - o.x, lp.y - o.y, lp.z) / 1000 * distScale()); }
+        S.setLoop("betoneira", on && mixerGroup.visible, lvl(mixerGroup.position, 0.34));
+        S.setLoop("perfuratriz", on && augerGroup.visible, lvl(augerGroup.position, 0.30));
+        S.setLoop("diesel_idle", on && (mobCraneGroup.visible || munckGroup.visible), lvl(mobCraneGroup.visible ? mobCraneGroup.position : munckGroup.position, 0.10));
+        var now = performance.now();
+        if (on && augerGroup.visible && now >= _gravelAt) {
+          _gravelAt = now + rnd(350, 800);
+          S.play("cascalho", { bus: "amb", massaKg: 300, distGain: lvl(augerGroup.position, 1), src: "trado" });
+        }
+        if (!on) { _bipQueue.length = 0; return; }
+        if (_bipQueue.length && now >= _bipBusyUntil) {
+          var b = _bipQueue.shift();
+          _tv.set(b.x, b.y, 1200);
+          S.play("re_bip", { bus: "amb", n: b.n, massaKg: 400, distGain: lvl(b, 1), pan: panOf(_tv), src: "re", bypassThrottle: true });
+          _bipBusyUntil = now + b.n * 680 + 500;
+        }
+      }
 
       function updatePieceTransform(rec, u) {
         var g = rec.g, k0 = rec.p.k0, k1 = k0 + rec.p.kLen;
@@ -1339,6 +2069,7 @@
       function applyProgress(P, opts) {
         opts = opts || {};
         var isScrub = !!opts.isScrub;
+        if (isScrub) _lastScrubTs = performance.now();
         var prevP = lastRenderedP;
         var dtFwd = P - prevP;
         var forwardPlay = !isScrub && dtFwd > 0 && dtFwd < 0.55;
@@ -1364,8 +2095,16 @@
           if (ctx.envParafGroup) ctx.envParafGroup.visible = true;
           if (ctx.craneGroup) ctx.craneGroup.position.set(11250, 0, 0);
           SfxEngine.stopRain();
+          SfxEngine.stopLoops();
+          Vox.silence();
           rainGroup.visible = false;
           waterFlowGroup.visible = false;
+          augerGroup.visible = false;
+          lifelinesGroup.visible = false;
+          safetyNetGroup.visible = false;
+          scaffoldGroup.visible = false;
+          crawlBoardsGroup.visible = false;
+          conesGroup.visible = false;
           if (ctx.el("v6-hydro-hud")) ctx.el("v6-hydro-hud").hidden = true;
           if (ctx.el("v6-maint-badge")) ctx.el("v6-maint-badge").hidden = true;
           if (ctx.renderer) ctx.renderer.setClearColor(0xf3f4f6);
@@ -1446,24 +2185,30 @@
           SfxEngine.play(firstRec.sfxHit, { massaKg: firstRec.impactKg, lengthM: (firstRec.p.L || 7500) / 1000 });
         }
 
-        // 2) Escritoriozinho 3D (Fase -1)
+        // 2) Escritoriozinho 3D (Fase -1) + 3 engenheiros
         officeGroup.visible = P < 0.15;
         if (officeGroup.visible) {
           var oU = clamp(P + 1, 0, 1);
           holoParts.forEach(function (h) { h.mesh.visible = oU >= h.th * 0.72; });
           var clashesResolved = P >= -0.25;
           holoClashes.forEach(function (cMesh) { cMesh.material = clashesResolved ? mClashGreen : mClashRed; });
+          if (!_dynAlive()) { for (var ei = 0; ei < officePeople.length; ei++) animateWorker(officePeople[ei], _wkTime); }
         }
 
         // 3) Patio Numerado P01..P08 + 81 Feixes (visivel P >= 0.08)
         yardGroup.visible = P >= 0.08 && P < 9.95;
         if (yardGroup.visible) {
-          var anyPick = false;
+          var anyPick = false, bipBundleDone = false;
           for (var bi = 0; bi < bundleCoords.length; bi++) {
             var bc = bundleCoords[bi];
             var arrived = P >= (bc.fx.chegada_p || 0);
             var consumed = bc.sub && P >= bc.sub.progresso.p1 - 1e-6;
             var activeB = bc.sub && activeSub && activeSub.id === bc.fx.subetapa;
+            if (forwardPlay && arrived && !_prevArrived[bi] && !bipBundleDone) {
+              queueBip(bc.x, -5500, 4);
+              bipBundleDone = true;
+            }
+            _prevArrived[bi] = arrived;
             if (!arrived || consumed) {
               instBundles.setMatrixAt(bi, _mZero);
             } else {
@@ -1485,7 +2230,7 @@
           if (instBundles.instanceColor) instBundles.instanceColor.needsUpdate = true;
         }
 
-        // 4) Fundacoes temporarias (cavas, formas, chumbadores, betoneira)
+        // 4) Fundacoes temporarias (cavas, formas, chumbadores, betoneira, perfuratriz)
         foundTempGroup.visible = P >= 0.20 && P < 1.02;
         if (foundTempGroup.visible) {
           pitMeshes.forEach(function (pm, idx) {
@@ -1493,6 +2238,17 @@
             pm.form.visible = P >= 0.36 && P < 0.85;
             pm.stems.visible = P >= 0.45 && P < 1.00;
           });
+        }
+        augerGroup.visible = P >= 0.20 && P < 0.30;
+        if (augerGroup.visible && allFoundBlocks.length) {
+          var au = clamp((P - 0.20) / 0.10, 0, 0.999);
+          var aIdx = Math.min(allFoundBlocks.length - 1, Math.floor(au * allFoundBlocks.length));
+          var aBlk = allFoundBlocks[aIdx];
+          if (aBlk) {
+            augerGroup.position.set(aBlk.cx, aBlk.cy, 0);
+            augerGroup.rotation.z = aBlk.cy > 8000 ? -Math.PI * 0.5 : Math.PI * 0.5;
+            augerBit.position.z = 700 - 900 * ((au * allFoundBlocks.length) - aIdx);
+          }
         }
         var mixerActive = P >= 0.56 && P < 0.83;
         mixerGroup.visible = mixerActive;
@@ -1506,19 +2262,27 @@
           if (blkNow) {
             mixerGroup.position.set(blkNow.cx + 4600, blkNow.cy + (blkNow.cy > 8000 ? 3200 : -3200), 0);
             mixerGroup.rotation.z = blkNow.cy > 8000 ? 0.6 : -0.6;
-            mixerDrumPivot.rotation.x += 0.28;
             mixerPourStream.visible = (mu * blkList.length - bIdx) > 0.15;
+            if (forwardPlay && bIdx !== _prevMixIdx) queueBip(mixerGroup.position.x, mixerGroup.position.y, 4);
+            _prevMixIdx = bIdx;
           }
+        } else {
+          _prevMixIdx = -1;
         }
 
-        // 5) Guindaste 30t + Munck + Plataformas NR-35
+        // 5) Guindaste 30t + Munck + PEMTs + NR-18/NR-35/NR-17/NR-11
         var craneField = P >= 1.0 && P < 7.15;
         mobCraneGroup.visible = craneField;
         craneCable.visible = craneField;
         craneHook.visible = craneField;
+        conesGroup.visible = craneField;
+        var gPos = (activeSub && activeSub.params && activeSub.params.guindaste) || [11250, 8310];
         if (craneField) {
-          var gPos = (activeSub && activeSub.params && activeSub.params.guindaste) || [11250, 8310];
           mobCraneGroup.position.set(gPos[0], gPos[1], 0);
+          conesGroup.position.set(gPos[0], gPos[1], 0);
+          var cKey = gPos[0] + ":" + gPos[1];
+          if (forwardPlay && _prevCraneKey && cKey !== _prevCraneKey) queueBip(gPos[0], gPos[1], 6);
+          _prevCraneKey = cKey;
           var tgt = craneTargetPos || [activeSub._bayX || gPos[0], activeSub._bayY || -16500, 7500];
           var dxC = tgt[0] - gPos[0], dyC = tgt[1] - gPos[1];
           var yawC = Math.atan2(dyC, dxC);
@@ -1535,14 +2299,23 @@
           craneCable.scale.set(22, cabH, 22);
           craneCable.position.set(tipX, tipY, tgt[2] + cabH * 0.5);
           craneHook.position.set(tipX, tipY, tgt[2]);
+        } else {
+          _prevCraneKey = "";
         }
 
-        // Munck & Lifts
+        // Munck & Lifts & Torre de Andaime & Linhas de Vida & Redes NR-18
         munckGroup.visible = P >= 0.50 && P < 7.0;
-        if (munckGroup.visible) munckGroup.position.set(clamp((activeSub._bayX || 8000), 2000, 56000), -5500, 0);
+        if (munckGroup.visible) {
+          var mxP = clamp((activeSub._bayX || 8000), 2000, 56000);
+          munckGroup.position.set(mxP, -5500, 0);
+          if (forwardPlay && _prevMunckX > -1e8 && Math.abs(mxP - _prevMunckX) > 500) queueBip(mxP, -5500, 5);
+          _prevMunckX = mxP;
+        } else {
+          _prevMunckX = -1e9;
+        }
+        var lx = (activeSub && activeSub.params && activeSub.params.eixo) ? (activeSub.params.eixo - 1) * 7500 : 7500;
         liftsGroup.visible = (P >= 1.29 && P < 7.95) || (P >= 9.0 && P < 9.8);
         if (liftsGroup.visible) {
-          var lx = (activeSub && activeSub.params && activeSub.params.eixo) ? (activeSub.params.eixo - 1) * 7500 : 7500;
           var lz = clamp(craneTargetPos ? craneTargetPos[2] - 1200 : 6200, 2200, 9800);
           liftPlatforms[0].grp.position.set(lx - 1400, 1200, 0);
           liftPlatforms[1].grp.position.set(lx + 1400, 15400, 0);
@@ -1550,6 +2323,17 @@
             lf.mast.scale.z = lz; lf.mast.position.z = lz * 0.5;
             lf.cage.position.z = lz;
           });
+        }
+        lifelinesGroup.visible = P >= 2.0 && P < 8.0;
+        ridgeLineGroup.visible = P >= 3.0 && P < 8.0;
+        safetyNetGroup.visible = (P >= 4.0 && P < 5.0) || (P >= 7.0 && P < 7.45);
+        if (safetyNetGroup.visible) safetyNetMesh.position.x = clamp(lx, 7500, 52500);
+        scaffoldGroup.visible = P >= 1.5 && P < 7.95;
+        if (scaffoldGroup.visible) scaffoldGroup.position.set(clamp(lx, 0, 58000), -1900, 0);
+        crawlBoardsGroup.visible = P >= 7.05 && P < 7.42;
+        if (crawlBoardsGroup.visible) {
+          var cbU = activeSub ? clamp((P - activeSub.progresso.p0) / Math.max(1e-4, activeSub.progresso.p1 - activeSub.progresso.p0), 0, 0.999) : 0;
+          crawlBoardsGroup.position.x = 3750 + 7500 * Math.floor(cbU * 8);
         }
 
         // Laser alinhamento F5.ALINHA
@@ -1559,7 +2343,6 @@
         var estPts = [];
         allPieces.forEach(function (rec) {
           if (rec.p.g !== 0 || rec.lastState < 2) return;
-          // Mantem estai provisorio enquanto o vao vizinho de contraventamento/X nao fechou
           if (P < rec.sub.progresso.p1 + 0.16 && P < 4.05) {
             var yAnc = rec.cy < 8000 ? -6200 : 22800;
             estPts.push(rec.cx, rec.cy, 11700, rec.cx - 2400, yAnc, 0);
@@ -1571,32 +2354,52 @@
           guysGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(estPts), 3));
         }
 
-        // 7) Equipe de 8 Operarios (CAPACETE BRANCO #f8fafc) vs 1 Capacete Azul (#1d4ed8)
+        // 7) Equipe de 8 Operarios articulados (CAPACETE BRANCO #f8fafc): pose e assento = funcao pura de P
         workersV6Group.visible = P >= 0.15;
         if (workersV6Group.visible) {
-          var isPhase8 = P >= 8.0 && P < 9.0;
+          var seats = (P >= 1 && P < 8) ? resolveSeats(P, activeSub) : [];
+          var seats9 = (P >= 9) ? resolveSeats9() : [null, null];
           var baseSpotX = (activeSub && activeSub.params && activeSub.params.eixo) ? (activeSub.params.eixo - 1) * 7500 : (P < 1 ? 7500 : 22500);
           for (var wi = 0; wi < whiteWorkers.length; wi++) {
-            var wk = whiteWorkers[wi];
-            if (isPhase8) {
-              // Operarios recolhem ferramentas e se alinham na entrada esperando o inspetor
-              wk.grp.position.set(1600 + wi * 1200, -3200, 0);
-              wk.grp.rotation.z = Math.PI * 0.5;
-              wk.rArm.rotation.y = 0.0;
+            var wk = whiteWorkers[wi], ps = { mode: "pe", task: "parado", ringHz: 640 };
+            var sIdx = SEAT_ORDER.indexOf(wi);
+            var seat = (P >= 9) ? (wi === 0 ? seats9[0] : (wi === 4 ? seats9[1] : null)) : ((sIdx >= 0 && sIdx < seats.length) ? seats[sIdx] : null);
+            var px, py, pz = 0, yaw = 0;
+            if (P >= 8 && P < 9) {
+              var uD = smoothstep(clamp((P - 8) / 0.06, 0, 1));
+              px = 1600 + wi * 1200; py = lerp(600, -3200, uD); yaw = Math.PI * 0.5;
+              ps.mode = uD < 1 ? "andar" : "pe";
+            } else if (P < 1) {
+              var g0 = f0Slot(wi, P, activeSub);
+              px = g0.x; py = g0.y; yaw = g0.yaw; ps.task = g0.task;
+            } else if (seat && !(wi === 7 && Math.floor(P) !== 7)) {
+              px = seat.x; py = seat.y; pz = seat.z - WK_SEAT_DROP; yaw = seat.yaw;
+              ps.mode = seat.mode; ps.task = (P >= 9) ? "chave" : SEAT_TASK[sIdx]; ps.ringHz = seat.ringHz;
+              var ancZ = (seat.z > 9800 && ridgeLineGroup.visible) ? Math.max(seat.z + 180, 12900) : Math.max(seat.z + 140, 9750);
+              ps.anchor = [seat.x - Math.cos(yaw) * 420, seat.y - Math.sin(yaw) * 420, Math.min(ancZ, seat.z + 1400)];
+            } else if (liftsGroup.visible && (wi === 1 || wi === 5)) {
+              var lf = liftPlatforms[wi === 1 ? 0 : 1];
+              px = lf.grp.position.x; py = lf.grp.position.y; pz = lf.cage.position.z + 120; ps.task = "chave";
+              yaw = wi === 1 ? -Math.PI / 2 : Math.PI / 2;
+              ps.anchor = [px, py + (wi === 1 ? -520 : 520), pz + 1050];
+            } else if (wi === 7 && P < 7) {
+              px = gPos[0] - 3500; py = gPos[1] - 2600; ps.task = "sinal";
+              yaw = Math.atan2(gPos[1] - py, gPos[0] - px);
+            } else if (P >= 9) {
+              px = 1600 + wi * 1200; py = -3200; yaw = Math.PI * 0.5;
             } else {
-              var onLift = liftsGroup.visible && (wi % 4 === 1);
-              var wy = wi < 4 ? (600 + (wi % 2) * 800) : (15200 + (wi % 2) * 800);
-              var wz = onLift ? liftPlatforms[wi < 4 ? 0 : 1].cage.position.z + 120 : 0;
-              var wx = clamp(baseSpotX + ((wi % 3) - 1) * 1800, 500, 59500);
-              if (onLift) {
-                var lfP = liftPlatforms[wi < 4 ? 0 : 1].grp.position;
-                wx = lfP.x; wy = lfP.y;
-              }
-              wk.grp.position.set(wx, wy, wz);
-              wk.grp.rotation.z = _animTimeSec * 0.8 + wk.phase;
-              wk.rArm.rotation.y = -0.6 + Math.sin(_animTimeSec * 8 + wk.phase) * 0.85;
+              px = clamp(baseSpotX + ((wi % 3) - 1) * 1800, 500, 59500);
+              py = wi < 4 ? (600 + (wi % 2) * 800) : (15200 + (wi % 2) * 800);
+              ps.task = (craneTargetPos && (wi === 0 || wi === 3 || wi === 6)) ? "cabo" : "parado";
+              yaw = craneTargetPos ? Math.atan2(craneTargetPos[1] - py, craneTargetPos[0] - px) : (wi < 4 ? Math.PI / 2 : -Math.PI / 2);
             }
+            ps.base = pz;
+            wk.grp.position.set(px, py, pz);
+            wk.grp.rotation.z = yaw;
+            if (!wk.pose || wk.pose.task !== ps.task) { wk.strikesLeft = 0; wk.nextEvt = 0; }
+            wk.pose = ps;
           }
+          if (!_dynAlive()) { for (var wj = 0; wj < whiteWorkers.length; wj++) animateWorker(whiteWorkers[wj], _wkTime); updateLanyards(); }
         }
 
         // Engenheiro de Calhas e Goteiras (UNICO CAPACETE AZUL #1d4ed8): visivel na Fase 8 e auditoria F9.M120
@@ -1610,7 +2413,7 @@
             var bxWalk = bU < 0.18 ? lerp(-3000, 2000, bU / 0.18) : (bU < 0.67 ? 3200 : lerp(3200, 56000, smoothstep((bU - 0.67) / 0.25)));
             var byWalk = bU < 0.79 ? lerp(8310, 1800, smoothstep(clamp((bU - 0.2) / 0.4, 0, 1))) : 15200;
             blueInspectorGroup.position.set(bxWalk, byWalk, 0);
-            blueInspectorGroup.rotation.z = Math.sin(_animTimeSec * 2) * 0.25;
+            blueInspectorGroup.rotation.z = Math.sin(_wkTime * 2) * 0.25;
           }
         }
 
@@ -1724,7 +2527,8 @@
         // Atualizar rail & arvore lateral
         if (ctx.el("h4-rail-tit") && activeSub) {
           var fObj = bud.activePhase || {};
-          ctx.el("h4-rail-tit").textContent = (fObj.fase >= 0 ? ("F" + fObj.fase) : "F−1") + " · " + (activeSub.id || "") + " — " + (activeSub.nome || "");
+          var subNm = window.__trStr ? window.__trStr(activeSub.nome || "") : (activeSub.nome || "");
+          ctx.el("h4-rail-tit").textContent = (fObj.fase >= 0 ? ("F" + fObj.fase) : "F−1") + " · " + (activeSub.id || "") + " — " + subNm;
         }
         if (ctx.el("h4-ton")) {
           var kgAc = 0;
@@ -1732,6 +2536,7 @@
             if (P >= subList[si].progresso.p1 && subList[si].alvos) kgAc += Number(subList[si].alvos.kg_modelo || 0);
           }
           ctx.el("h4-ton").textContent = (kgAc / 1000).toFixed(1).replace(".", ",") + " t · " + visibleCount + "/1369 pç";
+          if (window.__trEl) window.__trEl(ctx.el("h4-ton"));
         }
         if (ctx.el("cron-tree") && activeSub && activeSub.id !== curTreeSubId) {
           curTreeSubId = activeSub.id;
@@ -1751,10 +2556,20 @@
         return bud;
       }
 
-      // Tick de animacao continua (particulas, chuva, agua, betoneira quando parado)
+      // Tick de animacao continua (particulas, chuva, agua, betoneira, operarios, audio e Simlish)
       function tickDynamic(dt) {
         dt = clamp(dt || 0.016, 0.001, 0.06);
         stepParticles(dt);
+        if (mixerGroup.visible) mixerDrumPivot.rotation.x += 1.47 * dt;
+        if (augerGroup.visible) augerBit.rotation.y += 9 * dt;
+        tickWorkers(dt);
+        tickSiteAmbience();
+        _voxAcc += dt;
+        if (_voxAcc >= 0.1) {
+          _voxAcc = 0;
+          SfxEngine.setDuck(_narrando());
+          Vox.tick(voxGroup(lastRenderedP), listenerPos(), _dynAlive() && (performance.now() - _lastScrubTs) >= 900);
+        }
         if (rainGroup.visible) {
           var arr = rainGeo.getAttribute("position").array;
           var dropV = 8500 * dt, windX = 1200 * dt;
@@ -1782,10 +2597,61 @@
         schedule: SCHED,
         applyProgress: applyProgress,
         tickDynamic: tickDynamic,
+        needsDynamicTick: function () {
+          if (activeParticleCount > 0 || rainGroup.visible) return 2;
+          if (!_dynAlive()) return 0;
+          if (workersV6Group.visible || officeGroup.visible || mixerGroup.visible || augerGroup.visible || blueInspectorGroup.visible
+              || (lastRenderedP >= 5.75 && lastRenderedP < 6.0)) return 1;
+          return 0;
+        },
         computeBudgetAt: computeBudgetAt,
         findSubAt: findSubAt,
         toggleSound: function (f) { return SfxEngine.toggle(f); },
-        soundState: function () { return { enabled: SfxEngine.enabled, hasCtx: !!SfxEngine.ctx, firedCount: SfxEngine.firedCount }; },
+        primeAudio: function () { return AUTO_SOM ? SfxEngine.prime() : false; },
+        armSound: function () {
+          if (!AUTO_SOM || SfxEngine.enabled || SfxEngine.userMuted || !SfxEngine.primed) return false;
+          if (!SfxEngine.ctx || SfxEngine.ctx.state !== "running") return false;
+          return SfxEngine.toggle(true, { auto: true });
+        },
+        noteInteraction: function () { _lastInteractTs = performance.now(); },
+        soundState: function () {
+          return {
+            enabled: SfxEngine.enabled, hasCtx: !!SfxEngine.ctx, firedCount: SfxEngine.firedCount,
+            userMuted: SfxEngine.userMuted, primed: SfxEngine.primed, ambFired: SfxEngine.ambFired,
+            voxPhrases: Vox.phrases, duckGain: SfxEngine.duck ? SfxEngine.duck.gain.value : 1.0
+          };
+        },
+        workerInspect: function () {
+          var hats = [];
+          workersV6Group.traverse(function (o) {
+            if (o.visible && o.userData && o.userData.hatColorHex) hats.push(o.userData.hatColorHex);
+          });
+          var bs = [];
+          blueInspectorGroup.traverse(function (o) {
+            if (o.userData && o.userData.hatColorHex) bs.push(o.userData.hatColorHex);
+          });
+          return {
+            whiteHats: hats,
+            blueHats: blueInspectorGroup.visible ? bs : [],
+            workers: whiteWorkers.map(function (w) {
+              var sit = w.pose && (w.pose.mode === "sela" || w.pose.mode === "banco");
+              var sup = sit ? (topPieceAt(w.grp.position.x, w.grp.position.y, 7000, 13500) || pilarAt(w.grp.position.x, w.grp.position.y)) : null;
+              return {
+                idx: w.idx, mode: w.pose && w.pose.mode, task: w.pose && w.pose.task,
+                x: Math.round(w.grp.position.x), y: Math.round(w.grp.position.y), z: Math.round(w.grp.position.z),
+                hasSupport: !sit || !!sup
+              };
+            }),
+            nr18: {
+              lifelines: lifelinesGroup.visible,
+              safetyNet: safetyNetGroup.visible,
+              scaffold: scaffoldGroup.visible,
+              crawlBoards: crawlBoardsGroup.visible,
+              cones: conesGroup.visible,
+              auger: augerGroup.visible
+            }
+          };
+        },
         openMode: openSidebarMode,
         closeMode: closeSidebarMode,
         getMode: function () { return curSidebarMode; },
@@ -1800,6 +2666,8 @@
             totalParticlesSpawned: totalParticlesSpawned,
             sfxFired: SfxEngine.firedCount,
             sfxHasCtx: !!SfxEngine.ctx,
+            ambFired: SfxEngine.ambFired,
+            voxPhrases: Vox.phrases,
             coinsRuns: _coinRunCount,
             blueHatCount: blueInspectorGroup.visible ? 1 : 0,
             whiteHatCount: workersV6Group.visible ? whiteWorkers.length : 0,
