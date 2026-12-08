@@ -155,7 +155,7 @@
       if (!this.ctx || !this.duck || on === this._duckOn) return;
       this._duckOn = on;
       var t = this.ctx.currentTime;
-      this.duck.gain.setTargetAtTime(on ? 0.355 : 1.0, t, on ? 0.08 : 0.35);
+      this.duck.gain.setTargetAtTime(on ? (this.duckLevel || 0.355) : 1.0, t, on ? 0.08 : 0.35);
       if (this.voxGain) this.voxGain.gain.setTargetAtTime(on ? 0.45 : 0.90, t, on ? 0.08 : 0.35);
     },
 
@@ -2679,6 +2679,7 @@
         computeBudgetAt: computeBudgetAt,
         findSubAt: findSubAt,
         toggleSound: function (f) { return SfxEngine.toggle(f); },
+        setDuckLevel: function (g) { SfxEngine.duckLevel = g > 0 ? g : 0; SfxEngine._duckOn = null; },
         primeAudio: function () { return AUTO_SOM ? SfxEngine.prime() : false; },
         armSound: function () {
           if (!AUTO_SOM || SfxEngine.enabled || SfxEngine.userMuted || !SfxEngine.primed) return false;

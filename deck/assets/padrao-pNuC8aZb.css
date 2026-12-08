@@ -1,0 +1,40 @@
+
+.padrao[data-v-ef5ac6ed] {
+  display: flex;
+  flex-direction: column;
+}
+.cabeca[data-v-ef5ac6ed] { flex: none;
+}
+.cabeca .olho[data-v-ef5ac6ed] { margin-bottom: 6px;
+}
+.cabeca h1[data-v-ef5ac6ed] { max-width: 1168px;
+}
+.sub[data-v-ef5ac6ed] {
+  margin: 6px 0 0;
+  font-size: 20px;
+  color: var(--tinta2);
+  max-width: 1000px;
+}
+.corpo[data-v-ef5ac6ed] {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  gap: 28px;
+  margin-top: 14px;
+}
+.texto[data-v-ef5ac6ed] {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.desenho[data-v-ef5ac6ed] {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.linha-fonte[data-v-ef5ac6ed] {
+  flex: none;
+  margin-top: 8px;
+}

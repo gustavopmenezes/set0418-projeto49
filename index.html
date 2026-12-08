@@ -45,19 +45,19 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SET0418 · Projeto nº 49 — BIM 3D Interativo, Slides, Custos & Pranchas (EESC-USP)</title>
-<meta name="description" content="Edifício Industrial metálico (60 × 16,6 m) com Ponte Rolante 160 kN · 44 slides narrados, montagem física 4D, cálculo NBR 8800, orçamento SINAPI/BDI e pranchas F01–F04.">
+<meta name="description" content="Edifício Industrial metálico (60 × 16,6 m) com Ponte Rolante 160 kN · 48 slides narrados, montagem física 4D, cálculo NBR 8800, orçamento SINAPI/BDI e pranchas F01–F04.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SET0418 · Projeto nº 49 (EESC-USP)">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://gustavopmenezes.github.io/set0418-projeto49/">
 <meta property="og:title" content="SET0418 · Projeto nº 49 — BIM 3D Interativo, Slides, Custos & Pranchas (EESC-USP)">
-<meta property="og:description" content="44 slides interativos + tour BIM 3D/4D + orçamento vivo SINAPI/BDI e pranchas F01–F04.">
+<meta property="og:description" content="48 slides interativos + tour BIM 3D/4D + orçamento vivo SINAPI/BDI e pranchas F01–F04.">
 <meta property="og:image" content="https://gustavopmenezes.github.io/set0418-projeto49/img/og-pt.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SET0418 · Projeto nº 49 — BIM 3D Interativo, Slides, Custos & Pranchas (EESC-USP)">
-<meta name="twitter:description" content="44 slides interativos + tour BIM 3D/4D + orçamento vivo SINAPI/BDI e pranchas F01–F04.">
+<meta name="twitter:description" content="48 slides interativos + tour BIM 3D/4D + orçamento vivo SINAPI/BDI e pranchas F01–F04.">
 <meta name="twitter:image" content="https://gustavopmenezes.github.io/set0418-projeto49/img/og-pt.jpg">
 <style>
   :root { --fundo:#f3f4f6; --painel:#ffffff; --tinta:#1b1f24; --fraco:#5b6470; --linha:#d7dbe0; --marca:#184980; }
@@ -761,20 +761,17 @@
   .deck-stage { position:relative; flex:1; min-height:220px; background:#05070d; }
   .deck-stage iframe { width:100%; height:100%; border:0; display:block; background:#05070d; }
 
-  /* ---------- Cinema Player, Legendas YouTube, Boas-Vindas 1-Toque & Contagem ---------- */
-  :root { --subs-h: 0px; }
+  /* ---------- Cinema Player, Legendas YouTube, Play Gate Obrigatório & Contagem ---------- */
+  :root { --ctrl-h: 64px; --subs-h: 0px; }
   #cinema-welcome {
     position:fixed; inset:0; z-index:210; background:#000;
-    display:flex; align-items:center; justify-content:center; padding:14px; overflow:auto;
+    display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto;
   }
   #cinema-welcome[hidden], #cinema-countdown[hidden], #rotate-tip[hidden], #cinema-subs[hidden], #cinema-toast[hidden], #cinema-ctrl[hidden], #cin-lang-pop[hidden], #mc-touch-hud[hidden], #cinema-fab[hidden] { display:none !important; }
-  .cw-box {
-    width:min(560px, 100%); background:#05070d; color:#f8fafc;
-    border:1px solid rgba(232,238,248,.18); border-radius:16px; padding:18px 20px;
-    box-shadow:none; display:flex; flex-direction:column; gap:11px;
+  .cw-stage {
+    width:min(920px, 100%);
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px;
   }
-  html.show-langs .cw-box { width:min(760px, 100%); }
-  html.boot-root #cinema-welcome,
   html.boot-root #cw-langs,
   html.boot-root #btn-lang-top,
   html.boot-root #btn-ap-lang,
@@ -784,14 +781,21 @@
   html.boot-lang:not(.show-langs) #btn-ap-lang,
   html.boot-lang:not(.show-langs) #cin-lang-btn { display:none !important; }
   html:not(.show-langs) #cin-lang-btn { display:none !important; }
+  html:not(.show-langs) #cw-langs { display:none !important; }
   html.show-langs .cw-flag[data-lang-code="ru"]:not(.ativo) {
     border-color:#f59e0b;
     box-shadow:0 0 0 1px rgba(245,158,11,.55);
   }
-  .cw-eyebrow { font-size:11px; font-weight:800; letter-spacing:.08em; color:#93c5fd; text-transform:uppercase; }
-  .cw-box h2 { margin:0; font-size:clamp(17px, 2.6vw, 23px); color:#fff; text-transform:none; letter-spacing:0; line-height:1.22; }
-  .cw-desc { margin:0; font-size:13px; color:#cbd5e1; line-height:1.42; }
-  .cw-langs { display:grid; grid-template-columns:repeat(auto-fill, minmax(126px, 1fr)); gap:6px; }
+  .cw-eyebrow {
+    margin:0; font-size:clamp(12px, 1.6vw, 15px); font-weight:800;
+    letter-spacing:.14em; color:#93c5fd; text-transform:uppercase;
+  }
+  .cw-stage h2 {
+    margin:0; font-size:clamp(28px, 5vw, 54px); color:#fff; text-transform:none;
+    letter-spacing:-0.02em; line-height:1.08; font-weight:750;
+  }
+  .cw-desc { margin:0; font-size:clamp(16px, 2.2vw, 22px); color:#cbd5e1; line-height:1.42; }
+  .cw-langs { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:720px; }
   .cw-flag {
     display:flex; align-items:center; gap:6px; padding:6px 8px; border-radius:9px;
     background:rgba(30,41,59,.85); border:1.5px solid #334155; color:#f1f5f9; font-size:11.8px; font-weight:700; cursor:pointer;
@@ -801,14 +805,17 @@
   .cw-flag.soon { opacity:.72; }
   .cw-flag .cw-badge { margin-left:auto; font-size:9px; padding:1px 5px; border-radius:999px; background:#059669; color:#fff; }
   .cw-flag.soon .cw-badge { background:#475569; color:#cbd5e1; }
-  .cw-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:2px; }
-  #cw-play { background:#059669; border:1px solid #34d399; color:#fff; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
-  #cw-play:hover { background:#047857; }
-  #cw-manual { background:#1e293b; border:1px solid #60a5fa; color:#e0f2fe; font-weight:700; font-size:13px; padding:8.5px 14px; border-radius:999px; cursor:pointer; }
-  #cw-manual:hover { background:#1d4ed8; }
-  #cw-direct-3d { margin-left:auto; background:transparent; border:1px solid #475569; color:#cbd5e1; font-weight:700; font-size:12px; padding:7.5px 12px; border-radius:999px; cursor:pointer; }
-  #cw-direct-3d:hover { border-color:#f59e0b; color:#fde68a; }
-  .cw-foot { font-size:11.2px; color:#93c5fd; }
+  #cw-play {
+    margin-top:12px; width:min(440px, 92vw); min-height:112px;
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    border:0; border-radius:999px; cursor:pointer;
+    background:#059669; color:#fff;
+    font-size:clamp(32px, 6vw, 56px); font-weight:850; letter-spacing:.06em;
+    box-shadow:0 0 0 8px rgba(5,150,105,.25);
+  }
+  #cw-play:hover, #cw-play:focus-visible { background:#047857; outline:3px solid #f8fafc; outline-offset:6px; }
+  #cw-play:disabled { background:#334155; color:#94a3b8; cursor:progress; box-shadow:none; }
+  .cw-play-ico { font-size:1.05em; line-height:1; }
   #cinema-countdown {
     position:fixed; inset:0; z-index:240; background:rgba(0,0,0,.90);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
@@ -820,12 +827,10 @@
   .onda { fill:none; stroke:currentColor; stroke-width:1.4; transform-origin:24px 20px; animation:onda 1.6s ease-out infinite; }
   .onda2 { animation-delay:.4s; }
   @keyframes onda { 0% { opacity:.75; transform:scale(.55); } 100% { opacity:0; transform:scale(2.2); } }
-  #cw-finger, .finger-hint {
-    display:flex; align-items:center; gap:6px; color:#dbe4f0; font-size:12px; font-weight:650;
-  }
   .finger-hint {
+    display:flex; align-items:center; gap:6px; color:#dbe4f0; font-size:12px; font-weight:650;
     position:absolute; left:50%; transform:translateX(-50%);
-    bottom:calc(var(--subs-h, 0px) + 46px); z-index:5; pointer-events:none; white-space:nowrap;
+    bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); z-index:5; pointer-events:none; white-space:nowrap;
     background:rgba(5,7,13,.86); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:3px 10px;
   }
   html.is-embed .finger-hint,
@@ -834,7 +839,7 @@
   body.finger-off .finger-hint { display:none !important; }
 
   #rotate-tip {
-    position:fixed; top:auto; left:8px; bottom:calc(var(--subs-h, 0px) + 52px);
+    position:fixed; top:auto; left:8px; bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px);
     transform:none; z-index:40; max-width:220px;
     background:rgba(15,23,42,.92); color:#f8fafc; border:1px solid rgba(255,255,255,.2);
     border-radius:8px; padding:4px 8px; font-size:11px; font-weight:650;
@@ -846,53 +851,60 @@
   body.countdown-on #rotate-tip { display:none !important; }
 
   #cinema-toast {
-    position:fixed; bottom:calc(var(--subs-h, 0px) + 52px); left:50%; transform:translateX(-50%); z-index:168;
+    position:fixed; bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); left:50%; transform:translateX(-50%); z-index:168;
     background:rgba(30,58,138,.95); color:#eff6ff; border:1px solid #60a5fa; border-radius:999px;
     padding:5px 14px; font-size:11.8px; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.38);
     max-width:calc(100vw - 24px); text-align:center; pointer-events:none;
   }
   #cinema-subs {
-    position:fixed; left:0; right:0; bottom:0; width:100vw; max-width:none;
-    transform:none; z-index:165; margin:0; border-radius:0;
-    background:rgba(0,0,0,.78); color:#f8fafc; border:0;
-    padding:8px 16px 10px; font-size:15px; line-height:1.35; font-weight:600;
+    position:fixed; left:0; right:0; bottom:var(--ctrl-h, 64px); width:100vw; max-width:none;
+    transform:none; z-index:167; margin:0; border-radius:0;
+    background:rgba(0,0,0,.88); color:#f8fafc; border:0;
+    padding:12px 20px 14px; font-size:clamp(18px, 2.5vw, 28px); line-height:1.35; font-weight:750;
     text-align:center; pointer-events:none; box-shadow:none;
   }
   #cinema-ctrl {
-    position:fixed; left:50%; transform:translateX(-50%);
-    bottom:calc(var(--subs-h, 0px) + 6px); z-index:166;
-    background:rgba(15,23,42,.92); color:#f8fafc;
-    border:1px solid rgba(255,255,255,.16); border-radius:12px;
-    padding:6px 8px 5px; display:flex; align-items:center; gap:4px;
-    box-shadow:0 8px 24px rgba(0,0,0,.35); max-width:calc(100vw - 12px);
-    overflow:visible; transition:opacity .28s ease;
+    position:fixed; left:0; right:0; bottom:0; width:100vw; max-width:none; transform:none;
+    z-index:166; height:var(--ctrl-h, 64px); box-sizing:border-box;
+    background:rgba(15,23,42,.95); color:#f8fafc;
+    border:0; border-top:1px solid rgba(255,255,255,.16); border-radius:0;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:none; overflow:visible; transition:opacity .28s ease;
   }
   #cin-prog-wrap {
-    position:absolute; left:8px; right:8px; top:0; height:2px;
-    background:rgba(255,255,255,.2); border-radius:2px; overflow:hidden;
+    position:absolute; left:0; right:0; top:0; height:3px;
+    background:rgba(255,255,255,.2); border-radius:0; overflow:hidden;
   }
   #cin-prog-bar { width:0%; height:100%; background:#f8fafc; transition:width .12s linear; }
-  body.yt-idle #cinema-ctrl { opacity:0; pointer-events:none; }
-  body.subs-on .deck-stage { padding-bottom:var(--subs-h, 0px); box-sizing:border-box; }
+  body.yt-idle #cinema-ctrl { opacity:.45; pointer-events:auto; }
+  body.ctrl-on .deck-stage,
+  body.subs-on .deck-stage { padding-bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px)); box-sizing:border-box; }
   body.subs-on .ap-box { padding-bottom:0; }
-  body.subs-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + 52px) !important; }
-  body.subs-on #viewcube { bottom:calc(var(--subs-h, 0px) + 64px) !important; }
-  body.is-mobile.subs-on #stage-minis { bottom:calc(var(--subs-h, 0px) + 56px) !important; }
-  body.subs-on #h4-rail-fab { bottom:calc(var(--subs-h, 0px) + 56px) !important; }
+  body.subs-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
+  body.subs-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 52px) !important; }
+  body.subs-on #viewcube { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
+  body.is-mobile.subs-on #stage-minis { top:auto; bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 56px) + 8px) !important; }
+  body.subs-on #h4-rail-fab { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
+  body.ctrl-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); }
+  body.ctrl-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 52px); }
+  body.ctrl-on #viewcube { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); }
+  body.ctrl-on #h4-rail-fab { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); }
+  body.is-mobile.ctrl-on #stage-minis { top:auto; bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 56px) + 8px); }
   #cinema-ctrl button {
     background:#1e293b; color:#f8fafc; border:1px solid #475569; border-radius:999px;
-    padding:3px 8px; font-size:11.2px; font-weight:700; white-space:nowrap;
+    padding:6px 12px; font-size:13px; font-weight:700; white-space:nowrap; min-height:38px;
   }
   #cinema-ctrl button.ativo { background:#059669; border-color:#34d399; color:#fff; }
   #cin-play.playing { background:#d97706; border-color:#fbbf24; color:#fff; }
-  #cin-step { font-size:11px; font-weight:700; color:#fde68a; white-space:nowrap; padding:0 4px; font-variant-numeric:tabular-nums; }
+  #cin-step { font-size:12.5px; font-weight:700; color:#fde68a; white-space:nowrap; padding:0 6px; font-variant-numeric:tabular-nums; }
   #cinema-fab {
     position:fixed; bottom:10px; right:12px; z-index:166;
     background:rgba(15,23,42,.92); color:#f8fafc; border:1.5px solid #60a5fa; border-radius:999px;
     padding:5px 11px; font-size:11.5px; font-weight:700; box-shadow:0 8px 22px rgba(0,0,0,.35);
   }
   #cin-lang-pop {
-    position:fixed; bottom:52px; left:50%; transform:translateX(-50%); z-index:175;
+    position:fixed; bottom:calc(var(--ctrl-h, 64px) + 8px); left:50%; transform:translateX(-50%); z-index:175;
     background:#0f172a; border:1.5px solid #60a5fa; border-radius:12px; padding:9px;
     display:grid; grid-template-columns:repeat(2, minmax(136px, 1fr)); gap:5px;
     box-shadow:0 18px 46px rgba(0,0,0,.55); max-width:calc(100vw - 20px);
@@ -977,9 +989,10 @@
   body.is-mobile.walk-ativa #h4-rail-fab { left:140px; bottom:44px; }
   body.is-mobile #cad-detail-card { width:min(220px, 42vw); right:52px; top:46px; }
   body.is-mobile #pinned-callout { width:240px; max-height:152px; font-size:10.5px; }
-  body.is-mobile #cinema-subs { bottom:0; font-size:12.5px; padding:6px 12px 8px; }
-  body.is-mobile #cinema-ctrl { bottom:calc(var(--subs-h, 0px) + 5px); padding:3px 7px; gap:3px; height:32px; }
-  body.is-mobile #cinema-ctrl button { padding:2px 6px; font-size:10px; }
+  body.is-mobile { --ctrl-h: 56px; }
+  body.is-mobile #cinema-subs { bottom:var(--ctrl-h, 56px); font-size:clamp(16px, 4.2vw, 22px); padding:10px 14px 12px; }
+  body.is-mobile #cinema-ctrl { bottom:0; height:var(--ctrl-h, 56px); padding:4px 8px; gap:4px; }
+  body.is-mobile #cinema-ctrl button { min-height:44px; min-width:44px; padding:4px 8px; font-size:11.5px; display:inline-flex; align-items:center; justify-content:center; }
   body.is-mobile #hud-walk { display:none !important; }
   body.is-mobile .wc-grid { grid-template-columns:1fr 1fr; gap:8px; }
   body.is-mobile .wc-box { padding:10px 12px; }
@@ -1011,8 +1024,10 @@
       right:52px; top:46px;
     }
     html body .ap-tag { font-size:9.5px; padding:2px 5px; }
-    html body #cinema-ctrl #cin-play { font-size:0; padding:3px 9px; min-width:30px; }
-    html body #cinema-ctrl #cin-play::before { content:"▶"; font-size:13px; line-height:1; }
+    html body #cinema-ctrl { gap:2px; padding:4px 4px; }
+    html body #cinema-ctrl button { min-width:44px; min-height:44px; padding:4px 6px; }
+    html body #cinema-ctrl #cin-play { font-size:0; padding:0; min-width:44px; }
+    html body #cinema-ctrl #cin-play::before { content:"▶"; font-size:15px; line-height:1; }
     html body #cinema-ctrl #cin-play.playing::before { content:"⏸"; }
   }
   
@@ -1459,10 +1474,10 @@
       <div class="ap-brand">
         <span class="ap-tag">SET0418 · PROJETO Nº 49</span>
         <strong>Edifício Industrial com Ponte Rolante (EESC-USP)</strong>
-        <span class="read-time-pill" id="ap-read-time">⏱ Leitura estimada: ~12 min <span class="rtp-sub">(slides ~7 min · 3D/4D ~5 min)</span></span>
+        <span class="read-time-pill" id="ap-read-time">⏱ Leitura estimada: ~19 min <span class="rtp-sub">(slides ~14 min · 3D/4D ~5 min)</span></span>
       </div>
       <div class="ap-tabs" role="tablist">
-        <button type="button" class="ap-tab active" data-mtab="1">1. Apresentação (44 Slides)</button>
+        <button type="button" class="ap-tab active" data-mtab="1">1. Apresentação (48 Slides)</button>
         <button type="button" class="ap-tab" data-mtab="2">2. Geometria cm a cm</button>
         <button type="button" class="ap-tab" data-mtab="3">3. Custos SINAPI/BDI &amp; Boxplot</button>
         <button type="button" class="ap-tab" data-mtab="4">4. Ligações L1–L6 (NBR 8800)</button>
@@ -1987,26 +2002,16 @@
 </div>
 
 
-<div id="cinema-welcome" role="dialog" aria-modal="true" aria-label="Boas-vindas e idioma" hidden>
-  <div class="cw-box">
-    <div class="cw-eyebrow">SET0418 · EESC-USP · PROJETO Nº 49</div>
+<div id="cinema-welcome" role="dialog" aria-modal="true" aria-label="Toque para assistir" hidden>
+  <div class="cw-stage">
+    <p class="cw-eyebrow">SET0418 · EESC-USP · PROJETO Nº 49</p>
     <h2 id="cw-tit">Edifício Industrial com Ponte Rolante (60 × 16,6 m)</h2>
-    <p id="cw-desc" class="cw-desc">Escolha o idioma e como prefere acompanhar: slides em perspectiva (galpão + ponte rolante 160 kN), tour BIM 3D/4D guiado e exploração livre estilo Minecraft Mobile com voz IA e legendas.</p>
-    <div id="cw-langs" class="cw-langs"></div>
-    <div class="cw-actions">
-      <button type="button" id="cw-play">▶ Assistir com Voz IA + Legendas</button>
-      <button type="button" id="cw-manual">📖 Ler no Meu Ritmo (Manual)</button>
-      <button type="button" id="cw-direct-3d">🧊 Ir direto ao Modelo 3D</button>
-    </div>
-    <div id="cw-foot" class="cw-foot">💡 Dica: pause (Espaço), acelere (1× / 1.25× / 1.5×) ou toque a tela.</div>
-    <div id="cw-finger" aria-hidden="true">
-      <svg viewBox="0 0 48 48" width="22" height="22">
-        <circle class="onda" cx="24" cy="20" r="6" />
-        <circle class="onda onda2" cx="24" cy="20" r="6" />
-        <path fill="currentColor" d="M23 8c-1.4 0-2.5 1.1-2.5 2.5V20h-1.2c-.9 0-1.6.7-1.6 1.6v.3l-2.2 4.6a6 6 0 0 0 5.4 8.5H32a5 5 0 0 0 5-4.6l.6-6.2a2.4 2.4 0 0 0-2.4-2.6H33V14.5A2.5 2.5 0 0 0 30.5 12 2.5 2.5 0 0 0 28 14.5V20h-1.2V10.5A2.5 2.5 0 0 0 24.3 8H23z"/>
-      </svg>
-      <span data-finger-label>Toque e arraste</span>
-    </div>
+    <p id="cw-desc" class="cw-desc">60 × 16,62 m · ponte de 160 kN</p>
+    <div id="cw-langs" class="cw-langs" hidden></div>
+    <button type="button" id="cw-play" disabled aria-busy="true">
+      <span class="cw-play-ico" aria-hidden="true">▶</span>
+      <span id="cw-play-label">PLAY</span>
+    </button>
   </div>
 </div>
 
@@ -2029,7 +2034,7 @@
   <div id="cin-prog-wrap"><div id="cin-prog-bar"></div></div>
   <button type="button" id="cin-play" data-tip="Reproduzir / Pausar narração e avanço automático (Espaço)" data-tip-cat="CINEMA">▶ Play</button>
   <button type="button" id="cin-prev" data-tip="Etapa ou slide anterior" data-tip-cat="CINEMA">◀</button>
-  <span id="cin-step">Slide 1/44</span>
+  <span id="cin-step">Slide 1/48</span>
   <button type="button" id="cin-next" data-tip="Próximo slide ou etapa" data-tip-cat="CINEMA">▶</button>
   <button type="button" id="cin-speed" data-tip="Velocidade da narração e legendas" data-tip-cat="CINEMA">1×</button>
   <button type="button" id="cin-cc" class="ativo" data-tip="Mostrar/ocultar legendas estilo vídeo" data-tip-cat="CINEMA">CC</button>
@@ -2293,7 +2298,7 @@
   var cam = camP;
   var ctl = new T3.OrbitControls(cam, renderer.domElement);
   ctl.enableDamping = false; ctl.target.copy(centro);
-  ctl.addEventListener("change", desenhar);
+  ctl.addEventListener("change", function () { if (!spinSemDesenho) desenhar(); });
   ctl.addEventListener("start", function () { camCanonica = false; });
 
   function corU(u) {
@@ -3035,7 +3040,7 @@
           trolleyGroup.position.y = (state.vista === "ponte" || state.vista === "el-vr") ? (2500 + Math.sin(ag * 0.00055) * 900) : (8310 + Math.sin(ag * 0.00042) * 5200);
           craneGroup.position.x = 11250 + Math.sin(ag * 0.00018) * 1400;
         }
-        if (!walkActive && !(typeof play4D !== "undefined" && play4D)) desenhar();
+        if (!hookAtivo && !walkActive && !(typeof play4D !== "undefined" && play4D)) desenhar();
       }
       animLigId = requestAnimationFrame(tick);
     }
@@ -4120,7 +4125,7 @@
   }
 
   function reenquadrar() {
-    if (camCanonica && !walkActive && ultimoEnquadre) { ultimoEnquadre(); camCanonica = true; }
+    if (camCanonica && !walkActive && ultimoEnquadre) { spinPausar(); ultimoEnquadre(); camCanonica = true; spinReaplicar(); }
     else aplicarViewOffset();
     desenhar();
   }
@@ -4213,6 +4218,7 @@
     pinnedCalloutState = null;
     if (el("pinned-callout")) el("pinned-callout").hidden = true;
     if (animDrop4DId) { cancelAnimationFrame(animDrop4DId); animDrop4DId = 0; }
+    if (typeof animCamId !== "undefined" && animCamId) { cancelAnimationFrame(animCamId); animCamId = 0; }
     var w = cena.clientWidth, h = cena.clientHeight;
     if (w < 10 || h < 10) { pendenteInit = { vista: k }; return; }
 
@@ -4263,8 +4269,10 @@
       ctl.object = cam; ctl.target.copy(alvo); cam.lookAt(alvo);
       tamanho(); ctl.update();
     }
+    spinPausar();
     posicionarCamera();
     ultimoEnquadre = posicionarCamera; camCanonica = true;
+    spinArmar(k);
     refs.children.forEach(function (s) { if (s.isSprite) s.visible = !((k === "oitao" && s.userData.marca === "eixo") || (k === "elev" && s.userData.marca === "fila") || (k === "planta" && s.userData.marca === "nivel")); });
     desenhar();
     atualizarNavTour(k);
@@ -5470,7 +5478,7 @@
       if (pinnedCalloutState && el("pinned-callout") && !el("pinned-callout").hidden) {
         pinnedCalloutState = null; el("pinned-callout").hidden = true; desenhar(); return;
       }
-      if (el("cinema-welcome") && !el("cinema-welcome").hidden) { if (window.__closeWelcomeManual) window.__closeWelcomeManual(); return; }
+      if (el("cinema-welcome") && !el("cinema-welcome").hidden) return;
       if (walkChoiceOpen) { fecharWalkChoiceModal(); return; }
       if (el("prancha-modal") && !el("prancha-modal").hidden) { fecharPranchaPopup(); return; }
       if (el("apresentacao-modal") && !el("apresentacao-modal").hidden) { fecharModal(); return; }
@@ -5482,7 +5490,13 @@
       if (typeof setGaveta === "function") setGaveta(!document.body.classList.contains("gaveta-fechada"));
       return;
     }
-    if (ev.code === "Space" && !walkActive && !emInput && !walkChoiceOpen && (!el("cinema-welcome") || el("cinema-welcome").hidden)) {
+    if (ev.code === "Space" && !walkActive && !emInput && !walkChoiceOpen) {
+      var cw = el("cinema-welcome");
+      if (cw && !cw.hidden) {
+        var btPlay = el("cw-play");
+        if (btPlay && !btPlay.disabled) { ev.preventDefault(); btPlay.click(); }
+        return;
+      }
       ev.preventDefault();
       if (window.__cinemaTogglePlay) window.__cinemaTogglePlay();
       return;
@@ -5729,6 +5743,7 @@
 
   var v6DynFrame = 0;
   function ensureV6DynLoop() {
+    if (hookAtivo) return;
     if (!modo4DAberto) {
       if (v6DynRaf) { cancelAnimationFrame(v6DynRaf); v6DynRaf = 0; }
       v6DynPrevTs = 0;
@@ -6170,12 +6185,13 @@
     if (!el("prancha-modal")) return;
     el("prancha-modal").hidden = true; state.prancha = "";
     if (!fromPop) syncUrl(true);
+    if (typeof spinAcordar === "function") spinAcordar();
   }
   if (el("pm-fechar")) el("pm-fechar").onclick = function () { fecharPranchaPopup(); };
   if (el("prancha-modal")) el("prancha-modal").addEventListener("click", function (ev) { if (ev.target === el("prancha-modal")) fecharPranchaPopup(); });
 
   // ---------- Modal Full-Screen Startup (Slides + Geometria cm + Custos + Ligações + PDFs) ----------
-  var deckState = { page: 1, total: 44, clicks: 0, clicksTotal: 0, sumarioAberto: false };
+  var deckState = { page: 1, total: 48, clicks: 0, clicksTotal: 0, sumarioAberto: false };
   function atualizarSetasDeckUI() {
     var bp = el("deck-prev"), bn = el("deck-next"), hint = el("deck-first-hint");
     var noInicio = (deckState.page <= 1 && deckState.clicks <= 0);
@@ -6234,6 +6250,12 @@
     if (el("btn-voltar-slide-2d")) el("btn-voltar-slide-2d").hidden = true;
     el("apresentacao-modal").classList.remove("ap-morph-out");
     state.modal = "1"; el("apresentacao-modal").hidden = false;
+    if (typeof spinPausar === "function") spinPausar();
+    if (typeof spin !== "undefined" && !spin.parado) {
+      if (spin.raf) { cancelAnimationFrame(spin.raf); spin.raf = 0; }
+      if (spin.timer) { clearTimeout(spin.timer); spin.timer = 0; }
+      spin.prevTs = 0; spin.motivo = "modal";
+    }
     trocarModalTab(tabId || state.tab || "1", true);
     if (window.__syncCinemaStep) window.__syncCinemaStep();
     if (!fromPop) syncUrl(true);
@@ -6247,13 +6269,14 @@
     posicionarDockTopo();
     atualizarCallouts3D();
     if (window.__syncCinemaStep) window.__syncCinemaStep();
+    if (typeof spinAcordar === "function") spinAcordar();
     desenhar();
   }
   window.addEventListener("message", function (ev) {
     var d = ev.data;
     if (!d) return;
     if (d.tipo === "deck-state") {
-      deckState = { page: Number(d.page || 1), total: Number(d.total || 44), clicks: Number(d.clicks || 0), clicksTotal: Number(d.clicksTotal || 0), vista3d: d.vista3d || "", vista3dLabel: d.vista3dLabel || "", sumarioAberto: !!d.sumarioAberto };
+      deckState = { page: Number(d.page || 1), total: Number(d.total || 48), clicks: Number(d.clicks || 0), clicksTotal: Number(d.clicksTotal || 0), vista3d: d.vista3d || "", vista3dLabel: d.vista3dLabel || "", sumarioAberto: !!d.sumarioAberto };
       if (state.lang && state.lang !== "pt" && (findLangInfo(state.lang) || {}).ready && d.lang && d.lang !== state.lang) {
         window.deckCmd("set-lang", { lang: state.lang });
       }
@@ -6390,6 +6413,7 @@
   var uiDictCache = {}, scriptCache = {}, activeUiDict = null, activeScript = null;
   var cinemaPlaying = false, cinemaVoice = true, cinemaCC = true, cinemaSpeedIdx = 0;
   var SPEEDS = [1, 1.25, 1.5, 0.85];
+  var cinemaStarted = false, hasPlayGateRoute = false;
   var cinemaManualSubVisible = false, cinemaCurKey = "", cinemaEndTimer = 0, cinemaRaf = 0, cinemaTimerT0 = 0, cinemaToastTimer = 0;
   var _ptSnapDone = false, _ptVistas = {}, _ptCats = {}, _ptFases = [], _ptGrupos = [];
   function snapshotPtOriginals() {
@@ -6515,46 +6539,56 @@
   var CW_COPY = {
     pt: {
       tit: "Edifício Industrial com Ponte Rolante (60 × 16,6 m)",
-      desc: "Slides em perspectiva, tour BIM 3D/4D e exploração livre, com voz e legendas.",
-      play: "▶ Assistir com Voz IA + Legendas",
-      manual: "📖 Ler no Meu Ritmo (Manual)",
-      direct: "🧊 Ir direto ao Modelo 3D",
-      foot: "💡 Dica: pause (Espaço), acelere (1× / 1.25× / 1.5×) ou toque a tela.",
+      desc: "60 × 16,62 m · ponte de 160 kN",
+      play: "PLAY",
       cd: "Todos os slides e o 3D são 100% interativos — toque com o dedo em qualquer parte da tela!",
       finger: "Toque e arraste",
       rt: "↻ Melhor na horizontal"
     },
     ru: {
       tit: "Промышленный цех с мостовым краном (60 × 16,6 м)",
-      desc: "Слайды, тур 3D/4D и свободный осмотр. Язык уже русский.",
-      play: "▶ Смотреть с озвучкой ИИ и субтитрами",
-      manual: "📖 Читать в своём темпе",
-      direct: "🧊 Сразу к 3D-модели",
-      foot: "💡 Пауза (Пробел), скорость (1× / 1.25× / 1.5×) или касание экрана.",
+      desc: "60 × 16,62 м · мостовой кран 160 кН",
+      play: "СМОТРЕТЬ",
       cd: "Все слайды и 3D полностью интерактивны — коснитесь пальцем любой части экрана!",
       finger: "Коснитесь и ведите",
       rt: "↻ Лучше горизонтально"
     },
     en: {
       tit: "Industrial building with an overhead crane (60 × 16.6 m)",
-      desc: "Pick a language, then watch the slides, the guided 3D/4D tour, or walk the model.",
-      play: "▶ Play with AI voice + captions",
-      manual: "📖 Read at my own pace",
-      direct: "🧊 Open the 3D model",
-      foot: "💡 Pause (Space), change speed (1× / 1.25× / 1.5×), or tap the screen.",
+      desc: "60 × 16.62 m · 160 kN overhead crane",
+      play: "PLAY",
       cd: "Every slide and the 3D model is fully interactive — tap anywhere on the screen!",
       finger: "Touch and drag",
       rt: "↻ Best in landscape"
     }
   };
+  function liberarPlay() {
+    var b = el("cw-play");
+    if (!b) return;
+    b.disabled = false;
+    b.setAttribute("aria-busy", "false");
+  }
+  function rotuloPlay(lang) {
+    var lab = el("cw-play-label");
+    if (!lab) return;
+    lab.textContent = lang === "ru" ? "СМОТРЕТЬ" : "PLAY";
+  }
+  function mostrarGate() {
+    if (ehEmbed || par.skipwelcome === "1") return;
+    var w = el("cinema-welcome");
+    if (!w) return;
+    w.hidden = false;
+    if (typeof updateCinemaControlsUI === "function") updateCinemaControlsUI();
+    if (typeof renderCinemaSubtitles === "function") renderCinemaSubtitles(getCurrentCinemaKey());
+    rotuloPlay(state.lang || "pt");
+    var langs = el("cw-langs");
+    if (langs) langs.hidden = !document.documentElement.classList.contains("show-langs");
+  }
   function applyCwCopy(lang) {
     var c = CW_COPY[lang] || CW_COPY.pt;
     if (el("cw-tit")) el("cw-tit").textContent = c.tit;
     if (el("cw-desc")) el("cw-desc").textContent = c.desc;
-    if (el("cw-play")) el("cw-play").textContent = c.play;
-    if (el("cw-manual")) el("cw-manual").textContent = c.manual;
-    if (el("cw-direct-3d")) el("cw-direct-3d").textContent = c.direct;
-    if (el("cw-foot")) el("cw-foot").textContent = c.foot;
+    rotuloPlay(lang);
     document.querySelectorAll("[data-finger-label]").forEach(function (n) { n.textContent = c.finger; });
     var cd = el("cd-phrase"); if (cd) cd.textContent = c.cd;
     var rtTxt = el("rt-txt"); if (rtTxt && c.rt) rtTxt.textContent = c.rt;
@@ -6689,6 +6723,7 @@
       // Traduz DOM estático e dinâmico aberto
       if (lang === "pt") trDomTree(document.body, null, "pt");
       else if (u && u.dom) trDomTree(document.body, u.dom, lang);
+      applyCwCopy(lang);
 
       atualizarNavTour(state.vista);
       if (modo4DAberto) aplicarProgresso4D(prog4D);
@@ -6737,8 +6772,9 @@
     cinemaToastTimer = setTimeout(function () { ts.hidden = true; }, durMs || 5000);
   }
   function getCurrentCinemaKey() {
+    if (typeof hookAtivo !== "undefined" && hookAtivo) return "h00";
     if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1") {
-      var p = Math.max(1, Math.min(Number(deckState.total || 44), Number(deckState.page || 1)));
+      var p = Math.max(1, Math.min(Number(deckState.total || 48), Number(deckState.page || 1)));
       return "s" + (p < 10 ? "0" : "") + p;
     }
     if (walkActive) return "v_walk";
@@ -6765,10 +6801,12 @@
   }
   function updateCinemaControlsUI() {
     var cDict = (activeUiDict && activeUiDict.cin) || {};
+    var isHook = (typeof hookAtivo !== "undefined" && hookAtivo);
     var isDeck = !!(el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1");
     var idxV = VISTAS_TOUR.findIndex(function (v) { return v.k === state.vista; });
     if (el("cin-step")) {
-      if (isDeck) el("cin-step").textContent = (cDict.slide || "Slide") + " " + (deckState.page || 1) + "/" + (deckState.total || 44);
+      if (isHook) el("cin-step").textContent = cDict.intro4d || (state.lang === "ru" ? "Вводное видео 4D" : "Intro 4D");
+      else if (isDeck) el("cin-step").textContent = (cDict.slide || "Slide") + " " + (deckState.page || 1) + "/" + (deckState.total || 48);
       else if (walkActive) el("cin-step").textContent = cDict.walk || "3D Livre";
       else el("cin-step").textContent = (cDict.view3d || "3D") + " " + (idxV >= 0 ? (idxV + 1) : 1) + "/" + VISTAS_TOUR.length;
     }
@@ -6784,13 +6822,15 @@
     }
     if (el("cinema-ctrl") && el("cinema-fab")) {
       var hideForWelcome = !!(el("cinema-welcome") && !el("cinema-welcome").hidden);
-      if (hideForWelcome || ehEmbed || document.body.classList.contains("semui")) {
+      var gateLocked = hasPlayGateRoute && !cinemaStarted && !cinemaManualSubVisible;
+      if (hideForWelcome || gateLocked || ehEmbed || document.body.classList.contains("semui")) {
         el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = true;
-      } else if (walkActive && !cinemaPlaying) {
+      } else if (walkActive && !cinemaPlaying && !isHook) {
         el("cinema-ctrl").hidden = true; el("cinema-fab").hidden = false;
       } else {
         el("cinema-ctrl").hidden = false; el("cinema-fab").hidden = true;
       }
+      document.body.classList.toggle("ctrl-on", !el("cinema-ctrl").hidden);
     }
   }
   function getSubtitleForKey(key) {
@@ -6802,10 +6842,13 @@
   function renderCinemaSubtitles(key) {
     var subEl = el("cinema-subs"); if (!subEl) return;
     var hideForWelcome = !!(el("cinema-welcome") && !el("cinema-welcome").hidden);
-    if (ehEmbed || document.body.classList.contains("semui") || hideForWelcome || !cinemaCC || walkChoiceOpen || (!cinemaPlaying && !cinemaManualSubVisible)) {
+    if (ehEmbed || document.body.classList.contains("semui") || hideForWelcome || !cinemaCC || walkChoiceOpen || !cinemaStarted) {
       subEl.hidden = true; syncSubsH(); return;
     }
-    if (walkActive && !cinemaPlaying) { subEl.hidden = true; syncSubsH(); return; }
+    if (typeof hookAtivo !== "undefined" && hookAtivo && typeof hookLegenda === "function") {
+      hookLegenda(hook.t || 0); return;
+    }
+    if (walkActive && !cinemaPlaying && !cinemaStarted) { subEl.hidden = true; syncSubsH(); return; }
     var txt = getSubtitleForKey(key);
     if (!txt) { subEl.hidden = true; syncSubsH(); return; }
     subEl.textContent = txt;
@@ -6813,8 +6856,9 @@
     syncSubsH();
   }
   function cinemaAdvanceNext() {
+    if (typeof hookAtivo !== "undefined" && hookAtivo && typeof hookFim === "function") { hookFim("pular"); return; }
     if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1") {
-      var pNow = Number(deckState.page || 1), totP = Number(deckState.total || 44);
+      var pNow = Number(deckState.page || 1), totP = Number(deckState.total || 48);
       if (pNow < totP && window.deckGo) {
         window.deckGo(pNow + 1);
       } else if (window.deckCmd) {
@@ -6872,10 +6916,23 @@
     cinemaRaf = requestAnimationFrame(tickT);
   }
   function playFallbackSpeech(txt) {
+    if (navigator.webdriver || !(findLangInfo(state.lang) || {}).ready) return false;
     try {
-      if (window.speechSynthesis && txt) {
+      if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === "function" && txt) {
+        var tgt = findLangInfo(state.lang).ttsLocale || "pt-BR";
+        var pref = tgt.split("-")[0].toLowerCase();
+        var vozes = window.speechSynthesis.getVoices() || [];
+        var vozCompat = null;
+        for (var vi = 0; vi < vozes.length; vi++) {
+          if (vozes[vi] && vozes[vi].lang && vozes[vi].lang.toLowerCase().indexOf(pref) === 0) {
+            vozCompat = vozes[vi];
+            break;
+          }
+        }
+        if (!vozCompat) return false;
         var ut = new SpeechSynthesisUtterance(txt);
-        ut.lang = findLangInfo(state.lang).ttsLocale || "pt-BR";
+        ut.lang = tgt;
+        ut.voice = vozCompat;
         ut.rate = SPEEDS[cinemaSpeedIdx];
         var doneSpeech = false;
         ut.onend = function () { if (doneSpeech || !cinemaPlaying) return; doneSpeech = true; cinemaEndTimer = setTimeout(function () { if (cinemaPlaying) cinemaAdvanceNext(); }, 900); };
@@ -6898,7 +6955,8 @@
     var subTxt = getSubtitleForKey(key);
     var spd = SPEEDS[cinemaSpeedIdx] || 1;
     if (cinemaVoice && cinAudio) {
-      var mp3Url = (window.__PATH_AUDIO || "audio/") + state.lang + "/" + key + ".mp3";
+      var audioLang = (findLangInfo(state.lang) || {}).ready ? state.lang : "pt";
+      var mp3Url = (window.__PATH_AUDIO || "audio/") + audioLang + "/" + key + ".mp3";
       var handledErr = false;
       cinAudio.src = mp3Url;
       cinAudio.playbackRate = spd;
@@ -6990,7 +7048,7 @@
     box.onclick = function () { finishCountdown(thenPlay); };
   }
   function cinemaPlay(withToast) {
-    cinemaPlaying = true; cinemaManualSubVisible = true;
+    cinemaStarted = true; cinemaPlaying = true; cinemaManualSubVisible = true;
     if (cinAudio) try { cinAudio.muted = false; } catch (e) {}
     syncCinemaStep(true);
     bumpCinemaChrome();
@@ -7004,28 +7062,52 @@
     cinemaPlaying = false;
     if (ytTimer) { clearTimeout(ytTimer); ytTimer = 0; }
     document.body.classList.remove("yt-idle");
-    stopCinemaTimersAndAudio();
+    if (typeof hookAtivo !== "undefined" && hookAtivo && typeof hookPausar === "function") {
+      hookPausar(true);
+    } else {
+      stopCinemaTimersAndAudio();
+    }
     updateCinemaControlsUI();
-    renderCinemaSubtitles(cinemaCurKey);
+    renderCinemaSubtitles(cinemaCurKey || getCurrentCinemaKey());
     if (typeof reenquadrar === "function") reenquadrar();
   }
-  window.__cinemaTogglePlay = function () { if (cinemaPlaying) cinemaPause(); else startCountdown(true); };
+  window.__cinemaTogglePlay = function () {
+    if (!cinemaStarted && el("cinema-welcome") && !el("cinema-welcome").hidden) return;
+    if (typeof hookAtivo !== "undefined" && hookAtivo) {
+      if (cinemaPlaying) cinemaPause();
+      else {
+        cinemaPlaying = true;
+        updateCinemaControlsUI();
+        bumpCinemaChrome();
+        if (typeof hookPausar === "function") hookPausar(false);
+      }
+      return;
+    }
+    if (cinemaPlaying) cinemaPause();
+    else if (cinemaStarted || countdownSeen || ehEmbed) cinemaPlay(false);
+    else startCountdown(true);
+  };
 
   if (el("cin-play")) el("cin-play").onclick = window.__cinemaTogglePlay;
-  if (el("cin-prev")) el("cin-prev").onclick = function () { if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1") window.deckCmd("prev"); else cinemaStepPrev(); };
+  if (el("cin-prev")) el("cin-prev").onclick = function () { if (typeof hookAtivo !== "undefined" && hookAtivo) return; if (el("apresentacao-modal") && !el("apresentacao-modal").hidden && state.tab === "1") window.deckCmd("prev"); else cinemaStepPrev(); };
   if (el("cin-next")) el("cin-next").onclick = function () { cinemaAdvanceNext(); };
   if (el("cin-speed")) el("cin-speed").onclick = function () {
     cinemaSpeedIdx = (cinemaSpeedIdx + 1) % SPEEDS.length;
     if (cinAudio) cinAudio.playbackRate = SPEEDS[cinemaSpeedIdx];
     updateCinemaControlsUI();
   };
-  if (el("cin-cc")) el("cin-cc").onclick = function () { cinemaCC = !cinemaCC; updateCinemaControlsUI(); renderCinemaSubtitles(cinemaCurKey); if (typeof reenquadrar === "function") reenquadrar(); };
+  if (el("cin-cc")) el("cin-cc").onclick = function () { cinemaCC = !cinemaCC; updateCinemaControlsUI(); renderCinemaSubtitles(cinemaCurKey || getCurrentCinemaKey()); if (typeof reenquadrar === "function") reenquadrar(); };
   if (el("cin-voice")) el("cin-voice").onclick = function () {
     cinemaVoice = !cinemaVoice;
     updateCinemaControlsUI();
+    if (typeof hookAtivo !== "undefined" && hookAtivo && typeof hookTrocarVoz === "function") {
+      hookTrocarVoz(cinemaVoice);
+      return;
+    }
     if (cinemaPlaying) syncCinemaStep(true);
   };
   function openCinemaBar() {
+    cinemaStarted = true;
     cinemaManualSubVisible = true;
     updateCinemaControlsUI();
     renderCinemaSubtitles(getCurrentCinemaKey());
@@ -7044,21 +7126,21 @@
   if (el("cw-play")) el("cw-play").onclick = function () {
     enterMobileFullscreenLandscape();
     if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
-    cinemaVoice = true; cinemaCC = true;
-    startCountdown(true);
-  };
-  if (el("cw-manual")) el("cw-manual").onclick = function () {
-    enterMobileFullscreenLandscape();
-    window.__closeWelcomeManual();
-    cinemaPause();
-    showCinemaToast((activeUiDict && activeUiDict.cin && activeUiDict.cin.manualHint) || "Modo leitura livre: use → / deslizar para avançar e ▶ Play quando quiser narração.", 4200);
-  };
-  if (el("cw-direct-3d")) el("cw-direct-3d").onclick = function () {
-    enterMobileFullscreenLandscape();
-    if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
-    fecharModal();
-    vista("dentro");
-    updateCinemaControlsUI();
+    var startAfterLang = function () {
+      cinemaStarted = true; cinemaVoice = true; cinemaCC = true;
+      if (typeof hookDeveTocar === "function" && hookDeveTocar()) {
+        startHookIntro4D();
+      } else {
+        abrirModal("1", true);
+        cinemaPlay(true);
+      }
+    };
+    var stLg = findLangInfo(state.lang);
+    if (!stLg || !stLg.ready) {
+      applyLanguage("pt", true).then(startAfterLang, startAfterLang);
+    } else {
+      startAfterLang();
+    }
   };
   renderLangPickers();
 
@@ -7075,6 +7157,7 @@
   function irParaCena(cfg) {
     if (!cfg) return;
     if (cena.clientWidth < 10 || cena.clientHeight < 10) { pendenteInit = cfg; return; }
+    spinPrefCena = (cfg.autoRotate === true || cfg.autoRotate === false) ? cfg.autoRotate : null;
     cancelarAnim();
     if (cfg.modoPasseio) { entrarPasseio(cfg.terceiraPessoa !== false, true); notificarReadyEmbed(); return; }
     if (cfg.montagem4D) { abrirMontagem4D(cfg.fase4D !== undefined ? cfg.fase4D : 1, false, true); if (cfg.vista) vista(cfg.vista, true); notificarReadyEmbed(); return; }
@@ -7090,7 +7173,7 @@
         enquadrar({ fit: cfg.fit || null, dMax: cfg.dMax || 0 }, new THREE.Vector3(cfg.cam[0], cfg.cam[1], cfg.cam[2]), al);
         ctl.object = cam; ctl.target.copy(al); cam.lookAt(al); tamanho(); ctl.update();
       };
-      aplicarCamCfg(); ultimoEnquadre = aplicarCamCfg; camCanonica = true;
+      spinPausar(); aplicarCamCfg(); ultimoEnquadre = aplicarCamCfg; camCanonica = true; spinArmar("@cena");
       aplicarEnvoltoria(!!(VISTAS[state.vista] && VISTAS[state.vista].isLig));
       desenhar();
     } else if (cfg.vista) vista(cfg.vista, true);
@@ -7102,6 +7185,513 @@
     else if (ev.data.tipo === "v3d-lang" && ev.data.lang) applyLanguage(String(ev.data.lang), true);
   });
 
+  // ---------- V7 · Giro automático dos modelos (ctl.autoRotate) ----------
+  // O modelo nasce girando: ctl.autoRotate = true, ctl.autoRotateSpeed = 0.85 (5,1 graus por segundo; uma volta em 70,6 s).
+  //   "orbita"  volta completa, por fora do galpão (persp1, persp2, persp3).
+  //   "balanco" vai e volta em torno da vista, com pico de 0,85: a câmera não atravessa parede, telha nem peça vizinha
+  //             (dentro, ponte, no, console, base, cumeeira e as cenas com câmera própria que o deck manda por v3d-cena).
+  // Para no primeiro pointerdown ou wheel. Volta a girar na próxima vista() ou v3d-cena.
+  // Dorme, sem requestAnimationFrame, com a aba oculta, o slide sem tamanho, modal aberto, passeio, montagem 4D ou Hook.
+  // Desligado por padrão em automação (navigator.webdriver) e com "reduzir movimento"; #spin=1 liga, #spin=0 desliga
+  // (aceita também #autoRotate=1 / #autoRotate=0). Numa v3d-cena, cfg.autoRotate === false ou true vale para aquela cena.
+  var SPIN_VEL = 0.85;
+  var SPIN_TIPO = { persp1: "orbita", persp2: "orbita", persp3: "orbita", dentro: "balanco", ponte: "balanco", no: "balanco", console: "balanco", base: "balanco", cumeeira: "balanco", "@cena": "balanco" };
+  var SPIN_AMP = { dentro: 12, ponte: 12, no: 16, console: 16, base: 14, cumeeira: 12, "@cena": 12 };   // meia abertura do balanço, em graus
+  var spinSemMov = !!(navigator.webdriver || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+  var spinPar = par.spin !== undefined ? par.spin : par.autoRotate;
+  var spinLigado = spinPar === "1" ? true : (spinPar === "0" ? false : !spinSemMov);
+  var spinPrefCena = null, spinSemDesenho = false;
+  var spin = { chave: "", tipo: "", parado: true, motivo: "inicio", raf: 0, timer: 0, prevTs: 0, t: 0, tau: 0, delta: 0, c: 0, a: 0, fase: 0, om: 0, d0: 0, d1: 0, quadros: 0, pico: 0, off0: null };
+
+  function spinAz() { return Math.atan2(cam.position.y - ctl.target.y, cam.position.x - ctl.target.x); }   // azimute da câmera em torno do alvo
+  function spinSuave(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function spinBloqueio() {
+    if (spin.parado || !spin.tipo) return "parado";
+    if (document.hidden) return "aba-oculta";
+    if (cena.clientWidth < 10 || cena.clientHeight < 10) return "sem-tamanho";
+    if (walkActive) return "passeio";
+    if (modo4DAberto) return "4d";
+    if (typeof hookAtivo !== "undefined" && hookAtivo) return "hook";
+    if (!ctl.enabled || cam !== camP) return "controle";
+    if ((el("apresentacao-modal") && !el("apresentacao-modal").hidden) || (el("prancha-modal") && !el("prancha-modal").hidden)) return "modal";
+    return "";
+  }
+  // órbita em tela estreita (embed, celular): recua até a caixa da vista caber em todos os azimutes
+  function spinDistOrbita(off) {
+    var ve = vistaEfetiva(VISTAS[spin.chave]);
+    if (!layoutCompacto() || !ve || !ve.fit) return 0;
+    var w = cena.clientWidth, h = cena.clientHeight, ins = safeInsets();
+    var Tv = fovTan(w, h), th = Tv * (w - ins.l - ins.r) / h, tv = Tv * (h - ins.t - ins.b) / h;
+    var n = new THREE.Vector3(), dMax = 0;
+    for (var i = 0; i < 36; i++) {
+      n.copy(off).applyAxisAngle(CAM_UPZ, i * Math.PI / 18).normalize();
+      dMax = Math.max(dMax, dFitCaixa(ve.fit, ctl.target, n, th, tv) * CAM_MARGEM);
+    }
+    return Math.min(dMax, off.length() * 1.35);
+  }
+  // balanço com a câmera dentro do galpão: maior ângulo (até A) em que ela fica 1.500 mm para dentro das paredes
+  function spinLivre(off, s, A) {
+    var q = new THREE.Vector3(), ok = 0, MG = 1500;
+    for (var g = 1; g <= 48; g++) {
+      var a = g * A / 48;
+      q.copy(off).applyAxisAngle(CAM_UPZ, s * a).add(ctl.target);
+      if (q.x < X0 + MG || q.x > X1 - MG || q.y < Y0 + MG || q.y > Y1 - MG) break;
+      ok = a;
+    }
+    return ok;
+  }
+  function spinPreparar() {
+    var off = cam.position.clone().sub(ctl.target);
+    spin.off0 = off.clone();
+    if (spin.tipo === "orbita") { spin.d0 = off.length(); spin.d1 = spinDistOrbita(off); return; }
+    var A = (SPIN_AMP[spin.chave] || 12) * Math.PI / 180, lo = -A, hi = A, p = cam.position;
+    if (p.x > X0 && p.x < X1 && p.y > Y0 && p.y < Y1 && p.z < ZT) { lo = -spinLivre(off, -1, A); hi = spinLivre(off, 1, A); }
+    spin.c = (lo + hi) / 2; spin.a = (hi - lo) / 2; spin.d0 = off.length(); spin.d1 = 0;
+    if (spin.a < 0.035) { spin.tipo = ""; return; }                 // menos de 2 graus de folga: não balança
+    spin.fase = Math.asin(Math.max(-1, Math.min(1, -spin.c / spin.a)));
+    spin.om = (SPIN_VEL * Math.PI / 30) / spin.a;                   // a velocidade de pico do balanço é SPIN_VEL
+  }
+  function spinPausar() { ctl.autoRotate = false; }
+  function spinParar(motivo) {
+    ctl.autoRotate = false;
+    if (spin.raf) { cancelAnimationFrame(spin.raf); spin.raf = 0; }
+    if (spin.timer) { clearTimeout(spin.timer); spin.timer = 0; }
+    if (spin.parado) return;
+    spin.parado = true; spin.motivo = motivo || "usuario";
+    if (motivo !== "troca" && Math.abs(spin.delta) > 1e-4) camCanonica = false;   // a câmera ficou onde o giro parou
+  }
+  function spinAcordar() {
+    if (spin.timer) { clearTimeout(spin.timer); spin.timer = 0; }
+    var b = spinBloqueio();
+    if (b) { ctl.autoRotate = false; spin.prevTs = 0; spin.motivo = b; return; }
+    if (!spin.raf) spin.raf = requestAnimationFrame(spinTick);
+  }
+  function spinArmar(k) {
+    spinParar("troca");
+    spin.chave = k; spin.tipo = SPIN_TIPO[k] || "";
+    var redMov = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var quer = (redMov && spinPar !== "1") ? false : (spinPrefCena === null ? spinLigado : spinPrefCena);
+    if (!quer || !spin.tipo || cam !== camP) { spin.motivo = !quer ? "desligado" : "vista-sem-giro"; spin.tipo = ""; return; }
+    spin.t = 0; spin.tau = 0; spin.delta = 0; spin.quadros = 0; spin.pico = 0; spin.prevTs = 0;
+    spinPreparar();
+    if (!spin.tipo) { spin.motivo = "sem-folga"; return; }
+    ctl.autoRotateSpeed = SPIN_VEL;
+    spin.parado = false; spin.motivo = "";
+    spinAcordar();
+  }
+  function spinPasso(dt, semDesenho) {
+    spin.t += dt;
+    var ent = spinSuave(spin.t / 1.4);                                // entra macio em 1,4 s
+    spin.tau += dt * ent;
+    if (spin.tipo === "orbita") {
+      ctl.autoRotateSpeed = SPIN_VEL * ent;
+      if (spin.d1 > spin.d0 * 1.004) {
+        var off = cam.position.clone().sub(ctl.target);
+        off.setLength(spin.d0 + (spin.d1 - spin.d0) * spinSuave(spin.t / 2.4));
+        cam.position.copy(ctl.target).add(off);
+      }
+    } else {
+      var passo = spin.c + spin.a * Math.sin(spin.om * spin.tau + spin.fase) - spin.delta;
+      ctl.autoRotateSpeed = Math.max(-SPIN_VEL, Math.min(SPIN_VEL, -passo / (dt * Math.PI / 30)));
+    }
+    var az = spinAz();
+    ctl.autoRotate = true;
+    spinSemDesenho = semDesenho;
+    ctl.update(dt);
+    spinSemDesenho = false;
+    var d = spinAz() - az;
+    if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
+    spin.delta += d; spin.quadros++; spin.pico = Math.max(spin.pico, Math.abs(d) / dt);
+  }
+  function spinTick(ag) {
+    spin.raf = 0;
+    var b = spinBloqueio();
+    if (b) {
+      ctl.autoRotate = false; spin.prevTs = 0; spin.motivo = b;
+      // aba oculta, modal e slide sem tamanho acordam por evento; os outros, por um relógio lento (2 vezes por segundo)
+      if (b !== "parado" && b !== "aba-oculta" && b !== "sem-tamanho" && b !== "modal") spin.timer = setTimeout(spinAcordar, 500);
+      return;
+    }
+    spin.motivo = ""; ctl.autoRotate = true;
+    var dt = spin.prevTs ? Math.min(0.2, (ag - spin.prevTs) / 1000) : 0;        // um engasgo anda no máximo 1 grau
+    spin.prevTs = ag;
+    // o laço dos parafusos (iniciarAnimLig) já desenha todo quadro: o giro só move a câmera
+    if (dt > 0) spinPasso(dt, !!(animLigAtiva && ligacoesGroup.visible));
+    spin.raf = requestAnimationFrame(spinTick);
+  }
+  // depois de um reenquadramento (giro de tela, legenda que entra): a vista volta ao padrão e o giro continua de onde estava
+  function spinReaplicar() {
+    if (spin.parado || !spin.tipo) return;
+    spinPreparar();
+    if (!spin.tipo) { spin.parado = true; spin.motivo = "sem-folga"; return; }
+    var off = cam.position.clone().sub(ctl.target);
+    if (spin.tipo === "orbita" && spin.d1 > spin.d0 * 1.004) off.setLength(spin.d0 + (spin.d1 - spin.d0) * spinSuave(spin.t / 2.4));
+    off.applyAxisAngle(CAM_UPZ, spin.delta);
+    cam.position.copy(ctl.target).add(off); cam.lookAt(ctl.target);
+  }
+  function spinState() {
+    var g = 180 / Math.PI, desvio = -1;
+    if (spin.off0 && spin.tipo) {
+      var q = spin.off0.clone().applyAxisAngle(CAM_UPZ, spin.delta).setLength(cam.position.distanceTo(ctl.target)).add(ctl.target);
+      desvio = Math.round(q.distanceTo(cam.position));
+    }
+    return {
+      ligado: spinLigado, chave: spin.chave, tipo: spin.tipo, girando: !spin.parado && !!spin.raf, parado: spin.parado, motivo: spin.motivo,
+      autoRotate: !!ctl.autoRotate, vel: ctl.autoRotateSpeed, graus: spin.delta * g, centro: spin.c * g, meiaAbertura: spin.a * g,
+      recuo: (spin.d0 && spin.d1 > spin.d0 * 1.004) ? spin.d1 / spin.d0 : 1, pico: spin.pico * g, t: spin.t, quadros: spin.quadros, raf: !!spin.raf, timer: !!spin.timer, desvio: desvio,
+      cam: [Math.round(cam.position.x), Math.round(cam.position.y), Math.round(cam.position.z)],
+      alvo: [Math.round(ctl.target.x), Math.round(ctl.target.y), Math.round(ctl.target.z)]
+    };
+  }
+  function spinSet(on) {
+    spinLigado = !!on; spinPrefCena = null;
+    if (!spinLigado) spinParar("desligado");
+    else if (spin.parado) spinArmar(spin.chave || state.vista);
+    return spinState();
+  }
+  // para teste: anda "seg" segundos de giro de uma vez (30 passos por segundo), sem esperar o relógio.
+  // Funciona também com o giro dormindo por aba oculta, que é como o teste congela o relógio de verdade.
+  function spinAvancar(seg) {
+    var b = spinBloqueio();
+    if (!b || b === "aba-oculta") {
+      for (var i = 0, n = Math.max(1, Math.round(seg * 30)); i < n; i++) spinPasso(1 / 30, true);
+      desenhar();
+    }
+    return spinState();
+  }
+  cena.addEventListener("pointerdown", function () { spinParar("pointerdown"); }, true);
+  cena.addEventListener("wheel", function () { spinParar("wheel"); }, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) spinAcordar(); });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { if (cena.clientWidth >= 10 && cena.clientHeight >= 10) spinAcordar(); }).observe(cena);
+
+  // ---------- V7 · Hook cinematográfico 3D/4D (cena h00, entre o Play e o slide 1) ----------
+  // Uma tomada de cerca de 18 s: a obra sobe (prog4D de 0,0 a 8,8 em 97,2 % do tempo, 17,5 s de 18) enquanto a câmera
+  // acompanha o boneco por dentro do galpão, sobe até a viga de rolamento ao lado da ponte amarela, sai pelo oitão
+  // antes das telhas e termina no enquadramento da perspectiva 1, já em meia-telha.
+  // O tempo é o da fala (cinAudio.currentTime / duration): em russo a fala dura mais e a cena estica junto.
+  // Sem fala (mudo, arquivo ausente, autoplay negado) a cena corre 18 s no relógio.
+  // Cada ponto: [tNorm, câmera XYZ, alvo XYZ, boneco XYZ, giro do boneco (rad), prog4D, peso do encaixe do galpão inteiro]. Medidas em mm.
+  var hookAtivo = false;
+  var HOOK_DUR = 18.0, HOOK_T_PROG = 0.972, HOOK_DUCK = 0.251;     // 0,251 = -12 dB nos efeitos da obra
+  var HOOK_TXT = {
+    pt: "Você está dentro do galpão, e ele sobe agora ao vivo: blocos, pilares, treliça, ponte rolante. Fica comigo para entender como, ao longo da disciplina na EESC-USP, a Escola de Engenharia de São Carlos da Universidade de São Paulo, a gente aprendeu a montar, calcular e detalhar cada peça e cada parafuso disso daqui.",
+    ru: "Вы внутри цеха, и он растёт прямо сейчас: фундаменты, колонны, ферма, мостовой кран. Останьтесь со мной, чтобы понять, как за время курса в EESC-USP, Инженерной школе Сан-Карлоса Университета Сан-Паулу, мы научились собирать, рассчитывать и детализировать каждый элемент и каждый болт этого здания."
+  };
+  var HOOK_PULAR = { pt: "Pular Intro →", ru: "Пропустить →", en: "Skip intro →" };
+  var hook = { raf: 0, t: 0, fim: "" };
+
+  function hookRota(retrato) {
+    var d = retrato ? [-1.0, -0.36, 0.40] : [-1.0, -1.15, 0.55];        // as mesmas direções da vista persp1
+    var n = new THREE.Vector3(d[0], d[1], d[2]).normalize().multiplyScalar(raio * 2.95);
+    var F = [centro.x + n.x, centro.y + n.y, centro.z + n.z], C = [centro.x, centro.y, centro.z];
+    var B = [10200, 3200, 0];                                            // onde o boneco para e aponta a ponte
+    if (retrato) return [
+      [0.00,  [-8300, 3900, 2700],    [9000, 2200, 2600],   [-800, 3200, 0], 0,   0.0, 0],
+      [0.11,  [-6000, 3900, 2800],    [11000, 1800, 3400],  [1500, 3200, 0], 0,   1.0, 0],
+      [0.21,  [-3900, 4000, 3000],    [12000, 1500, 6000],  [3600, 3200, 0], 0,   2.0, 0],
+      [0.30,  [-2200, 4400, 3600],    [12000, 3000, 9500],  [5500, 3200, 0], 0,   3.0, 0],
+      [0.43,  [-1500, 8310, 6200],    [30000, 8310, 9400],  [8000, 3200, 0], 0,   4.4, 0],
+      [0.55,  [1500, 2600, 9500],     [20000, 1400, 8600],  B,               0.2, 5.8, 0],
+      [0.64,  [4600, 3200, 9900],     [11500, 6200, 8900],  B,               0.5, 6.5, 0],
+      [0.74,  [-9000, 5000, 10500],   [16000, 8310, 7600],  B,               0.5, 7.1, 0],
+      [0.88,  [-30000, -4000, 24000], [26000, 8310, 6200],  B,               0.5, 8.2, 0.6],
+      [0.972, F,                      C,                    B,               0.5, 8.8, 1],
+      [1.00,  F,                      C,                    B,               0.5, 8.8, 1]
+    ];
+    return [
+      [0.00,  [-7800, 6600, 2300],     [5200, 900, 900],     [-800, 3200, 0], 0,   0.0, 0],
+      [0.11,  [-5400, 6900, 2400],     [7200, 600, 1500],    [1500, 3200, 0], 0,   1.0, 0],
+      [0.21,  [-3600, 7600, 2700],     [8200, 500, 5200],    [3600, 3200, 0], 0,   2.0, 0],
+      [0.30,  [-2600, 9200, 3600],     [7000, 3500, 9600],   [5500, 3200, 0], 0,   3.0, 0],
+      [0.43,  [-1500, 8310, 6800],     [30000, 8310, 9000],  [8000, 3200, 0], 0,   4.4, 0],
+      [0.55,  [2500, 3000, 9300],      [26000, 1200, 8700],  B,               0.2, 5.8, 0],
+      [0.64,  [5200, 4600, 9900],      [12200, 9200, 8900],  B,               0.5, 6.5, 0],
+      [0.74,  [-9000, 2000, 10500],    [16000, 8310, 7800],  B,               0.5, 7.1, 0],
+      [0.88,  [-20000, -26000, 22000], [26000, 8310, 6400],  B,               0.5, 8.2, 0.6],
+      [0.972, F,                       C,                    B,               0.5, 8.8, 1],
+      [1.00,  F,                       C,                    B,               0.5, 8.8, 1]
+    ];
+  }
+  // curva suave pelos pontos (Hermite com tangente pelas vizinhas); prog4D e giro vão em linha reta, sem passar do ponto
+  function hookPose(W, t) {
+    var i = 0;
+    while (i < W.length - 2 && t > W[i + 1][0]) i++;
+    var a = W[i], b = W[i + 1], h = Math.max(1e-6, b[0] - a[0]), u = Math.max(0, Math.min(1, (t - a[0]) / h));
+    var p0 = W[Math.max(0, i - 1)], p3 = W[Math.min(W.length - 1, i + 2)];
+    var u2 = u * u, u3 = u2 * u, h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    function curva(k) {
+      var o = [0, 0, 0];
+      for (var c = 0; c < 3; c++) {
+        var m0 = (b[k][c] - p0[k][c]) / Math.max(1e-6, b[0] - p0[0]), m1 = (p3[k][c] - a[k][c]) / Math.max(1e-6, p3[0] - a[0]);
+        o[c] = h00 * a[k][c] + h10 * h * m0 + h01 * b[k][c] + h11 * h * m1;
+      }
+      return new THREE.Vector3(o[0], o[1], o[2]);
+    }
+    return { cam: curva(1), alvo: curva(2), av: curva(3), giro: a[4] + (b[4] - a[4]) * u, prog: a[5] + (b[5] - a[5]) * u, fitW: a[6] + (b[6] - a[6]) * u };
+  }
+  // a fala em trechos curtos (até 92 caracteres), cortados em ponto, dois-pontos ou vírgula; o tempo de cada um é a fração de caracteres
+  function hookPartes(txt) {
+    var out = [], ini = 0, virg = -1;
+    for (var i = 0; i < txt.length; i++) {
+      var c = txt.charAt(i), prox = txt.charAt(i + 1);
+      var fimFrase = (c === "." || c === "!" || c === "?" || c === ":") && (prox === " " || prox === "");
+      if (c === "," && prox === " ") virg = i;
+      if (fimFrase || (i - ini >= 92 && virg > ini)) {
+        var fim = fimFrase ? i : virg;
+        out.push({ txt: txt.slice(ini, fim + 1).trim(), u0: ini / txt.length, u1: (fim + 1) / txt.length });
+        ini = fim + 1; virg = -1;
+      }
+    }
+    if (txt.slice(ini).trim()) out.push({ txt: txt.slice(ini).trim(), u0: ini / txt.length, u1: 1 });
+    return out;
+  }
+  function hookDeveTocar() {
+    if (ehEmbed || !v6Engine || hookAtivo) return false;
+    if (par.hook === "0") return false;
+    if (par.hook === "1") return true;
+    if (navigator.webdriver) return false;                              // os testes automáticos seguem o caminho de antes
+    try { if (sessionStorage.getItem("p49_h00") === "1") return false; } catch (e) {}
+    return true;
+  }
+  function hookRetrato() { return cena.clientHeight > cena.clientWidth * 1.15; }
+  function hookEstilo() {
+    if (el("hook-css")) return;
+    var s = document.createElement("style"); s.id = "hook-css";
+    s.textContent = [
+      "body.hook-on .painel, body.hook-on #esq, body.hook-on #esq-rail, body.hook-on #vista-dock, body.hook-on #nav-prev, body.hook-on #nav-next,",
+      "body.hook-on #hud-orc, body.hook-on #stage-minis, body.hook-on #hud-4d-rail, body.hook-on #h4-rail-fab, body.hook-on #viz-pop,",
+      "body.hook-on #sheet-mapa, body.hook-on #sheet-escritorio, body.hook-on #sheet-orc, body.hook-on #v6-hydro-hud, body.hook-on #v6-maint-badge,",
+      "body.hook-on #cinema-toast, body.hook-on #viewcube, body.hook-on #callouts-svg,",
+      "body.hook-on #callouts-cards, body.hook-on #pinned-callout, body.hook-on #rotate-tip, body.hook-on #dir { display:none !important; }",
+      "#hook-layer { position:fixed; inset:0; z-index:160; background:transparent; pointer-events:none; touch-action:none; }",
+      "#hook-prog { position:absolute; left:0; top:0; height:4px; width:0; background:#facc15; }",
+      "#hook-skip { position:absolute; top:calc(env(safe-area-inset-top, 0px) + 14px); right:calc(env(safe-area-inset-right, 0px) + 14px);",
+      "  min-height:44px; padding:0 18px; border-radius:999px; border:1px solid rgba(255,255,255,.45); background:rgba(15,23,42,.82);",
+      "  color:#fff; font:700 16px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing:.01em; cursor:pointer; pointer-events:auto; }",
+      "#hook-skip:hover, #hook-skip:focus-visible { background:#0f172a; outline:2px solid #facc15; outline-offset:3px; }"
+    ].join(" ");
+    document.head.appendChild(s);
+  }
+  function hookPalco(liga) {
+    document.body.classList.toggle("hook-on", liga);
+    var L = el("hook-layer");
+    if (!liga) { if (L) L.remove(); return; }
+    hookEstilo();
+    if (L) L.remove();
+    L = document.createElement("div"); L.id = "hook-layer";
+    var barra = document.createElement("div"); barra.id = "hook-prog";
+    var b = document.createElement("button"); b.type = "button"; b.id = "hook-skip";
+    b.textContent = HOOK_PULAR[state.lang] || (state.lang === "pt" ? HOOK_PULAR.pt : HOOK_PULAR.en);
+    b.onclick = function (ev) { ev.stopPropagation(); hookFim("pular"); };
+    L.appendChild(barra); L.appendChild(b);
+    document.body.appendChild(L);
+  }
+  function hookTecla(ev) {
+    if (!hookAtivo || ev.ctrlKey || ev.metaKey || ev.altKey || (ev.key && ev.key.length > 1 && ev.key.charAt(0) === "F")) return;
+    if (ev.key === " " || ev.code === "Space") return;                  // Espaço pausa pelo caminho de sempre; a cena acaba em pausa
+    ev.preventDefault(); ev.stopPropagation();
+    if (ev.key === "Escape" || ev.key === "Enter" || ev.key === "ArrowRight") hookFim("pular");
+  }
+  function hookLegenda(u) {
+    var sub = el("cinema-subs"); if (!sub) return;
+    var P = hook.partes, txt = "";
+    if (cinemaCC && P.length) {
+      var i = hook.iParte || 0;
+      while (i < P.length - 1 && u >= P[i].u1) i++;
+      while (i > 0 && u < P[i].u0) i--;
+      hook.iParte = i; txt = P[i].txt;
+      if (hook.vistas.indexOf(i) < 0) hook.vistas.push(i);
+    }
+    if (!txt) { if (!sub.hidden) { sub.hidden = true; syncSubsH(); } return; }
+    if (sub.hidden || sub.textContent !== txt) { sub.textContent = txt; sub.hidden = false; syncSubsH(); }
+  }
+  function hookFala() {
+    hook.fonte = "relogio";
+    if (!cinemaVoice || !cinAudio || hook.manual) return;
+    try {
+      cinAudio.muted = false;
+      cinAudio.ontimeupdate = null;
+      cinAudio.onended = function () { hook.falaFim = true; };
+      cinAudio.onerror = function () { hook.falaErro = true; };
+      var audioLangH = (findLangInfo(state.lang) || {}).ready ? state.lang : "pt";
+      cinAudio.src = (window.__PATH_AUDIO || "audio/") + audioLangH + "/h00.mp3";
+      cinAudio.playbackRate = SPEEDS[cinemaSpeedIdx] || 1;
+      var pm = cinAudio.play();
+      if (pm && pm.catch) pm.catch(function () { hook.falaErro = true; });
+      hook.fonte = "fala";
+    } catch (e) { hook.falaErro = true; }
+  }
+  // som da obra: o Play é o gesto que libera o áudio; o contexto leva alguns quadros para rodar, então a tentativa se repete.
+  // armSound() respeita quem silenciou a obra (p49_sfx = 0), o embed e #sfx=0.
+  function hookSom() {
+    if (hook.som || !modo4DAberto || !v6Engine.armSound) return;
+    if (v6Engine.armSound()) { hook.som = true; if (typeof syncSomButtons === "function") syncSomButtons(); }
+  }
+  function hookFechar4D() {
+    if (modo4DAberto) fecharMontagem4D(true);                           // volta para prog 8 e para a envoltória do visualizador: meia-telha
+    if (v6Engine && v6Engine.setDuckLevel) v6Engine.setDuckLevel(0);
+  }
+  function hookQuadro(t, dt, scrub) {
+    var retrato = hookRetrato();
+    if (!hook.rota || retrato !== hook.retrato) { hook.retrato = retrato; hook.rota = hookRota(retrato); }
+    var pose = hookPose(hook.rota, t);
+    if (hook.parado) pose = hookPose(hook.rota, 1);
+    // boneco: anda enquanto o ponto muda de lugar; parado, levanta o braço para a ponte
+    var passo = hook.avAnt ? pose.av.distanceTo(hook.avAnt) : 0;
+    hook.avAnt = pose.av.clone();
+    avatarGroup.position.copy(pose.av); avatarGroup.rotation.z = pose.giro; avatarGroup.visible = !hook.parado;
+    if (passo > 0.5) { hook.passo = (hook.passo || 0) + passo * 0.0045; var s = Math.sin(hook.passo) * 0.42; avPernaL.rotation.y = s; avPernaR.rotation.y = -s; avBracoL.rotation.y = -s * 0.8; avBracoR.rotation.y = s * 0.8; }
+    else { var k = Math.max(0, Math.min(1, (t - 0.55) / 0.06)); k = k * k * (3 - 2 * k); avPernaL.rotation.y = 0; avPernaR.rotation.y = 0; avBracoL.rotation.y = 0; avBracoR.rotation.y = -2.2 * k; }
+    craneGroup.position.x = 11250; trolleyGroup.position.y = 10500;      // ponte e trole parados: a câmera passa ao lado
+    // câmera: enquadrar() acerta o campo de visão para a proporção da tela (celular deitado, em pé, monitor)
+    cam = camP; cam.up.set(0, 0, 1); ctl.object = cam;
+    var alvo = pose.alvo.clone();
+    enquadrar(null, pose.cam, alvo);
+    if (pose.fitW > 0.001) {                                            // no fim, o galpão inteiro cabe na área livre em qualquer proporção de tela
+      var wC = cena.clientWidth, hC = cena.clientHeight, ins = safeInsets(), Tv = Math.tan(camP.fov * Math.PI / 360);
+      var nF = camP.position.clone().sub(alvo), dA = nF.length(); nF.divideScalar(dA);
+      var dF = dFitCaixa(FIT_GALPAO, alvo, nF, Tv * (wC - ins.l - ins.r) / hC, Tv * (hC - ins.t - ins.b) / hC) * 1.10;
+      camP.position.copy(alvo).addScaledVector(nF, dA + (dF - dA) * pose.fitW);
+    }
+    ctl.target.copy(alvo); cam.lookAt(alvo);
+    if (el("hook-prog")) el("hook-prog").style.width = (t * 100).toFixed(1) + "%";
+    if (el("cin-prog-bar")) el("cin-prog-bar").style.width = (t * 100).toFixed(1) + "%";
+    hookLegenda(t);
+    if (!hook.parado && t < HOOK_T_PROG) {
+      if (!modo4DAberto) { if (!scrub) return; abrirMontagem4D(pose.prog, false, true); }   // ensaio andando para trás
+      if (!scrub) v6Engine.tickDynamic(dt);
+      hook.progMax = Math.max(hook.progMax || 0, pose.prog);
+      aplicarProgresso4D(pose.prog, { isScrub: !!scrub });               // já desenha
+    } else {
+      if (!hook.parado && modo4DAberto && (hook.progMax || 0) < 8.8) { aplicarProgresso4D(8.8, { isScrub: true }); hook.progMax = 8.8; }
+      if (modo4DAberto) hookFechar4D(); else desenhar();
+    }
+  }
+  function hookTick(ag) {
+    hook.raf = 0;
+    if (!hookAtivo) return;
+    if (!cinemaPlaying) { hook.prevTs = 0; return; }
+    var dt = hook.prevTs ? Math.min(0.06, (ag - hook.prevTs) / 1000) : 0.016; hook.prevTs = ag;
+    var seg = (ag - hook.t0) / 1000, t;
+    var comFala = hook.fonte === "fala" && !hook.falaErro && cinAudio && isFinite(cinAudio.duration) && cinAudio.duration > 1;
+    if (comFala && !hook.falaFim && cinAudio.currentTime < 0.05 && seg > 6) hook.falaErro = true;   // a fala não saiu do lugar em 6 s: segue no relógio
+    if (comFala && !hook.falaErro) t = hook.falaFim ? 1 : cinAudio.currentTime / cinAudio.duration;
+    else if (hook.fonte === "fala" && !hook.falaErro && seg < 1.5) t = 0;   // espera a fala carregar até 1,5 s
+    else {
+      if (hook.fonte === "fala") { hook.fonte = "relogio"; try { cinAudio.pause(); } catch (e) {} }
+      if (hook.tRel0 === undefined) hook.tRel0 = seg - (hook.t || 0) * HOOK_DUR / (SPEEDS[cinemaSpeedIdx] || 1);
+      t = (seg - hook.tRel0) * (SPEEDS[cinemaSpeedIdx] || 1) / HOOK_DUR;
+    }
+    hook.t = Math.max(hook.t, Math.max(0, Math.min(1, t))); hook.quadros = (hook.quadros || 0) + 1;
+    if (hook.segFala < 0 && hook.t > 0) hook.segFala = seg;
+    if (hook.segFim < 0 && hook.t >= 1) hook.segFim = seg;
+    if (!hook.som && seg < 5) hookSom();
+    hookQuadro(hook.t, dt, false);
+    if (hook.t >= 1) {
+      if (!hook.tFim) hook.tFim = ag;
+      if (ag - hook.tFim >= 650) { hookFim("fim"); return; }             // segura a meia-telha 0,65 s antes do slide 1
+    }
+    hook.raf = requestAnimationFrame(hookTick);
+  }
+  function hookPausar(emPausa) {
+    if (!hookAtivo) return;
+    if (emPausa) {
+      if (hook.raf) { cancelAnimationFrame(hook.raf); hook.raf = 0; }
+      hook.prevTs = 0;
+      if (cinAudio) try { cinAudio.pause(); } catch (e) {}
+      hookLegenda(hook.t || 0);
+    } else {
+      hook.prevTs = 0;
+      hook.tRel0 = (performance.now() - hook.t0) / 1000 - (hook.t || 0) * HOOK_DUR / (SPEEDS[cinemaSpeedIdx] || 1);
+      if (cinemaVoice && hook.fonte === "fala" && !hook.falaErro && !hook.falaFim && cinAudio) {
+        try { cinAudio.playbackRate = SPEEDS[cinemaSpeedIdx] || 1; var pm = cinAudio.play(); if (pm && pm.catch) pm.catch(function () { hook.falaErro = true; }); } catch (e) { hook.falaErro = true; }
+      }
+      if (!hook.manual && !hook.raf) hook.raf = requestAnimationFrame(hookTick);
+    }
+  }
+  function hookTrocarVoz(ligada) {
+    if (!hookAtivo) return;
+    var segV = (performance.now() - hook.t0) / 1000;
+    if (!ligada) {
+      if (cinAudio) try { cinAudio.pause(); } catch (e) {}
+      hook.fonte = "relogio";
+      hook.tRel0 = segV - (hook.t || 0) * HOOK_DUR / (SPEEDS[cinemaSpeedIdx] || 1);
+    } else {
+      hookFala();
+      hook.tRel0 = segV - (hook.t || 0) * HOOK_DUR / (SPEEDS[cinemaSpeedIdx] || 1);
+    }
+  }
+  // opts.manual: sem fala e sem relógio; os quadros saem por hookIr(t) (ensaio). opts.parado: câmera parada no quadro final (reduzir movimento).
+  function startHookIntro4D(opts) {
+    opts = opts || {};
+    if (hookAtivo || !v6Engine) return false;
+    hookAtivo = true;
+    hook = { raf: 0, t: 0, fim: "", t0: performance.now(), prevTs: 0, manual: !!opts.manual, partes: [], iParte: 0, vistas: [], segFala: -1, segFim: -1 };
+    hook.parado = !!(opts.parado || (opts.parado === undefined && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+    var txt = (activeScript && activeScript.h00) || HOOK_TXT[state.lang] || (state.lang === "pt" ? HOOK_TXT.pt : "");
+    hook.partes = txt ? hookPartes(txt) : [];
+    // palco limpo
+    if (walkActive) sairPasseio(true);
+    if (el("apresentacao-modal") && !el("apresentacao-modal").hidden) fecharModal(true);
+    cancelarAnim();
+    if (typeof spinParar === "function") spinParar("hook");
+    if (v6DynRaf) { cancelAnimationFrame(v6DynRaf); v6DynRaf = 0; }
+    if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
+    hookPalco(true);
+    ctl.enabled = false; camCanonica = false;
+    document.addEventListener("keydown", hookTecla, true);
+    if (hook.parado) { if (modo4DAberto) fecharMontagem4D(true); }
+    else {
+      abrirMontagem4D(0, false, true);
+      if (v6Engine.noteInteraction) v6Engine.noteInteraction();          // operários e som ambiente contam o Play como interação
+      if (v6Engine.primeAudio) v6Engine.primeAudio();                    // cria o contexto de áudio dentro do gesto do Play
+      if (v6Engine.setDuckLevel) v6Engine.setDuckLevel(HOOK_DUCK);
+    }
+    // a fala: a tecla de pausa, o botão de mudo e o abafamento dos efeitos enxergam a cena como narração tocando
+    cinemaStarted = true; cinemaPlaying = true; cinemaManualSubVisible = true; cinemaCurKey = "h00"; countdownSeen = true;
+    if (typeof updateCinemaControlsUI === "function") updateCinemaControlsUI();
+    if (typeof bumpCinemaChrome === "function") bumpCinemaChrome();
+    hookFala();
+    hookQuadro(0, 0.016, true);
+    if (!hook.manual) hook.raf = requestAnimationFrame(hookTick);
+    return true;
+  }
+  // motivo: "fim" (a fala acabou), "pular" (botão, Esc, Enter, seta) ou "pausa"
+  function hookFim(motivo) {
+    if (!hookAtivo) return;
+    if (hook.raf) { cancelAnimationFrame(hook.raf); hook.raf = 0; }
+    document.removeEventListener("keydown", hookTecla, true);
+    if (cinAudio) { try { cinAudio.onended = null; cinAudio.onerror = null; cinAudio.pause(); } catch (e) {} }
+    hookFechar4D();                                                     // modo4DAberto = false
+    avatarGroup.visible = false;
+    avPernaL.rotation.y = 0; avPernaR.rotation.y = 0; avBracoL.rotation.y = 0; avBracoR.rotation.y = 0;
+    hookPalco(false);
+    ctl.enabled = true;
+    hook.fim = motivo || "fim";
+    hookAtivo = false;
+    try { sessionStorage.setItem("p49_h00", "1"); } catch (e) {}
+    var sub = el("cinema-subs"); if (sub) { sub.hidden = true; syncSubsH(); }
+    vista("dentro", true);                                              // o 3D fica na vista padrão, atrás do slide
+    abrirModal("1", true);
+    cinemaCurKey = "";
+    if (motivo === "pausa") { cinemaPlaying = false; stopCinemaTimersAndAudio(); updateCinemaControlsUI(); renderCinemaSubtitles(getCurrentCinemaKey()); }
+    else cinemaPlay(true);                                              // toca s01 sem segundo Play
+  }
+  function hookIr(t) { if (hookAtivo) hookQuadro(Math.max(0, Math.min(1, Number(t) || 0)), 0.016, true); return hookState(); }
+  function hookState() {
+    var sub = el("cinema-subs");
+    return {
+      ativo: hookAtivo, t: hook.t || 0, fim: hook.fim || "", fonte: hook.fonte || "", parado: !!hook.parado, retrato: !!hook.retrato,
+      prog: prog4D, progMax: hook.progMax || 0, quadros: hook.quadros || 0, modo4D: modo4DAberto, avatar: avatarGroup.visible, env: envMode, tocando: cinemaPlaying, chave: getCurrentCinemaKey(),
+      partes: (hook.partes || []).length, partesVistas: (hook.vistas || []).length, segFala: hook.segFala, segFim: hook.segFim, legenda: (sub && !sub.hidden) ? sub.textContent : "", pular: el("hook-skip") ? el("hook-skip").textContent : "",
+      palco: document.body.classList.contains("hook-on"), ctl: ctl.enabled, fov: camP.fov,
+      cam: [Math.round(cam.position.x), Math.round(cam.position.y), Math.round(cam.position.z)],
+      alvo: [Math.round(ctl.target.x), Math.round(ctl.target.y), Math.round(ctl.target.z)],
+      boneco: [Math.round(avatarGroup.position.x), Math.round(avatarGroup.position.y), Math.round(avatarGroup.position.z)],
+      audio: cinAudio ? (cinAudio.getAttribute("src") || "") : "", som: !!hook.som, duck: (v6Engine && v6Engine.soundState) ? v6Engine.soundState().duckGain : null
+    };
+  }
+  window.__startHookIntro4D = startHookIntro4D;
   if (par.env && ["meia","opaco","transp","off"].indexOf(par.env) >= 0) { envMode = par.env; state.env = par.env; }
   if (par.ocultar) par.ocultar.split(",").forEach(function (n) { grupos.forEach(function (g) { if (g.nome === n || String(g.i) === n) g.visivel = false; }); if ((n === "fechamentos" || n === "17") && !par.env) { envMode = "off"; state.env = "off"; } });
   if (par.so) { var so = par.so.split(","); grupos.forEach(function (g) { g.visivel = so.indexOf(g.nome) >= 0 || so.indexOf(String(g.i)) >= 0; }); }
@@ -7138,45 +7728,46 @@
 
   applyCwCopy(state.lang || "pt");
 
-  // Auto-abertura do Modal Startup + Cortina Zero-Flash & Roteamento Estrito de Idioma
+  // Auto-abertura do Modal (apenas deep-links) + Cortina Zero-Flash + Play Gate Obrigatório
   if (window.__IS_ROOT && !ehEmbed) {
     if (par.fase !== undefined && par.fase !== "") abrirMontagem4D(Number(par.fase) + 0.5, false, true);
     else if (par.fase4d) abrirMontagem4D(Math.max(0.05, Number(par.fase4d) - 0.05), false, true);
     if (par.passeio === "1") iniciarPasseioModo(true, true);
-    var semExplicitVista = !par.vista || par.vista === "dentro";
     var hasFaseLink = (par.fase !== undefined && par.fase !== "") || !!par.fase4d;
-    var abrirAuto = par.modal !== "0" && !par.prancha && !hasFaseLink && !par.passeio && (par.modal === "1" || semExplicitVista);
-    var skipWlc = par.modal === "0" || par.passeio === "1" || !!par.prancha || hasFaseLink || par.skipwelcome === "1" || (par.vista && par.vista !== "dentro");
-    var boot = window.__BOOT || {};
-    var rootDireto = boot.root || state.lang === "pt";
-    if (rootDireto || skipWlc) {
+    var abrirAuto = (par.modal === "1") && !par.prancha && !hasFaseLink && !par.passeio;
+    var skipWlc = par.modal === "0" || par.modal === "1" || par.passeio === "1" || !!par.prancha || hasFaseLink || par.skipwelcome === "1" || (par.vista && par.vista !== "dentro");
+    hasPlayGateRoute = !skipWlc;
+    if (skipWlc) {
       if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
-      if (state.lang && state.lang !== "pt") {
-        applyLanguage(state.lang, true).then(function () {
-          applyCwCopy(state.lang);
-          renderLangPickers();
-          if (abrirAuto) abrirModal(state.tab || "1", true);
-          else if (par.prancha && PDF_DOCS[par.prancha]) window.abrirPranchaPopup(par.prancha, true);
-          updateCinemaControlsUI();
-          window.__bootReady();
-        });
-      } else {
-        fetchI18nJson("script-pt.json").then(function (sc) { scriptCache.pt = sc; activeScript = sc; renderCinemaSubtitles(getCurrentCinemaKey()); }).catch(function () {});
+      var finishSkipBoot = function () {
+        applyCwCopy(state.lang || "pt");
+        renderLangPickers();
         if (abrirAuto) abrirModal(state.tab || "1", true);
         else if (par.prancha && PDF_DOCS[par.prancha]) window.abrirPranchaPopup(par.prancha, true);
+        liberarPlay();
         updateCinemaControlsUI();
         window.__bootReady();
+      };
+      if (state.lang && state.lang !== "pt") {
+        applyLanguage(state.lang, true).then(finishSkipBoot, finishSkipBoot);
+      } else {
+        fetchI18nJson("script-pt.json").then(function (sc) { scriptCache.pt = sc; activeScript = sc; renderCinemaSubtitles(getCurrentCinemaKey()); }).then(finishSkipBoot, finishSkipBoot);
       }
     } else {
       if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
-      applyLanguage(state.lang, true).then(function () {
-        if (abrirAuto) abrirModal(state.tab || "1", true);
-        applyCwCopy(state.lang);
+      var finishGateBoot = function () {
+        applyCwCopy(state.lang || "pt");
         renderLangPickers();
-        if (!skipWlc && el("cinema-welcome")) el("cinema-welcome").hidden = false;
+        liberarPlay();
+        mostrarGate();
         updateCinemaControlsUI();
         window.__bootReady();
-      });
+      };
+      if (state.lang && state.lang !== "pt") {
+        applyLanguage(state.lang, true).then(finishGateBoot, finishGateBoot);
+      } else {
+        fetchI18nJson("script-pt.json").then(function (sc) { scriptCache.pt = sc; activeScript = sc; }).then(finishGateBoot, finishGateBoot);
+      }
     }
     atualizarRotateTip();
     syncUrl(false);
@@ -7192,7 +7783,15 @@
 
   window.__v3d = {
     pronto: true,
+    spinState: spinState,
+    spinSet: spinSet,
+    spinAvancar: spinAvancar,
     nPecas: M.pecas.length,
+    hookState: hookState,
+    hookStart: startHookIntro4D,
+    hookIr: hookIr,
+    hookFim: hookFim,
+    hookDeveTocar: hookDeveTocar,
     ligacoesCount: function () { return boltDefs.length; },
     animAtiva: function () { return !!animLigAtiva; },
     drawCalls: function () { return renderer.info && renderer.info.render ? renderer.info.render.calls : -1; },
