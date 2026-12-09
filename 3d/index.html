@@ -160,7 +160,7 @@
   body.embed #vista-dock, body.embed #nav-prev, body.embed #nav-next, body.embed #ajuda, body.embed #walk-choice-modal { display:none !important; }
   #dir { display:none; position:absolute; left:10px; top:54px; width:268px; max-height:calc(100% - 66px); overflow:auto; padding:10px 12px; z-index:17; font-size:12px; background:#fff; border:1px solid var(--linha); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
   body.embed #dir:not([hidden]) { display:block; }
-  body.semui .painel, body.semui #esq, body.semui #vista-dock, body.semui #nav-prev, body.semui #nav-next, body.semui #hud-orc, body.semui #esq-rail, body.semui #stage-minis, body.semui #hud-4d-rail, body.semui #h4-rail-fab, body.semui #viz-pop, body.semui #sheet-mapa, body.semui #sheet-escritorio, body.semui #sheet-orc, body.semui #v6-hydro-hud, body.semui #v6-maint-badge, body.embed #cinema-ctrl, body.semui #cinema-ctrl, body.embed #cinema-subs, body.semui #cinema-subs, body.embed #cinema-welcome, body.semui #cinema-welcome, body.embed #cinema-fab, body.semui #cinema-fab, body.embed #hud-4d-rail, body.embed #h4-rail-fab { display:none !important; }
+  body.semui .painel, body.semui #esq, body.semui #vista-dock, body.semui #nav-prev, body.semui #nav-next, body.semui #hud-orc, body.semui #esq-rail, body.semui #stage-minis, body.semui #hud-4d-rail, body.semui #h4-rail-fab, body.semui #viz-pop, body.semui #sheet-mapa, body.semui #sheet-escritorio, body.semui #sheet-orc, body.semui #sheet-pedido, body.semui #v72-pedido, body.semui #v72-entrega, body.semui #v6-hydro-hud, body.semui #v6-maint-badge, body.embed #cinema-ctrl, body.semui #cinema-ctrl, body.embed #cinema-subs, body.semui #cinema-subs, body.embed #cinema-welcome, body.semui #cinema-welcome, body.embed #cinema-fab, body.semui #cinema-fab, body.embed #hud-4d-rail, body.embed #h4-rail-fab { display:none !important; }
   html.is-embed #esq,
   html.is-embed #barra-topo,
   html.is-embed #btn-gaveta,
@@ -171,6 +171,9 @@
   html.is-embed #stage-minis,
   html.is-embed #hud-4d-rail,
   html.is-embed #h4-rail-fab,
+  html.is-embed #v72-pedido,
+  html.is-embed #sheet-pedido,
+  html.is-embed #v72-entrega,
   html.is-embed #cinema-welcome,
   html.is-embed #cinema-ctrl,
   html.is-embed #cinema-subs,
@@ -405,13 +408,39 @@
 
   #ajuda { display:none !important; }
   #hud-walk {
-    position:absolute; left:50%; transform:translateX(-50%); bottom:52px; z-index:22;
-    max-width:calc(100% - 20px); background:rgba(15,23,42,.95); color:#f8fafc;
+    position:absolute; left:12px; transform:none; bottom:12px; z-index:22;
+    max-width:min(340px, calc(100% - 140px)); background:rgba(15,23,42,.95); color:#f8fafc;
     border:1px solid rgba(148,163,184,.38); border-radius:10px;
-    padding:8px 12px; box-shadow:0 12px 30px rgba(0,0,0,.34); font-size:12px;
-    display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px;
+    padding:6px 10px; box-shadow:0 12px 30px rgba(0,0,0,.34); font-size:11px;
+    display:flex; align-items:center; flex-wrap:wrap; gap:4px 7px;
   }
-  #hud-walk[hidden], #walk-crosshair[hidden], #walk-choice-modal[hidden], #ui-tooltip[hidden], #hud-4d-rail[hidden], #h4-rail-fab[hidden], #v6-hydro-hud[hidden], #v6-maint-badge[hidden], #sheet-orc[hidden], #sheet-mapa[hidden], #sheet-escritorio[hidden] { display:none !important; }
+  #hud-walk[hidden], #walk-crosshair[hidden], #walk-choice-modal[hidden], #ui-tooltip[hidden], #hud-4d-rail[hidden], #h4-rail-fab[hidden], #v6-hydro-hud[hidden], #v6-maint-badge[hidden], #sheet-orc[hidden], #sheet-mapa[hidden], #sheet-escritorio[hidden], #v72-pedido[hidden], #sheet-pedido[hidden], #v72-entrega[hidden] { display:none !important; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  #v72-pedido { position:absolute; top:118px; left:56px; width:min(392px, calc(100% - 72px)); max-height:calc(100% - 176px); overflow:auto; z-index:26; background:#f8fafc; color:#0f172a; border:1px solid #0f172a; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,.18); padding:7px 11px; font-size:11.3px; line-height:1.22; }
+  body.subs-on:not(.ctrl-on) #v72-pedido { max-height:calc(100% - var(--subs-h,0px) - 168px); }
+  body.ctrl-on #v72-pedido { max-height:calc(100% - var(--subs-h,0px) - var(--ctrl-h,64px) - 180px); }
+  #stage-col:has(#cad-detail-card:not([hidden])) #viewcube, #stage-col:has(#cad-detail-card:not([hidden])) #nav-next { opacity:0 !important; pointer-events:none !important; }
+  body.is-mobile #v72-pedido { top:112px; left:12px; right:12px; width:auto; max-height:calc(100% - 170px); }
+  #sheet-pedido { position:fixed; left:8px; right:8px; bottom:8px; max-height:70vh; overflow:auto; z-index:48; background:#f8fafc; color:#0f172a; border:1px solid #0f172a; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.28); padding:12px 14px; font-size:13px; line-height:1.38; }
+  .ped-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:4px; border-bottom:1px solid #cbd5e1; padding-bottom:4px; }
+  .ped-head-l { display:flex; align-items:center; gap:8px; }
+  .ped-head-l .ui-ico { width:18px; height:18px; color:#184980; flex:none; }
+  .ped-kick { font-size:10px; color:#64748b; font-weight:700; letter-spacing:.03em; }
+  .ped-tit { margin:1px 0 0; font-size:14px; font-weight:800; color:#0f172a; }
+  .ped-x { width:26px; height:26px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex:none; }
+  .ped-sec { display:flex; gap:7px; align-items:flex-start; padding:3px 0; border-bottom:1px solid #e2e8f0; }
+  .ped-sec:last-of-type { border-bottom:0; }
+  .ped-sec .ui-ico { width:15px; height:15px; color:#184980; flex:none; margin-top:2px; }
+  .ped-sec h4 { margin:0 0 1px; font-size:11.8px; font-weight:800; color:#184980; }
+  .ped-sec ul { margin:0; padding-left:14px; font-size:11.2px; line-height:1.22; color:#334155; }
+  .ped-btn { margin-top:5px; width:100%; height:30px; border-radius:6px; border:0; background:#184980; color:#f8fafc; font-weight:700; font-size:12px; display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; }
+  #v72-entrega { position:absolute; top:112px; left:50%; transform:translateX(-50%); width:min(420px, calc(100% - 32px)); z-index:26; background:#f8fafc; color:#0f172a; border:1px solid #0f172a; border-left:4px solid #15803d; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,.22); padding:8px 13px; font-size:12.5px; line-height:1.3; }
+  body.is-mobile #v72-entrega { top:112px; width:calc(100% - 24px); }
+  .ent-kick { font-size:11px; color:#64748b; font-weight:700; }
+  .ent-top { display:flex; align-items:center; gap:7px; font-size:15px; font-weight:800; color:#15803d; margin:2px 0 4px; }
+  .ent-top .ui-ico { width:20px; height:20px; color:#15803d; flex:none; }
+  .ent-row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:700; }
+  .ent-sub { font-size:11.5px; color:#475569; margin-top:2px; }
   #cena.modo-walk { cursor:grab; }
   #cena.modo-walk.dragging { cursor:grabbing; }
   #hud-walk .hw-badge { background:#065f46; color:#a7f3d0; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
@@ -445,7 +474,7 @@
 
   /* ---------- HUD Hidraulico Fase 8 & Badge Manutencao Fase 9 ---------- */
   #v6-hydro-hud {
-    position:absolute; left:8px; bottom:102px; width:min(340px, calc(100% - 148px)); z-index:15;
+    position:absolute; left:64px; bottom:152px; width:min(350px, calc(100% - 196px)); z-index:15;
     background:rgba(15,23,42,.94); color:#f8fafc; border:1.5px solid #38bdf8; border-radius:10px;
     padding:8px 10px; font-size:11px; line-height:1.35; box-shadow:0 10px 26px rgba(0,0,0,.32);
   }
@@ -721,6 +750,8 @@
     border:1px solid rgba(255,255,255,.22); border-radius:14px; overflow:hidden;
     display:flex; flex-direction:column; box-shadow:0 24px 60px rgba(0,0,0,.48);
   }
+  :fullscreen #apresentacao-modal, body.cinema-fs #apresentacao-modal { padding:0; }
+  :fullscreen .ap-box, body.cinema-fs .ap-box { max-width:100vw; max-height:100dvh; width:100vw; height:100dvh; border-radius:0; border:0; }
   .ap-head, .pm-head {
     background:#0f172a; color:#f8fafc; padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
   }
@@ -836,15 +867,15 @@
     max-width:calc(100vw - 24px); text-align:center; pointer-events:none;
   }
   body.ctrl-on .deck-stage { padding-bottom:var(--ctrl-h, 64px); box-sizing:border-box; }
-  body.ctrl-on.subs-on .deck-stage { padding-bottom:calc(var(--ctrl-h, 64px) + min(var(--subs-h, 0px), 56px) + 12px); }
+  body.ctrl-on.subs-on .deck-stage { padding-bottom:calc(var(--ctrl-h, 64px) + var(--subs-h, 0px) + 6px); }
   body.subs-on .ap-box { padding-bottom:0; }
   body.subs-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
-  body.subs-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 52px) !important; }
+  body.subs-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 98px) !important; }
   body.subs-on #viewcube { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
   body.is-mobile.subs-on #stage-minis { top:auto; bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 56px) + 8px) !important; }
   body.subs-on #h4-rail-fab { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px) !important; }
   body.ctrl-on #hud-4d-rail { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); }
-  body.ctrl-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 52px); }
+  body.ctrl-on #v6-hydro-hud { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 98px); }
   body.ctrl-on #viewcube { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); }
   body.ctrl-on #h4-rail-fab { bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 64px) + 8px); }
   body.is-mobile.ctrl-on #stage-minis { top:auto; bottom:calc(var(--subs-h, 0px) + var(--ctrl-h, 56px) + 8px); }
@@ -1124,8 +1155,8 @@ body.yt-idle #cinema-ctrl:focus-within { opacity: 1; }
 .cin-btn > .i-off { display: none; }
 .cin-btn[aria-pressed="false"] > .i-on { display: none; }
 .cin-btn[aria-pressed="false"] > .i-off { display: block; }
-#cin-cc[aria-pressed="true"], #cin-voice[aria-pressed="true"] { color: #fff; }
-#cin-cc[aria-pressed="true"]::after {
+#cin-cc[aria-pressed="true"], #cin-voice[aria-pressed="true"], #cin-fs[aria-pressed="true"] { color: #fff; }
+#cin-cc[aria-pressed="true"]::after, #cin-fs[aria-pressed="true"]::after {
   content: ""; position: absolute; left: 11px; right: 11px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--ui-accent);
 }
 #cin-voice[aria-pressed="false"] { color: #fca5a5; }
@@ -1161,24 +1192,26 @@ body.is-mobile #cinema-ctrl .cin-btn { height: 44px; }
   #cinema-ctrl #cin-lang-btn { padding: 0 5px; gap: 3px; }
 }
 @media (max-width: 380px) {
-  #cinema-ctrl .cin-btn { width: 34px; }
-  #cinema-ctrl #cin-play { width: 40px; height: 40px; margin-right: 0; }
-  #cinema-ctrl #cin-speed { min-width: 36px; padding: 0 2px; }
+  #cinema-ctrl .cin-btn { width: 32px; }
+  #cinema-ctrl #cin-play { width: 38px; height: 38px; margin-right: 0; }
+  #cinema-ctrl #cin-speed { min-width: 34px; padding: 0 2px; }
   #cinema-ctrl #cin-lang-btn { width: auto; padding: 0 5px; }
   #cin-lang-btn > .ui-ico { display: none; }                             /* só o código: BR, RU... */
   #cin-meta { margin: 0 3px; }
 }
 @media (max-width: 340px) {
   #cinema-ctrl { padding-left: 4px; padding-right: 4px; }
-  #cinema-ctrl .cin-btn { width: 31px; }
-  #cinema-ctrl #cin-play { width: 38px; height: 38px; }
-  #cin-meta { font-size: 11px; margin: 0 2px; }
-  #cin-time { font-size: 11px; }
+  #cinema-ctrl .cin-btn { width: 28px; }
+  #cinema-ctrl #cin-play { width: 36px; height: 36px; }
+  #cinema-ctrl #cin-fs { width: 26px; }
+  #cin-meta { font-size: 10.5px; margin: 0 2px; min-width: 8ch; }
+  #cin-time { font-size: 10.5px; }
 }
 
 /* ---------- 5. Legenda: só a frase atual, no máximo 2 linhas ---------- */
 #cinema-subs {
   position: fixed; left: 0; right: 0; bottom: var(--ctrl-h, 64px); width: 100vw; max-width: none; z-index: 167;
+  max-height: 28vh; overflow: hidden;
   margin: 0; box-sizing: border-box; padding: 6px 14px 10px; border: 0; border-radius: 0; box-shadow: none;
   font-size: clamp(15px, 1.5vw, 19px); line-height: 1.3; font-weight: 650;
   min-height: calc(2.6em + 28px);                 /* reserva sempre 2 linhas: --subs-h não muda a cada frase */
@@ -1291,7 +1324,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
         <h1>Galpão do Projeto 49</h1>
         <button type="button" id="btn-recolher" class="has-ico ico-only" aria-label="Recolher painel" data-tip="Recolher painel lateral para liberar 100% da tela (tecla \)" data-tip-cat="INTERFACE"><svg class="ui-ico" data-ico="panel-left-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18m7-6l-3-3l3-3"/></svg></button>
       </div>
-      <div class="sub">SET0418 · EESC-USP · Gustavo P. Menezes (10311771) · <span id="gerado"></span></div>
+      <div class="sub" id="esq-sub">SET0418 · EESC-USP · Gustavo P. Menezes (10311771)<span id="gerado" hidden></span></div>
       <div class="esq-contact">
         <a class="has-ico" href="mailto:gustavopmenezes@usp.br?subject=Projeto%2049%20%E2%80%94%20SET0418%20Estruturas%20Met%C3%A1licas%20II%20(EESC-USP)" data-p49-source="sidebar"><svg class="ui-ico" data-ico="mail" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><span>gustavopmenezes@usp.br</span></a>
         <button type="button" class="has-ico ico-only" data-p49-copy-email data-p49-source="sidebar" data-tip="Copiar e-mail" data-tip-cat="CONTATO" aria-label="Copiar e-mail"><svg class="ui-ico" data-ico="copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
@@ -1304,7 +1337,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       <button type="button" id="etab-ficha" class="esq-tab" role="tab" onclick="abaSidebar('ficha')">Ficha</button>
     </div>
     <div class="rol" id="rol-cam">
-      <div class="proj-read-time has-ico" id="proj-read-time"><svg class="ui-ico" data-ico="timer" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4m-2 12l3-3"/><circle cx="12" cy="14" r="8"/></svg><span class="ui-lbl">Tempo de leitura do projeto estimado:</span> <b>~5 min</b> <span id="proj-read-rem">(29 etapas guiadas)</span></div>
+      <div class="proj-read-time has-ico" id="proj-read-time"><svg class="ui-ico" data-ico="timer" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4m-2 12l3-3"/><circle cx="12" cy="14" r="8"/></svg><span class="ui-lbl">Tempo de leitura do projeto estimado:</span> <b>~16 min</b> <span id="proj-read-rem">(32 etapas guiadas)</span></div>
       <a href="../#modal=1" class="cta-modal has-ico" style="text-align:center;text-decoration:none;display:flex;justify-content:center"><svg class="ui-ico" data-ico="presentation" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h20m-1 0v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3m4 18l5-5l5 5"/></svg><span class="ui-lbl">Abrir Slides, Geom. cm/cm &amp; Custos</span></a>
       <div class="pr-links">
         <span style="font-size:11px;font-weight:700;color:#475569">Pranchas:</span>
@@ -1456,7 +1489,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
         <span class="vt-cat" id="vt-cat" data-cat="gerais">VISTAS GERAIS</span>
         <span class="vt-idx" id="vt-idx">1 / 32</span>
         <span class="vt-txt" id="vt-txt">Por Dentro · Perspectiva Interna do Galpão (Eixo 1→9)</span>
-        <span id="vt-read" class="has-ico"><svg class="ui-ico" data-ico="timer" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4m-2 12l3-3"/><circle cx="12" cy="14" r="8"/></svg><span class="ui-lbl">~5 min</span></span>
+        <span id="vt-read" class="has-ico"><svg class="ui-ico" data-ico="timer" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4m-2 12l3-3"/><circle cx="12" cy="14" r="8"/></svg><span class="ui-lbl">~16 min</span></span>
         <button type="button" id="vt-next" class="has-ico" data-tip="Avançar para a próxima etapa (→ / PageDown)" data-tip-cat="PRÓXIMO PASSO"><span class="ui-lbl">Próximo</span><svg class="ui-ico" data-ico="chevron-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18l6-6l-6-6"/></svg><span class="ui-lbl">Persp. 1 (50%)</span></button>
       </div>
       <div class="vd-row2">
@@ -1598,9 +1631,11 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     <div id="v6-hydro-hud" hidden>
       <div class="vh-head"><span class="has-ico"><svg class="ui-ico" data-ico="cloud-rain" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M16 14v6m-8-6v6m4-4v6"/></svg><span class="ui-lbl">Chuva &amp; Vazão NBR 10844</span></span><span class="vh-prem">I = 178 mm/h premissa</span></div>
       <div class="vh-row"><span>Intensidade I:</span><input type="range" id="vh-intensity" min="60" max="240" step="2" value="178"><b id="vh-intensity-val">178 mm/h</b></div>
-      <div id="vh-qcalha">1.505,9 L/min por calha</div>
-      <div id="vh-lamina">26,3 mm (Manning 0,5%)</div>
-      <div id="vh-check-status">Checklist goteiras: 0/6 pontos</div>
+      <div id="vh-qcalha">1.505,9 L/min (3.011,8 total · 10 DN150: 4 cantos 188,2 / 6 int. 376,5 L/min)</div>
+      <div class="vh-row"><span class="ui-lbl">Volume em 5 min</span> <b id="vh-vol">15,1 m³ (evento de 5 min, duas águas)</b></div>
+      <div id="vh-lamina">26,3 mm na calha (aba 160 mm · decliv. 0,5% · ábaco NBR 10844 p/ funil)</div>
+      <div id="vh-cap" style="font-size:10px;color:#bae6fd">DN150 · Dantas (funil 110 mm): Qcap≈1.058 L/min · uso 35,6%</div>
+      <div id="vh-check-status">Checklist goteiras: 0/6 pontos verificados (0 vazamentos)</div>
     </div>
     <div id="v6-maint-badge" class="has-ico" hidden><svg class="ui-ico" data-ico="calendar-days" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg><span class="ui-lbl">Pós-Obra · Manutenção</span></div>
 
@@ -1613,6 +1648,15 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     </div>
     <div id="sheet-mapa" hidden></div>
     <div id="sheet-escritorio" hidden></div>
+    <aside id="v72-pedido" hidden role="dialog" aria-labelledby="v72-ped-tit"></aside>
+    <div id="sheet-pedido" hidden></div>
+    <aside id="v72-entrega" hidden aria-label="Obra Concluída · Preço Total R$ 3.056.056 (Escopo 3 SINAPI + BDI) · Tempo de Obra 14 semanas">
+      <div class="ent-kick">SET0418 · Projeto nº 49</div>
+      <div class="ent-top"><svg class="ui-ico" data-ico="circle-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12l2 2l4-4"/></svg><span class="ui-lbl">Obra Concluída</span></div>
+      <div class="ent-row"><span>Preço Total</span> <b>R$ 3.056.056</b></div>
+      <div class="ent-row ent-sub"><span>Escopo 3 SINAPI + BDI</span> <span>14 semanas</span></div>
+    </aside>
+    <div id="v72-bay-sr" class="sr-only"></div>
 
     <div id="dir" hidden></div>
     <div id="ajuda" class="painel">Arrastar: girar · Direito/Ctrl: mover · Roda: zoom · PageDown/PageUp ou ‹/›: percurso completo · Clique em peça/parafuso: ficha + % obra.</div>
@@ -1627,9 +1671,9 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     <div class="pm-head">
       <strong id="pm-titulo">Prancha PDF</strong>
       <div class="toolbar" style="margin-left:auto">
-        <a id="pm-nova-aba" class="tbtn dl has-ico" href="#" target="_blank" rel="noopener">{ico("external-link")}<span class="ui-lbl">Abrir em nova página</span></a>
-        <a id="pm-baixar" class="tbtn dl has-ico" href="#" download>{ico("download")}<span class="ui-lbl">Baixar PDF</span></a>
-        <button type="button" id="pm-fechar" class="ap-close-circle" aria-label="Fechar" data-tip="Fechar visualizador de prancha (Esc)" data-tip-cat="PRANCHA">{ico("x")}</button>
+        <a id="pm-nova-aba" class="tbtn dl has-ico" href="#" target="_blank" rel="noopener"><svg class="ui-ico" data-ico="external-link" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="ui-lbl">Abrir em nova página</span></a>
+        <a id="pm-baixar" class="tbtn dl has-ico" href="#" download><svg class="ui-ico" data-ico="download" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></svg><span class="ui-lbl">Baixar PDF</span></a>
+        <button type="button" id="pm-fechar" class="ap-close-circle" aria-label="Fechar" data-tip="Fechar visualizador de prancha (Esc)" data-tip-cat="PRANCHA"><svg class="ui-ico" data-ico="x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
     <div class="pm-body">
@@ -1697,6 +1741,8 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
           data-tip="Ligar/desligar o som da narração" data-tip-cat="CINEMA"><svg class="ui-ico i-on" data-ico="volume-2" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728"/></svg><svg class="ui-ico i-off" data-ico="volume-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM22 9l-6 6m0-6l6 6"/></svg></button>
   <button type="button" id="cin-lang-btn" class="cin-btn" aria-label="Idioma"
           data-tip="Selecionar idioma (10 línguas)" data-tip-cat="IDIOMA"><svg class="ui-ico" data-ico="globe" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span class="ui-code">BR</span></button>
+  <button type="button" id="cin-fs" class="cin-btn" aria-pressed="false" aria-label="Tela cheia"
+          data-tip="Entrar ou sair da tela cheia" data-tip-cat="TELA"><svg class="ui-ico i-on" data-ico="minimize" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg><svg class="ui-ico i-off" data-ico="maximize" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg></button>
   <button type="button" id="cin-min" class="cin-btn" aria-label="Minimizar player"
           data-tip="Minimizar o player" data-tip-cat="CINEMA"><svg class="ui-ico" data-ico="chevron-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9l6 6l6-6"/></svg></button>
 </div>
@@ -1712,13 +1758,14 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
 <script src="visualizador/modelo.js"></script>
 <script src="visualizador/cronograma_4d_v6.js"></script>
 <script src="visualizador/engine_4d_v6.js"></script>
+<script src="visualizador/micro_4d_v72.js"></script>
 <script>window.__PDFJS_DIR = "../vendor/pdfjs/"; window.__PATH_PR = "../pranchas/"; window.__PATH_DOC = "../documentos/"; window.__PATH_I18N = "../i18n/"; window.__PATH_AUDIO = "../audio/"; window.__IS_ROOT = false;</script>
 <script>
 (function () {
   "use strict";
   var THREE = T3.THREE, M = window.MODELO;
   var el = function (id) { return document.getElementById(id); };
-  var UI_ICONS = {"play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>", "pause": "<rect width=\"5\" height=\"18\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"18\" x=\"5\" y=\"3\" rx=\"1\"/>", "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>", "skip-back": "<path d=\"M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432zM3 20V4\"/>", "skip-forward": "<path d=\"M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/>", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728\"/>", "volume-x": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM22 9l-6 6m0-6l6 6\"/>", "captions": "<rect width=\"18\" height=\"14\" x=\"3\" y=\"5\" rx=\"2\" ry=\"2\"/><path d=\"M7 15h4m4 0h2M7 11h2m4 0h4\"/>", "captions-off": "<path d=\"M10.5 5H19a2 2 0 0 1 2 2v8.5M17 11h-.5m2.5 8H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M2 2l20 20M7 11h4m-4 4h2.5\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20\"/>", "chevron-left": "<path d=\"m15 18l-6-6l6-6\"/>", "chevron-right": "<path d=\"m9 18l6-6l-6-6\"/>", "chevron-up": "<path d=\"m18 15l-6-6l-6 6\"/>", "chevron-down": "<path d=\"m6 9l6 6l6-6\"/>", "chevrons-left": "<path d=\"m11 17l-5-5l5-5m7 10l-5-5l5-5\"/>", "arrow-left": "<path d=\"m12 19l-7-7l7-7m7 7H5\"/>", "arrow-right": "<path d=\"M5 12h14m-7-7l7 7l-7 7\"/>", "arrow-up": "<path d=\"m5 12l7-7l7 7m-7 7V5\"/>", "undo-2": "<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>", "external-link": "<path d=\"M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "download": "<path d=\"M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10l5 5l5-5\"/>", "x": "<path d=\"M18 6L6 18M6 6l12 12\"/>", "check": "<path d=\"M20 6L9 17l-5-5\"/>", "plus": "<path d=\"M5 12h14m-7-7v14\"/>", "minus": "<path d=\"M5 12h14\"/>", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3\"/>", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"/>", "timer": "<path d=\"M10 2h4m-2 12l3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>", "mail": "<path d=\"m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8\"/>", "presentation": "<path d=\"M2 3h20m-1 0v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3m4 18l5-5l5 5\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18m7-6l-3-3l3-3\"/>", "panel-left-open": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18m5-12l3 3l-3 3\"/>", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zm.894.211v15M9 3.236v15\"/>", "building-2": "<path d=\"M10 12h4m-4-4h4m0 13v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>", "construction": "<rect width=\"20\" height=\"8\" x=\"2\" y=\"6\" rx=\"1\"/><path d=\"M17 14v7M7 14v7M17 3v3M7 3v3m3 8L2.3 6.3M14 6l7.7 7.7M8 6l8 8\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0m16 4v-2.38c0-2.12 1.03-3.12 1-5.62c-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0m-4-3h4M4 13h4\"/>", "warehouse": "<path d=\"M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11\"/><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8zM6 13h12M6 17h12\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "clapperboard": "<path d=\"m12.296 3.464l3.02 3.956M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3.18-5.724l3.1 3.899\"/>", "sliders-horizontal": "<path d=\"M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2m0 4V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2m0 4.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "bolt": "<path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20a10 9 0 0 1 10 9a5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "mouse": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"7\"/><path d=\"M12 6v4\"/>", "drafting-compass": "<path d=\"m12.99 6.74l1.93 3.44M19.136 12a10 10 0 0 1-14.271 0M21 21l-2.16-3.84M3 21l8.02-14.26\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/>", "cuboid": "<path d=\"M10 22v-8M2.336 8.89L10 14l11.715-7.029\"/><path d=\"M22 14a2 2 0 0 1-.971 1.715l-10 6a2 2 0 0 1-2.138-.05l-6-4A2 2 0 0 1 2 16v-6a2 2 0 0 1 .971-1.715l10-6a2 2 0 0 1 2.138.05l6 4A2 2 0 0 1 22 8z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7l8.7 5l8.7-5M12 22V12\"/>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76l-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12L12 12m8-8L8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8L20 20\"/>", "plane": "<path d=\"M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8L4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1l3 2l2 3l1-1v-3l3-2l3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\"/>", "gamepad-2": "<path d=\"M6 11h4M8 9v4m7-1h.01M18 10h.01m-.69-5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/>", "cloud-rain": "<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M16 14v6m-8-6v6m4-4v6\"/>", "calendar-days": "<path d=\"M8 2v4m8-4v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01\"/>", "scan-search": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16l-1.9-1.9\"/>", "search": "<path d=\"m21 21l-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "triangle-alert": "<path d=\"m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "brick-wall": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 9v6m4 0v6m0-18v6M3 15h18M3 9h18M8 15v6M8 3v6\"/>", "menu": "<path d=\"M4 5h16M4 12h16M4 19h16\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5c1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5c.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4\"/>", "book-open": "<path d=\"M12 7v14m-9-3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3a3 3 0 0 0-3-3z\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12l2 2l4-4\"/>", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9l-6 6m0-6l6 6\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4m0-4h.01\"/>"};
+  var UI_ICONS = {"play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>", "pause": "<rect width=\"5\" height=\"18\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"18\" x=\"5\" y=\"3\" rx=\"1\"/>", "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>", "skip-back": "<path d=\"M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432zM3 20V4\"/>", "skip-forward": "<path d=\"M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/>", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728\"/>", "volume-x": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM22 9l-6 6m0-6l6 6\"/>", "captions": "<rect width=\"18\" height=\"14\" x=\"3\" y=\"5\" rx=\"2\" ry=\"2\"/><path d=\"M7 15h4m4 0h2M7 11h2m4 0h4\"/>", "captions-off": "<path d=\"M10.5 5H19a2 2 0 0 1 2 2v8.5M17 11h-.5m2.5 8H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M2 2l20 20M7 11h4m-4 4h2.5\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20\"/>", "chevron-left": "<path d=\"m15 18l-6-6l6-6\"/>", "chevron-right": "<path d=\"m9 18l6-6l-6-6\"/>", "chevron-up": "<path d=\"m18 15l-6-6l-6 6\"/>", "chevron-down": "<path d=\"m6 9l6 6l6-6\"/>", "chevrons-left": "<path d=\"m11 17l-5-5l5-5m7 10l-5-5l5-5\"/>", "arrow-left": "<path d=\"m12 19l-7-7l7-7m7 7H5\"/>", "arrow-right": "<path d=\"M5 12h14m-7-7l7 7l-7 7\"/>", "arrow-up": "<path d=\"m5 12l7-7l7 7m-7 7V5\"/>", "undo-2": "<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>", "external-link": "<path d=\"M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "download": "<path d=\"M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10l5 5l5-5\"/>", "x": "<path d=\"M18 6L6 18M6 6l12 12\"/>", "check": "<path d=\"M20 6L9 17l-5-5\"/>", "plus": "<path d=\"M5 12h14m-7-7v14\"/>", "minus": "<path d=\"M5 12h14\"/>", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3\"/>", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "briefcase": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"/>", "timer": "<path d=\"M10 2h4m-2 12l3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>", "mail": "<path d=\"m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8\"/>", "presentation": "<path d=\"M2 3h20m-1 0v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3m4 18l5-5l5 5\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18m7-6l-3-3l3-3\"/>", "panel-left-open": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18m5-12l3 3l-3 3\"/>", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zm.894.211v15M9 3.236v15\"/>", "building-2": "<path d=\"M10 12h4m-4-4h4m0 13v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>", "construction": "<rect width=\"20\" height=\"8\" x=\"2\" y=\"6\" rx=\"1\"/><path d=\"M17 14v7M7 14v7M17 3v3M7 3v3m3 8L2.3 6.3M14 6l7.7 7.7M8 6l8 8\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0m16 4v-2.38c0-2.12 1.03-3.12 1-5.62c-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0m-4-3h4M4 13h4\"/>", "warehouse": "<path d=\"M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11\"/><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8zM6 13h12M6 17h12\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "clapperboard": "<path d=\"m12.296 3.464l3.02 3.956M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3.18-5.724l3.1 3.899\"/>", "sliders-horizontal": "<path d=\"M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7m-6 5v4m0-2H3\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2m0 4V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2m0 4.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "bolt": "<path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20a10 9 0 0 1 10 9a5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "mouse": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"7\"/><path d=\"M12 6v4\"/>", "drafting-compass": "<path d=\"m12.99 6.74l1.93 3.44M19.136 12a10 10 0 0 1-14.271 0M21 21l-2.16-3.84M3 21l8.02-14.26\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/>", "cuboid": "<path d=\"M10 22v-8M2.336 8.89L10 14l11.715-7.029\"/><path d=\"M22 14a2 2 0 0 1-.971 1.715l-10 6a2 2 0 0 1-2.138-.05l-6-4A2 2 0 0 1 2 16v-6a2 2 0 0 1 .971-1.715l10-6a2 2 0 0 1 2.138.05l6 4A2 2 0 0 1 22 8z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7l8.7 5l8.7-5M12 22V12\"/>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76l-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12L12 12m8-8L8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8L20 20\"/>", "plane": "<path d=\"M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8L4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1l3 2l2 3l1-1v-3l3-2l3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\"/>", "gamepad-2": "<path d=\"M6 11h4M8 9v4m7-1h.01M18 10h.01m-.69-5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/>", "cloud-rain": "<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M16 14v6m-8-6v6m4-4v6\"/>", "calendar-days": "<path d=\"M8 2v4m8-4v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01\"/>", "scan-search": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16l-1.9-1.9\"/>", "search": "<path d=\"m21 21l-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "triangle-alert": "<path d=\"m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "brick-wall": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 9v6m4 0v6m0-18v6M3 15h18M3 9h18M8 15v6M8 3v6\"/>", "menu": "<path d=\"M4 5h16M4 12h16M4 19h16\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5c1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5c.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4\"/>", "book-open": "<path d=\"M12 7v14m-9-3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3a3 3 0 0 0-3-3z\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12l2 2l4-4\"/>", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9l-6 6m0-6l6 6\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4m0-4h.01\"/>"};
   // ---------- V7.1 · Ícones Lucide inline (sem CDN) ----------
   // UI_ICONS vem do build: var UI_ICONS = <conteúdo de v71_icons.json>;
   function uiIco(name, cls) {
@@ -1767,6 +1814,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
 
   if (!M) { document.body.innerHTML = "<p style='padding:24px'>Não achei visualizador/modelo.js.</p>"; return; }
   el("gerado").textContent = "Gerado em " + M.gerado + ".";
+  if (el("esq-sub")) { el("esq-sub").dataset.tip = "Gerado em " + M.gerado + "."; el("esq-sub").dataset.tipCat = "VERSÃO"; }
 
   // ---------- Hash State + Histórico do Navegador ----------
   function lerHash() {
@@ -1843,24 +1891,37 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     var show = !ehEmbed && isMobileUI() && !_rotateDismissed && ((window.innerHeight || 0) > (window.innerWidth || 0) + 40);
     rt.hidden = !show;
   }
-  function enterMobileFullscreenLandscape() {
-    if (!isMobileUI()) return;
+  function syncCinemaFsBtn() {
+    var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("cinema-fs"));
+    var b = el("cin-fs");
+    if (b) {
+      b.classList.toggle("ativo", isFs);
+      b.setAttribute("aria-pressed", isFs ? "true" : "false");
+    }
+  }
+  function enterPresentationFullscreen() {
+    if (ehEmbed) return;
+    document.body.classList.add("cinema-fs");
     try {
       var de = document.documentElement;
       var req = de.requestFullscreen || de.webkitRequestFullscreen || de.msRequestFullscreen;
-      if (req && !document.fullscreenElement) {
+      if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
         var pm = req.call(de);
         if (pm && pm.catch) pm.catch(function () {});
       }
     } catch (e) {}
-    try {
-      if (screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock("landscape").catch(function () { atualizarRotateTip(); });
-      } else {
-        atualizarRotateTip();
-      }
-    } catch (e) { atualizarRotateTip(); }
+    if (isMobileUI()) {
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(function () { atualizarRotateTip(); });
+        } else {
+          atualizarRotateTip();
+        }
+      } catch (e) { atualizarRotateTip(); }
+    }
+    syncCinemaFsBtn();
   }
+  var enterMobileFullscreenLandscape = enterPresentationFullscreen;
   if (updateMobileBodyClass() && !ehEmbed) {
     document.body.classList.add("gaveta-fechada");
     if (el("btn-gaveta")) el("btn-gaveta").classList.remove("ativo");
@@ -3644,11 +3705,11 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
          { p:[7500,8135,12160], tone:"cost", badge:"LIGAÇÃO L6 (540× · 0,24%)", tit:"Clipe L 76×6,35 + 2× Ø12,7 A307 dos dois lados (Ø14,5)", sub:"Sd/Rd = 0,64 · R$ 10,38/conj. · Verba total L1–L6 = 8,11% Esc.2 · Próx: Montagem 4D!" }
        ] },
 
-    { k:"m4d-eng", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase −1: Escritório de Engenharia & BIM (16 sem. > 14 sem. obra)", short:"4D F−1 · Escritório", is4D:true, fase4d:-0.45, cam:[-46000,-12500,8200], alvo:[-34000,2000,1400], fit:[-38600,-1100,0,-29400,5100,4400],
+    { k:"m4d-eng", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase −1: Escritório de Engenharia & BIM (16 sem. > 14 sem. obra)", short:"4D F−1 · Escritório", is4D:true, fase4d:-0.90, cam:[-37800,-4800,2550], alvo:[-32700,2600,1780],
        callouts:[
-         { p:[-34000,2000,3200], tone:"info", badge:"FASE −1 · 16 SEM.", tit:"Projeto + Detalhamento (16 sem.) > Obra (14 sem.)", sub:"R$ 0 · fora do Escopo 3 · Compatibilização BIM antes da mobilização" }
+         { p:[-30000,-900,1800], tone:"info", badge:"FASE −1 · 16 SEM.", tit:"Projeto + Detalhamento (16 sem.) > Obra (14 sem.)", sub:"R$ 0 · fora do Escopo 3 · Compatibilização BIM antes da mobilização" }
        ] },
-    { k:"m4d-1", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 1/8: Fundações B1/B2/B3, Graute & Chumbadores Ø32", short:"4D Fase 1 · Bases", is4D:true, fase4d:1, cam:[14500,-6200,3900], alvo:[7500,3200,450], fit:[3000,-700,-200,12000,7000,900], r:{ cam:[-9000,-2600,5200], alvo:[7500,0,300], fit:[-600,-700,-200,15600,700,900] },
+    { k:"m4d-1", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 1/8: Fundações B1/B2/B3, Graute & Chumbadores Ø32", short:"4D Fase 1 · Bases", is4D:true, fase4d:1, cam:[-7500,-14500,11500], alvo:[14500,5000,0], fit:[-1200,-4200,-900,22000,17000,1600], r:{ cam:[-9000,-2600,5200], alvo:[7500,0,300], fit:[-600,-700,-200,15600,700,900] },
        callouts:[
          { p:[7500,0,320], tone:"cost", badge:"FASE 1/8 · 6,2 t (6%)", tit:"18 Blocos B1 + 8 Blocos B2/B3 + Graute 60 mm + 108 Ø32", sub:"Escopo 2 Fundações = R$ 53.465 (2,25% Esc.2) · Gabarito chumbadores ±3 mm" },
          { p:[7500,16620,100], tone:"warn", badge:"FALTA SPT", tit:"Blocos rasos executados; verificar estacas/piso conforme SPT", sub:"Cura fck ≥ 75% antes do içamento dos primeiros pilares VS 500×97" }
@@ -3671,7 +3732,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
        callouts:[
          { p:[15000,4379,11700], tone:"cost", badge:"FASE 5/8 · 77,6 t (80%)", tit:"80 Terças + 96 Longarinas + 352 Tirantes Ø16 + L6 (540×)", sub:"Lote completo = R$ 394.210 (16,6% Esc.2) · reduz Ly das treliças para 4,40 m" }
        ] },
-    { k:"m4d-6", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 6/8: Vigas de Rolamento PSA 600 & Trilhos TR-37", short:"4D Fase 6 · VR+TR37", is4D:true, fase4d:6, cam:[1600,3800,8950], alvo:[22500,850,8250], dMax:26000, fit:[9000,250,7500,30000,1300,9000],
+    { k:"m4d-6", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 6/8: Vigas de Rolamento PSA 600 & Trilhos TR-37", short:"4D Fase 6 · VR+TR37", is4D:true, fase4d:6, cam:[3500,12800,9200], alvo:[22500,1200,8200], dMax:26000, fit:[9000,250,7500,30000,1300,9000],
        callouts:[
          { p:[15000,560,8450], tone:"warn", badge:"CARGA CRÍTICA #3", tit:"PSA 600×109 (816 kg/vão) sem contenção lat. antes do aperto L3!", sub:"Flexo-torção excêntrica (e = 560 mm) nos consoles; 4× Ø19 A325 + clipes TR-37" },
          { p:[11250,560,7950], tone:"cost", badge:"FASE 6/8 · 91,9 t (95%)", tit:"16 Vãos VR + Trilhos TR-37 = R$ 481.643 (20,3% Esc.2)", sub:"Fadiga Δσ = 16,4 ≤ 16,5 kN/cm² · ponte rolante 160 kN" }
@@ -3685,11 +3746,11 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
          { p:[37500,6200,12100], tone:"warn", badge:"CARGA CRÍTICA #4", tit:"Cobertura fechada antes das paredes → Sobrepressão Cpi = +0,80!", sub:"Gera a maior sucção nas terças U 152 (NBR 6123) antes da conclusão lateral" },
          { p:[45000,8310,12250], tone:"cost", badge:"FASE 8/8 · 100% ESC.3", tit:"Obra Completa Escopo 3 = R$ 3.056.056 (R$ 3.065/m²)", sub:"Próx. passo (→): Inspeção de Chuva (Fase 8) e Manutenção (Fase 9)" }
        ] },
-    { k:"m4d-chuva", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 8: Teste de Chuva, Calhas & Engenheiro de Goteiras", short:"4D F8 · Chuva & Calhas", is4D:true, fase4d:8.55, cam:[-11500,-16500,13800], alvo:[18000,8310,6800], fit:[-300,-300,0,30300,16920,12600], r:{ cam:[-22000,-6000,17000], alvo:[15000,8310,6000] },
+    { k:"m4d-chuva", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Pós-Obra (F8): Teste de Chuva, Calhas & Engenheiro de Goteiras", short:"Pós-Obra F8 · Chuva", is4D:true, fase4d:8.32, cam:[19200,-9900,3050], alvo:[32600,1800,1300], r:{ cam:[-8000,-24000,3200], alvo:[15000,1500,2800] },
        callouts:[
-         { p:[15000,385,11350], tone:"info", badge:"CHUVA · 178 mm/h (PREMISSA)", tit:"Engenheiro de Calhas e Goteiras (único capacete azul #1d4ed8)", sub:"Calha galv. nº 24 + 10 descidas PVC DN150 · R$ 0 · fora do Escopo 3" }
+         { p:[15000,1100,1950], tone:"info", badge:"CHUVA · 178 mm/h (PREMISSA)", tit:"Engenheiro de Calhas e Goteiras (único capacete azul)", sub:"Calha galv. nº 24 + 10 descidas PVC DN150 · R$ 0 · fora do Escopo 3" }
        ] },
-    { k:"m4d-manut", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Fase 9: Plano de Manutenção Pós-Entrega (6m a 10 anos)", short:"4D F9 · Manutenção", is4D:true, fase4d:9.35, cam:[-16000,-21000,15800], alvo:[30000,8310,6800], fit:FIT_GALPAO, r:{ cam:[-30000,-14000,24000], alvo:[30000,8310,6000] },
+    { k:"m4d-manut", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Pós-Obra (F9): Plano de Manutenção (6m a 10 anos)", short:"Pós-Obra F9 · Manutenção", is4D:true, fase4d:9.35, cam:[-16000,-21000,15800], alvo:[30000,8310,6800], fit:FIT_GALPAO, r:{ cam:[-30000,-14000,24000], alvo:[30000,8310,6000] },
        callouts:[
          { p:[30000,8310,11800], tone:"info", badge:"FASE 9 · PÓS-ENTREGA", tit:"5 Ciclos Recorrentes: 6m, 1 ano, 2 anos, 5–7 anos, 10 anos", sub:"Limpeza calhas, torque L3/L5, repintura + auditoria · R$ 0 · fora do Escopo 3" }
        ] }
@@ -3703,6 +3764,8 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
   VISTAS["base"] = Object.assign({}, VISTAS["lig-L1"], { k:"base" });
   VISTAS["cumeeira"] = { k:"cumeeira", cat:"LIGAÇÕES L1–L6", catKey:"lig", tit:"Cumeeira · Nó 24 (CH 6,35) e Clipes L6 das Terças", cam:[8750,7450,12380], alvo:[7500,8310,12110], isLig:true };
   VISTAS["ligacao"] = Object.assign({}, VISTAS["lig-L5"], { k:"ligacao" });
+  (window.Micro4DV72 ? window.Micro4DV72.VISTAS : []).forEach(function (v) { VISTAS[v.k] = v; });
+  VISTAS["m4d-entrega"] = { k:"m4d-entrega", cat:"MONTAGEM 4D", catKey:"m4d", tit:"Montagem 4D · Pós-Obra (F8): Entrega da Obra ao Cliente (R$ 3.056.056 · 14 semanas)", short:"Pós-Obra F8 · Entrega", is4D:true, fase4d:8.95, cam:[-13800,-2800,5200], alvo:[-2700,8310,2100], fit:[-10500,3600,0,600,13000,5600], r:{ cam:[-19000,-2500,7800], alvo:[-2700,8310,2500] } };
 
   function painelEsquerdoAtivo() {
     if (!ehEmbed) return false;
@@ -3877,11 +3940,12 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       el("vt-cat").textContent = walkActive ? "3D LIVRE" : ((vObj && vObj.cat) || "BIM 3D");
       el("vt-cat").dataset.cat = ck;
     }
-    if (el("vt-idx")) el("vt-idx").textContent = walkActive ? "Livre" : ((idx >= 0 ? (idx + 1) : "·") + " / " + VISTAS_TOUR.length);
+    var effIdx = idx >= 0 ? idx : (k === "m4d-entrega" ? 30 : ((vObj && vObj.isMicro) ? 23 : 0));
+    if (el("vt-idx")) el("vt-idx").textContent = walkActive ? "Livre" : ((vObj && vObj.isMicro) ? "MICRO" : (k === "m4d-entrega" ? ("31 / " + VISTAS_TOUR.length) : ((idx >= 0 ? (idx + 1) : "·") + " / " + VISTAS_TOUR.length)));
     if (el("vt-txt")) el("vt-txt").textContent = walkActive ? ("Exploração 3D · " + (thirdPerson ? "3ª Pessoa (Bonequinho)" : "1ª Pessoa (Visão Real)")) : ((vObj && (vObj.tit || vObj.short)) || "");
-    var remMin = walkActive ? 1 : Math.max(1, Math.ceil((VISTAS_TOUR.length - Math.max(0, idx)) / 5.5));
+    var remMin = walkActive ? 1 : Math.max(1, Math.ceil((VISTAS_TOUR.length - effIdx) / 2.0));
     if (el("vt-read")) setBtn(el("vt-read"), "timer", "~" + remMin + " min");
-    if (el("proj-read-rem")) el("proj-read-rem").textContent = walkActive ? "(Modo livre · ~1 min)" : ("(~" + remMin + " min rest. · " + (idx + 1) + "/" + VISTAS_TOUR.length + ")");
+    if (el("proj-read-rem")) el("proj-read-rem").textContent = walkActive ? "(Modo livre · ~1 min)" : ("(~" + remMin + " min rest. · " + (effIdx + 1) + "/" + VISTAS_TOUR.length + ")");
 
     if (el("nav-prev")) {
       el("nav-prev").classList.remove("inativo");
@@ -3983,7 +4047,12 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     posicionarCamera();
     ultimoEnquadre = posicionarCamera; camCanonica = true;
     spinArmar(k);
-    refs.children.forEach(function (s) { if (s.isSprite) s.visible = !((k === "oitao" && s.userData.marca === "eixo") || (k === "elev" && s.userData.marca === "fila") || (k === "planta" && s.userData.marca === "nivel")); });
+    refs.children.forEach(function (s) {
+      if (!s.isSprite) return;
+      var hideEntregaOrHook = !!hookAtivo || (modo4DAberto && prog4D >= 8.85 && prog4D < 9.20);
+      if (hideEntregaOrHook && (s.userData.marca === "eixo" || s.userData.marca === "fila")) { s.visible = false; return; }
+      s.visible = !((k === "oitao" && s.userData.marca === "eixo") || (k === "elev" && s.userData.marca === "fila") || (k === "planta" && s.userData.marca === "nivel"));
+    });
     desenhar();
     atualizarNavTour(k);
     if (window.__syncCinemaStep) window.__syncCinemaStep();
@@ -4321,7 +4390,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     var st = el("stage-col");
     if (!st) return [];
     var stR = st.getBoundingClientRect(), out = [];
-    ["barra-topo","vista-dock","hud-orc","viewcube","hud-4d-rail","h4-rail-fab","cinema-ctrl","cinema-subs","v6-hydro-hud","v6-maint-badge","stage-minis","hud-walk"].forEach(function (id) {
+    ["barra-topo","vista-dock","hud-orc","viewcube","hud-4d-rail","h4-rail-fab","cinema-ctrl","cinema-subs","v6-hydro-hud","v6-maint-badge","stage-minis","hud-walk","nav-prev","nav-next","v72-pedido","v72-entrega","m4d-bar","m72-card"].forEach(function (id) {
       var nd = el(id);
       if (!nd || nd.hidden) return;
       var cs = getComputedStyle(nd);
@@ -4433,7 +4502,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
           ];
       var bestC = optsC[0], bestS = -1e12;
       optsC.forEach(function (oc) {
-        var cx = Math.max(14, Math.min(w - cw - 14, oc.x));
+        var cx = Math.max(66, Math.min(w - cw - 66, oc.x));
         var cy = Math.max(topFloor2, Math.min(h - ch - 56, oc.y));
         var rc = { l: cx, t: cy, r: cx + cw, b: cy + ch };
         var pen = 0;
@@ -4953,7 +5022,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     avatarGroup.position.copy(walkPos); avatarGroup.rotation.z = walkYaw; avatarGroup.visible = walkActive && thirdPerson;
     var eyeZ = walkPos.z + 1650;
     if (thirdPerson) {
-      var dist = 3100, lookDist = 4200, camZ = Math.max(250, walkPos.z + 2050 - Math.sin(walkPitch) * 1450);
+      var dist = 3750, lookDist = 4200, camZ = Math.max(250, walkPos.z + 2050 - Math.sin(walkPitch) * 1450);
       cam.position.set(walkPos.x - Math.cos(walkYaw) * dist, walkPos.y - Math.sin(walkYaw) * dist, camZ);
       var alvo = new THREE.Vector3(walkPos.x + Math.cos(walkYaw) * lookDist, walkPos.y + Math.sin(walkYaw) * lookDist, eyeZ + Math.sin(walkPitch) * 2600);
       ctl.target.copy(alvo); cam.lookAt(alvo);
@@ -5133,15 +5202,34 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
   if (el("rt-ok")) el("rt-ok").onclick = function () { _rotateDismissed = true; try { sessionStorage.setItem("p49_rotate_ok", "1"); } catch (e) {} atualizarRotateTip(); };
   function toggleFullScreenAny() {
     try {
-      if (!document.fullscreenElement) {
-        var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen || de.msRequestFullscreen;
-        if (req) req.call(de);
-        try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
+      var isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      var isSoftFs = document.body.classList.contains("cinema-fs");
+      if (!isNativeFs && !isSoftFs) {
+        enterPresentationFullscreen();
       } else {
-        if (document.exitFullscreen) document.exitFullscreen();
+        document.body.classList.remove("cinema-fs");
+        if (isNativeFs) {
+          var ex = document.exitFullscreen || document.webkitExitFullscreen;
+          if (ex) {
+            var pm = ex.call(document);
+            if (pm && pm.catch) pm.catch(function () {});
+          }
+        }
+        syncCinemaFsBtn();
       }
+      if (typeof tamanho === "function") tamanho();
+      if (typeof reenquadrar === "function") reenquadrar();
     } catch (e) {}
   }
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (evNm) {
+    document.addEventListener(evNm, function () {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      document.body.classList.toggle("cinema-fs", !!fsEl);
+      syncCinemaFsBtn();
+      if (typeof tamanho === "function") tamanho();
+      if (typeof reenquadrar === "function") reenquadrar();
+    });
+  });
   if (el("btn-fs")) el("btn-fs").onclick = toggleFullScreenAny;
   if (el("btn-ap-fs")) el("btn-ap-fs").onclick = toggleFullScreenAny;
   if (el("wc-fechar")) el("wc-fechar").onclick = fecharWalkChoiceModal;
@@ -5354,6 +5442,25 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     el: el, pt: pt, brl: brl, esc: esc
   }) : null;
 
+  var m72 = (v6Engine && v6Engine.v72 && window.Micro4DV72) ? window.Micro4DV72.init({
+    THREE: THREE, el: el, cena: cena, isMobile: isMobileUI,
+    getVista: function () { return state.vista; },
+    getLang: function () { return state.lang; },
+    vista: vista, desenhar: desenhar,
+    pausar4D: function () { play4D = false; updatePlayButtonsUI(); },
+    kick: function () { ensureV6DynLoop(); },
+    pushUrl: function () { syncUrl(true); },
+    setOverlay: function (o) {
+      atualizarVisibilidadePiso();
+      var fA = prog4D < 0 ? -1 : (prog4D >= 9 ? 9 : Math.floor(prog4D));
+      cargas4DGroup.visible = modo4DAberto && mostrarCargas4D && fA >= 0 && fA <= 7;
+      if (!o) return;
+      if (o.piso === false) pisoSpaceXGroup.visible = false;
+      if (o.cargas === false) cargas4DGroup.visible = false;
+    }
+  }, v6Engine.v72) : null;
+  window.__m72 = m72;
+
   var GANTT_TOTAL_SEM = 14;
   var FASES_4D = (v6Engine && v6Engine.schedule && v6Engine.schedule.fases) ? v6Engine.schedule.fases : [];
 
@@ -5473,7 +5580,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
         v6DynPrevTs = ag;
         if (!modalAb && !document.hidden) {
           if (play4D) {
-            var nxt = prog4D + dt * 0.16 * SPEEDS_4D[speed4DIdx];
+            var nxt = prog4D + dt * 0.16 * SPEEDS_4D[speed4DIdx] * ((v6Engine && v6Engine.playRateAt) ? v6Engine.playRateAt(prog4D) : 1);
             if (nxt >= 10) {
               aplicarProgresso4D(10, { isScrub: false });
               play4D = false;
@@ -5588,7 +5695,8 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     if (!modo4DAberto) abrirMontagem4D(pVal, false, true);
     else aplicarProgresso4D(pVal, { isScrub: true });
     if (subObj && subObj.coreografia === "escritorio_engenharia" && !walkActive) vista("m4d-eng");
-    else if (subObj && subObj.coreografia === "chuva_inspecao" && !walkActive) vista("m4d-chuva");
+    else if (subObj && /^(inspetor_chegada|chuva|escoamento|varredura_goteiras)$/.test(subObj.coreografia) && !walkActive) vista("m4d-chuva");
+    else if (subObj && subObj.coreografia === "entrega" && !walkActive) vista("m4d-entrega");
     syncUrl(true);
   };
 
@@ -5960,6 +6068,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     if (el("btn-voltar-slide-2d")) el("btn-voltar-slide-2d").hidden = true;
     el("apresentacao-modal").classList.remove("ap-morph-out");
     state.modal = "1"; el("apresentacao-modal").hidden = false;
+    setTimeout(function () { if (!document.body.classList.contains("finger-off") && state.modal === "1") document.body.classList.add("finger-off"); }, 2600);
     if (typeof spinPausar === "function") spinPausar();
     if (typeof spin !== "undefined" && !spin.parado) {
       if (spin.raf) { cancelAnimationFrame(spin.raf); spin.raf = 0; }
@@ -6189,6 +6298,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       "Minimizar player": "Свернуть плеер",
       "Minimizar o player": "Свернуть плеер",
       "Abrir o player (narração, legendas e idiomas)": "Открыть плеер (озвучка, субтитры и языки)",
+      "Entrar ou sair da tela cheia": "Полноэкранный режим",
       "Em breve": "Скоро",
       "Próximo": "Далее",
       "3D Livre (1ª/3ª)": "3D Прогулка (1/3 лицо)",
@@ -6196,13 +6306,115 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       "Fechar": "Закрыть",
       "Pular Intro": "Пропустить",
       "Som da obra ligado. Toque no alto-falante do trilho para silenciar.": "Звук стройки включён. Нажмите на динамик на панели, чтобы выключить.",
-      // rótulos que já ficavam em português no modo russo (não existem no ui-ru.json publicado)
       "Explorar Modelo 3D": "Открыть 3D-модель",
       "Fim dos slides!": "Слайды закончились!",
       "PDF TCC": "PDF (TCC)",
       "PDF TCC Completo": "Полный PDF (TCC)",
       "Animar Parafusos": "Анимировать болты",
-      "Abrir Slides, Geom. cm/cm & Custos": "Открыть слайды, геометрию см/см и стоимость"
+      "Abrir Slides, Geom. cm/cm & Custos": "Открыть слайды, геометрию см/см и стоимость",
+      "Novo Pedido · Projeto nº 49": "Новый заказ · Проект № 49",
+      "SET0418 · EESC-USP · IAU0410": "SET0418 · EESC-USP · IAU0410",
+      "SET0418 · Projeto nº 49": "SET0418 · Проект № 49",
+      "Localização": "Место",
+      "São Carlos – SP": "Сан-Карлус – SP",
+      "Vento básico V0 = 40 m/s (NBR 6123)": "Базовая скорость ветра V0 = 40 м/с (NBR 6123)",
+      "Chuva intensa: premissa I = 178 mm/h (NBR 10844), a confirmar": "Интенсивный дождь: допущение I = 178 мм/ч (NBR 10844), сверить",
+      "Logística rodoviária a partir do interior de SP": "Автодорожная логистика из внутренней части SP",
+      "Terreno (lote industrial)": "Участок (промплощадка)",
+      "111,00 × 75,00 m": "111,00 × 75,00 м",
+      "Área 8.325,0 m²": "Площадь 8 325,0 м²",
+      "O canteiro é desenhado dentro deste lote": "Стройплощадка размещается внутри этого участка",
+      "Galpão (restrições fixas)": "Цех (жёсткие ограничения)",
+      "60,00 × 16,62 m": "60,00 × 16,62 м",
+      "997,2 m²": "997,2 м²",
+      "Vão entre trilhos A = 15,50 m": "Пролёт между рельсами A = 15,50 м",
+      "H = 7,00 m": "H = 7,00 м",
+      "Ponte Q = 160 kN": "Мостовой кран Q = 160 кН",
+      "Próximos módulos": "Следующие модули",
+      "Calha e condutores: declividade ainda não calculada (0,5% fixo; DN150 sem ábaco)": "Жёлоб и стояки: проектный уклон ещё не рассчитан (0,5% зафиксировано; DN150 без номограммы)",
+      "Fundações: SPT, estacas e blocos ficam para o módulo seguinte": "Фундаменты: SPT, сваи и блоки отложены на следующий модуль",
+      "O 4D mantém os blocos B1 já adotados no projeto estrutural": "4D сохраняет уже принятые блоки B1 конструктивного проекта",
+      "Registrar restrições e abrir o canteiro": "Записать ограничения и открыть стройплощадку",
+      "Fechar pedido": "Закрыть заказ",
+      "2 módulos registrados": "2 модуля записаны",
+      "Engenheiro digitando o pedido": "Инженер набирает заказ",
+      "NOVO PEDIDO": "НОВЫЙ ЗАКАЗ",
+      "Projeto nº 49": "Проект № 49",
+      "Obra Concluída": "Объект сдан",
+      "Preço Total": "Итоговая цена",
+      "Escopo 3 SINAPI + BDI": "Объём 3 SINAPI + BDI",
+      "Tempo de Obra": "Срок строительства",
+      "14 semanas": "14 недель",
+      "Obra Concluída · Preço Total R$ 3.056.056 (Escopo 3 SINAPI + BDI) · Tempo de Obra 14 semanas": "Объект сдан · Итоговая цена R$ 3.056.056 (Объём 3 SINAPI + BDI) · Срок строительства 14 недель",
+      "Volume em 5 min": "Объём за 5 мин",
+      "Volume estimado do evento": "Расчётный объём ливня",
+      "Tapume NR-18": "Глухое ограждение NR-18",
+      "Portão de carretas": "Ворота для автопоездов",
+      "Portão de pedestres": "Калитка",
+      "Guarita": "Пост охраны",
+      "Via interna": "Внутренний проезд",
+      "Via do munck": "Проезд манипулятора",
+      "Corredor do guindaste": "Коридор крана",
+      "Vestiário e sanitários": "Раздевалка и санузел",
+      "Refeitório": "Столовая",
+      "Escritório técnico de campo": "Полевой техкабинет",
+      "Almoxarifado": "Материальный склад",
+      "Baia de resíduos RCC": "Площадка отходов RCC",
+      "Classe A": "Класс A",
+      "Classe B": "Класс B",
+      "Classe C": "Класс C",
+      "Classe D": "Класс D",
+      "Pátio de estocagem": "Склад профилей",
+      "Feixes": "Связки",
+      "Baias": "Ячейки",
+      "Recebimento da fundação: aço CA-50, fôrmas, chumbadores e gabaritos": "Приёмка фундамента: арматура CA-50, опалубка, анкеры и шаблоны",
+      "Pilares VS 500x97 com console e placa de base": "Колонны VS 500x97 с консолью и опорной плитой",
+      "Treliças Pratt 2L (meias-treliças) + bancada de pré-montagem": "Фермы Пратта 2L (полуфермы) + стенд укрупнительной сборки",
+      "Contraventamentos: escoras 2L 102, X 2L 76, barras Ø19": "Связи: распорки 2L 102, кресты 2L 76, тяжи Ø19",
+      "Terças U 152x12,2 e tirantes da cobertura": "Прогоны U 152x12,2 и тяжи кровли",
+      "Longarinas U 152x15,6 e tirantes das filas": "Стеновые ригели U 152x15,6 и тяжи рядов",
+      "Vigas de rolamento PSA 600x109": "Подкрановые балки PSA 600x109",
+      "Trilhos TR-37": "Рельсы TR-37",
+      "Oitões: W 250, W 150, U 152 / U 203": "Торцевые рамы: W 250, W 150, U 152 / U 203",
+      "Envoltória: paletes de telhas TR-40/PU, calhas, rufos, PVC": "Ограждение: поддоны панелей TR-40/PU, желоба, фартуки, ПВХ",
+      "Almoxarifado (contêiner): parafusos A325/A307, porcas, arruelas, autoperfurantes, blocos de alvenaria ao lado": "Склад (контейнер): болты A325/A307, гайки, шайбы, саморезы и блоки кладки рядом",
+      "Faixa de içamento direto da carreta (ponte rolante)": "Полоса прямого подъёма с трала (мостовой кран)",
+      "ESCRITÓRIO · Eng. 16 sem. (> 14 sem. obra)": "ОФИС · Проект 16 нед. (> 14 нед. стройки)",
+      "P49 · FEIXE ATIVO": "P49 · АКТИВНАЯ СВЯЗКА",
+      "Tempo de Obra:": "Срок строительства:",
+      "Preço Total:": "Итоговая цена:",
+      "Volume em 5 min:": "Объём за 5 мин:",
+      "Leitura estimada: ~72 min": "Время просмотра: ~72 мин",
+      "(slides ~56 min · 3D/4D ~16 min)": "(слайды ~56 мин · 3D/4D ~16 мин)",
+      "~16 min": "~16 мин",
+      "(32 etapas guiadas)": "(32 обзорных этапа)",
+      "MICRO": "МИКРО",
+      "Engenheiro de Calhas e Goteiras (único capacete azul)": "Инженер по водостокам и протечкам (единственная синяя каска)",
+      "Montagem 4D · Pós-Obra (F8): Teste de Chuva, Calhas & Engenheiro de Goteiras": "4D Монтаж · После сдачи (Ф8): Дождевой тест, желоба и осмотр",
+      "Pós-Obra F8 · Chuva": "После сдачи Ф8 · Дождь",
+      "Montagem 4D · Pós-Obra (F9): Plano de Manutenção (6m a 10 anos)": "4D Монтаж · После сдачи (Ф9): План обслуживания (6 мес – 10 лет)",
+      "Pós-Obra F9 · Manutenção": "После сдачи Ф9 · Сервис",
+      "Montagem 4D · Pós-Obra (F8): Entrega da Obra ao Cliente (R$ 3.056.056 · 14 semanas)": "4D Монтаж · После сдачи (Ф8): Передача объекта заказчику (R$ 3.056.056 · 14 нед.)",
+      "Pós-Obra F8 · Entrega": "После сдачи Ф8 · Передача",
+      "PROJETO 49 · GALPÃO 60,00 × 16,62 m": "ПРОЕКТ 49 · ЦЕХ 60,00 × 16,62 м",
+      "NOVO PEDIDO #49": "НОВЫЙ ЗАКАЗ №49",
+      "Vento": "Ветер",
+      "Terreno demarcado": "Участок размечен",
+      "Galpão": "Цех",
+      "OBRA CONCLUÍDA": "ОБЪЕКТ СДАН",
+      "Preço Total: R$ 3.056.056": "Итоговая стоимость: R$ 3.056.056",
+      "Tempo de Obra: 14 semanas": "Срок строительства: 14 недель",
+      "Eng. Calhas e Goteiras": "Инж. водостоков и протечек",
+      "P01 · 18 feixes · Pilares VS 500x97 com console e placa de base": "P01 · 18 связок · Колонны VS 500×97 с консолью и опорной плитой",
+      "P02 · 9 feixes · Treliças Pratt 2L (meias-treliças) + bancada de pré-montagem": "P02 · 9 связок · Фермы Пратта 2L (полуфермы) + стенд укрупнительной сборки",
+      "P03 · 20 feixes · Contraventamentos: escoras 2L 102, X 2L 76, barras Ø19": "P03 · 20 связок · Связи: распорки 2L 102, крестовые X 2L 76, тяжи Ø19",
+      "P04 · 8 feixes · Terças U 152x12,2 e tirantes da cobertura": "P04 · 8 связок · Прогоны кровли U 152×12,2 и тяжи покрытия",
+      "P05 · 8 feixes · Longarinas U 152x15,6 e tirantes das filas": "P05 · 8 связок · Стеновые прогоны U 152×15,6 и тяжи рядов",
+      "P06 · 8 feixes · Vigas de rolamento PSA 600x109": "P06 · 8 связок · Подкрановые балки PSA 600×109",
+      "P07 · 2 feixes · Trilhos TR-37": "P07 · 2 связки · Крановые рельсы TR-37",
+      "P08 · 8 feixes · Oitões: W 250, W 150, U 152 / U 203": "P08 · 8 связок · Торцы: W 250, W 150, U 152 / U 203",
+      "P00 · 0 feixes · Recebimento da fundação: aço CA-50, fôrmas, chumbadores e gabaritos": "P00 · 0 связок · Приёмка фундамента: арматура CA-50, опалубка, анкеры и кондукторы",
+      "P09 · 0 feixes · Envoltória: paletes de telhas TR-40/PU, calhas, rufos, PVC": "P09 · 0 связок · Ограждение: паллеты сэндвич-панелей TR-40/PU, желоба, отливы, ПВХ"
     }
   };
 
@@ -6594,12 +6806,12 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       if (_dynI18nRaf) return;
       _dynI18nRaf = requestAnimationFrame(function () {
         _dynI18nRaf = 0;
-        ["ficha-conteudo","pinned-callout","rol-cron","h4-gantt","hud-4d-rail","hud-orc","viz-pop","esq-modo-host","sheet-orc","sheet-mapa","sheet-escritorio","v6-hydro-hud","v6-maint-badge","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
+        ["ficha-conteudo","pinned-callout","rol-cron","h4-gantt","hud-4d-rail","hud-orc","viz-pop","esq-modo-host","sheet-orc","sheet-mapa","sheet-escritorio","sheet-pedido","v72-pedido","v72-entrega","v72-bay-sr","m4d-bar","m72-card","v6-hydro-hud","v6-maint-badge","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
           if (el(id) && !el(id).hidden) trDomTree(el(id), activeUiDict.dom, state.lang);
         });
       });
     });
-    ["ficha-conteudo","pinned-callout","rol-cron","h4-gantt","hud-4d-rail","hud-orc","viz-pop","esq-modo-host","sheet-orc","sheet-mapa","sheet-escritorio","v6-hydro-hud","v6-maint-badge","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
+    ["ficha-conteudo","pinned-callout","rol-cron","h4-gantt","hud-4d-rail","hud-orc","viz-pop","esq-modo-host","sheet-orc","sheet-mapa","sheet-escritorio","sheet-pedido","v72-pedido","v72-entrega","v72-bay-sr","m4d-bar","m72-card","v6-hydro-hud","v6-maint-badge","hud-walk","vista-dock","barra-topo","viewcube"].forEach(function (id) {
       if (el(id)) dynObs.observe(el(id), { childList:true, subtree:true, characterData:true });
     });
   }
@@ -6618,7 +6830,10 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       return "s" + (p < 10 ? "0" : "") + p;
     }
     if (walkActive) return "v_walk";
-    return "v_" + (state.vista || "dentro");
+    var vk = state.vista || "dentro";
+    var vm = /^m4d-(b1|pilar1|encaixe|solda)-/.exec(vk);
+    if (vm) vk = "m4d-" + vm[1];
+    return "v_" + vk;
   }
   function syncSubsH() {
     var s = el("cinema-subs");
@@ -6970,13 +7185,16 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     cinemaEndTimer = setTimeout(function () {
       cinemaEndTimer = 0;
       if (seq === cinemaPlaySeq && cinemaPlaying && !cinScrub) cinemaAdvanceNext();
-    }, st.driver === "audio" ? 900 : 650);
+    }, st.driver === "audio" ? (cinDeckAberto() ? 1300 : 950) : 750);
   }
   function cinPaint(u, force) {
     var st = cinStep;
     cinSetProgress(u);
     cinRenderTime(force);
     if (!st) return;
+    if (st.key && /^v_m4d-(b1|pilar1|encaixe|solda)$/.test(st.key) && window.__m72 && window.__m72.setClip) {
+      window.__m72.setClip(st.key.slice(2), Math.max(0.01, Math.min(0.99, u || 0)));
+    }
     var i = st.cues.length ? cinCueIndex(st.cues, u, st.cueIdx) : -1;
     st.cueIdx = Math.max(0, i);
     if (force || i !== st.cuePintada) { st.cuePintada = i; renderCinemaSubtitles(st.key); }
@@ -6984,7 +7202,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     if (!cinemaPlaying && !st.forceClick) return;
     emitNarrationProgress(u, st.txt);
     if (cinDeckAberto() && deckState.clicksTotal > 0 && window.deckSetClick) {
-      var alvo = Math.min(deckState.clicksTotal, Math.floor(u * (deckState.clicksTotal + 1)));
+      var alvo = Math.min(deckState.clicksTotal, Math.floor(Math.min(1, u / 0.80) * (deckState.clicksTotal + 1)));
       if (alvo > deckState.clicks || (st.forceClick && alvo !== deckState.clicks)) window.deckSetClick(alvo);   // seek para trás também desfaz cliques
     }
     st.forceClick = false;
@@ -7300,6 +7518,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
   };
   if (el("cin-cc")) el("cin-cc").onclick = function () { cinemaCC = !cinemaCC; updateCinemaControlsUI(); renderCinemaSubtitles(cinemaCurKey || getCurrentCinemaKey()); if (typeof reenquadrar === "function") reenquadrar(); };
   if (el("cin-voice")) el("cin-voice").onclick = function () { cinSetVoice(!cinemaVoice, false); };
+  if (el("cin-fs")) el("cin-fs").onclick = function () { if (typeof toggleFullScreenAny === "function") toggleFullScreenAny(); };
   if (el("cin-min")) el("cin-min").onclick = function () {
     cinemaBarMin = true; muteCtaClose();
     updateCinemaControlsUI(); renderCinemaSubtitles(cinemaCurKey || getCurrentCinemaKey());
@@ -7325,6 +7544,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
       seq: cinemaPlaySeq, driver: cinHook() ? "hook" : (st ? st.driver : ""), u: ti.u, dur: ti.dur, ended: !!(st && st.ended),
       loading: cinLoading, muted: !!(cinAudio && cinAudio.muted), paused: !cinAudio || cinAudio.paused,
       currentTime: cinAudio ? cinAudio.currentTime : 0, barMin: cinemaBarMin, cues: st ? st.cues.length : 0,
+      fullscreen: !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("cinema-fs")),
       cta: { aberto: !!(el("cin-mute-spotlight") && !el("cin-mute-spotlight").hidden), motivo: muteCta.motivo, fim: muteCta.lastEnd, alvo: muteCta.lastTarget }
     };
   }
@@ -7340,6 +7560,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
   if (el("cw-play")) el("cw-play").onclick = function () {
     enterMobileFullscreenLandscape();
     if (el("cinema-welcome")) el("cinema-welcome").hidden = true;
+    document.body.classList.add("finger-off");
     var startAfterLang = function () {
       cinemaStarted = true; cinemaVoice = true; cinemaCC = true;
       if (typeof hookDeveTocar === "function" && hookDeveTocar()) {
@@ -7663,7 +7884,6 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     if (ehEmbed || !v6Engine || hookAtivo) return false;
     if (par.hook === "0") return false;
     if (par.hook === "1") return true;
-    if (!isIntroRoute) return false;                                   // / abre direto pro app; video intro so em /intro/ (#intro=1)
     if (navigator.webdriver) return false;
     try { if (sessionStorage.getItem("p49_h00") === "1") return false; } catch (e) {}
     return true;
@@ -7675,7 +7895,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     s.textContent = [
       "body.hook-on .painel, body.hook-on #esq, body.hook-on #esq-rail, body.hook-on #vista-dock, body.hook-on #nav-prev, body.hook-on #nav-next,",
       "body.hook-on #hud-orc, body.hook-on #stage-minis, body.hook-on #hud-4d-rail, body.hook-on #h4-rail-fab, body.hook-on #viz-pop,",
-      "body.hook-on #sheet-mapa, body.hook-on #sheet-escritorio, body.hook-on #sheet-orc, body.hook-on #v6-hydro-hud, body.hook-on #v6-maint-badge,",
+      "body.hook-on #sheet-mapa, body.hook-on #sheet-escritorio, body.hook-on #sheet-orc, body.hook-on #sheet-pedido, body.hook-on #v72-pedido, body.hook-on #v72-entrega, body.hook-on #v6-hydro-hud, body.hook-on #v6-maint-badge,",
       "body.hook-on #cinema-toast, body.hook-on #viewcube, body.hook-on #callouts-svg,",
       "body.hook-on #callouts-cards, body.hook-on #pinned-callout, body.hook-on #rotate-tip, body.hook-on #dir { display:none !important; }",
       "#hook-layer { position:fixed; inset:0; z-index:160; background:transparent; pointer-events:none; touch-action:none; }",
@@ -7718,6 +7938,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     if (v6Engine && v6Engine.setDuckLevel) v6Engine.setDuckLevel(0);
   }
   function hookQuadro(t, dt, scrub) {
+    hook.t = t;
     var retrato = hookRetrato();
     if (!hook.rota || retrato !== hook.retrato) { hook.retrato = retrato; hook.rota = hookRota(retrato); }
     var pose = hookPose(hook.rota, t);
@@ -7981,14 +8202,14 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
 
   applyCwCopy(state.lang || "pt");
 
-  // Auto-abertura do Modal (/ = direto no app silencioso; /intro/ ou #intro=1 = Play Gate + Hook 4D)
+  // Auto-abertura do Play Gate unificado em /, /ru/, /en/ e /intro/ (salvo #skipwelcome=1, #modal=0, #passeio=1, #prancha, #fase, #vista!=dentro)
   if (window.__IS_ROOT && !ehEmbed) {
     if (par.fase !== undefined && par.fase !== "") abrirMontagem4D(Number(par.fase) + 0.5, false, true);
     else if (par.fase4d) abrirMontagem4D(Math.max(0.05, Number(par.fase4d) - 0.05), false, true);
     if (par.passeio === "1") iniciarPasseioModo(true, true);
     var hasFaseLink = (par.fase !== undefined && par.fase !== "") || !!par.fase4d;
     var semExplicitVista = !par.vista || par.vista === "dentro";
-    var wantIntroGate = isIntroRoute && par.skipwelcome !== "1" && par.modal !== "0" && par.passeio !== "1" && !par.prancha && !hasFaseLink && semExplicitVista;
+    var wantIntroGate = par.skipwelcome !== "1" && par.modal !== "0" && par.passeio !== "1" && !par.prancha && !hasFaseLink && semExplicitVista;
     var abrirAuto = !wantIntroGate && !par.prancha && !hasFaseLink && !par.passeio && (par.modal === "1" || (par.modal !== "0" && semExplicitVista));
     hasPlayGateRoute = wantIntroGate;
     if (!wantIntroGate) {
@@ -8037,6 +8258,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
 
   window.__v3d = {
     pronto: true,
+    v6: v6Engine,
     spinState: spinState,
     spinSet: spinSet,
     spinAvancar: spinAvancar,
@@ -8057,6 +8279,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     fecharModal: fecharModal,
     abrirModal: abrirModal,
     setEnvModo: function (m) { window.setEnvModo(m); },
+    setCamPosAlvo: function (c, a) { cam.position.set(c[0], c[1], c[2]); ctl.target.set(a[0], a[1], a[2]); ctl.update(); desenhar(); },
     parafusosTelhaCount: function () { return (M_ENV_PAR_COB ? M_ENV_PAR_COB.qtdNum : 0) + (M_ENV_PAR_LAT ? M_ENV_PAR_LAT.qtdNum : 0); },
     walkState: function () { return { active: walkActive, thirdPerson: thirdPerson, yaw: walkYaw, pitch: walkPitch, x: walkPos.x, y: walkPos.y, z: walkPos.z, fly: flyMode, lock: walkPointerLocked, choiceOpen: walkChoiceOpen, touchHud: !!(el("mc-touch-hud") && !el("mc-touch-hud").hidden) }; },
     mcJoy: function (jx, jy) { mcJoyX = Number(jx || 0); mcJoyY = Number(jy || 0); return { x: walkPos.x, y: walkPos.y }; },
@@ -8090,7 +8313,7 @@ body.is-mobile #cin-mute-spotlight { left: max(8px, env(safe-area-inset-left, 0p
     abaSidebar: window.abaSidebar,
     v6State: function () { return v6Engine ? v6Engine.getStats(prog4D) : null; },
     v6Budget: function (p) { return v6Engine ? v6Engine.computeBudgetAt(p !== undefined ? p : prog4D) : null; },
-    v6SetP: function (p, opts) { if (!modo4DAberto) abrirMontagem4D(p, false, true); else aplicarProgresso4D(p, opts || { isScrub: true }); return v6Engine ? v6Engine.getStats(prog4D) : null; },
+    v6SetP: function (p, opts) { if (animDrop4DId) { cancelAnimationFrame(animDrop4DId); animDrop4DId = 0; } if (!modo4DAberto) abrirMontagem4D(p, false, true); else aplicarProgresso4D(p, opts || { isScrub: true }); return v6Engine ? v6Engine.getStats(prog4D) : null; },
     v6OpenMode: function (m) { if (v6Engine) v6Engine.openMode(m); },
     v6CloseMode: function () { if (v6Engine) v6Engine.closeMode(); },
     v6ToggleSound: function (f) { return v6Engine ? v6Engine.toggleSound(f) : false; },

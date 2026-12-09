@@ -392,8 +392,13 @@
         this._voiceGuard(0.20, isAmb);
         noiseLayer(false, "bandpass", 1950, 1500, 1.5, 0.002, 0.20, 0.08);
       } else if (name === "teclado_mouse") {
-        this._voiceGuard(0.12, isAmb);
-        noiseLayer(false, "highpass", 3400, 3400, 1.2, 0.001, 0.18, 0.03);
+        // V7.2: opts.n teclas em rajada (n = 1 reproduz o clique unico da V6)
+        var nKb = Math.max(1, Math.min(8, opts.n || 1));
+        this._voiceGuard(0.12 + (nKb - 1) * 0.10, isAmb);
+        for (var k8 = 0; k8 < nKb; k8++) {
+          noiseLayer(false, "highpass", 3400 - (k8 % 3) * 360, 3400, 1.2, 0.001,
+                     nKb === 1 ? 0.18 : 0.10 + Math.random() * 0.07, 0.03, k8 * (0.075 + Math.random() * 0.035));
+        }
       } else if (name === "carimbo") {
         this._voiceGuard(0.22, isAmb);
         oscLayer("sine", 140, 55, 0.09, 0.002, 0.42, 0.12);
@@ -408,6 +413,32 @@
         this._voiceGuard(0.22, isAmb);
         oscLayer("sine", 2093, 2093, 0.01, 0.003, 0.16, 0.16);
         oscLayer("sine", 3410, 3410, 0.01, 0.003, 0.08, 0.12);
+      } else if (name === "aplausos") {
+        // V7.2: palmas = rajadas curtas de ruido em passa-faixa 900-2800 Hz, sorteadas em 5 posicoes do panorama estereo.
+        // Um unico voiceGuard para a rajada inteira; a soma passa pelo mesmo compressor e pelo mesmo barramento dos demais timbres.
+        var dAp = clamp(opts.dur || 3.2, 0.6, 6.0), densAp = clamp(opts.dens || 24, 6, 36);
+        this._voiceGuard(dAp + 0.15, isAmb);
+        var apBus = [];
+        [-0.85, -0.42, 0, 0.42, 0.85].forEach(function (pv) {
+          var gB = ctx.createGain(); gB.gain.value = 1;
+          if (ctx.createStereoPanner) { var pB = ctx.createStereoPanner(); pB.pan.value = pv; gB.connect(pB); pB.connect(out); }
+          else gB.connect(out);
+          apBus.push(gB);
+        });
+        var nAp = Math.round(dAp * densAp);
+        for (var a9 = 0; a9 < nAp; a9++) {
+          var uAp = Math.random(), tAp = t + uAp * dAp;
+          var envAp = Math.min(1, uAp / 0.16) * (uAp > 0.70 ? (1 - uAp) / 0.30 : 1);     // sobe, sustenta e morre
+          var sAp = ctx.createBufferSource(), fAp = ctx.createBiquadFilter(), gAp = ctx.createGain();
+          sAp.buffer = self.noiseBuf;
+          fAp.type = "bandpass"; fAp.frequency.value = 900 + Math.random() * 1900; fAp.Q.value = 1.1 + Math.random() * 1.5;
+          var pkAp = (0.10 + Math.random() * 0.12) * Math.max(0.05, envAp), dcAp = 0.009 + Math.random() * 0.016;
+          gAp.gain.setValueAtTime(0.0001, tAp);
+          gAp.gain.linearRampToValueAtTime(pkAp, tAp + 0.0015);
+          gAp.gain.exponentialRampToValueAtTime(0.0001, tAp + 0.0015 + dcAp);
+          sAp.connect(fAp); fAp.connect(gAp); gAp.connect(apBus[(Math.random() * apBus.length) | 0]);
+          sAp.start(tAp, Math.random() * 1.2); sAp.stop(tAp + dcAp + 0.03);
+        }
       } else if (name === "trovao_distante") {
         this._voiceGuard(2.4, isAmb);
         noiseLayer(true, "lowpass", 220, 70, 0.9, 0.12, 0.55, 2.2);
@@ -648,6 +679,184 @@
         });
       });
 
+      // ---------- V7.2 · Colisao: cada barra do MODELO vira uma capsula (eixo A-B + raio) ----------
+      // Fase larga = segmento x AABB inflada. Fase estreita = distancia segmento-segmento ate o eixo da barra.
+      // (A AABB de uma diagonal ocupa o vao inteiro; so a capsula diz se a lanca ou o cabo passam mesmo pela barra.)
+      allPieces.forEach(function (r) {
+        var o = r.g.posOrig, k0 = r.p.k0, k1 = k0 + r.p.kLen, k, d, ia = k0, da = -1, ib = k0, db = -1;
+        for (k = k0; k < k1; k += 3) {
+          d = (o[k] - r.cx) * (o[k] - r.cx) + (o[k + 1] - r.cy) * (o[k + 1] - r.cy) + (o[k + 2] - r.cz) * (o[k + 2] - r.cz);
+          if (d > da) { da = d; ia = k; }
+        }
+        for (k = k0; k < k1; k += 3) {
+          d = (o[k] - o[ia]) * (o[k] - o[ia]) + (o[k + 1] - o[ia + 1]) * (o[k + 1] - o[ia + 1]) + (o[k + 2] - o[ia + 2]) * (o[k + 2] - o[ia + 2]);
+          if (d > db) { db = d; ib = k; }
+        }
+        var L = Math.sqrt(Math.max(db, 1)), ux = (o[ib] - o[ia]) / L, uy = (o[ib + 1] - o[ia + 1]) / L, uz = (o[ib + 2] - o[ia + 2]) / L, rad = 0;
+        for (k = k0; k < k1; k += 3) {
+          var wx = o[k] - o[ia], wy = o[k + 1] - o[ia + 1], wz = o[k + 2] - o[ia + 2], tt = wx * ux + wy * uy + wz * uz;
+          d = Math.sqrt(Math.max(0, wx * wx + wy * wy + wz * wz - tt * tt));
+          if (d > rad) rad = d;
+        }
+        r.cap = [o[ia], o[ia + 1], o[ia + 2], o[ib], o[ib + 1], o[ib + 2], rad];
+      });
+
+      function segBoxHit(ax, ay, az, bx, by, bz, r, pad) {       // segmento A-B contra a AABB de r inflada de pad (metodo das fatias)
+        var t0 = 0, t1 = 1, d, o, mn, mx, a, b, s;
+        for (var k = 0; k < 3; k++) {
+          if (k === 0) { d = bx - ax; o = ax; mn = r.x0 - pad; mx = r.x1 + pad; }
+          else if (k === 1) { d = by - ay; o = ay; mn = r.y0 - pad; mx = r.y1 + pad; }
+          else { d = bz - az; o = az; mn = r.z0 - pad; mx = r.z1 + pad; }
+          if (Math.abs(d) < 1e-9) { if (o < mn || o > mx) return false; }
+          else {
+            a = (mn - o) / d; b = (mx - o) / d;
+            if (a > b) { s = a; a = b; b = s; }
+            if (a > t0) t0 = a;
+            if (b < t1) t1 = b;
+            if (t0 > t1) return false;
+          }
+        }
+        return true;
+      }
+      function segSegDist(p1x, p1y, p1z, q1x, q1y, q1z, p2x, p2y, p2z, q2x, q2y, q2z) {   // menor distancia entre dois segmentos
+        var d1x = q1x - p1x, d1y = q1y - p1y, d1z = q1z - p1z, d2x = q2x - p2x, d2y = q2y - p2y, d2z = q2z - p2z;
+        var rx = p1x - p2x, ry = p1y - p2y, rz = p1z - p2z;
+        var a = d1x * d1x + d1y * d1y + d1z * d1z, e = d2x * d2x + d2y * d2y + d2z * d2z, f = d2x * rx + d2y * ry + d2z * rz, s, t;
+        if (a <= 1e-9 && e <= 1e-9) { s = 0; t = 0; }
+        else if (a <= 1e-9) { s = 0; t = clamp(f / e, 0, 1); }
+        else {
+          var c = d1x * rx + d1y * ry + d1z * rz;
+          if (e <= 1e-9) { t = 0; s = clamp(-c / a, 0, 1); }
+          else {
+            var b = d1x * d2x + d1y * d2y + d1z * d2z, den = a * e - b * b;
+            s = den > 1e-9 ? clamp((b * f - c * e) / den, 0, 1) : 0;
+            t = (b * s + f) / e;
+            if (t < 0) { t = 0; s = clamp(-c / a, 0, 1); }
+            else if (t > 1) { t = 1; s = clamp((b - c) / a, 0, 1); }
+          }
+        }
+        var x = p1x + d1x * s - p2x - d2x * t, y = p1y + d1y * s - p2y - d2y * t, z = p1z + d1z * s - p2z - d2z * t;
+        return Math.sqrt(x * x + y * y + z * z);
+      }
+      // Pecas ja assentadas (lastState === 2, ou o filtro quem(r)) tocadas pelo segmento A-B de raio rSeg.
+      // acc.aabb soma a fase larga, acc.bar a estreita.
+      function segHits(ax, ay, az, bx, by, bz, rSeg, acc, quem) {
+        var nB = 0;
+        for (var i = 0; i < allPieces.length; i++) {
+          var r = allPieces[i];
+          if (!(quem ? quem(r) : r.lastState === 2) || !segBoxHit(ax, ay, az, bx, by, bz, r, rSeg)) continue;
+          if (acc) acc.aabb++;
+          var c = r.cap;
+          if (segSegDist(ax, ay, az, bx, by, bz, c[0], c[1], c[2], c[3], c[4], c[5]) < c[6] + rSeg) { nB++; if (acc && acc.ids) acc.ids.push(r.p.id + ":g" + r.p.g); }
+        }
+        if (acc) acc.bar += nB;
+        return nB;
+      }
+      // Caixa alinhada (chassi, patola, carroceria) contra as pecas assentadas: AABB x AABB e depois eixo da barra x caixa.
+      var _boxTmp = { x0: 0, y0: 0, z0: 0, x1: 0, y1: 0, z1: 0 };
+      function boxHits(x0, y0, z0, x1, y1, z1, acc) {
+        var nB = 0;
+        _boxTmp.x0 = x0; _boxTmp.y0 = y0; _boxTmp.z0 = z0; _boxTmp.x1 = x1; _boxTmp.y1 = y1; _boxTmp.z1 = z1;
+        for (var i = 0; i < allPieces.length; i++) {
+          var r = allPieces[i];
+          if (r.lastState !== 2 || r.x1 < x0 || r.x0 > x1 || r.y1 < y0 || r.y0 > y1 || r.z1 < z0 || r.z0 > z1) continue;
+          if (acc) acc.aabb++;
+          var c = r.cap;
+          if (segBoxHit(c[0], c[1], c[2], c[3], c[4], c[5], _boxTmp, c[6])) nB++;
+        }
+        if (acc) acc.bar += nB;
+        return nB;
+      }
+
+      // ---------- V7.2 · Corpos de icamento: peca avulsa ou conjunto rigido (pilar + console + placa, trelica inteira) ----------
+      allPieces.forEach(function (r) {
+        r.esc = !!(r.sub && !r.rigid && ((r.sub.alvos && r.sub.alvos.ids) || []).length > 1);   // escalonada na sub-etapa
+        r.pm0 = r.esc ? r.p0 + (r.p1 - r.p0) * 0.26 : r.p0;                                       // P em que sai da baia
+      });
+      subList.forEach(function (sub) {
+        if (!(sub.alvos && sub.alvos.conjunto_rigido)) return;
+        var recs = [], R = null, lead = null;
+        (sub.alvos.ids || []).forEach(function (id) {
+          var r = pieceMetaById[id];
+          if (!r) return;
+          recs.push(r);
+          if (!R) R = { x0: r.x0, x1: r.x1, y0: r.y0, y1: r.y1, z0: r.z0, z1: r.z1 };
+          else {
+            R.x0 = Math.min(R.x0, r.x0); R.x1 = Math.max(R.x1, r.x1); R.y0 = Math.min(R.y0, r.y0);
+            R.y1 = Math.max(R.y1, r.y1); R.z0 = Math.min(R.z0, r.z0); R.z1 = Math.max(R.z1, r.z1);
+          }
+          if (r.p.g === 0 && !lead) lead = r;
+        });
+        if (!R) return;
+        R.cx = lead ? lead.cx : (R.x0 + R.x1) * 0.5; R.cy = lead ? lead.cy : (R.y0 + R.y1) * 0.5; R.cz = (R.z0 + R.z1) * 0.5;
+        R.gid = lead ? 0 : recs[0].p.g; R.recs = recs; R.sub = sub; R.rigid = true;
+        R.p0 = recs[0].p0; R.p1 = recs[0].p1; R.pm0 = R.p0; R.bayX = sub._bayX; R.bayY = sub._bayY;
+        R.axis = (R.x1 - R.x0) >= (R.y1 - R.y0) ? "x" : "y";
+        R.sfxHit = recs[0].sfxHit; R.impactKg = Number(sub.alvos.kg_modelo) || 1500;
+        sub._rig = R;
+      });
+      function bodyOf(rec) { return (rec.rigid && rec.sub && rec.sub._rig) ? rec.sub._rig : rec; }
+      function gidOf(B) { return B.recs ? B.gid : B.p.g; }
+
+      // ---------- V7.2 · Onde o guindaste e o Munck pisam (funcao pura da sub-etapa) ----------
+      var Z_LIVRE = 14600;        // plano livre: estrutura ate +12.305, telha e platibanda +12.600, postes da linha de vida +13.200
+      var Z_COTOVELO = 15400;     // topo do mastro (articulacao mastro-lanca), sempre acima do plano livre
+      var Z_CARGA = 12900;        // face inferior da carga em transito: 300 mm acima de +12.600
+      var Y_CORREDOR = -6200;     // corredor externo lateral, sobre a via de brita
+      function subComGuindaste(sub) {                 // ultima sub-etapa, ate a atual, que traz params.guindaste
+        for (var i = sub ? sub._idx : -1; i >= 0; i--) {
+          var s = subList[i];
+          if (s.fase >= 1 && s.params && s.params.guindaste) return s;
+        }
+        return null;
+      }
+      function craneBaseFor(sub, P) {
+        var f = Math.floor(P), ref = subComGuindaste(sub), g = ref ? ref.params.guindaste : [11250, 8310];
+        var b = { x: g[0], y: g[1], modo: "frente", livre: 0 };            // fases 1-3: frente livre, meio vao adiante do portico em montagem
+        if (f >= 7) { b.x = 30000; b.y = Y_CORREDOR; b.modo = "lateral"; b.livre = -Math.PI / 2; }
+        else if (f === 4 || f === 5) {                                      // todos os porticos de pe: so resta o corredor lateral
+          b.x = clamp(g[0], 3750, 56250); b.y = Y_CORREDOR; b.modo = "lateral"; b.livre = -Math.PI / 2;
+          // ponte rolante: a viga-ponte nasce sobre a faixa do guindaste em x = 48750; o guindaste recua um vao
+          if (sub && sub.coreografia === "ponte_rolante") b.x = clamp(g[0] - 7500, 3750, 56250);
+        } else if (f === 6) { b.modo = "oitao"; b.livre = g[0] < 30000 ? Math.PI : 0; }   // [-6000 | 66000, 8310]: fora dos oitoes
+        return b;
+      }
+      function baseDoCorpo(B) {                       // base do guindaste durante o icamento de B (fixa para o corpo inteiro)
+        if (!B._cb) B._cb = craneBaseFor(B.sub, B.sub ? Number(B.sub.progresso.p0) + 1e-6 : 1);
+        return B._cb;
+      }
+      function pecaEmFoco(sub, P) {                   // peca da sub-etapa em voo (ou a proxima a sair) no instante P
+        var ids = (sub && sub.alvos && sub.alvos.ids) || [], ult = null;
+        for (var i = 0; i < ids.length; i++) {
+          var r = pieceMetaById[ids[i]];
+          if (!r) continue;
+          ult = r;
+          if (P < r.p1 - 1e-6) return r;
+        }
+        return ult;
+      }
+      var MUNCK_G = { 10: 1, 11: 1 };                 // vigas de rolamento e trilhos: icados pelo Munck, por baixo das trelicas
+      function munckBaseFor(sub, P, cb) {
+        var bx = clamp((sub && sub._bayX) || 8000, 2000, 56000);
+        var m = { x: bx, y: (sub && sub._bayY < -28000) ? -27500 : -5500, modo: "patio" };
+        var cor = sub ? sub.coreografia : "";
+        if (cor === "viga_rolamento" || cor === "trilho_tr37") {
+          // O Munck entra pelo oitao (aberto ate a fase 6) e trabalha no eixo do galpao, com a lanca abaixo do banzo inferior (+10.278).
+          var fr = pecaEmFoco(sub, P);
+          m.x = clamp(fr ? fr.cx : ((sub.params && sub.params.guindaste) ? sub.params.guindaste[0] : bx), 3750, 56250);
+          m.y = Y_MID; m.modo = "interno";
+        } else if (cb && cb.modo === "lateral" && Math.abs(bx - cb.x) < 8600) {
+          m.x = cb.x + (cb.x < 30000 ? 8600 : -8600);                       // divide a via com o guindaste sem pisar nas patolas
+        }
+        return m;
+      }
+      // Prioridade de pega do guindaste. Sem gancho: bases (16), tirantes (7 e 9, levados na mao) e fechamentos (17).
+      var HOOK_PRIO = { 0: 9, 2: 8, 3: 8, 4: 8, 5: 8, 15: 6, 6: 5, 8: 5, 12: 4, 13: 4, 14: 4, 1: 3 };
+
+      // V7.2 (etapa 4): utilitarios das cenas com relogio
+      function microOn() { return !!(window.__m72 && window.__m72.isActive && window.__m72.isActive()); }   // clipes de microexecucao tem prioridade
+      function trS(s) { return window.__trStr ? window.__trStr(s) : s; }
+
       // ---------- 3. Atores 3D Procedurais do Canteiro V6 ----------
       var v6Root = new THREE.Group();
       v6Root.visible = false;
@@ -683,18 +892,32 @@
       var mWhiteHat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
 
       mkBox(officeGroup, 9000, 6000, 120, 0, 0, 60, mOffFloor);
-      mkBox(officeGroup, 9000, 6000, 100, 0, 0, 3150, mOffFrame);
-      mkBox(officeGroup, 9000, 60, 3100, 0, 2970, 1600, mOffFrame); // parede fundos
-      mkBox(officeGroup, 60, 6000, 3100, -4470, 0, 1600, mOffFrame);
+      // V7.2: cobertura e parede oeste em vidro (a camera m4d-eng enxerga as estacoes por cima), moldura de aco nas bordas
+      var mOffRoof = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.10, depthWrite: false, side: THREE.DoubleSide });
+      mkBox(officeGroup, 9000, 6000, 40, 0, 0, 3170, mOffRoof);
+      mkBox(officeGroup, 9000, 120, 120, 0, 2940, 3150, mOffFrame);
+      mkBox(officeGroup, 9000, 120, 120, 0, -2940, 3150, mOffFrame);
+      mkBox(officeGroup, 120, 6000, 120, -4440, 0, 3150, mOffFrame);
+      mkBox(officeGroup, 120, 6000, 120, 4440, 0, 3150, mOffFrame);
+      [[-4440, -2940], [4440, -2940], [-4440, 2940], [4440, 2940]].forEach(function (c) {
+        mkBox(officeGroup, 120, 120, 3100, c[0], c[1], 1600, mOffFrame);
+      });
+      mkBox(officeGroup, 9000, 60, 3100, 0, 2970, 1600, mOffFrame); // parede fundos (recebe o telao)
+      mkBox(officeGroup, 60, 6000, 3100, -4470, 0, 1600, mOffGlass); // V7.2: oeste em vidro
       mkBox(officeGroup, 60, 6000, 3100, 4470, 0, 1600, mOffGlass); // vidro voltado ao galpao
       mkBox(officeGroup, 9000, 40, 3100, 0, -2980, 1600, mOffGlass); // vidro frontal
 
       // 3 estacoes de trabalho + mesa central c/ maquete holografica 1:50 + 3 capacetes brancos na parede
+      // V7.2: a estacao central e a de destaque: mesa maior, teclado e mouse, sem monitor pequeno (usa o telao da parede)
       [-2600, 0, 2600].forEach(function (dx) {
-        mkBox(officeGroup, 1400, 750, 60, dx, 1850, 760, mDesk);
-        mkBox(officeGroup, 900, 60, 520, dx, 2080, 1080, mMon);
+        mkBox(officeGroup, dx ? 1400 : 1900, 750, 60, dx, 1850, 760, mDesk);
+        if (dx) mkBox(officeGroup, 900, 60, 520, dx, 2080, 1080, mMon);
+        else {
+          mkBox(officeGroup, 520, 190, 26, 0, 1700, 803, mOffFrame);    // teclado
+          mkBox(officeGroup, 80, 120, 34, 400, 1700, 807, mOffFrame);   // mouse
+        }
         var cap = new THREE.Mesh(gSph, mWhiteHat);
-        cap.scale.set(135, 135, 85); cap.position.set(dx - 500, 2900, 1680); cap.raycast = function () {};
+        cap.scale.set(135, 135, 85); cap.position.set(dx ? dx - 500 : 3900, 2900, 1680); cap.raycast = noRay;
         officeGroup.add(cap);
       });
       // Maquete 1:50 sobre mesa central
@@ -724,7 +947,158 @@
         parent.add(spr);
         return spr;
       }
-      var officeSign = mkWallBanner(officeGroup, 0, 0, 3850, "ESCRITÓRIO · Eng. 16 sem. (> 14 sem. obra)", "#0f172a", "#38bdf8");
+      var officeSign = mkWallBanner(officeGroup, 0, 0, 3550, "ESCRITÓRIO DE ENGENHARIA", "#0f172a", "#38bdf8");
+      officeSign.scale.set(3600, 720, 1);
+
+
+      // ---------- V7.2 · Fase -1: telao da estacao em destaque (CanvasTexture em tempo real) + pop-up 3D do pedido ----------
+      // O painel clicavel do pedido (#v72-pedido / #sheet-pedido) continua sendo o do host, comandado por syncPedidoHud.
+      var FE_SUBS = subList.filter(function (s) { return s.fase === -1; });
+      var heroCv = document.createElement("canvas"); heroCv.width = 1024; heroCv.height = 576;
+      var heroK = heroCv.getContext("2d");
+      var heroTex = new THREE.CanvasTexture(heroCv);
+      var heroMesh = new THREE.Mesh(new THREE.PlaneGeometry(3400, 1912), new THREE.MeshBasicMaterial({ map: heroTex }));
+      heroMesh.rotation.x = Math.PI / 2;                 // normal para -y (para dentro da sala), texto sem espelhar
+      heroMesh.position.set(0, 2925, 2040); heroMesh.raycast = noRay;
+      officeGroup.add(heroMesh);
+      mkBox(officeGroup, 3520, 40, 2030, 0, 2950, 2040, mOffFrame);                 // moldura do telao
+
+      // Portico em elevacao (pilares, banzos, montantes e diagonais) em coordenadas do canvas; revelado barra a barra
+      var HERO_BARS = (function () {
+        var B = [], x0 = 70, x1 = 560, yg = 500, ye = 250, yr = 196, yb = 286, i, n = 8;
+        B.push([x0, yg, x0, ye], [x1, yg, x1, ye]);
+        B.push([x0, yb, x1, yb], [x0, ye, (x0 + x1) / 2, yr], [(x0 + x1) / 2, yr, x1, ye]);
+        for (i = 1; i < n; i++) {
+          var xa = x0 + (x1 - x0) * i / n, ta = Math.abs(i - n / 2) / (n / 2), ya = yr + (ye - yr) * ta;
+          B.push([xa, yb, xa, ya]);
+          var xb = x0 + (x1 - x0) * (i < n / 2 ? i + 1 : i - 1) / n, tb = Math.abs((i < n / 2 ? i + 1 : i - 1) - n / 2) / (n / 2);
+          if (i !== n / 2) B.push([xa, yb, xb, yr + (ye - yr) * tb]);
+        }
+        B.push([x0 + 4, 392, x0 + 46, 392], [x1 - 46, 392, x1 - 4, 392]);       // consoles
+        B.push([x0 + 30, 380, x1 - 30, 380]);                                    // ponte rolante
+        return B;
+      })();
+      var _heroKey = "";
+      function drawHero(P, typed, cursorOn) {
+        var k = heroK, oU = clamp(P + 1, 0, 1), i;
+        k.fillStyle = "#0b1220"; k.fillRect(0, 0, 1024, 576);
+        k.fillStyle = "#0f172a"; k.fillRect(0, 0, 1024, 62);
+        k.fillStyle = "#38bdf8"; k.fillRect(0, 62, 1024, 3);
+        k.textBaseline = "middle"; k.textAlign = "left";
+        k.font = "700 26px Segoe UI, sans-serif"; k.fillStyle = "#f8fafc";
+        k.fillText(trS("PROJETO 49 · GALPÃO 60,00 × 16,62 m"), 24, 32, 640);
+        k.textAlign = "right"; k.font = "600 20px Segoe UI, sans-serif"; k.fillStyle = "#93c5fd";
+        k.fillText("BIM · IFC4", 1000, 32);
+        // painel esquerdo: portico sendo modelado
+        k.strokeStyle = "#1e293b"; k.lineWidth = 1;
+        for (i = 0; i <= 12; i++) { k.beginPath(); k.moveTo(40 + i * 46, 84); k.lineTo(40 + i * 46, 520); k.stroke(); }
+        for (i = 0; i <= 9; i++) { k.beginPath(); k.moveTo(40, 84 + i * 48.4); k.lineTo(592, 84 + i * 48.4); k.stroke(); }
+        k.strokeStyle = "#64748b"; k.lineWidth = 3; k.beginPath(); k.moveTo(40, 500); k.lineTo(592, 500); k.stroke();
+        var nB = Math.max(2, Math.round(HERO_BARS.length * clamp(oU / 0.72, 0, 1)));
+        k.lineCap = "round";
+        for (i = 0; i < nB; i++) {
+          var b = HERO_BARS[i];
+          k.strokeStyle = i < 2 ? "#60a5fa" : (i < 5 ? "#f87171" : "#fbbf24"); k.lineWidth = i < 5 ? 6 : 3;
+          k.beginPath(); k.moveTo(b[0], b[1]); k.lineTo(b[2], b[3]); k.stroke();
+        }
+        var xs = 40 + 552 * ((typed * 0.031) % 1);                               // linha de varredura (so anda com o relogio)
+        k.fillStyle = "rgba(56,189,248,0.20)"; k.fillRect(xs - 10, 84, 20, 436);
+        // painel direito: as 8 etapas de engenharia do cronograma
+        k.textAlign = "left";
+        for (i = 0; i < FE_SUBS.length && i < 8; i++) {
+          var s = FE_SUBS[i], y = 104 + i * 50, done = P >= Number(s.progresso.p1) - 1e-6, cur = !done && P >= Number(s.progresso.p0) - 1e-6;
+          k.lineWidth = 3; k.strokeStyle = done ? "#22c55e" : (cur ? "#fbbf24" : "#475569");
+          k.strokeRect(622, y - 13, 26, 26);
+          if (done) {
+            k.beginPath(); k.moveTo(628, y); k.lineTo(634, y + 7); k.lineTo(643, y - 7); k.stroke();
+          } else if (cur) { k.fillStyle = "#fbbf24"; k.fillRect(629, y - 6, 12, 12); }
+          k.font = (cur ? "700 " : "500 ") + "19px Segoe UI, sans-serif";
+          k.fillStyle = done ? "#86efac" : (cur ? "#fde68a" : "#94a3b8");
+          k.fillText(s.id + "  " + trS(s.nome || ""), 660, y, 340);
+        }
+        // linha de comando: o engenheiro digitando o nome da etapa corrente
+        var sub = null;
+        for (i = 0; i < FE_SUBS.length; i++) if (P >= Number(FE_SUBS[i].progresso.p0) - 1e-6) sub = FE_SUBS[i];
+        var txt = sub ? trS(sub.nome || "") : "";
+        k.fillStyle = "#020617"; k.fillRect(24, 528, 976, 36);
+        k.font = "600 20px Consolas, monospace"; k.fillStyle = "#38bdf8";
+        var shown = "> " + txt.slice(0, Math.max(0, Math.min(txt.length, typed)));
+        k.fillText(shown, 36, 547, 930);
+        if (cursorOn) { k.fillStyle = "#f8fafc"; k.fillRect(Math.min(966, 40 + k.measureText(shown).width), 536, 11, 22); }
+        heroTex.needsUpdate = true;
+      }
+
+      // Pop-up 3D do pedido: sempre de frente para a camera, por cima da cena do escritorio
+      var popCv = document.createElement("canvas"); popCv.width = 768; popCv.height = 432;
+      var popTex = new THREE.CanvasTexture(popCv), _popLang = null;
+      function drawPop() {
+        var k = popCv.getContext("2d");
+        k.clearRect(0, 0, 768, 432);
+        k.fillStyle = "#0f172a"; k.fillRect(8, 8, 752, 416);
+        k.strokeStyle = "#38bdf8"; k.lineWidth = 8; k.strokeRect(8, 8, 752, 416);
+        k.fillStyle = "#1d4ed8"; k.fillRect(12, 12, 744, 118);
+        k.textBaseline = "middle"; k.textAlign = "left";
+        k.font = "800 54px Segoe UI, sans-serif"; k.fillStyle = "#fde68a";
+        k.fillText(trS("NOVO PEDIDO #49"), 36, 56, 696);
+        k.font = "700 26px Segoe UI, sans-serif"; k.fillStyle = "#dbeafe";
+        k.fillText("SÃO CARLOS - SP", 38, 104, 696);
+        var L = [trS("Vento"), trS("Terreno demarcado"), trS("Galpão") + " 60,00 × 16,62 m"];
+        for (var i = 0; i < 3; i++) {
+          var y = 188 + i * 84;
+          k.fillStyle = "#38bdf8"; k.fillRect(40, y - 11, 22, 22);
+          k.font = "700 40px Segoe UI, sans-serif"; k.fillStyle = "#f8fafc";
+          if (i === 0) {                                   // V com indice 0 desenhado menor e mais baixo
+            var a = L[0] + " V";
+            k.fillText(a, 84, y);
+            var wA = k.measureText(a).width;
+            k.font = "700 26px Segoe UI, sans-serif"; k.fillText("0", 84 + wA + 2, y + 12);
+            k.font = "700 40px Segoe UI, sans-serif"; k.fillText(" = 40 m/s", 84 + wA + 18, y);
+          } else k.fillText(L[i], 84, y, 650);
+        }
+        popTex.needsUpdate = true;
+      }
+      var popSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: popTex, transparent: true, depthTest: false }));
+      popSpr.renderOrder = 21; popSpr.visible = false; popSpr.raycast = noRay;
+      officeGroup.add(popSpr);
+      var POP_W = 2650, POP_H = 1490, _popT = 0;
+      function placePop(k) {                               // k = 0 (saindo da tela) .. 1 (aberto a direita do telao, abaixo do #hud-orc)
+        var e = k <= 0 ? 0 : (k >= 1 ? 1 : 1 - Math.pow(1 - k, 3) + 0.10 * Math.sin(k * Math.PI));
+        popSpr.visible = k > 0;
+        popSpr.position.set(lerp(0, 2850, e), lerp(2880, 2450, e), lerp(2040, 1420, e));
+        popSpr.scale.set(POP_W * (0.12 + 0.88 * e), POP_H * (0.12 + 0.88 * e), 1);
+      }
+
+      var _kbNext = 0;
+      // Chamado por applyProgress (pose pura de P) e por tickDynamic (relogio, so quando ha gente assistindo)
+      function officeTick(P, vivo, dt) {
+        if (!officeGroup.visible) { popSpr.visible = false; return; }
+        var lang = document.documentElement.lang || "pt";
+        if (lang !== _popLang) { _popLang = lang; drawPop(); _heroKey = ""; }
+        var typed = 999, cur = true;
+        if (vivo) {
+          typed = Math.floor((_wkTime * 9) % 64);
+          cur = Math.floor(_wkTime * 2.4) % 2 === 0;
+        }
+        var key = Math.floor(P * 200) + ":" + typed + ":" + (cur ? 1 : 0);
+        if (key !== _heroKey) { _heroKey = key; drawHero(P, typed, cur); }
+        if (!(P < 0) || microOn()) { popSpr.visible = false; return; }
+        if (vivo) {
+          // ciclo de 11 s: abre em 0,6 s, fica 4,6 s, fecha em 0,4 s
+          _popT += dt || 0;
+          var q = _popT % 11;
+          placePop(q < 0.6 ? q / 0.6 : (q < 5.2 ? 1 : (q < 5.6 ? 1 - (q - 5.2) / 0.4 : 0)));
+          if (popSpr.visible) popSpr.position.z += 40 * Math.sin(_wkTime * 2.2);
+          var now = performance.now();
+          if (SfxEngine.enabled && now >= _kbNext && (now - _lastScrubTs) >= 900) {
+            _kbNext = now + rnd(1100, 2400);
+            officeGroup.getWorldPosition(_tv); _tv.z += 900;
+            var dK = _tv.distanceTo(listenerPos()) / 1000 * distScale();
+            SfxEngine.play("teclado_mouse", { bus: "amb", n: 2 + ((Math.random() * 4) | 0), massaKg: 60, distGain: Math.max(0.25, sfxDistGain(dK)), pan: panOf(_tv), src: "esc" });
+          }
+        } else {
+          placePop(P >= -0.82 && P < -0.15 ? 1 : 0);        // visivel durante o recorte do escritorio sem obstruir #hud-orc
+        }
+      }
 
       // 3B. Canteiro & Patio Numerado P01-P08 (81 feixes em InstancedMesh)
       var yardGroup = new THREE.Group();
@@ -738,32 +1112,89 @@
       var mCont2 = new THREE.MeshLambertMaterial({ color: 0x475569 });
       var mGate = new THREE.MeshLambertMaterial({ color: 0xf59e0b });
 
-      // Via de brita e portaria
-      mkBox(yardGroup, 84000, 7000, 55, 26000, -5500, 27, mRoad);
-      mkBox(yardGroup, 2600, 2200, 2500, -16000, -3200, 1250, mGate);
-      mkBox(yardGroup, 6000, 2400, 2600, -12000, -14000, 1300, mCont1);
-      mkBox(yardGroup, 6000, 2400, 2600, -12000, -18000, 1300, mCont2);
+      // Lote Industrial IAU0410 / NR-18: 111,00 x 75,00 m (x: -24000..87000, y: -47000..28000) com 26 recortes nos blocos B1..B3
+      var mLot = new THREE.MeshLambertMaterial({ color: 0xe7e5e4 });
+      var mBackfill = new THREE.MeshLambertMaterial({ color: 0xd6d3d1 });
+      var lotMesh = null;
+      var lotBackfillGroup = new THREE.Group();
+      lotBackfillGroup.visible = false;
+      yardGroup.add(lotBackfillGroup);
+      var mTapume = new THREE.MeshLambertMaterial({ color: 0x1e3a5f });
+      var mTapStripe = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+      var mWalkPath = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+      var mViv = new THREE.MeshLambertMaterial({ color: 0x0f766e });
+      var mRccBins = [0x9ca3af, 0x2563eb, 0xdc2626, 0xea580c];
+      // Tapume perimetral NR-18 (vao aberto nos portoes: Oeste [-9000..-2000], Oeste pedestres [5800..7200], Leste [-9000..-2000])
+      function addFenceSpan(x0, y0, x1, y1) {
+        var len = Math.hypot(x1 - x0, y1 - y0), mx = (x0 + x1) * 0.5, my = (y0 + y1) * 0.5, ang = Math.atan2(y1 - y0, x1 - x0);
+        var fg = new THREE.Group(); fg.position.set(mx, my, 0); fg.rotation.z = ang;
+        mkBox(fg, len, 80, 2200, 0, 0, 1100, mTapume);
+        mkBox(fg, len, 96, 200, 0, 0, 1100, mTapStripe);
+        for (var px = -len * 0.5; px <= len * 0.5 + 1; px += 2500) mkBox(fg, 100, 110, 2320, px, 0, 1160, mTruckDk);
+        yardGroup.add(fg);
+      }
+      addFenceSpan(-24000, -47000, 87000, -47000);
+      addFenceSpan(-24000, 28000, 87000, 28000);
+      addFenceSpan(-24000, -47000, -24000, -9000);
+      addFenceSpan(-24000, -2000, -24000, 5800);
+      addFenceSpan(-24000, 7200, -24000, 28000);
+      addFenceSpan(87000, -47000, 87000, -9000);
+      addFenceSpan(87000, -2000, 87000, 28000);
+      // Folhas dos portoes de correr estacionadas ao longo do tapume
+      mkBox(yardGroup, 80, 6800, 2200, -23860, -12600, 1100, mGate);
+      mkBox(yardGroup, 80, 1400, 2200, -23860, 8000, 1100, mGate);
+      mkBox(yardGroup, 80, 6800, 2200, 86860, -12600, 1100, mGate);
+      // Vias internas e passeio seguro
+      mkBox(yardGroup, 111000, 7000, 55, 31500, -5500, 28, mRoad);     // via principal
+      mkBox(yardGroup, 7000, 22000, 55, -14500, -20000, 28, mRoad);   // bypass Munck
+      mkBox(yardGroup, 86000, 7000, 55, 25000, -27500, 28, mRoad);    // via sul Munck (P06..P09)
+      mkBox(yardGroup, 1500, 17000, 48, -23150, 15100, 24, mWalkPath);
+      // Guarita + Modulos NR-18 (face leste <= -19200, fora do disco oeste)
+      mkBox(yardGroup, 2400, 2400, 2600, -20400, 4000, 1300, mGate);    // guarita
+      mkBox(yardGroup, 2400, 7200, 2600, -20400, 11600, 1300, mViv);    // refeitorio
+      mkBox(yardGroup, 2400, 7200, 2600, -20400, 20000, 1300, mViv);    // vestiario/sanitarios
+      mkBox(yardGroup, 2400, 6000, 2600, -20400, -13000, 1300, mCont2); // almoxarifado P10
+      mkBox(yardGroup, 2400, 6000, 2600, -20400, -22000, 1300, mCont1); // escritorio campo
+      // Baia RCC CONAMA 307 (4 cacambas Classe A, B, C, D fora do disco leste)
+      for (var ri9 = 0; ri9 < 4; ri9++) {
+        mkBox(yardGroup, 1400, 2400, 1100, 79800 + ri9 * 1500, -15000, 550, new THREE.MeshLambertMaterial({ color: mRccBins[ri9] }));
+      }
+      // Bancada pre-montagem P02
+      mkBox(yardGroup, 1400, 6000, 800, 13100, -17000, 400, mWood);
 
-      // Baias P01..P08 + dormentes + placas de numero da baia
+      // Baias P00..P09 (piso z=50, topo z=70) + dormentes + placas neutras P01 · 18
+      var srBayEl = ctx.el("v72-bay-sr");
+      var srBayHtml = [];
       ((SCHED.canteiro && SCHED.canteiro.baias) || []).forEach(function (b) {
-        var bx = (b.x[0] + b.x[1]) * 0.5, bw = Math.max(4000, b.x[1] - b.x[0]);
-        var by = (b.y[0] + b.y[1]) * 0.5, bd = Math.max(8000, b.y[1] - b.y[0]);
-        mkBox(yardGroup, bw, bd, 30, bx, by, 15, mPad);
+        var bx = (b.x[0] + b.x[1]) * 0.5, bw = Math.max(2400, b.x[1] - b.x[0]);
+        var by = (b.y[0] + b.y[1]) * 0.5, bd = Math.max(6000, b.y[1] - b.y[0]);
+        if (b.id === "P11") {
+          mkBox(yardGroup, bw, bd, 14, bx, by, 62, mTapStripe);
+          srBayHtml.push("<span>" + ctx.esc(b.nome || b.id) + "</span>");
+          return;
+        }
+        if (b.id === "P10") {
+          srBayHtml.push("<span>" + ctx.esc(b.nome || b.id) + "</span>");
+          return;
+        }
+        mkBox(yardGroup, bw, bd, 40, bx, by, 50, mPad);
         [-4000, -1500, 1500, 4000].forEach(function (dy) {
-          mkBox(yardGroup, bw - 500, 140, 110, bx, by + dy, 80, mWood);
+          mkBox(yardGroup, bw - 500, 140, 110, bx, by + dy, 95, mWood);
         });
         var sc = document.createElement("canvas"), sk = sc.getContext("2d");
         sc.width = 256; sc.height = 84;
         sk.fillStyle = "#0f172a"; sk.fillRect(0, 0, 256, 84);
         sk.strokeStyle = "#f59e0b"; sk.lineWidth = 4; sk.strokeRect(2, 2, 252, 80);
-        sk.font = "800 30px Segoe UI, sans-serif"; sk.fillStyle = "#fde68a";
+        sk.font = "800 32px Segoe UI, sans-serif"; sk.fillStyle = "#fde68a";
         sk.textAlign = "center"; sk.textBaseline = "middle";
-        sk.fillText(b.id + " (" + b.n_feixes + " feixes)", 128, 42);
+        sk.fillText(b.n_feixes > 0 ? (b.id + " · " + b.n_feixes) : b.id, 128, 42);
         var bSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sc), transparent: true }));
         bSpr.position.set(bx, b.y[1] + 550, 950);
         bSpr.scale.set(2200, 720, 1);
         yardGroup.add(bSpr);
+        srBayHtml.push("<span>" + ctx.esc(b.id + " · " + b.n_feixes + " feixes · " + (b.nome || "")) + "</span>");
       });
+      if (srBayEl) { srBayEl.innerHTML = srBayHtml.join(" "); if (window.__trEl) window.__trEl(srBayEl); }
 
       // InstancedMesh dos 81 feixes empilhados por baia em ordem inversa
       var feixesList = (SCHED.canteiro && SCHED.canteiro.feixes) || [];
@@ -852,6 +1283,38 @@
         pitMeshes.push({ pit: pm, form: fm, stems: stems, blk: blk });
       });
 
+      // Lote IAU0410 com 26 recortes nos blocos B1..B3 + colar de reaterro apos P >= 0.85
+      (function () {
+        var ls = new THREE.Shape();
+        ls.moveTo(-24000, -47000);
+        ls.lineTo(87000, -47000);
+        ls.lineTo(87000, 28000);
+        ls.lineTo(-24000, 28000);
+        ls.closePath();
+        allFoundBlocks.forEach(function (blk) {
+          var hx = 780, hy = 580;
+          var hp = new THREE.Path();
+          hp.moveTo(blk.cx - hx, blk.cy - hy);
+          hp.lineTo(blk.cx - hx, blk.cy + hy);
+          hp.lineTo(blk.cx + hx, blk.cy + hy);
+          hp.lineTo(blk.cx + hx, blk.cy - hy);
+          hp.closePath();
+          ls.holes.push(hp);
+
+          // Colar de reaterro (fecha o perimetro da cava ao redor do pedestal quando P >= 0.85)
+          var cw = hx * 2, cd = hy * 2, px0 = 360, py0 = 260;
+          mkBox(lotBackfillGroup, cw, hy - py0, 56, blk.cx, blk.cy + (hy + py0) * 0.5, -30, mBackfill);
+          mkBox(lotBackfillGroup, cw, hy - py0, 56, blk.cx, blk.cy - (hy + py0) * 0.5, -30, mBackfill);
+          mkBox(lotBackfillGroup, hx - px0, py0 * 2, 56, blk.cx + (hx + px0) * 0.5, blk.cy, -30, mBackfill);
+          mkBox(lotBackfillGroup, hx - px0, py0 * 2, 56, blk.cx - (hx + px0) * 0.5, blk.cy, -30, mBackfill);
+        });
+        var lGeo = new THREE.ExtrudeGeometry(ls, { depth: 28, bevelEnabled: false });
+        lotMesh = new THREE.Mesh(lGeo, mLot);
+        lotMesh.position.z = -30;
+        lotMesh.raycast = noRay;
+        yardGroup.add(lotMesh);
+      })();
+
       // 3D. Guindaste Rodoviario 30t IK + Cabo + Gancho + Munck + Plataformas NR-35
       var mobCraneGroup = new THREE.Group();
       mobCraneGroup.visible = false;
@@ -882,6 +1345,20 @@
       craneCable.raycast = function () {};
       v6Root.add(craneCable);
       var craneHook = mkBox(v6Root, 340, 240, 340, 0, 0, 4000, mCraneYel);
+      // V7.2: lanca articulada no topo do mastro (boomMesh passa a ser o mastro) + carga de trabalho do ciclo vivo
+      var jibPivot = new THREE.Group();
+      boomPivot.add(jibPivot);
+      var jibMesh = new THREE.Mesh(gBox, mCraneBoom);
+      jibMesh.scale.set(9000, 300, 340); jibMesh.position.set(4500, 0, 0); jibMesh.raycast = function () {};
+      jibPivot.add(jibMesh);
+      mkBox(jibPivot, 520, 520, 520, 0, 0, 0, mCraneYel);                 // articulacao mastro-lanca
+      var mSling = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
+      var mCargaAco = new THREE.MeshLambertMaterial({ color: 0x64748b });
+      var cargaGroup = new THREE.Group(); cargaGroup.visible = false; v6Root.add(cargaGroup);
+      mkBox(cargaGroup, 2400, 760, 90, 0, 0, 45, mWood);                  // palete
+      mkBox(cargaGroup, 2300, 680, 520, 0, 0, 350, mCargaAco);            // feixe de servico
+      mkBox(cargaGroup, 70, 700, 540, -700, 0, 350, mSling);              // cintas
+      mkBox(cargaGroup, 70, 700, 540, 700, 0, 350, mSling);
 
       function noRay() {}
 
@@ -889,7 +1366,20 @@
       var munckGroup = new THREE.Group(); munckGroup.visible = false; v6Root.add(munckGroup);
       mkBox(munckGroup, 6200, 2200, 420, 0, 0, 820, mTruckDk);
       mkBox(munckGroup, 1800, 2150, 1750, 2100, 0, 1620, mCont1);
-      mkBox(munckGroup, 3800, 420, 420, 600, 0, 2300, mCraneYel, 0.25);
+      // V7.2: braco articulado do Munck (coluna giratoria + 2 lancas telescopicas) com cabo, gancho e feixe proprio
+      var munckSlew = new THREE.Group(); munckSlew.position.set(-900, 0, 1030); munckGroup.add(munckSlew);
+      mkBox(munckSlew, 380, 380, 1100, 0, 0, 550, mCraneYel);
+      var munckA1 = new THREE.Group(); munckA1.position.set(0, 0, 1100); munckSlew.add(munckA1);
+      var munckArm1 = new THREE.Mesh(gBox, mCraneYel); munckArm1.raycast = noRay; munckA1.add(munckArm1);
+      var munckA2 = new THREE.Group(); munckA1.add(munckA2);
+      var munckArm2 = new THREE.Mesh(gBox, mCraneBoom); munckArm2.raycast = noRay; munckA2.add(munckArm2);
+      var munckCable = new THREE.Mesh(gCyl, mCable); munckCable.rotation.x = Math.PI / 2; munckCable.raycast = noRay; munckCable.visible = false;
+      v6Root.add(munckCable);
+      var munckHook = mkBox(v6Root, 220, 160, 220, 0, 0, 3000, mCraneYel); munckHook.visible = false;
+      var munckLoad = new THREE.Group(); munckLoad.visible = false; v6Root.add(munckLoad);
+      mkBox(munckLoad, 1800, 520, 380, 0, 0, 190, mCargaAco);
+      mkBox(munckLoad, 60, 540, 400, -520, 0, 190, mSling);
+      mkBox(munckLoad, 60, 540, 400, 520, 0, 190, mSling);
 
       var liftsGroup = new THREE.Group(); liftsGroup.visible = false; v6Root.add(liftsGroup);
       var liftPlatforms = [];
@@ -1000,13 +1490,23 @@
       var wkHeadGeo = new THREE.SphereGeometry(110, 10, 8);
       var wkHatGeo = new THREE.SphereGeometry(132, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55);
 
-      function buildWorker(wi, mats, semCapacete) {
+      // V7.2: opt = { hatMat, hatHex (null = capacete sem etiqueta de contagem), semCinto, semColete, terno, capa, prop: "prancheta" | "maleta" }
+      function buildWorker(wi, mats, semCapacete, opt) {
+        opt = opt || {};
         var wg = new THREE.Group();
         var upper = new THREE.Group(); upper.position.set(0, 0, WK_HIP_Z); wg.add(upper);
         mkBox(upper, 215, 340, 520, 0, 0, 220, mats.shirt);
-        mkBox(upper, 230, 352, 340, 0, 0, 220, mats.vest);
-        if (!isMob) mkBox(upper, 236, 358, 45, 0, 0, 160, mats.reflect);
-        if (!semCapacete) {
+        if (!opt.semColete) {
+          mkBox(upper, 230, 352, 340, 0, 0, 220, mats.vest);
+          if (!isMob) mkBox(upper, 236, 358, 45, 0, 0, 160, mats.reflect);
+        }
+        if (opt.terno) {
+          mkBox(upper, 18, 150, 330, 109, 0, 300, mats.camisa);          // camisa branca aparente entre as lapelas
+          mkBox(upper, 20, 52, 290, 119, 0, 290, mats.gravata);          // gravata escura
+          mkBox(upper, 222, 346, 26, 0, 0, 470, mats.camisa);            // colarinho
+        }
+        if (opt.capa) mkBox(upper, 300, 430, 620, -14, 0, 190, mats.capa);
+        if (!semCapacete && !opt.semCinto) {
           mkBox(upper, 240, 362, 60, 0, 0, 30, mats.harness);
           if (!isMob) {
             mkBox(upper, 30, 40, 470, 119, 95, 235, mats.harness);
@@ -1015,10 +1515,11 @@
           }
         }
         var dring = mkBox(upper, 40, 60, 60, -135, 0, 400, mats.steel);
+        if (opt.semCinto || opt.terno) dring.visible = false;
         var hd = new THREE.Mesh(wkHeadGeo, mats.skin); hd.position.set(0, 0, 660); hd.raycast = noRay; upper.add(hd);
         if (!semCapacete) {
-          var hl = new THREE.Mesh(wkHatGeo, mats.hatWhite); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0, 690); hl.raycast = noRay;
-          hl.userData.hatColorHex = "#f8fafc";
+          var hl = new THREE.Mesh(wkHatGeo, opt.hatMat || mats.hatWhite); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0, 690); hl.raycast = noRay;
+          if (opt.hatHex !== null) hl.userData.hatColorHex = opt.hatHex || "#f8fafc";
           upper.add(hl);
         }
         var visor = mkBox(upper, 60, 230, 200, 135, 0, 650, mats.visor); visor.visible = false;
@@ -1049,11 +1550,28 @@
           parafusadeira: tool(function (g) { mkBox(g, 200, 60, 70, 100, 0, 30, mats.toolYel); mkBox(g, 60, 55, 150, 20, 0, -60, mats.steelDk); mkBox(g, 90, 14, 14, 245, 0, 30, mats.steel); }),
           martelete: tool(function (g) { mkBox(g, 140, 140, 520, 0, 0, -260, mats.toolYel); mkBox(g, 40, 40, 380, 0, 0, -700, mats.steel); })
         };
+        // Aderecos ficam na mao ESQUERDA, fora de tools (animateWorker esconde tools a cada quadro)
+        var handL = new THREE.Group(); handL.position.set(0, 0, -300); aL.el.add(handL);
+        if (opt.prop === "prancheta") {
+          mkBox(handL, 26, 250, 330, 46, -70, -90, mats.reflect);         // prancheta
+          mkBox(handL, 12, 200, 250, 62, -70, -100, mats.hatWhite);       // folha do checklist
+          mkBox(handL, 22, 90, 34, 64, -70, 60, mats.steelDk);            // prendedor
+        } else if (opt.prop === "maleta") {
+          mkBox(handL, 150, 22, 60, 0, 0, -30, mats.couro);               // alca
+          mkBox(handL, 470, 116, 300, 0, 0, -215, mats.couro);            // corpo de couro escuro
+          mkBox(handL, 410, 86, 34, 0, 0, -58, mats.nota);                // macos de notas verdes na abertura
+          mkBox(handL, 34, 90, 38, -110, 0, -57, mats.cinta);             // cintas de papel dos macos
+          mkBox(handL, 34, 90, 38, 110, 0, -57, mats.cinta);
+          mkBox(handL, 38, 14, 46, -120, 61, -96, mats.ouro);             // fechos dourados
+          mkBox(handL, 38, 14, 46, 120, 61, -96, mats.ouro);
+          var tampa = mkBox(handL, 470, 14, 150, 0, -96, -22, mats.couro); // tampa entreaberta
+          tampa.rotation.x = -0.55;
+        }
         wg.scale.setScalar(WK_SCALE);
         return {
           idx: wi, grp: wg, upper: upper, lArm: aL.sh, rArm: aR.sh, lEl: aL.el, rEl: aR.el, legL: lL, legR: lR,
-          hand: hand, tools: tools, visor: visor, dring: dring,
-          phase: wi * 0.92, hatHex: semCapacete ? null : "#f8fafc",
+          hand: hand, handL: handL, prop: opt.prop || null, tools: tools, visor: visor, dring: dring,
+          phase: wi * 0.92, hatHex: semCapacete ? null : (opt.hatHex === null ? null : (opt.hatHex || "#f8fafc")),
           pose: null, nextEvt: 0, strikeT0: -9, strikesLeft: 0, arcUntil: 0, sparkAt: null
         };
       }
@@ -1079,9 +1597,11 @@
 
       var officePeople = [];
       var mEngShirt = new THREE.MeshLambertMaterial({ color: 0xe5e7eb });
+      var mEngHero = new THREE.MeshLambertMaterial({ color: 0x0f766e });      // V7.2: engenheiro da estacao em destaque
       [-2600, 0, 2600].forEach(function (dx, i) {
         var engMats = {}; Object.keys(wkMats).forEach(function (k) { engMats[k] = wkMats[k]; });
-        engMats.shirt = mEngShirt; engMats.vest = mEngShirt; engMats.reflect = mEngShirt;
+        var mEngI = i === 1 ? mEngHero : mEngShirt;
+        engMats.shirt = mEngI; engMats.vest = mEngI; engMats.reflect = mEngI;
         var eg = buildWorker(100 + i, engMats, true);
         mkBox(officeGroup, 450, 450, 450, dx, 1250, 285, mDesk);
         eg.grp.position.set(dx, 1250, 120 + 450 - WK_SEAT_DROP);
@@ -1095,6 +1615,7 @@
         var ps = wk.pose; if (!ps) return;
         var ph = wk.phase, s1 = Math.sin(t * 3.46 + ph), s2 = Math.sin(t * 3.46 + ph + 2.67);
         var L = wk.legL, R = wk.legR, sit = ps.mode === "sela" || ps.mode === "banco" || ps.mode === "telha";
+        var andar = ps.mode === "andar", w = andar ? Math.sin(t * 7.5 + ph) : 0;
         if (ps.mode === "telha") {
           L.yaw.rotation.z = 0.14; R.yaw.rotation.z = -0.14;
           L.th.rotation.y = -1.42; R.th.rotation.y = -1.42;
@@ -1106,8 +1627,7 @@
           L.th.rotation.y = th; R.th.rotation.y = th;
           L.sn.rotation.y = -th + am * s1; R.sn.rotation.y = -th + am * s2;
           wk.upper.rotation.y = ps.mode === "sela" ? 0.16 + 0.03 * Math.sin(t * 1.3 + ph) : 0.12;
-        } else if (ps.mode === "andar") {
-          var w = Math.sin(t * 7.5 + ph);
+        } else if (andar) {
           L.yaw.rotation.z = 0; R.yaw.rotation.z = 0;
           L.th.rotation.y = 0.55 * w; R.th.rotation.y = -0.55 * w;
           L.sn.rotation.y = 0.9 * Math.max(0, -w); R.sn.rotation.y = 0.9 * Math.max(0, w);
@@ -1116,7 +1636,8 @@
           L.yaw.rotation.z = 0; R.yaw.rotation.z = 0; L.th.rotation.y = 0; R.th.rotation.y = 0; L.sn.rotation.y = 0; R.sn.rotation.y = 0;
           wk.upper.rotation.y = ps.task === "martelete" ? 0.22 : 0.04;
         }
-        var k = t - wk.strikeT0, task = ps.task, sh = 0, el = 0, shL = sit ? -0.40 : 0, elL = sit ? -0.60 : 0;
+        var k = t - wk.strikeT0, task = ps.task, sh = 0, el = 0, shL = sit ? -0.40 : 0, elL = sit ? -0.60 : 0, rx = 0;
+        if (andar) { sh = 0.42 * w; shL = -0.42 * w; el = -0.22; elL = -0.22; }      // V7.2: bracos balancam em oposicao as pernas
         if (task === "chave") { sh = -0.55; el = -0.90 + (k < 0.67 ? 0.06 * Math.sin(k * 280) * (k < 0.24 ? 0.4 : 1) : 0); }
         else if (task === "martelo") {
           var u = clamp(k / 0.42, 0, 1);
@@ -1130,13 +1651,26 @@
         else if (task === "sinal") { sh = -2.60 + 0.35 * Math.sin(t * 2.2); el = -0.30; }
         else if (task === "cabo") { sh = -1.30; el = -0.40 + 0.10 * Math.sin(t * 1.7 + ph); shL = sh; elL = el; }
         else if (task === "teclado") { sh = -0.90; el = -0.90 + 0.05 * Math.sin(t * 11 + ph); shL = sh; elL = -0.90 + 0.05 * Math.sin(t * 11 + ph + 1.6); }
+        else if (task === "prancheta") { sh = -0.62; el = -1.12 + 0.07 * Math.sin(t * 9 + ph); }                 // anota no checklist
+        else if (task === "aperto_mao") { sh = -1.05; el = -0.42 + 0.10 * Math.sin(t * 9.5); }                    // mao direita estendida, sacudindo
+        else if (task === "palmas") {                                                                              // maos acima da cabeca, batendo
+          var cp = 0.5 + 0.5 * Math.sin(t * 13 + ph);
+          sh = -2.45; shL = -2.45; el = -0.50 - 0.20 * cp; elL = el; rx = 0.12 + 0.34 * cp;
+        }
+        else if (task === "comemorar") {                                                                           // bracos em V, acenando
+          sh = -2.75 + 0.22 * Math.sin(t * 6.2 + ph); shL = -2.75 + 0.22 * Math.sin(t * 6.2 + ph + 1.4); el = -0.20; elL = -0.20; rx = -0.32;
+        }
+        if (wk.prop === "prancheta") { shL = -0.55; elL = -1.25; }                  // antebraco esquerdo a frente, segurando a prancheta
+        else if (wk.prop === "maleta") { shL = andar ? -0.10 * w : 0.03; elL = 0; }  // braco esquerdo estendido com a maleta
         wk.rArm.rotation.y = sh; wk.rEl.rotation.y = el; wk.lArm.rotation.y = shL; wk.lEl.rotation.y = elL;
+        wk.rArm.rotation.x = -rx; wk.lArm.rotation.x = wk.prop ? 0 : rx;
         for (var tk in wk.tools) wk.tools[tk].visible = (tk === task);
         wk.visor.visible = task === "tocha";
-        if (ps.base !== undefined) wk.grp.position.z = ps.base + ((task === "martelete" && k < 0.9) ? 6 * Math.sin(k * 170) : 0);
+        var pulo = ps.jump ? ps.jump * Math.pow(Math.max(0, Math.sin(t * 6.4 + ph * 1.7)), 2) : 0;
+        if (ps.base !== undefined) wk.grp.position.z = ps.base + pulo + ((task === "martelete" && k < 0.9) ? 6 * Math.sin(k * 170) : 0);
       }
 
-      var SEAT_ORDER = [0, 2, 3, 4, 6, 7], SEAT_TASK = ["chave", "tocha", "martelo", "chave", "martelo", "parafusadeira"];
+      var SEAT_ORDER = [0, 2, 3, 4, 6, 7], SEAT_TASK = ["chave", "chave", "martelo", "chave", "martelo", "parafusadeira"];
       var SEAT_MAX = { 1: 4, 2: 5, 3: 5, 4: 5, 5: 5, 6: 4, 7: 6 };
       var _seatKey = "", _seatCache = [];
 
@@ -1265,28 +1799,183 @@
         }
       }
 
+      // Engenheiro de Calhas e Goteiras (articulado, capacete azul #1d4ed8, prancheta) + Entrega Finale (Cliente + Engenheiro)
       var blueInspectorGroup = new THREE.Group();
       blueInspectorGroup.visible = false;
       v6Root.add(blueInspectorGroup);
+      // V7.2: Engenheiro de Calhas e Goteiras = personagem articulado completo (UNICO capacete azul #1d4ed8, colete azul, capa e prancheta)
+      var mBlueHat = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
+      var blueMats = {}; Object.keys(wkMats).forEach(function (k) { blueMats[k] = wkMats[k]; });
+      blueMats.shirt = new THREE.MeshLambertMaterial({ color: 0x1e3a8a });
+      blueMats.vest = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
+      blueMats.capa = new THREE.MeshLambertMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.52, depthWrite: false });
+      var blueInspectorWk = buildWorker(200, blueMats, false, { hatMat: mBlueHat, hatHex: "#1d4ed8", semCinto: true, capa: true, prop: "prancheta" });
+      blueInspectorWk.pose = { mode: "pe", task: "parado", base: 0 };
+      blueInspectorGroup.add(blueInspectorWk.grp);
+      var blueTag = mkWallBanner(blueInspectorGroup, 0, 0, 2300, "Eng. Calhas e Goteiras", "#1e3a8a", "#60a5fa");
+      blueTag.scale.set(2700, 600, 1);
+
+      // Circuito continuo: P 8.00..8.63 percorre inteiro ao lado externo das 5 descidas Fila A (visivel na chuva), depois Fila B e interior
+      var BLUE_SEG = [], BLUE_T = 0;
       (function () {
-        var gHd = new THREE.SphereGeometry(118, 12, 8);
-        var gHl = new THREE.SphereGeometry(142, 12, 7, 0, Math.PI * 2, 0, Math.PI * 0.56);
-        var mSkin = new THREE.MeshLambertMaterial({ color: 0xd9b596 });
-        var mSuit = new THREE.MeshLambertMaterial({ color: 0x1e3a8a });
-        var mBlueVest = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
-        var mBlueHat = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
-        var mClip = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
-        mkBox(blueInspectorGroup, 120, 120, 780, 0, 90, 390, mSuit);
-        mkBox(blueInspectorGroup, 120, 120, 780, 0, -90, 390, mSuit);
-        mkBox(blueInspectorGroup, 230, 360, 540, 0, 0, 1040, mBlueVest);
-        mkBox(blueInspectorGroup, 320, 220, 28, 280, -180, 1080, mClip); // prancheta checklist
-        var hd = new THREE.Mesh(gHd, mSkin); hd.position.set(0, 0, 1480); hd.raycast = function () {};
-        var hl = new THREE.Mesh(gHl, mBlueHat); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0, 1515); hl.raycast = function () {};
-        hl.userData.hatColorHex = "#1d4ed8";
-        blueInspectorGroup.add(hd, hl);
-        var tag = mkWallBanner(blueInspectorGroup, 0, 0, 2350, "Eng. Calhas e Goteiras (Capacete Azul)", "#1e3a8a", "#60a5fa");
-        tag.scale.set(3400, 760, 1);
+        var yi = 1500, yo = -1850, pts = [];
+        function add(x, y, stop, look, spd) { pts.push({ x: x, y: y, stop: stop || 0, look: look || 0, spd: spd || 650 }); }
+        add(-2000, yo, 0, Math.PI / 2, 650);
+        add(1500, yo, 4.2, Math.PI / 2, 650);
+        add(15000, yo, 4.5, Math.PI / 2, 650);
+        add(30000, yo, 4.5, Math.PI / 2, 650);
+        add(45000, yo, 4.5, Math.PI / 2, 650);
+        add(58800, yo, 5.0, Math.PI / 2, 7200);
+        add(62200, yo, 0, 0, 7200);
+        add(62200, Y1 - yo, 0, 0, 7200);
+        add(45000, Y1 - yo, 0.25, -Math.PI / 2, 7200);
+        add(30000, Y1 - yo, 0.25, -Math.PI / 2, 7200);
+        add(15000, Y1 - yo, 0.25, -Math.PI / 2, 7200);
+        add(-2200, Y1 - yo, 0, 0, 7200);
+        add(-3000, Y_MID, 0, 0, 7200);
+        add(900, Y_MID, 0, 0, 7200);
+        add(1200, yi, 0.25, -Math.PI / 2, 7200);
+        add(15000, yi, 0.25, -Math.PI / 2, 7200);
+        add(30000, yi, 0.25, -Math.PI / 2, 7200);
+        add(45000, yi, 0.25, -Math.PI / 2, 7200);
+        add(58800, yi, 0.25, -Math.PI / 2, 7200);
+        add(58800, Y1 - yi, 0.25, Math.PI / 2, 7200);
+        add(45000, Y1 - yi, 0.25, Math.PI / 2, 7200);
+        add(30000, Y1 - yi, 0.25, Math.PI / 2, 7200);
+        add(15000, Y1 - yi, 0.25, Math.PI / 2, 7200);
+        add(1200, Y1 - yi, 0.25, Math.PI / 2, 7200);
+        add(900, Y_MID, 0, 0, 7200);
+        add(-3000, Y_MID, 0, 0, 7200);
+        for (var i = 0; i < pts.length; i++) {
+          var a = pts[i], b = pts[(i + 1) % pts.length], d = Math.hypot(b.x - a.x, b.y - a.y);
+          if (a.stop) { BLUE_SEG.push({ t0: BLUE_T, dur: a.stop, ax: a.x, ay: a.y, bx: a.x, by: a.y, yaw: a.look, stop: true }); BLUE_T += a.stop; }
+          var dtS = d / a.spd;
+          BLUE_SEG.push({ t0: BLUE_T, dur: dtS, ax: a.x, ay: a.y, bx: b.x, by: b.y, yaw: Math.atan2(b.y - a.y, b.x - a.x), stop: false });
+          BLUE_T += dtS;
+        }
       })();
+
+      var _blueTau = 0, _blueSync = true;
+      function blueTauOf(P) { return clamp((P - 8.0) / 0.8667, 0, 0.9995) * BLUE_T; }       // pose pura de P (arrasto, automacao, embed)
+      function placeBlue(tau) {
+        tau = ((tau % BLUE_T) + BLUE_T) % BLUE_T;
+        var s = BLUE_SEG[BLUE_SEG.length - 1];
+        for (var i = 0; i < BLUE_SEG.length; i++) { if (tau < BLUE_SEG[i].t0 + BLUE_SEG[i].dur) { s = BLUE_SEG[i]; break; } }
+        var k = s.dur > 0 ? clamp((tau - s.t0) / s.dur, 0, 1) : 0;
+        blueInspectorGroup.position.set(lerp(s.ax, s.bx, k), lerp(s.ay, s.by, k), 0);
+        blueInspectorGroup.rotation.z = s.yaw;
+        blueInspectorWk.pose.mode = s.stop ? "pe" : "andar";
+        blueInspectorWk.pose.task = s.stop ? "prancheta" : "parado";
+      }
+      blueTag.visible = true;
+
+      // ---------- V7.2 · Grand Finale (F8.ENTREGA): Cliente de terno com a maleta + Engenheiro-Chefe + palmas da equipe ----------
+      var finaleGroup = new THREE.Group(); finaleGroup.visible = false; v6Root.add(finaleGroup);
+      var cliMats = {}; Object.keys(wkMats).forEach(function (k) { cliMats[k] = wkMats[k]; });
+      cliMats.shirt = new THREE.MeshLambertMaterial({ color: 0x111827 });        // terno preto #111827
+      cliMats.pants = cliMats.shirt;
+      cliMats.glove = wkMats.skin;                                               // maos sem luva
+      cliMats.camisa = new THREE.MeshLambertMaterial({ color: 0xf8fafc });       // camisa branca #f8fafc
+      cliMats.gravata = new THREE.MeshLambertMaterial({ color: 0x1f2937 });      // gravata escura
+      cliMats.couro = new THREE.MeshLambertMaterial({ color: 0x3b2314 });
+      cliMats.ouro = new THREE.MeshLambertMaterial({ color: 0xd4a017 });
+      cliMats.nota = new THREE.MeshLambertMaterial({ color: 0x16a34a });
+      cliMats.cinta = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+      // semCapacete = true: o Cliente nao entra na contagem de capacetes (whiteHatCount segue 8)
+      var clientWk = buildWorker(300, cliMats, true, { terno: true, semColete: true, prop: "maleta" });
+      var chMats = {}; Object.keys(wkMats).forEach(function (k) { chMats[k] = wkMats[k]; });
+      chMats.shirt = mEngShirt; chMats.vest = new THREE.MeshLambertMaterial({ color: 0x166534 });
+      // Engenheiro-Chefe: capacete branco SEM etiqueta hatColorHex e fora de workersV6Group (nao altera whiteHats nem blueHats)
+      var chiefWk = buildWorker(301, chMats, false, { hatHex: null, semCinto: true });
+      clientWk.pose = { mode: "pe", task: "parado", base: 0 };
+      chiefWk.pose = { mode: "pe", task: "parado", base: 0 };
+      finaleGroup.add(clientWk.grp, chiefWk.grp);
+      var FIN = { P0: 8.8667, P1: 9.0, PW: 8.80, T_WALK: 3.4, T_APL: 4.6, T_SHAKE1: 6.6, T_PLAY: 9.5, T_LOOP: 13.0,
+                  CX: -2900, RX: 1900, RY: 3900, CHIEF_X: -2500, CLI_X0: -8200, CLI_X1: -3380,
+                  ANG: [-88, -65, -40, -15, 15, 40, 65, 88] };
+      var entregaSub = subById["F8.ENTREGA"] || null;
+      var FIN_SEM = Math.round(Number(entregaSub && entregaSub.tempo && entregaSub.tempo.sem_fim) || 14);
+      var FIN_L1 = "OBRA CONCLUÍDA", FIN_L2 = "Preço Total: " + fmtBrlInt(ES3_TOTAL), FIN_L3 = "Tempo de Obra: " + FIN_SEM + " semanas";
+      var finCv = document.createElement("canvas"); finCv.width = 1024; finCv.height = 288;
+      var finTex = new THREE.CanvasTexture(finCv), _finLang = null;
+      function drawFinBanner() {
+        var k = finCv.getContext("2d");
+        k.clearRect(0, 0, 1024, 288);
+        k.fillStyle = "#052e16"; k.fillRect(6, 6, 1012, 276);
+        k.strokeStyle = "#22c55e"; k.lineWidth = 10; k.strokeRect(6, 6, 1012, 276);
+        k.textAlign = "center"; k.textBaseline = "middle";
+        k.font = "800 92px Segoe UI, sans-serif"; k.fillStyle = "#f8fafc";
+        k.fillText(trS(FIN_L1), 512, 96, 960);
+        k.fillStyle = "#22c55e"; k.fillRect(112, 160, 800, 4);
+        k.font = "700 40px Segoe UI, sans-serif"; k.fillStyle = "#bbf7d0";
+        k.fillText(trS(FIN_L2) + " · " + trS(FIN_L3), 512, 220, 960);
+        finTex.needsUpdate = true;
+      }
+      var finSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: finTex, transparent: true, depthTest: false }));
+      finSpr.position.set(FIN.CX, Y_MID, 2880); finSpr.scale.set(5200, 1462, 1); finSpr.renderOrder = 22; finSpr.visible = false; finSpr.raycast = noRay;
+      finaleGroup.add(finSpr);
+      var entregaCard = ctx.el("v72-entrega");            // cartao do host (index.html): o motor so mostra e esconde
+      function showEntrega(on) {
+        if (!entregaCard) return;
+        var was = entregaCard.hidden;
+        entregaCard.hidden = !on;
+        if (on && was && window.__trEl) window.__trEl(entregaCard);
+      }
+      var _finTau = 0, _finClock = 0, _apNext = 0, _finRev = false, _finFs = { x: 0, y: 0, yaw: 0 };
+      function finaleSpot(wi, P, ps, o) {      // operario wi na transicao (8.80 a 8.8667) e no semicirculo voltado para a dupla
+        var a = FIN.ANG[wi] * Math.PI / 180, sx = FIN.CX + FIN.RX * Math.cos(a), sy = Y_MID + FIN.RY * Math.sin(a);
+        var lx = 1600 + wi * 1200, ly = -3200, wx = -2600, wy = -2600;
+        var u = smoothstep(clamp((P - FIN.PW) / (FIN.P0 - FIN.PW), 0, 1));
+        if (u >= 1) {
+          o.x = sx; o.y = sy; o.yaw = Math.atan2(Y_MID - sy, (FIN.CX - 40) - sx);
+          ps.mode = "pe";
+          finalePose(wi, ps);
+          return o;
+        }
+        var l1 = Math.hypot(wx - lx, wy - ly), l2 = Math.hypot(sx - wx, sy - wy), d = u * (l1 + l2);
+        if (d < l1) { o.x = lerp(lx, wx, d / l1); o.y = lerp(ly, wy, d / l1); o.yaw = Math.atan2(wy - ly, wx - lx); }
+        else { var k2 = (d - l1) / l2; o.x = lerp(wx, sx, k2); o.y = lerp(wy, sy, k2); o.yaw = Math.atan2(sy - wy, sx - wx); }
+        ps.mode = u > 0 ? "andar" : "pe";
+        return o;
+      }
+      function finalePose(wi, ps) {            // tarefa do operario em funcao do tempo de cena
+        if (_finTau >= FIN.T_APL) { ps.task = ((wi + Math.floor(_finTau / 2.4)) % 3 === 0) ? "comemorar" : "palmas"; ps.jump = 95 + 12 * (wi % 3); }
+        else { ps.task = "parado"; ps.jump = 0; }
+      }
+      function finaleApply(P, vivoRelogio) {   // dupla (Cliente + Chefe), faixa e card. Parado ou tocando: tau = f(P); pausado com gente: relogio em laco
+        var on = P >= FIN.P0 && P < FIN.P1;
+        finaleGroup.visible = on;
+        if (!on) { showEntrega(false); finSpr.visible = false; _finClock = 0; _finTau = 0; _finRev = false; return; }
+        var tau = vivoRelogio ? (_finClock < FIN.T_PLAY ? _finClock : (FIN.T_APL + ((_finClock - FIN.T_APL) % (FIN.T_LOOP - FIN.T_APL)))) : clamp((P - FIN.P0) / (FIN.P1 - FIN.P0), 0, 1) * FIN.T_PLAY;
+        _finTau = tau;
+        var kw = clamp(tau / FIN.T_WALK, 0, 1), cx = lerp(FIN.CLI_X0, FIN.CLI_X1, 1 - Math.pow(1 - kw, 1.6));
+        clientWk.grp.position.set(cx, Y_MID, 0); clientWk.grp.rotation.z = 0;
+        chiefWk.grp.position.set(FIN.CHIEF_X, Y_MID, 0); chiefWk.grp.rotation.z = Math.PI;
+        var aperto = tau >= FIN.T_WALK && tau < FIN.T_SHAKE1;
+        clientWk.pose.mode = kw < 1 ? "andar" : "pe";
+        clientWk.pose.task = aperto ? "aperto_mao" : "parado";
+        chiefWk.pose.mode = "pe";
+        chiefWk.pose.task = aperto ? "aperto_mao" : (tau < FIN.T_WALK ? "sinal" : "palmas");
+        chiefWk.pose.jump = 0;
+        var lang = document.documentElement.lang || "pt";
+        if (lang !== _finLang) { _finLang = lang; drawFinBanner(); }
+        // Faixa e cartao: parado ou tocando valem por tau (funcao de P); no laco vivo, depois de revelados ficam ate sair da etapa
+        var kb = smoothstep(clamp((tau - FIN.T_WALK) / 0.7, 0, 1));
+        if (!vivoRelogio) _finRev = false; else if (kb >= 1) _finRev = true;
+        if (_finRev) kb = 1;
+        finSpr.visible = kb > 0;
+        finSpr.scale.set(5200 * (0.3 + 0.7 * kb), 1462 * (0.3 + 0.7 * kb), 1);
+        showEntrega(kb > 0 && ctx.isModo4D() && !microOn());
+      }
+      function fireAplausos() {
+        var now = performance.now();
+        if (!SfxEngine.enabled || now < _apNext || (now - _lastScrubTs) < 900) return;
+        _apNext = now + 2900;
+        _tv.set(FIN.CX, Y_MID, 1500);
+        var dA = _tv.distanceTo(listenerPos()) / 1000 * distScale();
+        SfxEngine.play("aplausos", { bus: "amb", massaKg: 260, dur: 3.2, dens: 24, distGain: Math.max(0.35, sfxDistGain(dA)), src: "fin", bypassThrottle: true });
+      }
+
 
       // 3G. Fase 8: Chuva (LineSegments) + Filme Agua Telhas + Lamina Calha + Prumadas PVC Translucidas
       var rainGroup = new THREE.Group(); rainGroup.visible = false; v6Root.add(rainGroup);
@@ -1300,7 +1989,16 @@
       }
       var rainGeo = new THREE.BufferGeometry();
       rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
-      var rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.48, depthWrite: false }));
+      var rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.85, depthWrite: false }));
+      // Pre-popular gotas ja visiveis mesmo antes do primeiro tickDynamic
+      for (var r0i = 0; r0i < RAIN_COUNT; r0i++) {
+        var rb = r0i * 3, rk = r0i * 6;
+        rainSeeds[rb] = -14000 + Math.random() * 88000;
+        rainSeeds[rb + 1] = -20000 + Math.random() * 54000;
+        rainPos[rk] = rainSeeds[rb]; rainPos[rk + 1] = rainSeeds[rb + 1]; rainPos[rk + 2] = rainSeeds[rb + 2];
+        rainPos[rk + 3] = rainSeeds[rb] - 140; rainPos[rk + 4] = rainSeeds[rb + 1] - 40; rainPos[rk + 5] = rainSeeds[rb + 2] + 1150;
+      }
+      rainGeo.getAttribute("position").needsUpdate = true;
       rainLines.raycast = function () {};
       rainGroup.add(rainLines);
 
@@ -1312,23 +2010,142 @@
       filmL.rotation.x = +0.0989;
       var filmR = mkBox(waterFlowGroup, 60100, 7950, 14, 30000, 12280, 11960, mWaterFilm);
       filmR.rotation.x = -0.0989;
-      // Lamina subindo nas calhas A e B
-      var gutterWaterA = mkBox(waterFlowGroup, 60400, 230, 120, 30000, 385, 11290, mGutterWater);
-      var gutterWaterB = mkBox(waterFlowGroup, 60400, 230, 120, 30000, Y1 - 385, 11290, mGutterWater);
-      // 10 Prumadas translucidas mostrando fluxo interno (eixos 1 e 9 metade dos eixos 3,5,7)
-      var downWaterMeshes = [];
+      // Lamina em V (0,5% declividade longitudinal rumo aos 5 funis nos eixos 1, 3, 5, 7, 9) nas calhas A e B
+      var gutterWaterSegs = [];
+      var mSplash = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.72, depthWrite: false });
+      [385, Y1 - 385].forEach(function (yg) {
+        for (var xi = 0; xi < 8; xi++) {
+          var xMid = xi * 7500 + 3750;
+          var dirS = (xi % 2 === 0) ? -0.005 : 0.005; // cai para o eixo par mais proximo (1, 3, 5, 7, 9)
+          var segW = mkBox(waterFlowGroup, 7520, 230, 95, xMid, yg, 11292, mGutterWater);
+          segW.rotation.y = dirS;
+          gutterWaterSegs.push(segW);
+        }
+      });
+      // 10 Prumadas translucidas + anel de escoamento/respingo no pe
+      var downWaterMeshes = [], splashRings = [];
       [0, 15000, 30000, 45000, 60000].forEach(function (xc, ixc) {
-        var rThin = (ixc === 0 || ixc === 4) ? 28 : 52; // eixos 1 e 9: meio trecho = filme mais fino
+        var rThin = (ixc === 0 || ixc === 4) ? 28 : 52;
         [195, Y1 - 195].forEach(function (yc) {
           var dm = new THREE.Mesh(gCyl, mGutterWater);
           dm.scale.set(rThin, 9400, rThin);
           dm.position.set(xc + 185, yc, 6510);
           dm.rotation.x = Math.PI / 2;
-          dm.raycast = function () {};
+          dm.raycast = noRay;
           waterFlowGroup.add(dm);
           downWaterMeshes.push(dm);
+          var sp = new THREE.Mesh(gCyl, mSplash);
+          sp.rotation.x = Math.PI / 2;
+          sp.scale.set(340, 24, 340);
+          sp.position.set(xc + 185, yc, 42);
+          sp.raycast = noRay;
+          waterFlowGroup.add(sp);
+          splashRings.push(sp);
         });
       });
+
+      rainLines.frustumCulled = false;   // V7.2: a chuva nao pode sumir por recorte de camera (esfera envolvente calculada com posicoes antigas)
+      // ---------- V7.2 · Fase 8: agua legivel (enxurrada nas duas aguas, corrente nas calhas, golfadas nas prumadas, saidas de piso) ----------
+      function roofTop(y) { return 11476 + 0.10285 * Math.max(0, Math.min(y - 250, Y1 - 250 - y)); }   // face superior da telha
+      var PRUM_X = [0, 15000, 30000, 45000, 60000], SAIDA_DY = 650;
+      // Saidas de piso: bica + caixa de dissipacao por fora da parede, no pe de cada prumada (representacao didatica do deságue)
+      var saidasGroup = new THREE.Group(); saidasGroup.visible = false; v6Root.add(saidasGroup);
+      var mSaida = new THREE.MeshLambertMaterial({ color: 0x94a3b8 }), mPvc = new THREE.MeshLambertMaterial({ color: 0xe5e7eb });
+      var mPoca = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55, depthWrite: false });
+      var pocas = [];
+      PRUM_X.forEach(function (xc) {
+        [[-SAIDA_DY, -1], [Y1 + SAIDA_DY, 1]].forEach(function (q) {
+          var x = xc + 185, y = q[0], dir = q[1];
+          mkBox(saidasGroup, 760, 760, 110, x, y, 55, mSaida);                    // caixa de dissipacao
+          mkBox(saidasGroup, 120, 380, 120, x, y - dir * 330, 330, mPvc);         // bica saindo da parede
+          var pc = new THREE.Mesh(gCyl, mPoca); pc.rotation.x = Math.PI / 2; pc.scale.set(300, 12, 300); pc.position.set(x, y, 118); pc.raycast = noRay;
+          waterFlowGroup.add(pc);
+          var es = mkBox(waterFlowGroup, 300, 1700, 10, x, y + dir * 1230, 14, mPoca); // escorrimento para o terreno
+          pocas.push({ pc: pc, es: es, x: x, y: y, dir: dir });
+        });
+      });
+      // Discos largos de poça reluzente nos pes das 5 prumadas externas da Fila A
+      var mPocaExt = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, depthWrite: false });
+      var gPocaDisc = new THREE.CircleGeometry(1350, 24);
+      PRUM_X.forEach(function (xc) {
+        var pd = new THREE.Mesh(gPocaDisc, mPocaExt);
+        pd.position.set(xc + 185, -1150, 36);
+        pd.raycast = noRay;
+        waterFlowGroup.add(pd);
+      });
+      // Funis no topo das prumadas (onde a calha entrega a agua)
+      downWaterMeshes.forEach(function (dm) {
+        var fn = new THREE.Mesh(gCyl, mGutterWater); fn.rotation.x = Math.PI / 2; fn.scale.set(120, 170, 120);
+        fn.position.set(dm.position.x, dm.position.y, 11215); fn.raycast = noRay;
+        waterFlowGroup.add(fn);
+      });
+      var WFX_RUN = isMob ? 180 : 520, WFX_RIP = 80, WFX_SLUG = 60, WFX_OUT = 100, WFX_N = WFX_RUN + WFX_RIP + WFX_SLUG + WFX_OUT;
+      var mWfx = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.8, depthWrite: false });
+      var wfxInst = new THREE.InstancedMesh(gBox, mWfx, WFX_N);
+      wfxInst.raycast = noRay; wfxInst.frustumCulled = false;
+      waterFlowGroup.add(wfxInst);
+      var wfxSeed = new Float32Array(WFX_N * 3);
+      for (var wq = 0; wq < WFX_N * 3; wq++) wfxSeed[wq] = Math.random();
+      var _wqA = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1025, 0, 0)), _wqB = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.1025, 0, 0));
+      var _wqI = new THREE.Quaternion(), _wp = new THREE.Vector3(), _ws = new THREE.Vector3(), _wm = new THREE.Matrix4(), _wfxT = 0;
+      function frac(v) { return v - Math.floor(v); }
+      // Tudo aqui sao malhas proprias: nada passa por spawnDustBurst (o contador de particulas do arrasto fica em zero)
+      function stepWater(dt) {
+        var kI = clamp(rainIntensityMmH / 178, 0.35, 1.6), i, n = 0, a, b, c, v, x, y, z;
+        _wfxT += dt * kI;
+        var t = _wfxT;
+        for (i = 0; i < WFX_RUN; i++, n++) {                 // enxurrada: filetes descendo da cumeeira ate o beiral
+          a = wfxSeed[n * 3]; b = wfxSeed[n * 3 + 1]; c = wfxSeed[n * 3 + 2];
+          v = frac(b + t * (0.20 + 0.18 * c));
+          y = (i & 1) ? Y_MID + 60 + v * 8000 : Y_MID - 60 - v * 8000;
+          _wp.set(a * 60000, y, roofTop(y) + 72);
+          _ws.set(46 + 34 * c, 420 + 620 * v, 9);
+          _wm.compose(_wp, (i & 1) ? _wqB : _wqA, _ws);
+          wfxInst.setMatrixAt(n, _wm);
+        }
+        for (i = 0; i < WFX_RIP; i++, n++) {                 // calhas: a corrente acelera no sentido do bocal mais proximo
+          b = wfxSeed[n * 3 + 1]; c = wfxSeed[n * 3 + 2];
+          var sg = (i >> 1) % 8, xo = PRUM_X[(sg + 1) >> 1], dr = (sg % 2 === 0) ? 1 : -1;
+          v = frac(b + t * (0.30 + 0.12 * c));
+          _wp.set(xo + dr * 7500 * (1 - v) * (1 - 0.35 * v), (i & 1) ? Y1 - 385 : 385, 11290 + 66);
+          _ws.set(170 + 520 * (1 - v), 150, 14);
+          _wm.compose(_wp, _wqI, _ws);
+          wfxInst.setMatrixAt(n, _wm);
+        }
+        for (i = 0; i < WFX_SLUG; i++, n++) {                // prumadas: golfadas descendo dentro do tubo translucido
+          b = wfxSeed[n * 3 + 1]; c = wfxSeed[n * 3 + 2];
+          var pp = i % 10, rr = (pp < 2 || pp > 7) ? 28 : 52;
+          v = frac(b + t * (0.85 + 0.30 * c));
+          _wp.set(PRUM_X[pp >> 1] + 185, (pp & 1) ? Y1 - 195 : 195, 11150 - v * 9300);
+          _ws.set(rr * 2.3, rr * 2.3, 420 + 260 * c);
+          _wm.compose(_wp, _wqI, _ws);
+          wfxInst.setMatrixAt(n, _wm);
+        }
+        for (i = 0; i < WFX_OUT; i++, n++) {                 // saidas de piso: jato da bica + respingos
+          a = wfxSeed[n * 3]; b = wfxSeed[n * 3 + 1]; c = wfxSeed[n * 3 + 2];
+          var pq = pocas[i % 10], j = (i / 10) | 0;
+          if (j < 4) {
+            v = frac(b + t * 1.7);
+            _wp.set(pq.x + (a - 0.5) * 60, pq.y - pq.dir * 150 + pq.dir * v * 170, 300 - v * v * 180);
+            _ws.set(64, 64, 120);
+          } else {
+            v = frac(b + t * (1.3 + 0.5 * c));
+            var an = a * 6.2832, rd = v * (240 + 260 * c);
+            _wp.set(pq.x + Math.cos(an) * rd, pq.y + Math.sin(an) * rd, 125 + 4 * (220 + 220 * c) * v * (1 - v));
+            _ws.setScalar(52 * (1 - 0.55 * v));
+          }
+          _wm.compose(_wp, _wqI, _ws);
+          wfxInst.setMatrixAt(n, _wm);
+        }
+        wfxInst.instanceMatrix.needsUpdate = true;
+        var pul = 0.5 + 0.5 * Math.sin(t * 5.1);
+        for (i = 0; i < pocas.length; i++) {
+          var rp = 330 + 60 * Math.sin(t * 4.3 + i);
+          pocas[i].pc.scale.set(rp, 12, rp);
+          pocas[i].es.scale.y = 1500 + 260 * Math.sin(t * 2.1 + i * 1.7);
+        }
+        mPoca.opacity = 0.45 + 0.18 * pul;
+      }
 
       // 3H. Pool Unificado de Poeira/Fumaca + Faiscas (InstancedMesh, zero depthWrite)
       var MAX_PARTICLES = isMob ? 480 : 1600;
@@ -1499,11 +2316,11 @@
         var delay = 0;
         var hostRect = hostEl.getBoundingClientRect();
         var startX = Math.max(10, hostRect.width * 0.5);
-        var startY = -12;
+        var startY = Math.round(hostRect.height + 8);
         counts.forEach(function (cnt, bIdx) {
           var trgRect = buckets[bIdx].getBoundingClientRect();
           var tx = trgRect.left - hostRect.left + trgRect.width * 0.5;
-          var ty = trgRect.top - hostRect.top + trgRect.height * 0.5;
+          var ty = Math.min(hostRect.height - 2, trgRect.bottom - hostRect.top + 2);
           for (var c = 0; c < cnt; c++) {
             var sp = document.createElement("span");
             sp.className = "moeda";
@@ -1757,6 +2574,7 @@
           var feSubs = subList.filter(function (s) { return s.fase === -1; });
           var doneCount = feSubs.filter(function (s) { return P >= s.progresso.p1; }).length;
           var _uBtn3 = window.uiBtnHtml || function (n, l) { return "<span class='ui-lbl'>" + l + "</span>"; };
+          var chipPed = P < 0 ? ("<li data-open-pedido='1' style='cursor:pointer;background:#eff6ff;border-color:#38bdf8;color:#184980;font-weight:700'>" + _uBtn3("lightbulb", "2 módulos registrados") + "</li>") : "";
           return "<div class='mode-head'><strong class='has-ico'>" + _uBtn3("building-2", "Escritório de Engenharia (Fase −1)") + "</strong>"
             + "<div class='mode-acts'><button type='button' id='of-cam'>Ver 3D</button><button type='button' id='of-min'>Minimizar</button></div></div>"
             + "<div class='of-scene'>"
@@ -1768,7 +2586,7 @@
             + "  </div>"
             + "</div>"
             + "<div class='mp-note'><b>Projeto: contrato à parte (R$ 0 no Escopo 3).</b> Etapas concluídas: " + doneCount + " / " + feSubs.length + ".</div>"
-            + "<ul class='of-list'>" + feSubs.map(function (s) {
+            + "<ul class='of-list'>" + chipPed + feSubs.map(function (s) {
               var on = P >= s.progresso.p1 ? "ok" : (P >= s.progresso.p0 ? "cur" : "");
               return "<li class='" + on + "' data-sub='" + s.id + "'><b>" + ctx.esc(s.id) + "</b> · " + ctx.esc(s.nome) + " <em>" + s.tempo.sem_ini + " a " + s.tempo.sem_fim + " sem.</em></li>";
             }).join("") + "</ul>";
@@ -1782,6 +2600,7 @@
         if (hostEl.querySelector("#mp-zin")) hostEl.querySelector("#mp-zin").onclick = function () { mapZoom = Math.min(3.5, mapZoom * 1.25); renderModeUI(); };
         if (hostEl.querySelector("#mp-zout")) hostEl.querySelector("#mp-zout").onclick = function () { mapZoom = Math.max(0.8, mapZoom * 0.8); renderModeUI(); };
         if (hostEl.querySelector("#of-cam")) hostEl.querySelector("#of-cam").onclick = function () { if (ctx.vista) ctx.vista("m4d-eng"); if (isSheet) closeSidebarMode(); };
+        if (hostEl.querySelector("[data-open-pedido]")) hostEl.querySelector("[data-open-pedido]").onclick = function () { _pedidoClosed = false; syncPedidoHud(lastRenderedP); if (isSheet) closeSidebarMode(); };
         if (window.__trEl) window.__trEl(hostEl);
       }
 
@@ -1820,13 +2639,49 @@
         renderModeUI();
       }
 
-      // ---------- 6. HUD Hidraulico & Checklist da Fase 8 ----------
+      // ---------- 6. HUD Hidraulico, Volume & Cartoes Pedido/Entrega ----------
+      var _pedidoClosed = false;
+      function buildPedidoHtml() {
+        var _ui = window.uiIco || function () { return ""; };
+        var _uB = window.uiBtnHtml || function (n, l) { return "<span class='ui-lbl'>" + l + "</span>"; };
+        return "<div class='ped-head'><div class='ped-head-l'>" + _ui("building-2") + "<div><div class='ped-kick'>SET0418 · EESC-USP · IAU0410</div><h3 id='v72-ped-tit' class='ped-tit'>Novo Pedido · Projeto nº 49</h3></div></div>"
+          + "<button type='button' class='ped-x has-ico ico-only' aria-label='Fechar pedido'>" + _ui("x") + "</button></div>"
+          + "<div class='ped-sec'>" + _ui("map") + "<div><h4>Localização</h4><ul><li>São Carlos – SP</li><li>Vento básico V0 = 40 m/s (NBR 6123)</li><li>Chuva intensa: premissa I = 178 mm/h (NBR 10844), a confirmar</li><li>Logística rodoviária a partir do interior de SP</li></ul></div></div>"
+          + "<div class='ped-sec'>" + _ui("square") + "<div><h4>Terreno (lote industrial)</h4><ul><li>111,00 × 75,00 m</li><li>Área 8.325,0 m²</li><li>O canteiro é desenhado dentro deste lote</li></ul></div></div>"
+          + "<div class='ped-sec'>" + _ui("warehouse") + "<div><h4>Galpão (restrições fixas)</h4><ul><li>60,00 × 16,62 m</li><li>997,2 m²</li><li>Vão entre trilhos A = 15,50 m</li><li>H = 7,00 m</li><li>Ponte Q = 160 kN</li></ul></div></div>"
+          + "<div id='v72-ideias' class='ped-sec'>" + _ui("lightbulb") + "<div><h4>Próximos módulos</h4><ul>"
+          + "<li>Calha e condutores: declividade ainda não calculada (0,5% fixo; DN150 sem ábaco)</li>"
+          + "<li data-tip='O 4D mantém os blocos B1 já adotados no projeto estrutural'>Fundações: SPT, estacas e blocos ficam para o módulo seguinte</li>"
+          + "</ul></div></div>"
+          + "<button type='button' class='ped-btn has-ico'>" + _uB("check", "Registrar restrições e abrir o canteiro") + "</button>";
+      }
+      function syncPedidoHud(P) {
+        var desk = ctx.el("v72-pedido"), mob = ctx.el("sheet-pedido");
+        if (!desk && !mob) return;
+        if (P <= -0.95) _pedidoClosed = false;
+        var microOn = !!(window.__m72 && window.__m72.isActive && window.__m72.isActive());
+        var show = ctx.isModo4D() && P >= -1.0 && P < -0.58 && !_pedidoClosed && !microOn;
+        var isM = !!(ctx.isMobile && ctx.isMobile());
+        if (desk) desk.hidden = !show || isM;
+        if (mob) mob.hidden = !show || !isM;
+        if (!show) return;
+        var tgt = isM ? mob : desk;
+        if (tgt && !tgt._built) {
+          tgt.innerHTML = buildPedidoHtml();
+          tgt._built = true;
+          var closeFn = function () { _pedidoClosed = true; syncPedidoHud(lastRenderedP); };
+          if (tgt.querySelector(".ped-x")) tgt.querySelector(".ped-x").onclick = closeFn;
+          if (tgt.querySelector(".ped-btn")) tgt.querySelector(".ped-btn").onclick = closeFn;
+        }
+        if (tgt && window.__trEl) window.__trEl(tgt);
+      }
+
       var rainIntensityMmH = 178;
       var checkedGoteiras = 0;
       function updateHydraulicHud(P, sub) {
         var hud = ctx.el("v6-hydro-hud");
         if (!hud) return;
-        var show = P >= 8.0 && P < 9.0 && ctx.isModo4D();
+        var show = P >= 8.0 && P < 8.87 && ctx.isModo4D() && !(window.__m72 && window.__m72.isActive && window.__m72.isActive());
         hud.hidden = !show;
         if (!show) return;
         var aProj = 8.06, hDes = 0.80, bLen = 60.0;
@@ -1834,14 +2689,20 @@
         var qCalha = (rainIntensityMmH * area) / 60;
         var qTot = qCalha * 2;
         var qCrit = qCalha / 8; // 7.5 m trecho critico
+        var v5m3 = (qTot * 5) / 1000;
         var ratio = clamp(rainIntensityMmH / 178, 0.2, 1.8);
         var lamina = 26.3 * Math.pow(ratio, 0.6);
-        var nDone = P < 8.67 ? 0 : (P < 8.87 ? Math.min(6, Math.floor(((P - 8.67) / 0.20) * 6)) : 6);
-        checkedGoteiras = nDone;
+        var hEffM = (110 + lamina) / 1000;
+        var qCapFD = 0.61 * 0.01767 * Math.sqrt(2 * 9.81 * hEffM) * 60000;
+        var occPct = (qCrit * 2 / qCapFD) * 100;
+        var nChk = Math.max(P < 8.67 ? 0 : (P < 8.87 ? Math.min(6, Math.floor(((P - 8.67) / 0.20) * 6)) : 6), (typeof P === "number" && P >= 8.0) ? Math.min(6, Math.floor(((P - 8.0) / 0.44) * 6) + 1) : 0);
+        checkedGoteiras = nChk;
         if (ctx.el("vh-intensity-val")) ctx.el("vh-intensity-val").textContent = rainIntensityMmH + " mm/h";
-        if (ctx.el("vh-qcalha")) ctx.el("vh-qcalha").textContent = ctx.pt(qCalha, 1) + " L/min (" + ctx.pt(qTot, 1) + " total · 10 prumadas DN150: " + ctx.pt(qCrit, 1) + "–" + ctx.pt(qCrit * 2, 1) + " L/min)";
-        if (ctx.el("vh-lamina")) ctx.el("vh-lamina").textContent = ctx.pt(lamina, 1) + " mm (aba 160 mm) · Cap. DN150 não calculada (ver ábaco NBR 10844)";
-        if (ctx.el("vh-check-status")) ctx.el("vh-check-status").textContent = "Checklist goteiras: " + nDone + "/6 pontos verificados (0 vazamentos)";
+        if (ctx.el("vh-qcalha")) ctx.el("vh-qcalha").textContent = ctx.pt(qCalha, 1) + " L/min (" + ctx.pt(qTot, 1) + " total · 10 DN150: 4 cantos " + ctx.pt(qCrit, 1) + " / 6 int. " + ctx.pt(qCrit * 2, 1) + " L/min)";
+        if (ctx.el("vh-vol")) ctx.el("vh-vol").textContent = ctx.pt(v5m3, 1) + " m³ (evento de 5 min, duas águas)";
+        if (ctx.el("vh-lamina")) ctx.el("vh-lamina").textContent = ctx.pt(lamina, 1) + " mm na calha (aba 160 mm · decliv. 0,5% · ábaco NBR 10844 p/ funil)";
+        if (ctx.el("vh-cap")) ctx.el("vh-cap").textContent = "DN150 · Dantas (funil 110 mm): Qcap≈" + Math.round(qCapFD).toLocaleString("pt-BR") + " L/min · uso " + fmtPct1(occPct);
+        if (ctx.el("vh-check-status")) ctx.el("vh-check-status").textContent = "Checklist goteiras: " + nChk + "/6 pontos verificados (0 vazamentos)";
         if (window.__trEl) window.__trEl(hud);
       }
       if (ctx.el("vh-intensity")) {
@@ -1890,6 +2751,9 @@
       function _dynAlive() {
         if (AUTOMACAO || document.hidden) return false;
         if (_tocando() || (ctx.isWalkActive && ctx.isWalkActive())) return true;
+        // V7.2: em modo 4D, para gente (nunca em automacao: a 1a linha ja devolveu false), o canteiro segue vivo com a etapa pausada.
+        // Embeds mantem o limite de 20/45 s da V6.
+        if (ctx.isModo4D() && !(ctx.isEmbed && ctx.isEmbed())) return true;
         return (performance.now() - _lastInteractTs) < (SfxEngine.enabled ? 45000 : 20000);
       }
 
@@ -1961,18 +2825,20 @@
         },
 
         phrase: function (ch, t0, kind) {
-          var tb = ch.tb, riso = kind === "riso";
-          var n = riso ? 3 + ((Math.random() * 2) | 0) : 3 + ((Math.random() * 6) | 0);
+          // V7.2: kind "viva" = exclamacao alegre (2 a 3 silabas subindo, ultima longa), usada nas palmas da entrega
+          var tb = ch.tb, riso = kind === "riso", viva = kind === "viva", fMax = viva ? 300 : 230;
+          var n = riso ? 3 + ((Math.random() * 2) | 0) : (viva ? 2 + ((Math.random() * 2) | 0) : 3 + ((Math.random() * 6) | 0));
           var t = t0, f0 = tb.f0 * (0.94 + Math.random() * 0.14);
           for (var s = 0; s < n; s++) {
             var u = n > 1 ? s / (n - 1) : 1, last = s === n - 1;
             var dur = riso ? 0.09 : tb.syl[0] + Math.random() * (tb.syl[1] - tb.syl[0]);
-            if (last && !riso) dur *= 1.35;
-            var vg = riso ? this.VOG.a : this.VOG[this.KEYS[(Math.random() * this.KEYS.length) | 0]];
+            if (last && !riso) dur *= viva ? 1.7 : 1.35;
+            var vg = riso ? this.VOG.a : (viva ? this.VOG[["e", "a", "E", "i"][(Math.random() * 4) | 0]] : this.VOG[this.KEYS[(Math.random() * this.KEYS.length) | 0]]);
             var fc = f0 * (1.12 - 0.20 * u) * (0.94 + Math.random() * 0.12), fe = fc;
             if (last) fe = fc * (kind === "pergunta" ? 1.26 : 0.82);
             if (riso) { fc = f0 * (1.45 - 0.11 * s); fe = fc * 0.93; }
-            fc = clamp(fc, 105, 230); fe = clamp(fe, 105, 230);
+            if (viva) { fc = f0 * (1.28 + 0.24 * u); fe = fc * (last ? 1.18 : 1.04); }
+            fc = clamp(fc, 105, fMax); fe = clamp(fe, 105, fMax);
             ch.osc.frequency.setValueAtTime(fc, t);
             ch.osc.frequency.linearRampToValueAtTime(fe, t + dur);
             for (var b = 0; b < 3; b++) ch.bps[b].frequency.setTargetAtTime(vg[b] * tb.k, t, 0.018);
@@ -2005,9 +2871,10 @@
           var c2 = this.chains[this.turn % this.chains.length];
           if (!c2.aud) { this.turn++; return; }
           if (now < c2.busyUntil) return;
-          var r = Math.random(), kind = r < 0.06 ? "riso" : (r < 0.42 ? "pergunta" : "fala");
+          var festa = this.mood === "festa";              // V7.2: na entrega a equipe so comemora
+          var r = Math.random(), kind = festa ? (r < 0.72 ? "viva" : "riso") : (r < 0.06 ? "riso" : (r < 0.42 ? "pergunta" : "fala"));
           var tEnd = this.phrase(c2, now + 0.06, kind);
-          var gap = (Math.random() < 0.7 ? 0.18 + Math.random() * 0.27 : 0.6 + Math.random() * 1.4) * (narr ? 2.2 : 1);
+          var gap = (Math.random() < 0.7 ? 0.18 + Math.random() * 0.27 : 0.6 + Math.random() * 1.4) * (narr ? 2.2 : 1) * (festa ? 0.55 : 1);
           if (Math.random() < 0.7) this.turn += 1 + ((Math.random() * (this.chains.length - 1)) | 0);
           this.nextAt = tEnd + gap;
         },
@@ -2049,8 +2916,18 @@
         var lp = listenerPos();
         if (officeGroup.visible) for (i = 0; i < officePeople.length; i++) animateWorker(officePeople[i], _wkTime);
         if (!workersV6Group.visible) return;
+        var ronda = _vivoPausado() && lastRenderedP >= 1 && lastRenderedP < 8;
         for (i = 0; i < whiteWorkers.length; i++) {
           wk = whiteWorkers[i];
+          // V7.2: com a etapa pausada, quem esta no chao sem tarefa faz ronda curta (vai e volta 1,6 m)
+          if (ronda && wk.pose && wk.pose.base === 0 && wk.pose.task === "parado" && (wk.pose.mode === "pe" || wk.pose.ronda)) {
+            var pr = wk.pose;
+            if (!pr.ronda) pr.ronda = { x: wk.grp.position.x, yaw: wk.grp.rotation.z };
+            var qq = (_wkTime * 0.11 + wk.idx * 0.37) % 1, tri = qq < 0.5 ? qq * 2 : 2 - qq * 2, quieto = tri < 0.07 || tri > 0.93;
+            wk.grp.position.x = pr.ronda.x + (tri - 0.5) * 1600;
+            wk.grp.rotation.z = quieto ? pr.ronda.yaw : (qq < 0.5 ? 0 : Math.PI);
+            pr.mode = quieto ? "pe" : "andar";
+          }
           animateWorker(wk, _wkTime);
           var ps = wk.pose;
           if (!ps || !TASK_CFG[ps.task] || !alive) continue;
@@ -2092,63 +2969,332 @@
         }
       }
 
-      function updatePieceTransform(rec, u) {
-        var g = rec.g, k0 = rec.p.k0, k1 = k0 + rec.p.kLen;
-        var arr = g.malha.geometry.getAttribute("position").array, orig = g.posOrig;
-        var by = rec.bayY !== undefined ? rec.bayY : -16500;
-        var bx = rec.bayX !== undefined ? rec.bayX : rec.cx;
-        var bz = 600;
+      // ---------- V7.2 · Trajetoria de icamento: funcao pura de (corpo, u) ----------
+      var _fo = { dx: 0, dy: 0, dz: 0, rot: 0, hx: 0, hy: 0, hz: 0 };
+      var _cr = { on: false, cb: null, body: null, u: 0, ghost: 0, cyc: 0, off: null, piv: [0, 0, 0], cot: [0, 0, 0], tip: [0, 0, 0], hook: [0, 0, 0], ponte: false };
+      var _mk = { on: false, mb: null, body: null, u: 0, ghost: 0, cyc: 0, off: null, sh: [0, 0, 0], cot: [0, 0, 0], tip: [0, 0, 0], hook: [0, 0, 0] };
+
+      function approachOf(B) {              // pecas dos planos de fechamento descem 1,10 m por fora e entram de lado
+        if (B._ap) return B._ap;
+        var g = gidOf(B), ap = [0, 0];
+        if (g === 14 || g === 8 || g === 9 || g === 15) {
+          if (B.axis === "x" && Math.abs(B.cy - Y0) < 800) ap = [0, -1100];
+          else if (B.axis === "x" && Math.abs(B.cy - Y1) < 800) ap = [0, 1100];
+          else if (Math.abs(B.cx - X0) < 800) ap = [-1100, 0];
+          else if (Math.abs(B.cx - X1) < 800) ap = [1100, 0];
+        }
+        B._ap = ap;
+        return ap;
+      }
+      function emCorpo(B, r) { return B.recs ? r.sub === B.sub : r === B; }
+      // Ponto de pega: o cabo desce na vertical desde o plano livre. Se o centro da peca tem barra ja assentada por cima,
+      // a pega corre ao longo da peca (quartos) ou sai de lado (300 a 1100 mm). Resultado guardado no corpo (funcao pura do cronograma).
+      function hookOffsetOf(B) {
+        if (B._hk) return B._hk;
+        var ap = approachOf(B), ex = B.axis === "x" ? 1 : 0, ey = 1 - ex, L = ex ? (B.x1 - B.x0) : (B.y1 - B.y0);
+        var nx = ap[0] ? (ap[0] > 0 ? 1 : -1) : (ap[1] ? 0 : -ey), ny = ap[1] ? (ap[1] > 0 ? 1 : -1) : (ap[0] ? 0 : ex);
+        var C = [[0, 0], [0, 300], [0, -300], [0.22, 0], [-0.22, 0], [0, 500], [0, -500], [0.36, 0], [-0.36, 0], [0, 800], [0, -800],
+                 [0.22, 300], [-0.22, 300], [0.22, -300], [-0.22, -300], [0, 1100], [0, -1100]];
+        var quem = function (r) { return r.p1 <= B.pm0 + 1e-6 && !emCorpo(B, r); };
+        // 1a passada: cabo e moitao do gancho livres; 2a passada: so o cabo
+        for (var pass = 0; pass < 2; pass++) {
+          for (var i = 0; i < C.length; i++) {
+            var x = B.cx + ex * C[i][0] * L + nx * C[i][1], y = B.cy + ey * C[i][0] * L + ny * C[i][1];
+            if (segHits(x, y, Z_LIVRE, x, y, B.z1 + 450, 60, null, quem)) continue;
+            if (!pass && segHits(x, y, B.z1 + 420, x, y, B.z1 + 80, 200, null, quem)) continue;
+            B._hk = [x - B.cx, y - B.cy];
+            return B._hk;
+          }
+        }
+        B._hk = [0, 0]; B._hkFalha = true;
+        return B._hk;
+      }
+
+      // Ponto de pega no piso. Baia ao alcance do guindaste (ate 22 m do eixo da torre): pega direto na baia.
+      // Fora do alcance, o Munck entrega o feixe na faixa de entrega mais proxima (acostamento da via principal),
+      // no ponto mais perto da baia. Corpo comprido em y (trelica) fica mais afastado para nao invadir a projecao do galpao.
+      var R_PEGA = 22000, Y_FAIXA_N = -2600, Y_FAIXA_S = -10000;
+      function pegaDe(B, cb) {
+        if (B._pg) return B._pg;
+        var bx = B.bayX !== undefined ? B.bayX : B.cx, by = B.bayY !== undefined ? B.bayY : -16500;
+        var ax = cb.x - 500, ay = cb.y;
+        if (Math.hypot(bx - ax, by - ay) > R_PEGA) {
+          var half = Math.max(0, (B.y1 - B.y0) * 0.5 - 1200);
+          by = (cb.modo === "lateral" ? Y_FAIXA_S : Y_FAIXA_N) - half;
+          var rx = Math.sqrt(Math.max(0, R_PEGA * R_PEGA - (by - ay) * (by - ay)));
+          bx = clamp(bx, ax - rx, ax + rx);
+          if (cb.modo === "lateral" && Math.abs(bx - ax) < 7000) bx = ax + (bx >= ax ? 7000 : -7000);   // nunca em cima do proprio guindaste
+        }
+        B._pg = [bx, by];
+        return B._pg;
+      }
+      function flightOffset(B, u, o) {
+        var g = gidOf(B), h = B.z1 - B.z0;
+        var bx = B.bayX !== undefined ? B.bayX : B.cx, by = B.bayY !== undefined ? B.bayY : -16500;
         var dx = 0, dy = 0, dz = 0;
-        var zSafe = Math.max(13800, rec.z1 + 1800);
-        if (rec.p.g === 10 || rec.p.g === 11) zSafe = 9400; // vigas/trilhos abaixo da trelica
-
-        if (u < 0.25) {
-          var t1 = easeOutCubic(u / 0.25);
-          dx = (bx - rec.cx);
-          dy = (by - rec.cy);
-          dz = lerp(bz - rec.cz, zSafe - rec.cz, t1);
-        } else if (u < 0.65) {
-          var t2 = smoothstep((u - 0.25) / 0.40);
-          // Arco em curva suave em volta do pivo do guindaste
-          var pivX = (rec.sub && rec.sub.params && rec.sub.params.guindaste) ? rec.sub.params.guindaste[0] : rec.cx;
-          var pivY = (rec.sub && rec.sub.params && rec.sub.params.guindaste) ? rec.sub.params.guindaste[1] : 8310;
-          var ang0 = Math.atan2(by - pivY, bx - pivX);
-          var ang1 = Math.atan2(rec.cy - pivY, rec.cx - pivX);
-          var r0 = Math.hypot(bx - pivX, by - pivY);
-          var r1 = Math.hypot(rec.cx - pivX, rec.cy - pivY);
-          var ang = lerp(ang0, ang1, t2), rr = lerp(r0, r1, t2);
-          dx = (pivX + Math.cos(ang) * rr) - rec.cx;
-          dy = (pivY + Math.sin(ang) * rr) - rec.cy;
-          dz = zSafe - rec.cz;
-        } else if (u < 0.92) {
-          var t3 = smoothstep((u - 0.65) / 0.27);
-          dz = lerp(zSafe - rec.cz, 300, t3);
-        } else {
-          var t4 = clamp((u - 0.92) / 0.08, 0, 1);
-          dz = lerp(300, 0, t4 * t4);
+        o.rot = 0;
+        if (MUNCK_G[g]) {
+          // Rota baixa (Munck): a peca espera no piso, 2,40 m para dentro do apoio; sobe, corre de lado e pousa. Nunca passa de +9.400.
+          var pyL = (B.cy < Y_MID ? 2400 : -2400), zl = (g === 10 ? 8750 : 9050) - B.cz, zrL = 450 - B.cz;
+          if (u < 0.30) { dy = pyL; dz = lerp(zrL, zl, easeOutCubic(u / 0.30)); }
+          else if (u < 0.62) { dy = pyL * (1 - smoothstep((u - 0.30) / 0.32)); dz = zl; }
+          else if (u < 0.92) { dz = lerp(zl, 300, smoothstep((u - 0.62) / 0.30)); }
+          else { var qL = clamp((u - 0.92) / 0.08, 0, 1); dz = lerp(300, 0, qL * qL); }
+          o.dx = 0; o.dy = dy; o.dz = dz;
+          o.hx = B.cx; o.hy = B.cy + dy; o.hz = B.z1 + dz + 150;
+          return o;
         }
-
-        // Pequeno tombamento apenas para pilares engastados na fase inicial de verticalizacao
-        var rotY = 0;
-        if (rec.p.g === 0 && u < 0.32) {
-          rotY = (1 - smoothstep(u / 0.32)) * (Math.PI * 0.48);
+        if (HOOK_PRIO[g] === undefined) {
+          // Sem guindaste (bases, tirantes, fechamentos): trajetoria da V6, intacta
+          var zS = Math.max(13800, B.z1 + 1800);
+          if (u < 0.25) { dx = bx - B.cx; dy = by - B.cy; dz = lerp(600 - B.cz, zS - B.cz, easeOutCubic(u / 0.25)); }
+          else if (u < 0.65) {
+            var tV = smoothstep((u - 0.25) / 0.40), gV = B.sub && B.sub.params && B.sub.params.guindaste;
+            var pvX = gV ? gV[0] : B.cx, pvY = gV ? gV[1] : 8310;
+            var aV = lerp(Math.atan2(by - pvY, bx - pvX), Math.atan2(B.cy - pvY, B.cx - pvX), tV);
+            var rV = lerp(Math.hypot(bx - pvX, by - pvY), Math.hypot(B.cx - pvX, B.cy - pvY), tV);
+            dx = pvX + Math.cos(aV) * rV - B.cx; dy = pvY + Math.sin(aV) * rV - B.cy; dz = zS - B.cz;
+          } else if (u < 0.92) { dz = lerp(zS - B.cz, 300, smoothstep((u - 0.65) / 0.27)); }
+          else { var qV = clamp((u - 0.92) / 0.08, 0, 1); dz = lerp(300, 0, qV * qV); }
+          o.dx = dx; o.dy = dy; o.dz = dz;
+          o.hx = B.cx + dx; o.hy = B.cy + dy; o.hz = B.z1 + dz + 250;
+          return o;
         }
-        var cy = rec.cy, cx = rec.cx, zBase = rec.z0;
-        if (rotY !== 0) {
-          var cR = Math.cos(rotY), sR = Math.sin(rotY);
-          for (var k = k0; k < k1; k += 3) {
-            var lx = orig[k] - cx, ly = orig[k + 1] - cy, lz = orig[k + 2] - zBase;
-            arr[k] = cx + lx * cR + lz * sR + dx;
-            arr[k + 1] = cy + ly + dy;
-            arr[k + 2] = zBase - lx * sR + lz * cR + dz;
+        // Guindaste: sobe na baia, gira com a face inferior acima de +12.900, desce no ponto de aproximacao, entra de lado e pousa.
+        var cb = baseDoCorpo(B), ax = cb.x - 500, ay = cb.y, ap = approachOf(B), hk = hookOffsetOf(B);
+        var zc = Math.max(13800, Z_CARGA + h * 0.5) - B.cz, zr = Math.max(600, h * 0.5 + 150) - B.cz;
+        var pg = pegaDe(B, cb), uu = u, rot = 0, x0 = pg[0], y0 = pg[1], kb = 0;
+        if (g === 0) {
+          // Pilar: nasce deitado na baia e verticaliza girando em torno da base (o gancho puxa o topo), depois sobe
+          x0 = pg[0] - h * 0.5; zr = 350 - B.z0;
+          if (u < 0.20) { rot = 1.5 * (1 - smoothstep(u / 0.20)); uu = 0; }
+          else uu = (u - 0.20) / 0.80;
+        }
+        var sx = B.cx + ap[0], sy = B.cy + ap[1];
+        if (uu < 0.22) { dx = x0 - B.cx; dy = y0 - B.cy; dz = lerp(zr, zc, easeOutCubic(uu / 0.22)); }
+        else if (uu < 0.62) {
+          var t2 = smoothstep((uu - 0.22) / 0.40);
+          var a0 = Math.atan2(y0 - ay, x0 - ax), da = Math.atan2(sy - ay, sx - ax) - a0;
+          if (da > Math.PI) da -= 2 * Math.PI; else if (da < -Math.PI) da += 2 * Math.PI;
+          var an = a0 + da * t2, rr = lerp(Math.hypot(x0 - ax, y0 - ay), Math.hypot(sx - ax, sy - ay), t2);
+          dx = ax + Math.cos(an) * rr - B.cx; dy = ay + Math.sin(an) * rr - B.cy; dz = zc; kb = t2;
+        } else if (uu < 0.86) { dx = ap[0]; dy = ap[1]; dz = lerp(zc, 300, smoothstep((uu - 0.62) / 0.24)); kb = 1; }
+        else if (uu < 0.94) { var t4 = 1 - smoothstep((uu - 0.86) / 0.08); dx = ap[0] * t4; dy = ap[1] * t4; dz = 300; kb = 1; }
+        else { var t5 = clamp((uu - 0.94) / 0.06, 0, 1); dz = lerp(300, 0, t5 * t5); kb = 1; }
+        o.dx = dx; o.dy = dy; o.dz = dz; o.rot = rot;
+        o.hx = B.cx + dx + (rot ? h * Math.sin(rot) : 0) + hk[0] * kb;
+        o.hy = B.cy + dy + hk[1] * kb;
+        o.hz = (rot ? B.z0 + h * Math.cos(rot) : B.z1) + dz + 250;
+        return o;
+      }
+      function writePiece(rec, B, o) {
+        var k0 = rec.p.k0, k1 = k0 + rec.p.kLen, arr = rec.g.malha.geometry.getAttribute("position").array, orig = rec.g.posOrig, k;
+        if (o.rot !== 0) {
+          var cR = Math.cos(o.rot), sR = Math.sin(o.rot), cx = B.cx, zb = B.z0;
+          for (k = k0; k < k1; k += 3) {
+            var lx = orig[k] - cx, lz = orig[k + 2] - zb;
+            arr[k] = cx + lx * cR + lz * sR + o.dx;
+            arr[k + 1] = orig[k + 1] + o.dy;
+            arr[k + 2] = zb - lx * sR + lz * cR + o.dz;
           }
         } else {
-          for (var k2 = k0; k2 < k1; k2 += 3) {
-            arr[k2] = orig[k2] + dx;
-            arr[k2 + 1] = orig[k2 + 1] + dy;
-            arr[k2 + 2] = orig[k2 + 2] + dz;
+          for (k = k0; k < k1; k += 3) { arr[k] = orig[k] + o.dx; arr[k + 1] = orig[k + 1] + o.dy; arr[k + 2] = orig[k + 2] + o.dz; }
+        }
+      }
+      function uMovOf(rec, u) { return rec.esc ? clamp((u - 0.26) / 0.74, 0, 1) : u; }   // escalonada: espera na baia ate o gancho livrar
+      function updatePieceTransform(rec, u) {
+        var B = bodyOf(rec);
+        writePiece(rec, B, flightOffset(B, uMovOf(rec, u), _fo));
+      }
+      function moveBody(B, uMov) {          // ciclo vivo: reposiciona o corpo inteiro e devolve o deslocamento (com o ponto de pega)
+        var o = flightOffset(B, uMov, _fo), i;
+        if (B.recs) {
+          for (i = 0; i < B.recs.length; i++) {
+            writePiece(B.recs[i], B, o);
+            B.recs[i].g.malha.geometry.getAttribute("position").needsUpdate = true;
+          }
+        } else {
+          writePiece(B, B, o);
+          B.g.malha.geometry.getAttribute("position").needsUpdate = true;
+        }
+        return o;
+      }
+      function pickHooked(sub, P, out) {    // quem esta no gancho do guindaste e quem esta no Munck no instante P
+        out.crane = null; out.munck = null; out.cu = 0; out.mu = 0;
+        var ids = (sub && sub.alvos && sub.alvos.ids) || [], best = -1;
+        for (var i = 0; i < ids.length; i++) {
+          var r = pieceMetaById[ids[i]];
+          if (!r || P <= r.pm0 + 1e-6 || P >= r.p1 - 1e-6) continue;
+          var B = bodyOf(r), g = gidOf(B), um = uMovOf(r, clamp((P - r.p0) / Math.max(1e-4, r.p1 - r.p0), 0, 1));
+          if (MUNCK_G[g]) { if (!out.munck) { out.munck = B; out.mu = um; } }
+          else if (HOOK_PRIO[g] !== undefined && HOOK_PRIO[g] > best) { best = HOOK_PRIO[g]; out.crane = B; out.cu = um; }
+          if (B.recs) break;
+        }
+        return out;
+      }
+      var _hkSel = { crane: null, munck: null, cu: 0, mu: 0 };
+
+      // ---------- V7.2 · Pose do guindaste: mastro quase vertical + lanca articulada, tudo acima do plano livre ----------
+      function poseCrane(cb, hx, hy, hz) {
+        var ax = cb.x - 500, ay = cb.y, dx = hx - ax, dy = hy - ay, d = Math.hypot(dx, dy);
+        var yaw = d > 1 ? Math.atan2(dy, dx) : craneTurret.rotation.z, cs = Math.cos(yaw), sn = Math.sin(yaw);
+        craneTurret.rotation.z = yaw;
+        var tz = Math.max(Z_LIVRE + 300, hz + 1500);                       // ponta da lanca, na vertical do gancho
+        var lean = clamp(d - 1600, 0, 1400);                                // o mastro inclina no maximo 1,40 m em 12,50 m
+        var mz = Z_COTOVELO - 2900, mLen = Math.hypot(lean, mz), pm = Math.atan2(mz, lean);
+        boomPivot.rotation.y = -pm;
+        boomMesh.scale.set(mLen, 420, 460); boomMesh.position.set(mLen * 0.5, 0, 0);
+        var jx = d - 200 - lean, jz = tz - Z_COTOVELO, jLen = Math.max(600, Math.hypot(jx, jz)), pj = Math.atan2(jz, jx);
+        jibPivot.position.set(mLen, 0, 0);
+        jibPivot.rotation.y = -(pj - pm);
+        jibMesh.scale.set(jLen, 300, 340); jibMesh.position.set(jLen * 0.5, 0, 0);
+        var cab = Math.max(200, tz - hz);
+        craneCable.scale.set(22, cab, 22); craneCable.position.set(hx, hy, hz + cab * 0.5);
+        craneHook.position.set(hx, hy, hz);
+        _cr.piv[0] = ax + cs * 200; _cr.piv[1] = ay + sn * 200; _cr.piv[2] = 2900;
+        _cr.cot[0] = ax + cs * (200 + lean); _cr.cot[1] = ay + sn * (200 + lean); _cr.cot[2] = Z_COTOVELO;
+        _cr.tip[0] = hx; _cr.tip[1] = hy; _cr.tip[2] = tz;
+        _cr.hook[0] = hx; _cr.hook[1] = hy; _cr.hook[2] = hz;
+      }
+      // Gancho livre: carga de trabalho indo e voltando entre dois apoios do vao livre (t = 0 e a pose estatica)
+      function poseCraneLivre(cb, t) {
+        var ax = cb.x - 500, ay = cb.y, R = 6000, aA = cb.livre - 0.96, aB = cb.livre + 0.96, zG = 860, zT = 8200;
+        var q = (t % 18) / 18, ida = q < 0.5, s = ida ? q / 0.5 : (q - 0.5) / 0.5, k, hz;
+        if (s < 0.06) { k = 0; hz = zG; }
+        else if (s < 0.28) { k = 0; hz = lerp(zG, zT, smoothstep((s - 0.06) / 0.22)); }
+        else if (s < 0.72) { k = smoothstep((s - 0.28) / 0.44); hz = zT; }
+        else if (s < 0.94) { k = 1; hz = lerp(zT, zG, smoothstep((s - 0.72) / 0.22)); }
+        else { k = 1; hz = zG; }
+        var ang = ida ? lerp(aA, aB, k) : lerp(aB, aA, k), hx = ax + Math.cos(ang) * R, hy = ay + Math.sin(ang) * R;
+        poseCrane(cb, hx, hy, hz);
+        cargaGroup.position.set(hx, hy, hz - zG);
+        cargaGroup.rotation.z = ang + Math.PI / 2;
+        _cr.off = null;
+      }
+      function restCarga(cb) {              // carga de trabalho apoiada no ponto A enquanto o gancho leva uma peca do MODELO
+        var a = cb.livre - 0.96;
+        cargaGroup.position.set(cb.x - 500 + Math.cos(a) * 6000, cb.y + Math.sin(a) * 6000, 0);
+        cargaGroup.rotation.z = a + Math.PI / 2;
+      }
+
+      // ---------- V7.2 · Pose do Munck: coluna giratoria + 2 lancas; no modo interno o cotovelo nunca passa de +9.780 ----------
+      function poseMunck(mb, tx, ty, tz, hz) {
+        var sx = mb.x - 900, sy = mb.y, sz = 2130, dx = tx - sx, dy = ty - sy, d = Math.max(400, Math.hypot(dx, dy));
+        var yaw = Math.atan2(dy, dx), h = tz - sz, ex = d * 0.34, ez = h + Math.max(900, 0.30 * d);
+        if (mb.modo === "interno") ez = Math.min(ez, 9780 - sz);
+        munckSlew.rotation.z = yaw;
+        var l1 = Math.hypot(ex, ez), p1 = Math.atan2(ez, ex), jx = d - ex, jz = h - ez, l2 = Math.max(300, Math.hypot(jx, jz)), p2 = Math.atan2(jz, jx);
+        munckA1.rotation.y = -p1;
+        munckArm1.scale.set(l1, 300, 320); munckArm1.position.set(l1 * 0.5, 0, 0);
+        munckA2.position.set(l1, 0, 0); munckA2.rotation.y = -(p2 - p1);
+        munckArm2.scale.set(l2, 230, 250); munckArm2.position.set(l2 * 0.5, 0, 0);
+        var cab = Math.max(60, tz - hz);
+        munckCable.scale.set(16, cab, 16); munckCable.position.set(tx, ty, hz + cab * 0.5);
+        munckHook.position.set(tx, ty, hz);
+        _mk.sh[0] = sx; _mk.sh[1] = sy; _mk.sh[2] = sz;
+        _mk.cot[0] = sx + Math.cos(yaw) * ex; _mk.cot[1] = sy + Math.sin(yaw) * ex; _mk.cot[2] = sz + ez;
+        _mk.tip[0] = tx; _mk.tip[1] = ty; _mk.tip[2] = tz;
+        _mk.hook[0] = tx; _mk.hook[1] = ty; _mk.hook[2] = hz;
+      }
+      // Munck no patio: feixe indo e voltando entre a carroceria e o apoio ao lado da via (t = 0 e a pose estatica)
+      function poseMunckLivre(mb, t) {
+        var sx = mb.x - 900, sy = mb.y, interno = mb.modo === "interno";
+        var bx = sx - 1700, byb = sy, bzb = 1030, yx = sx + 500, yy = sy - 4300, yz = 60, zT = 2700;
+        var q = (t % 12) / 12, ida = q < 0.5, s = ida ? q / 0.5 : (q - 0.5) / 0.5, k, kz;
+        if (s < 0.08) { k = 0; kz = 0; }
+        else if (s < 0.30) { k = 0; kz = smoothstep((s - 0.08) / 0.22); }
+        else if (s < 0.70) { k = smoothstep((s - 0.30) / 0.40); kz = 1; }
+        else if (s < 0.92) { k = 1; kz = 1 - smoothstep((s - 0.70) / 0.22); }
+        else { k = 1; kz = 0; }
+        if (!ida) k = 1 - k;
+        var lx = lerp(bx, yx, k), ly = lerp(byb, yy, k), z0 = lerp(bzb, yz, k), lz = lerp(z0, zT, kz);
+        if (interno) { lx = bx; ly = byb; lz = bzb; }
+        munckLoad.visible = munckGroup.visible && !interno;
+        munckLoad.position.set(lx, ly, lz);
+        munckLoad.rotation.z = interno ? 0 : lerp(0, Math.PI / 2, k);
+        poseMunck(mb, lx, ly, lz + 380 + 150 + 900, lz + 380 + 150);
+        _mk.off = null;
+      }
+
+      // Ponte rolante descendo pela janela do vao 7-8 (5.7549 a 5.8922): deslocamento do grupo e ponto de pega
+      var _ponteTop = { z: 9700, y: Y_MID };
+      try {
+        if (ctx.craneGroup) {
+          var _pbx = new THREE.Box3().setFromObject(ctx.craneGroup);
+          if (isFinite(_pbx.max.z)) { _ponteTop.z = clamp(_pbx.max.z, 8700, 11000); _ponteTop.y = clamp((_pbx.min.y + _pbx.max.y) * 0.5, 6000, 10600); }
+        }
+      } catch (ePb) {}
+      function ponteOffset(P, o) {
+        var pu = (P - 5.7549) / (5.8922 - 5.7549);
+        o.y = pu < 0.5 ? lerp(-16000, 0, pu / 0.5) : 0;
+        o.z = pu < 0.45 ? lerp(0, 5200, pu / 0.45) : lerp(5200, 0, (pu - 0.45) / 0.55);
+        return o;
+      }
+      var _po = { y: 0, z: 0 }, _ponteHk = null;
+      function pontePega() {                 // ponto de pega sobre a viga-ponte com o moitao livre das barras ja assentadas no vao 7-8
+        if (_ponteHk) return _ponteHk;
+        var C = [0, 600, -600, 1200, -1200, 1800, -1800, 2400, -2400], z = _ponteTop.z + 250;
+        var quem = function (r) { return r.p1 <= 5.7549 + 1e-6; };
+        for (var i = 0; i < C.length; i++) {
+          var y = _ponteTop.y + C[i];
+          if (!segHits(48750, y, Z_LIVRE, 48750, y, z + 200, 60, null, quem) && !segHits(48750, y, z + 170, 48750, y, z - 170, 200, null, quem)) { _ponteHk = [0, C[i]]; return _ponteHk; }
+        }
+        _ponteHk = [0, 0];
+        return _ponteHk;
+      }
+
+      // Varredura geometrica do estado atual (segmento x AABB na fase larga, capsula na estreita). So leitura.
+      function craneInspect() {
+        var acc = { aabb: 0, bar: 0 }, out = { on: _cr.on, munckOn: _mk.on };
+        if (_cr.on && _cr.cb) {
+          var cb = _cr.cb, p = _cr.piv, c = _cr.cot, t = _cr.tip, k = _cr.hook, B = _cr.body;
+          out.base = [cb.x, cb.y]; out.modo = cb.modo;
+          out.corpo = B ? (B.recs ? B.sub.id : B.p.id) : (_cr.ponte ? "PONTE" : null);
+          out.pegaFalhou = !!(B && B._hkFalha);
+          out.lancaZmin = Math.round(Math.min(c[2], t[2]) - 170);
+          out.raio = Math.round(Math.hypot(k[0] - (cb.x - 500), k[1] - cb.y));        // alcance: eixo da torre ate a vertical do gancho
+          out.mastro = segHits(p[0], p[1], p[2], c[0], c[1], c[2], 320, acc);
+          out.lanca = segHits(c[0], c[1], c[2], t[0], t[1], t[2], 240, acc);
+          out.cabo = segHits(t[0], t[1], t[2], k[0], k[1], k[2] + 200, 40, acc);
+          out.gancho = segHits(k[0], k[1], k[2] + 170, k[0], k[1], k[2] - 170, 200, acc);
+          if (out.gancho) { acc.ids = []; segHits(k[0], k[1], k[2] + 170, k[0], k[1], k[2] - 170, 200, acc); out.ganchoEm = acc.ids.join(" "); acc.ids = null; }
+          out.chassi = boxHits(cb.x - 3600, cb.y - 1300, 540, cb.x + 3600, cb.y + 1300, 2900, acc);
+          [[-3200, -2900], [-3200, 2900], [3200, -2900], [3200, 2900]].forEach(function (q) {
+            out.chassi += boxHits(cb.x + q[0] - 210, cb.y + q[1] - 210, 0, cb.x + q[0] + 210, cb.y + q[1] + 210, 860, acc);
+          });
+          // Carga em voo contra as barras assentadas. Ficam de fora as vizinhas de ligacao (as que a peca toca na posicao final).
+          out.carga = 0; out.cargaRente = 0;
+          if (B && _cr.off && _cr.off[3] === 0 && (_cr.off[2] > 320 || Math.abs(_cr.off[0]) + Math.abs(_cr.off[1]) > 200)) {
+            var of = _cr.off, lst = B.recs || [B];
+            for (var i = 0; i < lst.length; i++) {
+              var cp = lst[i].cap;
+              for (var j = 0; j < allPieces.length; j++) {
+                var r = allPieces[j], q = r.cap;
+                if (r.lastState !== 2) continue;
+                if (segSegDist(cp[0] + of[0], cp[1] + of[1], cp[2] + of[2], cp[3] + of[0], cp[4] + of[1], cp[5] + of[2], q[0], q[1], q[2], q[3], q[4], q[5]) >= cp[6] + q[6]) continue;
+                var dFim = segSegDist(cp[0], cp[1], cp[2], cp[3], cp[4], cp[5], q[0], q[1], q[2], q[3], q[4], q[5]) - cp[6] - q[6];
+                if (dFim < 60) continue;                       // encosta na posicao final: e a propria ligacao
+                if (dFim < 250) { out.cargaRente++; continue; } // mesmo no (ate 250 mm): passagem rente, contada a parte
+                out.carga++;
+                if (!out.cargaEm) out.cargaEm = r.p.id + " g" + r.p.g;
+              }
+            }
           }
         }
+        if (_mk.on && _mk.mb) {
+          var mb = _mk.mb, s = _mk.sh, e = _mk.cot, tp = _mk.tip, hk2 = _mk.hook;
+          out.munck = { base: [mb.x, mb.y], modo: mb.modo, corpo: _mk.body ? (_mk.body.recs ? _mk.body.sub.id : _mk.body.p.id) : null, topo: Math.round(Math.max(e[2], tp[2]) + 160) };
+          out.munck.braco = segHits(s[0], s[1], s[2], e[0], e[1], e[2], 210, acc) + segHits(e[0], e[1], e[2], tp[0], tp[1], tp[2], 170, acc);
+          out.munck.cabo = segHits(tp[0], tp[1], tp[2], hk2[0], hk2[1], hk2[2] + 120, 30, acc);
+          out.munck.chassi = boxHits(mb.x - 3100, mb.y - 1100, 610, mb.x + 3100, mb.y + 1100, 2500, acc);
+        }
+        out.aabb = acc.aabb; out.bar = acc.bar;
+        return out;
+      }
+
+      function aimCrane(gPos, tgt) {
+        cargaGroup.visible = false;
+        poseCrane({ x: gPos[0], y: gPos[1], livre: 0 }, tgt[0], tgt[1], tgt[2]);
       }
 
       function applyProgress(P, opts) {
@@ -2195,6 +3341,12 @@
           if (ctx.renderer) ctx.renderer.setClearColor(0xf3f4f6);
           var bFull = computeBudgetAt(8);
           renderBudgetHud(bFull, null, null);
+          syncPedidoHud(9);
+          lotBackfillGroup.visible = false;
+          if (ctx.renderer) ctx.renderer.setClearColor(0xf3f4f6);
+          if (ctx.el("v72-entrega")) ctx.el("v72-entrega").hidden = true;
+          finaleGroup.visible = false; finSpr.visible = false; popSpr.visible = false; Vox.mood = ""; _cr.on = false; _mk.on = false;   // V7.2 (etapa 4)
+          if (_v72 && _v72.hooks.afterApply) _v72.hooks.afterApply(null);
           return bFull;
         }
 
@@ -2270,7 +3422,7 @@
           SfxEngine.play(firstRec.sfxHit, { massaKg: firstRec.impactKg, lengthM: (firstRec.p.L || 7500) / 1000 });
         }
 
-        // 2) Escritoriozinho 3D (Fase -1) + 3 engenheiros
+        // 2) Escritoriozinho 3D (Fase -1) + Monitor 1024x576 Pedido + 3 engenheiros
         officeGroup.visible = P < 0.15;
         if (officeGroup.visible) {
           var oU = clamp(P + 1, 0, 1);
@@ -2279,6 +3431,8 @@
           holoClashes.forEach(function (cMesh) { cMesh.material = clashesResolved ? mClashGreen : mClashRed; });
           if (!_dynAlive()) { for (var ei = 0; ei < officePeople.length; ei++) animateWorker(officePeople[ei], _wkTime); }
         }
+        syncPedidoHud(P);
+        officeTick(P, !isScrub && _dynAlive(), 0);          // V7.2 (etapa 4): telao, pop-up 3D e teclado (o som passa a ser do relogio)
 
         // 3) Patio Numerado P01..P08 + 81 Feixes (visivel P >= 0.08)
         yardGroup.visible = P >= 0.08 && P < 9.95;
@@ -2355,48 +3509,67 @@
           _prevMixIdx = -1;
         }
 
-        // 5) Guindaste 30t + Munck + PEMTs + NR-18/NR-35/NR-17/NR-11
+        // 5) Guindaste 30t + Munck (V7.2): base fora da projecao ja fechada; oculta mastro ocioso durante subetapas exclusivas do Munck
+        lotBackfillGroup.visible = P >= 0.85;
         var craneField = P >= 1.0 && P < 7.15;
-        mobCraneGroup.visible = craneField;
-        craneCable.visible = craneField;
-        craneHook.visible = craneField;
-        conesGroup.visible = craneField;
-        var gPos = (activeSub && activeSub.params && activeSub.params.guindaste) || [11250, 8310];
+        pickHooked(activeSub, P, _hkSel);
+        var craneIdleRail = craneField && P >= 5.05 && P < 6.00 && !_hkSel.crane && !(P >= 5.7549 && P < 5.8922);
+        var showCrane = craneField && !craneIdleRail;
+        mobCraneGroup.visible = showCrane;
+        craneCable.visible = showCrane;
+        craneHook.visible = showCrane;
+        conesGroup.visible = showCrane;
+        cargaGroup.visible = showCrane;
+        var cb = _hkSel.crane ? baseDoCorpo(_hkSel.crane) : craneBaseFor(activeSub, P);
+        var gPos = [cb.x, cb.y];
+        if (_cr.body !== _hkSel.crane || isScrub || _tocando()) _cr.ghost = 0;
+        if (isScrub || _tocando()) { _cr.cyc = 0; _mk.cyc = 0; }
+        _cr.on = craneField; _cr.cb = cb; _cr.body = craneField ? _hkSel.crane : null; _cr.u = _hkSel.cu;
+        _cr.ponte = craneField && !_cr.body && P >= 5.7549 && P < 5.8922;
         if (craneField) {
-          mobCraneGroup.position.set(gPos[0], gPos[1], 0);
-          conesGroup.position.set(gPos[0], gPos[1], 0);
-          var cKey = gPos[0] + ":" + gPos[1];
-          if (forwardPlay && _prevCraneKey && cKey !== _prevCraneKey) queueBip(gPos[0], gPos[1], 6);
+          mobCraneGroup.position.set(cb.x, cb.y, 0);
+          conesGroup.position.set(cb.x, cb.y, 0);
+          var cKey = cb.x + ":" + cb.y;
+          if (forwardPlay && _prevCraneKey && cKey !== _prevCraneKey) queueBip(cb.x, cb.y, 6);
           _prevCraneKey = cKey;
-          var tgt = craneTargetPos || [activeSub._bayX || gPos[0], activeSub._bayY || -16500, 7500];
-          var dxC = tgt[0] - gPos[0], dyC = tgt[1] - gPos[1];
-          var yawC = Math.atan2(dyC, dxC);
-          craneTurret.rotation.z = yawC;
-          var distH = Math.max(2500, Math.hypot(dxC, dyC));
-          var topZ = clamp(tgt[2] + 3200, 9500, 22000);
-          var boomLen = Math.min(31000, Math.hypot(distH, topZ - 2900));
-          var pitchB = Math.atan2(topZ - 2900, distH);
-          boomPivot.rotation.y = -pitchB;
-          boomMesh.scale.set(boomLen, 420, 460);
-          boomMesh.position.set(boomLen * 0.5, 0, 0);
-          var tipX = gPos[0] + Math.cos(yawC) * distH, tipY = gPos[1] + Math.sin(yawC) * distH;
-          var cabH = Math.max(1200, topZ - tgt[2]);
-          craneCable.scale.set(22, cabH, 22);
-          craneCable.position.set(tipX, tipY, tgt[2] + cabH * 0.5);
-          craneHook.position.set(tipX, tipY, tgt[2]);
+          if (_cr.body) {
+            flightOffset(_cr.body, _cr.u, _fo);
+            _cr.off = [_fo.dx, _fo.dy, _fo.dz, _fo.rot];
+            poseCrane(cb, _fo.hx, _fo.hy, _fo.hz);
+            restCarga(cb);
+          } else if (_cr.ponte) {
+            ponteOffset(P, _po);
+            _cr.off = null;
+            poseCrane(cb, 48750, _ponteTop.y + _po.y + pontePega()[1], _ponteTop.z + _po.z + 250);
+            restCarga(cb);
+          } else {
+            poseCraneLivre(cb, _cr.cyc);
+          }
         } else {
           _prevCraneKey = "";
         }
 
-        // Munck & Lifts & Torre de Andaime & Linhas de Vida & Redes NR-18
+        // Munck: no patio alimenta a via; nas vigas de rolamento e trilhos entra no galpao e trabalha por baixo das trelicas
         munckGroup.visible = P >= 0.50 && P < 7.0;
+        var mb = munckBaseFor(activeSub, P, craneField ? cb : null);
+        if (_mk.body !== _hkSel.munck || isScrub || _tocando()) _mk.ghost = 0;
+        _mk.on = munckGroup.visible; _mk.mb = mb; _mk.body = (munckGroup.visible && mb.modo === "interno") ? _hkSel.munck : null; _mk.u = _hkSel.mu;
+        munckCable.visible = munckGroup.visible; munckHook.visible = munckGroup.visible;
         if (munckGroup.visible) {
-          var mxP = clamp((activeSub._bayX || 8000), 2000, 56000);
-          munckGroup.position.set(mxP, -5500, 0);
-          if (forwardPlay && _prevMunckX > -1e8 && Math.abs(mxP - _prevMunckX) > 500) queueBip(mxP, -5500, 5);
-          _prevMunckX = mxP;
+          munckGroup.position.set(mb.x, mb.y, 0);
+          if (forwardPlay && _prevMunckX > -1e8 && Math.abs(mb.x - _prevMunckX) > 500) queueBip(mb.x, mb.y, 5);
+          _prevMunckX = mb.x;
+          if (_mk.body) {
+            flightOffset(_mk.body, _mk.u, _fo);
+            _mk.off = [_fo.dx, _fo.dy, _fo.dz, 0];
+            munckLoad.visible = false;
+            poseMunck(mb, _fo.hx, _fo.hy, Math.min(9750, _fo.hz + 700), _fo.hz);
+          } else {
+            poseMunckLivre(mb, _mk.cyc);
+          }
         } else {
           _prevMunckX = -1e9;
+          munckLoad.visible = false;
         }
         var lx = (activeSub && activeSub.params && activeSub.params.eixo) ? (activeSub.params.eixo - 1) * 7500 : 7500;
         liftsGroup.visible = (P >= 1.29 && P < 7.95) || (P >= 9.0 && P < 9.8);
@@ -2439,6 +3612,12 @@
           guysGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(estPts), 3));
         }
 
+        // V7.2: cena final (dupla, faixa e card) antes da equipe, para o semicirculo ja nascer na tarefa certa
+        if (isScrub || _tocando() || !_dynAlive()) _finClock = clamp((P - FIN.P0) / (FIN.P1 - FIN.P0), 0, 1) * FIN.T_PLAY;
+        finaleApply(P, !isScrub && !_tocando() && _dynAlive());
+        if (forwardPlay && P >= FIN.P0 + 0.0645 && prevP < FIN.P0 + 0.0645) fireAplausos();
+        if (!_dynAlive() && finaleGroup.visible) { animateWorker(clientWk, _wkTime); animateWorker(chiefWk, _wkTime); }
+
         // 7) Equipe de 8 Operarios articulados (CAPACETE BRANCO #f8fafc): pose e assento = funcao pura de P
         workersV6Group.visible = P >= 0.15;
         if (workersV6Group.visible) {
@@ -2454,6 +3633,7 @@
               var uD = smoothstep(clamp((P - 8) / 0.06, 0, 1));
               px = 1600 + wi * 1200; py = lerp(600, -3200, uD); yaw = Math.PI * 0.5;
               ps.mode = uD < 1 ? "andar" : "pe";
+              if (P >= FIN.PW) { finaleSpot(wi, P, ps, _finFs); px = _finFs.x; py = _finFs.y; yaw = _finFs.yaw; }   // V7.2 (etapa 4): semicirculo da entrega no eixo 1
             } else if (P < 1) {
               var g0 = f0Slot(wi, P, activeSub);
               px = g0.x; py = g0.y; yaw = g0.yaw; ps.task = g0.task;
@@ -2468,7 +3648,7 @@
               yaw = wi === 1 ? -Math.PI / 2 : Math.PI / 2;
               ps.anchor = [px, py + (wi === 1 ? -520 : 520), pz + 1050];
             } else if (wi === 7 && P < 7) {
-              px = gPos[0] - 3500; py = gPos[1] - 2600; ps.task = "sinal";
+              px = gPos[0] - 4600; py = gPos[1] + (cb.modo === "lateral" ? 2200 : -3900); ps.task = "sinal";   // V7.2: fora das patolas
               yaw = Math.atan2(gPos[1] - py, gPos[0] - px);
             } else if (P >= 9) {
               px = 1600 + wi * 1200; py = -3200; yaw = Math.PI * 0.5;
@@ -2487,19 +3667,24 @@
           if (!_dynAlive()) { for (var wj = 0; wj < whiteWorkers.length; wj++) animateWorker(whiteWorkers[wj], _wkTime); updateLanyards(); }
         }
 
-        // Engenheiro de Calhas e Goteiras (UNICO CAPACETE AZUL #1d4ed8): visivel na Fase 8 e auditoria F9.M120
-        var blueVisible = (P >= 8.0 && P < 9.0) || P >= 9.80;
+        // V7.2: sai de cena em 8.8667 (entrega) e volta na auditoria de 10 anos; anda sem parar pelo circuito das 10 prumadas
+        var blueVisible = (P >= 8.0 && P < FIN.P0) || P >= 9.80;
         blueInspectorGroup.visible = blueVisible;
         if (blueVisible) {
+          blueInspectorGroup.scale.setScalar(1.38);   // iter5: escala legivel ao lado dos funis DN150
           if (P >= 9.80) {
             blueInspectorGroup.position.set(15000, 8310, 0);
+            blueInspectorGroup.rotation.z = -Math.PI / 2;
+            blueInspectorWk.pose.mode = "pe"; blueInspectorWk.pose.task = "prancheta";
+            _blueSync = true;
           } else {
-            var bU = clamp(P - 8.0, 0, 1);
-            var bxWalk = bU < 0.18 ? lerp(-3000, 2000, bU / 0.18) : (bU < 0.67 ? 3200 : lerp(3200, 56000, smoothstep((bU - 0.67) / 0.25)));
-            var byWalk = bU < 0.79 ? lerp(8310, 1800, smoothstep(clamp((bU - 0.2) / 0.4, 0, 1))) : 15200;
-            blueInspectorGroup.position.set(bxWalk, byWalk, 0);
-            blueInspectorGroup.rotation.z = Math.sin(_wkTime * 2) * 0.25;
+            // com gente assistindo quem anda e o relogio (tickDynamic); no arrasto, em salto e em automacao vale a pose pura de P
+            if (isScrub || _blueSync || !_dynAlive() || Math.abs(dtFwd) > 0.04) { _blueTau = blueTauOf(P); _blueSync = false; }
+            placeBlue(_blueTau);
           }
+          if (!_dynAlive()) animateWorker(blueInspectorWk, _wkTime);
+        } else {
+          _blueSync = true;
         }
 
         // 8) Fase 7: Envoltoria sub-etapa a sub-etapa (Calhas ANTES das telhas!)
@@ -2568,14 +3753,20 @@
         var rainActive = P >= 8.178 && P < 8.867;
         rainGroup.visible = rainActive;
         waterFlowGroup.visible = P >= 8.22 && P < 8.92;
+        saidasGroup.visible = P >= 7.364 && P < 9.95;                  // V7.2: as saidas de piso nascem com as prumadas de PVC
+        if (waterFlowGroup.visible) stepWater(0);                      // posiciona os filetes mesmo com o relogio parado
         SfxEngine.setHallClosed(P >= 7.30);
         SfxEngine.updateRain(rainActive, rainIntensityMmH);
         if (forwardPlay && P >= 8.178 && prevP < 8.178) {
           SfxEngine.play("trovao_distante", { massaKg: 2000, bypassThrottle: true });
         }
         if (ctx.renderer) {
-          ctx.renderer.setClearColor(rainActive ? 0x94a3b8 : (P >= 9.0 ? 0xe0f2fe : 0xf3f4f6));
+          ctx.renderer.setClearColor(rainActive ? 0x263244 : (P >= 9.0 ? 0xe0f2fe : 0xf3f4f6));
         }
+        if (mLot) mLot.color.setHex(rainActive ? 0x94a3b8 : 0xe7e5e4);
+        if (mBackfill) mBackfill.color.setHex(rainActive ? 0x64748b : 0xd6d3d1);
+
+        if (ctx.renderer && !rainActive && P >= 8.8667 && P < 9.0) ctx.renderer.setClearColor(0xe0f2fe);   // V7.2 (etapa 4): o sol volta na entrega
 
         // 10) Fase 9: Ciclos de Manutencao (time-skip badge + highlight alvos)
         var mBadge = ctx.el("v6-maint-badge");
@@ -2609,6 +3800,7 @@
         var bud = computeBudgetAt(P);
         renderBudgetHud(bud, forwardPlay && !!triggeredCoinsSub, triggeredCoinsSub);
         updateHydraulicHud(P, activeSub);
+        if (P >= 8.8667 && P < 9.0 && ctx.el("v6-hydro-hud")) ctx.el("v6-hydro-hud").hidden = true;   // V7.2 (etapa 4): na entrega o lugar e do cartao OBRA CONCLUIDA
 
         // Atualizar rail & arvore lateral
         if (ctx.el("h4-rail-tit") && activeSub) {
@@ -2639,7 +3831,52 @@
         if (curSidebarMode) renderModeUI();
 
         _lastPhaseForRain = activePhaseIdx;
+        if (_v72 && _v72.hooks.afterApply) _v72.hooks.afterApply(P);
         return bud;
+      }
+
+      // ---------- V7.2 · Canteiro vivo com a etapa pausada (guindaste e Munck) ----------
+      function _vivoPausado() {
+        return !AUTOMACAO && !_tocando() && ctx.isModo4D() && !_scrubHold && _dynAlive() && (performance.now() - _lastScrubTs) >= 900 && !microOn();
+      }
+      function ghostU(st, dt, T) {              // repete a manobra da peca que esta no gancho: u real -> pouso -> pausa -> baia -> ...
+        var a = (st.u + st.ghost) % 1.16;
+        st.ghost += dt / T;
+        var b = (st.u + st.ghost) % 1.16;
+        st.bateu = a < 1 && b >= 1;
+        return b > 1 ? 1 : b;
+      }
+      function pousoVivo(B) {                   // pouso do ciclo vivo: so som no barramento ambiente (sem poeira e sem moedas)
+        if (!SfxEngine.enabled) return;
+        _tv.set(B.cx, B.cy, B.z0);
+        var dM = _tv.distanceTo(listenerPos()) / 1000 * distScale();
+        SfxEngine.play(B.sfxHit || "estrondo_medio", { bus: "amb", massaKg: B.impactKg || 350, distGain: sfxDistGain(dM), pan: panOf(_tv), src: "vivo" });
+      }
+      function tickHoists(dt) {
+        if (!_vivoPausado()) return;
+        var o;
+        if (_cr.on && _cr.cb) {
+          if (_cr.body) {
+            o = moveBody(_cr.body, ghostU(_cr, dt, 12));
+            _cr.off = [o.dx, o.dy, o.dz, o.rot];
+            poseCrane(_cr.cb, o.hx, o.hy, o.hz);
+            if (_cr.bateu) pousoVivo(_cr.body);
+          } else if (!_cr.ponte) {
+            _cr.cyc += dt;
+            poseCraneLivre(_cr.cb, _cr.cyc);
+          }
+        }
+        if (_mk.on && _mk.mb) {
+          if (_mk.body) {
+            o = moveBody(_mk.body, ghostU(_mk, dt, 9));
+            _mk.off = [o.dx, o.dy, o.dz, 0];
+            poseMunck(_mk.mb, o.hx, o.hy, Math.min(9750, o.hz + 700), o.hz);
+            if (_mk.bateu) pousoVivo(_mk.body);
+          } else {
+            _mk.cyc += dt;
+            poseMunckLivre(_mk.mb, _mk.cyc);
+          }
+        }
       }
 
       // Tick de animacao continua (particulas, chuva, agua, betoneira, operarios, audio e Simlish)
@@ -2652,40 +3889,85 @@
         if (augerGroup.visible) augerBit.rotation.y += 9 * dt;
         tickWorkers(dt);
         tickSiteAmbience();
+        tickHoists(dt);                     // V7.2: guindaste e Munck trabalham com a etapa pausada
         _voxAcc += dt;
         if (_voxAcc >= 0.1) {
           _voxAcc = 0;
           SfxEngine.setDuck(_narrando());
           Vox.tick(voxGroup(lastRenderedP), listenerPos(), _dynAlive() && (performance.now() - _lastScrubTs) >= 900);
         }
+        // V7.2: cenas com relogio. So andam com gente assistindo; em automacao, no arrasto e em embed parado vale a pose pura de P.
+        var vivoT = _dynAlive() && !_scrubHold && (performance.now() - _lastScrubTs) >= 900 && !microOn(), Pn = lastRenderedP;
+        if (officeGroup.visible) officeTick(Pn, vivoT, dt);
+        if (blueInspectorGroup.visible) {
+          if (vivoT && Pn < 9.0) { _blueTau += dt; placeBlue(_blueTau); }
+          animateWorker(blueInspectorWk, _wkTime);
+        }
+        if (finaleGroup.visible) {
+          if (vivoT && !_tocando()) { _finClock += dt; finaleApply(Pn, true); }
+          for (var fw = 0; fw < whiteWorkers.length; fw++) { if (whiteWorkers[fw].pose) finalePose(fw, whiteWorkers[fw].pose); }
+          animateWorker(clientWk, _wkTime); animateWorker(chiefWk, _wkTime);
+          if (vivoT && _finTau >= FIN.T_APL) fireAplausos();
+        }
+        Vox.mood = (finaleGroup.visible && _finTau >= FIN.T_APL) ? "festa" : "";
         if (rainGroup.visible) {
+          // V7.2: mesma chuva da rodada 1 (volume 88 x 54 m, risco de 1,15 m); aqui cada gota morre na telha em vez de atravessar a cobertura
           var arr = rainGeo.getAttribute("position").array;
+          var kR = clamp(rainIntensityMmH / 178, 0.35, 1.6);
           var dropV = 8500 * dt, windX = 1200 * dt;
           for (var i = 0; i < RAIN_COUNT; i++) {
             var base = i * 3;
-            rainSeeds[base] = (rainSeeds[base] + windX + 2000) % 64000 - 2000;
-            rainSeeds[base + 2] -= dropV;
-            if (rainSeeds[base + 2] < 0) rainSeeds[base + 2] += 14500;
-            var x = rainSeeds[base], y = rainSeeds[base + 1], z = rainSeeds[base + 2];
+            var x = (rainSeeds[base] + windX + 14000) % 88000 - 14000, y = rainSeeds[base + 1], z = rainSeeds[base + 2] - dropV;
+            var piso = (x > -300 && x < 60300 && y > -150 && y < Y1 + 150) ? roofTop(y) + 40 : 0;
+            if (z < piso) z = 14500 - Math.random() * 500;
+            rainSeeds[base] = x; rainSeeds[base + 2] = z;
             var k = i * 6;
             arr[k] = x; arr[k + 1] = y; arr[k + 2] = z;
-            arr[k + 3] = x - 65; arr[k + 4] = y - 20; arr[k + 5] = z + 460;
+            arr[k + 3] = x - 140; arr[k + 4] = y - 40; arr[k + 5] = z + 1150;
           }
+          rainGeo.setDrawRange(0, 2 * Math.floor(RAIN_COUNT * clamp(kR, 0.3, 1)));
           rainGeo.getAttribute("position").needsUpdate = true;
         }
         if (waterFlowGroup.visible) {
-          var wave = 0.28 + 0.10 * Math.sin(performance.now() * 0.006);
-          mWaterFilm.opacity = wave;
+          var nowMs = performance.now();
+          mWaterFilm.opacity = 0.26 + 0.10 * Math.sin(nowMs * 0.006);
+          for (var si9 = 0; si9 < splashRings.length; si9++) {
+            var spPulse = 1 + 0.32 * Math.sin(nowMs * 0.012 + si9 * 0.9);
+            splashRings[si9].scale.set(340 * spPulse, 24, 340 * spPulse);
+          }
+          stepWater(dt);
         }
+        if (_v72 && _v72.hooks.tick) _v72.hooks.tick(dt);
       }
+
+      // V7.2: API de extensao consumida por micro_4d_v72.js
+      var _v72 = {
+        root: v6Root, buildWorker: buildWorker, animateWorker: animateWorker, wkMats: wkMats,
+        actors: { mixer: mixerGroup, mixerStream: mixerPourStream, workers: workersV6Group, munck: munckGroup, lotMesh: lotMesh, lotBackfill: lotBackfillGroup },
+        aimCrane: aimCrane,
+        foundAt: function (x, y) {
+          for (var i = 0; i < pitMeshes.length; i++) {
+            var b = pitMeshes[i].blk;
+            if (Math.abs(b.cx - x) < 60 && Math.abs(b.cy - y) < 60) return pitMeshes[i];
+          }
+          return null;
+        },
+        sfx: SfxEngine, alive: _dynAlive, automacao: AUTOMACAO,
+        distGain: function (p) { return sfxDistGain(p.distanceTo(listenerPos()) / 1000 * distScale()); },
+        hooks: { afterApply: null, tick: null, needsTick: null }
+      };
 
       buildCronTree();
 
       return {
         schedule: SCHED,
+        v72: _v72,
+        getBluePos: function () { return blueInspectorGroup.visible ? [blueInspectorGroup.position.x, blueInspectorGroup.position.y, blueInspectorGroup.position.z] : null; },
+        getFinClientPos: function () { return finaleGroup.visible ? [clientWk.grp.position.x, clientWk.grp.position.y, _finTau] : null; },
         applyProgress: applyProgress,
         tickDynamic: tickDynamic,
         needsDynamicTick: function () {
+          if (_v72 && _v72.hooks.needsTick && _v72.hooks.needsTick()) return 2;
           if (activeParticleCount > 0 || rainGroup.visible) return 2;
           if (!_dynAlive()) return 0;
           if (workersV6Group.visible || officeGroup.visible || mixerGroup.visible || augerGroup.visible || blueInspectorGroup.visible
@@ -2703,6 +3985,15 @@
           return SfxEngine.toggle(true, { auto: true });
         },
         noteInteraction: function () { _lastInteractTs = performance.now(); },
+        // V7.2 (ponto de toque opcional do host): fator de velocidade da reproducao por trecho.
+        // Em automacao devolve sempre 1, entao os testes mantem os tempos da V6.
+        playRateAt: function (P) {
+          if (AUTOMACAO) return 1;
+          if (P < 0) return 0.5;
+          if (P >= 8.0 && P < FIN.P0) return 0.25;
+          if (P >= FIN.P0 && P < FIN.P1) return 0.045;
+          return 1;
+        },
         soundState: function () {
           return {
             enabled: SfxEngine.enabled, hasCtx: !!SfxEngine.ctx, firedCount: SfxEngine.firedCount,
@@ -2764,6 +4055,9 @@
             blueHatCount: blueInspectorGroup.visible ? 1 : 0,
             whiteHatCount: workersV6Group.visible ? whiteWorkers.length : 0,
             rainActive: rainGroup.visible,
+            crane: craneInspect(),            // V7.2: varredura geometrica do guindaste e do Munck (somente leitura)
+            finale: { on: finaleGroup.visible, tau: Math.round(_finTau * 100) / 100, aplauso: finaleGroup.visible && _finTau >= FIN.T_APL,
+                      card: !!(entregaCard && !entregaCard.hidden), popup: popSpr.visible, azulTau: Math.round(_blueTau * 10) / 10 },
             checkedGoteiras: checkedGoteiras,
             budget: computeBudgetAt(P !== undefined ? P : lastRenderedP)
           };
